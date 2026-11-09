@@ -1,0 +1,6341 @@
+{
+ "894079": {
+  "id": "894079",
+  "subquestion": "## **CAN YOUR CHARGE OR CONVICTION BE EXPUNGED (i.e. ERASED)?**\n##\n## Answer  a few yes/no questions and you'll know whether a partiular conviction or charge may expunged. The \"correct\" answer is not always a \"yes\" or a \"no.\"\n## You don't have to know all the particulars of your case (for example, the case number); just do the best you can. If it appears you have an potentially expungable conviction or charge you can obtain those details later.\n## What types of cases can be expunged--- virtually all dismissed charges can be expunged, charges for which you have received a full pardon, most class D felonies (crimes with a penalty range of 1-5 years),   misdemeanors (maximum punishment 12 months) and lesser offenses.\n## With these types of cases, the issue is more likely to be the timing, i.e. when did you finish your sentence, have you had additional convictions, etc.\n## A particular case will often contain more than one charge. Answer these questions with information for the MOST SERIOUS CHARGE. In most cases lesser charges can also be expunged when the most serious charge is expunged.\n## **Let's get started.**",
+  "type": "info",
+  "fields": [
+   {
+    "id": "1154985",
+    "label": "",
+    "immutableVariableName": "___ivn_68",
+    "datatype": "acknowledgement",
+    "required": true,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": true,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": false,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_68_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_68",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": []
+ },
+ "894083": {
+  "id": "894083",
+  "subquestion": "##",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154989",
+    "label": "What kind of record do you want to expunge?",
+    "immutableVariableName": "___ivn_122",
+    "datatype": "radio",
+    "required": false,
+    "order": 1,
+    "showIf": false,
+    "choices": [
+     {
+      "id": "765766",
+      "fieldId": "1154989",
+      "blockId": "894083",
+      "value": "F_Guilty",
+      "label": "I want to expunge a **FELONY conviction**.",
+      "order": 1
+     },
+     {
+      "id": "765779",
+      "fieldId": "1154989",
+      "blockId": "894083",
+      "value": "M_Guilty",
+      "label": "I want to expunge **a** **MISDEMEANOR, a VIOLATION OR a TRAFFIC INFRACTION conviction.**",
+      "order": 2
+     },
+     {
+      "id": "765782",
+      "fieldId": "1154989",
+      "blockId": "894083",
+      "value": "NC",
+      "label": "I want to expunge a case that ended **WITHOUT any conviction**.",
+      "order": 3
+     }
+    ],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_123_choice": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_122",
+      "rightHandValue": "\"F_Guilty\"",
+      "operatorIdentifier": "string_equal",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   },
+   "___shortcut_124_choice": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_122",
+      "rightHandValue": "\"M_Guilty\"",
+      "operatorIdentifier": "string_equal",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   },
+   "___shortcut_134_choice": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_122",
+      "rightHandValue": "\"NC\"",
+      "operatorIdentifier": "string_equal",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ]
+  ]
+ },
+ "894088": {
+  "id": "894088",
+  "subquestion": "",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154974",
+    "label": "Have you received a full Pardon from the governor?",
+    "immutableVariableName": "___ivn_110",
+    "datatype": "yesnoradio",
+    "required": false,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_110_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_110",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "F_Guilty"
+    }
+   ]
+  ]
+ },
+ "894095": {
+  "id": "894095",
+  "subquestion": "There is a process for certain drug charges, called void and seal. It is like expungement except it is not as thorough.",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154952",
+    "label": "Has your conviction been voided and Sealed?",
+    "immutableVariableName": "___ivn_147",
+    "datatype": "yesnoradio",
+    "required": false,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_147_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_147",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "M_Guilty"
+    }
+   ]
+  ]
+ },
+ "894106": {
+  "id": "894106",
+  "subquestion": "After a specified length of time virtually all charges that ended without a conviction may be expunged. The waiting periods vary depending upon the way in which the charge ended.\n\n\nAlso petitions seeking to expunge a charge where there was no conviction can be filed without a report from the Kentucky State Police, without a filing fee, and with no additional fee due when the charge is expunged. In short, unlike cases ending with a conviction, there are no fees.",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154963",
+    "label": "How did your charge finally end (select one)?",
+    "immutableVariableName": "___ivn_149",
+    "datatype": "radio",
+    "required": true,
+    "order": 1,
+    "showIf": false,
+    "choices": [
+     {
+      "id": "765769",
+      "fieldId": "1154963",
+      "blockId": "894106",
+      "value": "NC_A",
+      "label": "There was an aquittal. That is, after a trial before a jury or judge you were found not quilty.",
+      "order": 1
+     },
+     {
+      "id": "765778",
+      "fieldId": "1154963",
+      "blockId": "894106",
+      "value": "NC_DWP",
+      "label": "The charge was dismissed with prejudice, meaning the prosecution cannot refile the case.",
+      "order": 2
+     },
+     {
+      "id": "765781",
+      "fieldId": "1154963",
+      "blockId": "894106",
+      "value": "NC_DWOP",
+      "label": "The charge was dismissed without prejudice, meaning the prosecution could reactivate the case in the future.",
+      "order": 3
+     },
+     {
+      "id": "765783",
+      "fieldId": "1154963",
+      "blockId": "894106",
+      "value": "NC_GJ",
+      "label": "The case was in district court, was sent to a grand jury to determine whether you should be indicted and nothing has happened.",
+      "order": 4
+     },
+     {
+      "id": "765784",
+      "fieldId": "1154963",
+      "blockId": "894106",
+      "value": "NC_Other",
+      "label": "The case was disposed of by some other means.",
+      "order": 5
+     }
+    ],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_150_choice": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_149",
+      "rightHandValue": "\"NC_A\"",
+      "operatorIdentifier": "string_equal",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   },
+   "___shortcut_152_choice": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_149",
+      "rightHandValue": "\"NC_DWOP\"",
+      "operatorIdentifier": "string_equal",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   },
+   "___shortcut_151_choice": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_149",
+      "rightHandValue": "\"NC_DWP\"",
+      "operatorIdentifier": "string_equal",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   },
+   "___shortcut_153_choice": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_149",
+      "rightHandValue": "\"NC_GJ\"",
+      "operatorIdentifier": "string_equal",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   },
+   "___shortcut_154_choice": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_149",
+      "rightHandValue": "\"NC_Other\"",
+      "operatorIdentifier": "string_equal",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "NC"
+    }
+   ]
+  ]
+ },
+ "894085": {
+  "id": "894085",
+  "subquestion": "Only three more questions.",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154975",
+    "label": "Did you finish your sentence or probation more than 5 years ago?",
+    "immutableVariableName": "___ivn_88",
+    "datatype": "yesnoradio",
+    "required": false,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155017",
+    "label": "Your are **not** eligibe for an expungement. **You must wait until the 5 years have passed**.",
+    "immutableVariableName": "___ivn_89",
+    "datatype": "note",
+    "required": false,
+    "order": 2,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2292972",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155017",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___shortcut_88_false",
+      "showIfFieldId": "1155017",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_88_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_88",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "F_Guilty"
+    }
+   ],
+   [
+    "894088",
+    {
+     "___ivn_110": true
+    }
+   ]
+  ]
+ },
+ "894090": {
+  "id": "894090",
+  "subquestion": "You may expunge  any class D felony  (including a crime committed before Jan 1, 1975 that carried a maximum sentence of 5 years) EXCEPT the following:\n\n\n1. Driving under the influence, 4th Offense (KRS 189A.010)\n2. Assault on family member (KRS 508.032 )\n3. Impersonating a peace officer (KRS 519.055)\n4. Abuse of public office\n5. A sex offense\n6. An offense committed against a child\n7. An offense that resulted in serious bodily injury or death",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154971",
+    "label": "Is your offense one of the seven excluded offenses listed above?",
+    "immutableVariableName": "___ivn_118",
+    "datatype": "yesnoradio",
+    "required": false,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1660528",
+    "label": "You are not entitiled to an expungement.",
+    "immutableVariableName": "___ivn_73d77bb072d24983ba19978e190506e4",
+    "datatype": "note",
+    "required": false,
+    "order": 2,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "3490083",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1660528",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___ivn_118",
+      "showIfFieldId": "1660528",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_118_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_118",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "F_Guilty"
+    }
+   ],
+   [
+    "894088",
+    {
+     "___ivn_110": false
+    }
+   ]
+  ]
+ },
+ "894097": {
+  "id": "894097",
+  "subquestion": "To expunge a  misdemeanor conviction you must have a pretty clean slate for the last 5 years\n\n(NOTE: \"pretty clean\" means violations and traffic infractions do not count)?",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154977",
+    "label": "Have you been convicted of a felony or misdemeanor in the past five years?",
+    "immutableVariableName": "___ivn_136",
+    "datatype": "yesnoradio",
+    "required": false,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1154993",
+    "label": "You are **not** eligible to expunge a felony or a misdemeanor conviction at this time. However you may be eligible to expunge charges that did not end with a conviction, and of course, you may be eligible after you have gone 5 years without a felony or misdemeanor conviction.",
+    "immutableVariableName": "___ivn_137",
+    "datatype": "note",
+    "required": false,
+    "order": 2,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2292943",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1154993",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___ivn_136",
+      "showIfFieldId": "1154993",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_136_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_136",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "M_Guilty"
+    }
+   ],
+   [
+    "894095",
+    {
+     "___ivn_147": true
+    }
+   ]
+  ]
+ },
+ "894096": {
+  "id": "894096",
+  "subquestion": "",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154961",
+    "label": "Did you finish your sentence or probation more than 5 years ago",
+    "immutableVariableName": "___ivn_145",
+    "datatype": "yesnoradio",
+    "required": false,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155005",
+    "label": "Your charge is **not** eligibe for expungement. You must wait until the 5 years have passed.",
+    "immutableVariableName": "___ivn_146",
+    "datatype": "note",
+    "required": false,
+    "order": 2,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2292938",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155005",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___shortcut_145_false",
+      "showIfFieldId": "1155005",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_145_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_145",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "M_Guilty"
+    }
+   ],
+   [
+    "894095",
+    {
+     "___ivn_147": false
+    }
+   ]
+  ]
+ },
+ "894107": {
+  "id": "894107",
+  "subquestion": "An amendment to the expungement statute which took effect July 15, 2020 requires courts to automatically expunge certain acquittals after that date.",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154970",
+    "label": "Was your acquittal entered after July 14, 2020",
+    "immutableVariableName": "___ivn_181",
+    "datatype": "yesnoradio",
+    "required": true,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1154997",
+    "label": "If your acquittal was entered after July 14, 2020 and the charge was either a felony or a misdemeanor (and not, for example, a lesser traffic offense), the court should, on its own and without any petition by you, order the case expunged 30 days after the order was entered. If you case meets these criteria you may wish to check to see if your case has been,or is scheduled to be,  expunged by the court before proceeding with a petition on your own. See AOC explination click [HERE](https://kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx)  and choose \"Auto Expungement.\"\r\n\r\n\r\n**However**, you can finish the app very easily by answering  just a few more questions. You can still contact the court.",
+    "immutableVariableName": "___ivn_182",
+    "datatype": "note",
+    "required": false,
+    "order": 2,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2293026",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1154997",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___ivn_181",
+      "showIfFieldId": "1154997",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155019",
+    "label": "Do you want to stop this app and check on your acquittal?   Please remember you can finish this app and  also check to see if the court has, dismissed, or will dismiss, your case.",
+    "immutableVariableName": "___ivn_220",
+    "datatype": "checkboxes",
+    "required": false,
+    "order": 3,
+    "showIf": true,
+    "choices": [
+     {
+      "id": "765771",
+      "fieldId": "1155019",
+      "blockId": "894107",
+      "value": "Yes",
+      "label": "Yes, I'll stop this app on this charge",
+      "order": 1
+     }
+    ],
+    "default": {
+     "Yes": false
+    },
+    "showIfExpressions": [
+     {
+      "id": "2292923",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155019",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___ivn_181",
+      "showIfFieldId": "1155019",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_181_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_181",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   },
+   "___shortcut_221_true_checkbox_choice": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_220",
+      "rightHandValue": "\"Yes\"",
+      "operatorIdentifier": "has_truthy_value_at_key",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   },
+   "___shortcut_221_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_220",
+      "rightHandValue": "\"Yes\"",
+      "operatorIdentifier": "has_falsy_value_at_key",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "NC"
+    }
+   ],
+   [
+    "894106",
+    {
+     "___ivn_149": "NC_A"
+    }
+   ]
+  ]
+ },
+ "894110": {
+  "id": "894110",
+  "subquestion": "An amendment to the expungement statute which took effect July 15, 2020 requires courts to automatically expunge certain cases that were dismissed with prejudice after that date.",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154969",
+    "label": "Was your your case dismissed with prejudice after July 14, 2020",
+    "immutableVariableName": "___ivn_184",
+    "datatype": "yesnoradio",
+    "required": true,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155018",
+    "label": "If your Dismissal with Prejudice was entered after July 14, 2020 and 1) the charge was either a felony or a misdemeanor (and not, for example, a lesser traffic offense), 2) all other charges in the case were also dismissed with prejudice and 3) the dismissal was not in exchange for a quilty plea in another case, then the court should, on its own without any petition by you, order the case expunged 30 days after the order was entered. If your case meets these criteria you may wish to check to see if your case has been, or will be,  expunged by the court before proceeding with a petition on your own. See AOC: [Auto Expungements](https://kycourts.gov/expungement/Pages/default.aspx)\r\n\r\n\r\n**However**, you can finish the app very easily by answering  just a few more questions. You can still contact the court.",
+    "immutableVariableName": "___ivn_185",
+    "datatype": "note",
+    "required": false,
+    "order": 2,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2293023",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155018",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___ivn_184",
+      "showIfFieldId": "1155018",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155023",
+    "label": "Do you want to stop this app and check on your acquittal?   But remember you can finish this app and  also check to see if the court has dismissed, or will dismiss, your case.",
+    "immutableVariableName": "___ivn_222",
+    "datatype": "checkboxes",
+    "required": false,
+    "order": 3,
+    "showIf": true,
+    "choices": [
+     {
+      "id": "765775",
+      "fieldId": "1155023",
+      "blockId": "894110",
+      "value": "Yes_Stop_App",
+      "label": "Yes, I would like to stop and check this charge.",
+      "order": 1
+     }
+    ],
+    "default": {
+     "Yes_Stop_App": false
+    },
+    "showIfExpressions": [
+     {
+      "id": "2292922",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155023",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___ivn_184",
+      "showIfFieldId": "1155023",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_184_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_184",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   },
+   "___shortcut_223_true_checkbox_choice": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_222",
+      "rightHandValue": "\"Yes_Stop_App\"",
+      "operatorIdentifier": "has_truthy_value_at_key",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   },
+   "___shortcut_223_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_222",
+      "rightHandValue": "\"Yes_Stop_App\"",
+      "operatorIdentifier": "has_falsy_value_at_key",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "NC"
+    }
+   ],
+   [
+    "894106",
+    {
+     "___ivn_149": "NC_DWP"
+    }
+   ]
+  ]
+ },
+ "894114": {
+  "id": "894114",
+  "subquestion": "You have answered that your case  was dismissed without prejudice.",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154984",
+    "label": "Are there any further proceedings pending?",
+    "immutableVariableName": "___ivn_61",
+    "datatype": "yesnoradio",
+    "required": true,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155014",
+    "label": "You are not entitled to an expungement you must wait until your case is over.",
+    "immutableVariableName": "___ivn_62",
+    "datatype": "note",
+    "required": false,
+    "order": 2,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2292997",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155014",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___ivn_61",
+      "showIfFieldId": "1155014",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_61_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_61",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "NC"
+    }
+   ],
+   [
+    "894106",
+    {
+     "___ivn_149": "NC_DWOP"
+    }
+   ]
+  ]
+ },
+ "894119": {
+  "id": "894119",
+  "subquestion": "You have answered that your case was referred to the Grand Jury.",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154982",
+    "label": "Are there any further proceedings pending?",
+    "immutableVariableName": "___ivn_51",
+    "datatype": "yesnoradio",
+    "required": true,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1154992",
+    "label": "You are not entitled to an expungement you must wait until your case is over.",
+    "immutableVariableName": "___ivn_52",
+    "datatype": "note",
+    "required": false,
+    "order": 2,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2292992",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1154992",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___ivn_51",
+      "showIfFieldId": "1154992",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_51_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_51",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "NC"
+    }
+   ],
+   [
+    "894106",
+    {
+     "___ivn_149": "NC_GJ"
+    }
+   ]
+  ]
+ },
+ "894121": {
+  "id": "894121",
+  "subquestion": "If your case is over, but it didn't end with one of the outcomes described above, you can still get it expunged. For example, if it ended through a successful diversion progam, you are entitled to an expungement.\n\n\nHowever, some judges and prosecutors may not treat a successuful diversion program as a dismissal without further action on your part. Also this may depend on the specific wording of the diversion order. You may legitimately file a dismissal petition so long as you clearly indicate that the case was diverted and you successfully completed the diversion. If the judge requires additional action you will just have to meet  those requirements.\n\n\nTHERE ARE UNLIKELY TO BE  FEES FOR FILING OR OBTAINING THE EXPUNEMENT OF A CHARGE THAT  ENDED WITHOUT A CONVICTION.\n\n\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSAY FORMS YOU CAN RETURN TO ExpungeKY.com.",
+  "type": "info",
+  "fields": [
+   {
+    "id": "1154986",
+    "label": "",
+    "immutableVariableName": "___ivn_70",
+    "datatype": "acknowledgement",
+    "required": true,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": true,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_70_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_70",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "NC"
+    }
+   ],
+   [
+    "894106",
+    {
+     "___ivn_149": "NC_Other"
+    }
+   ]
+  ]
+ },
+ "894086": {
+  "id": "894086",
+  "subquestion": "To expunge a  conviction you must have a pretty clean slate for the last 5 years\n\n(NOTE: \"pretty clean\" means violations and traffic infractions do not count)?\n\n\nOnly two more questions.",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154951",
+    "label": "Have you been convicted of a felony or misdemeanor in the past five years?",
+    "immutableVariableName": "___ivn_72",
+    "datatype": "yesnoradio",
+    "required": false,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1154995",
+    "label": "You are **not** eligible to expunge a felony or a misdemeanor conviction. However you may be eligible to expunge charges that did not end with a conviction, and of course, you may be eligible after you have gone 5 years without a felony or misdemeanor conviction.",
+    "immutableVariableName": "___ivn_73",
+    "datatype": "note",
+    "required": false,
+    "order": 2,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2292978",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1154995",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___ivn_72",
+      "showIfFieldId": "1154995",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_72_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_72",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "F_Guilty"
+    }
+   ],
+   [
+    "894088",
+    {
+     "___ivn_110": true
+    }
+   ],
+   [
+    "894085",
+    {
+     "___ivn_88": true
+    }
+   ]
+  ]
+ },
+ "loop-review": {
+  "id": "loop-review",
+  "subquestion": "Do you want to check another charge or conviction?\n\n\nIf so click \"Add.\" Otherwise, hit \"Continue.\"\n\n\nRemember, even though you might not be eligible to expunge one charge, you may be able to expunge a different one.",
+  "type": "loop_review",
+  "fields": [],
+  "back_button": false,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": null,
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {},
+  "_example_values": {
+   "___ivn_1": [
+    null
+   ]
+  },
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "F_Guilty"
+    }
+   ],
+   [
+    "894088",
+    {
+     "___ivn_110": true
+    }
+   ],
+   [
+    "894085",
+    {
+     "___ivn_88": true
+    }
+   ],
+   [
+    "894086",
+    {
+     "___ivn_72": true
+    }
+   ]
+  ]
+ },
+ "894098": {
+  "id": "894098",
+  "subquestion": "If you would like to check to see if you have any pending case click [HERE](https://kcoj.kycourts.net/kyecourts/Login/UserRegistration) and register as a guest (last choice at bottom of list) or click [HERE](https://kcoj.kycourts.net/kyecourts/login/guestlogin).",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154988",
+    "label": "Do you have any pending misdemeanor or felony charges?",
+    "immutableVariableName": "___ivn_158",
+    "datatype": "radio",
+    "required": true,
+    "order": 1,
+    "showIf": false,
+    "choices": [
+     {
+      "id": "765768",
+      "fieldId": "1154988",
+      "blockId": "894098",
+      "value": "Yes",
+      "label": "Yes, I have a pending misdemeanor or felony charge.",
+      "order": 1
+     },
+     {
+      "id": "765780",
+      "fieldId": "1154988",
+      "blockId": "894098",
+      "value": "No",
+      "label": "No, I have no pending misdemeanor or felony charges.",
+      "order": 2
+     }
+    ],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155006",
+    "label": "You are **not** eligible for an expungement. You must wait until your charges are resolved.",
+    "immutableVariableName": "___ivn_161",
+    "datatype": "note",
+    "required": false,
+    "order": 2,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2292913",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155006",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___shortcut_159_choice",
+      "showIfFieldId": "1155006",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_160_choice": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_158",
+      "rightHandValue": "\"No\"",
+      "operatorIdentifier": "string_equal",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   },
+   "___shortcut_159_choice": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_158",
+      "rightHandValue": "\"Yes\"",
+      "operatorIdentifier": "string_equal",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "M_Guilty"
+    }
+   ],
+   [
+    "894095",
+    {
+     "___ivn_147": true
+    }
+   ],
+   [
+    "894097",
+    {
+     "___ivn_136": false
+    }
+   ]
+  ]
+ },
+ "894108": {
+  "id": "894108",
+  "subquestion": "You have answered that you were aquitted.",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154958",
+    "label": "Are there any further proceedings pending?",
+    "immutableVariableName": "___ivn_20",
+    "datatype": "yesnoradio",
+    "required": true,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155000",
+    "label": "You are not entitled to an expungement at this time.  You must wait until your case is completely finished.",
+    "immutableVariableName": "___ivn_32",
+    "datatype": "note",
+    "required": false,
+    "order": 2,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2293010",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155000",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___ivn_20",
+      "showIfFieldId": "1155000",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_20_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_20",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "NC"
+    }
+   ],
+   [
+    "894106",
+    {
+     "___ivn_149": "NC_A"
+    }
+   ],
+   [
+    "894107",
+    {
+     "___ivn_181": true,
+     "___ivn_220": {
+      "Yes": false
+     }
+    }
+   ]
+  ]
+ },
+ "894111": {
+  "id": "894111",
+  "subquestion": "You have answered that your charge was dismissed with prejudice.",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154978",
+    "label": "Are there any further proceedings pending?",
+    "immutableVariableName": "___ivn_39",
+    "datatype": "yesnoradio",
+    "required": true,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1154998",
+    "label": "You are not entitled to an expungement. You must wait until your case is over.",
+    "immutableVariableName": "___ivn_40",
+    "datatype": "note",
+    "required": false,
+    "order": 2,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2293003",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1154998",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___ivn_39",
+      "showIfFieldId": "1154998",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_39_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_39",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "NC"
+    }
+   ],
+   [
+    "894106",
+    {
+     "___ivn_149": "NC_DWP"
+    }
+   ],
+   [
+    "894110",
+    {
+     "___ivn_184": true,
+     "___ivn_222": {
+      "Yes_Stop_App": false
+     }
+    }
+   ]
+  ]
+ },
+ "894115": {
+  "id": "894115",
+  "subquestion": "You have answered that your charge was dismissed without prejudice.and that there are no further proceedings.",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154991",
+    "label": "Was that dismissal of ths charge in exhange for you pleading guilty to some other charge?",
+    "immutableVariableName": "___ivn_54",
+    "datatype": "yesnoradio",
+    "required": true,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155011",
+    "label": "You are not entitiled to any expungement of this charge. The dismissal was part of a plea deal and hence not a true dismissal. However the charge can  most likely be expunged if, and when, the conviction resulting from the plea is expunged.",
+    "immutableVariableName": "___ivn_55",
+    "datatype": "note",
+    "required": false,
+    "order": 2,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2292989",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155011",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___ivn_54",
+      "showIfFieldId": "1155011",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_54_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_54",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "NC"
+    }
+   ],
+   [
+    "894106",
+    {
+     "___ivn_149": "NC_DWOP"
+    }
+   ],
+   [
+    "894114",
+    {
+     "___ivn_61": false
+    }
+   ]
+  ]
+ },
+ "894120": {
+  "id": "894120",
+  "subquestion": "You have said that your case was  referred to the Grand Jury and that there are no futher proceedings pending.",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154983",
+    "label": "Has it been more than 6 months since your case was referred to the Grand Jury?",
+    "immutableVariableName": "___ivn_64",
+    "datatype": "yesnoradio",
+    "required": true,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155015",
+    "label": "YOU ARE ENTITLED TO AN EXPUNGEMENT.\r\n\r\n\r\nTHERE ARE NO FEES TO FILE FOR, OR OBTAIN, THE EXPUNEMENT OF A CHARGE THAT WAS REFERRED TO A GRAND JURY THAT DID NOT INDICT.\r\n\r\n\r\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSAY FORMS YOU CAN RETURN TO [ExpungeKY.com](https://expungeky.com/).",
+    "immutableVariableName": "___ivn_65",
+    "datatype": "note",
+    "required": false,
+    "order": 2,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2292995",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155015",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___ivn_64",
+      "showIfFieldId": "1155015",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155022",
+    "label": "You are not entitled to an expungement. You must wait until the 6 months have passed",
+    "immutableVariableName": "___ivn_66",
+    "datatype": "note",
+    "required": false,
+    "order": 3,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2292984",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155022",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___shortcut_64_false",
+      "showIfFieldId": "1155022",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_64_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_64",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "NC"
+    }
+   ],
+   [
+    "894106",
+    {
+     "___ivn_149": "NC_GJ"
+    }
+   ],
+   [
+    "894119",
+    {
+     "___ivn_51": false
+    }
+   ]
+  ]
+ },
+ "894087": {
+  "id": "894087",
+  "subquestion": "Only one more question.\n\n\nIf you would like to check to see if you have any pending case click [HERE](https://kcoj.kycourts.net/kyecourts/Login/UserRegistration) and register as a guest (last choice at bottom of list) or click [HERE.](https://kcoj.kycourts.net/kyecourts/login/guestlogin)",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154987",
+    "label": "Do you have any pending misdemeanor or felony charges?",
+    "immutableVariableName": "___ivn_155",
+    "datatype": "radio",
+    "required": true,
+    "order": 1,
+    "showIf": false,
+    "choices": [
+     {
+      "id": "765770",
+      "fieldId": "1154987",
+      "blockId": "894087",
+      "value": "Yes",
+      "label": "Yes, I have a pending misdemeanor or felony charge",
+      "order": 1
+     },
+     {
+      "id": "765777",
+      "fieldId": "1154987",
+      "blockId": "894087",
+      "value": "No",
+      "label": "No, I have no pending misdemeanor or felony charges",
+      "order": 2
+     }
+    ],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155004",
+    "label": "You are  **not** eligible for an expungement. You must wait until your charges are resolved.",
+    "immutableVariableName": "___ivn_162",
+    "datatype": "note",
+    "required": false,
+    "order": 2,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2292912",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155004",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___shortcut_156_choice",
+      "showIfFieldId": "1155004",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1646989",
+    "label": "YOU ARE ENTITLED TO AN EXPUNGMENT.\r\n\r\n\r\nTO OBTAIN AN EXPUNGEMENT YOU WILL HAVE TO HAVE A CERTIFICATE FROM THE KENTUCKY STATE POLICE. IT COSTS $40.  TO ORDER YOUR CERTIFICATE, CLICK [Here](https://kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx) AND THEN SELECT \"Steps to Obtain an Expungement Certification.\"\r\n\r\nTHE CERTIFICATE COULD TAKE UP TO 90 DAYS TO ARRIVE.\r\n\r\n\r\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSAY FORMS YOU CAN RETURN TO [ExpungeKY.com](https://expungeky.com/) AND SELECT \"CREATE A PETITION.\"",
+    "immutableVariableName": "___ivn_482a40c585bd422ca4ab9f9c067fb760",
+    "datatype": "note",
+    "required": false,
+    "order": 3,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "3465662",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1646989",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___shortcut_157_choice",
+      "showIfFieldId": "1646989",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1646990",
+    "label": "",
+    "immutableVariableName": "___ivn_ce1402f53a4446068c75d0c17833bffe",
+    "datatype": "checkboxes",
+    "required": true,
+    "order": 4,
+    "showIf": true,
+    "choices": [
+     {
+      "id": "980074",
+      "fieldId": "1646990",
+      "blockId": "894087",
+      "value": "f_Wants",
+      "label": "Would like a printout of your answers?",
+      "order": 1
+     }
+    ],
+    "default": {
+     "f_Wants": false
+    },
+    "showIfExpressions": [
+     {
+      "id": "3465665",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1646990",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___shortcut_157_choice",
+      "showIfFieldId": "1646990",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1650028",
+    "label": "Would you like to add a label, case name or other material to identify the printout?",
+    "immutableVariableName": "___ivn_37ccfd9fb7e449c4a3d9f9590e5f7ca7",
+    "datatype": "text",
+    "required": false,
+    "order": 5,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "3471005",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1650028",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___shortcut_d1d63f333de04449a2ccbb0908108eda_true_checkbox_choice",
+      "showIfFieldId": "1650028",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_157_choice": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_155",
+      "rightHandValue": "\"No\"",
+      "operatorIdentifier": "string_equal",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   },
+   "___shortcut_156_choice": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_155",
+      "rightHandValue": "\"Yes\"",
+      "operatorIdentifier": "string_equal",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   },
+   "___shortcut_d1d63f333de04449a2ccbb0908108eda_true_checkbox_choice": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_ce1402f53a4446068c75d0c17833bffe",
+      "rightHandValue": "\"f_Wants\"",
+      "operatorIdentifier": "has_truthy_value_at_key",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   },
+   "___shortcut_d1d63f333de04449a2ccbb0908108eda_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_ce1402f53a4446068c75d0c17833bffe",
+      "rightHandValue": "\"f_Wants\"",
+      "operatorIdentifier": "has_falsy_value_at_key",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "F_Guilty"
+    }
+   ],
+   [
+    "894088",
+    {
+     "___ivn_110": true
+    }
+   ],
+   [
+    "894085",
+    {
+     "___ivn_88": true
+    }
+   ],
+   [
+    "894086",
+    {
+     "___ivn_72": false
+    }
+   ]
+  ]
+ },
+ "894081": {
+  "id": "894081",
+  "subquestion": "We would appreciate your feedback. Particularly if you have found an error or have a suggestion (small or large) to improve this app.",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154968",
+    "label": "",
+    "immutableVariableName": "___ivn_127",
+    "datatype": "checkboxes",
+    "required": false,
+    "order": 1,
+    "showIf": false,
+    "choices": [
+     {
+      "id": "765767",
+      "fieldId": "1154968",
+      "blockId": "894081",
+      "value": "YES",
+      "label": "YES, I'll leave feedback.",
+      "order": 1
+     }
+    ],
+    "default": {
+     "YES": false
+    },
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155001",
+    "label": "Type your feedback here.",
+    "immutableVariableName": "___ivn_130",
+    "datatype": "area",
+    "required": false,
+    "order": 2,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2292946",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "global",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155001",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___shortcut_128_true_checkbox_choice",
+      "showIfFieldId": "1155001",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155027",
+    "label": "Your email. (Optional)",
+    "immutableVariableName": "___ivn_131",
+    "datatype": "text",
+    "required": false,
+    "order": 3,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2292945",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "global",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155027",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___shortcut_128_true_checkbox_choice",
+      "showIfFieldId": "1155027",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1360201",
+    "label": "You must continue by hittng the \"continue\" button to send your email.",
+    "immutableVariableName": "___ivn_4aee1e93d70a434c9b091af7575ee1e1",
+    "datatype": "note",
+    "required": false,
+    "order": 4,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2790327",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "global",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1360201",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___shortcut_128_true_checkbox_choice",
+      "showIfFieldId": "1360201",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_128_true_checkbox_choice": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_127",
+      "rightHandValue": "\"YES\"",
+      "operatorIdentifier": "has_truthy_value_at_key",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   },
+   "___shortcut_128_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_127",
+      "rightHandValue": "\"YES\"",
+      "operatorIdentifier": "has_falsy_value_at_key",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "F_Guilty"
+    }
+   ],
+   [
+    "894088",
+    {
+     "___ivn_110": true
+    }
+   ],
+   [
+    "894085",
+    {
+     "___ivn_88": true
+    }
+   ],
+   [
+    "894086",
+    {
+     "___ivn_72": true
+    }
+   ],
+   [
+    "loop-review",
+    null
+   ]
+  ]
+ },
+ "894099": {
+  "id": "894099",
+  "subquestion": "Convictions in certain cases can be used to increase the punishments for later repeat offenses. Examples of these charges are: Drunk Driving (KRS 189A.010 (5) - 10 years); ; Assault Fourth Degree Domestic Violence (KRS 508.032 - 5 years); Trafficking in Marijuana under Eight Ounces (KRS 218A.1421(2) - no limit). To view the Kentucky Revised Statures click [Here](https://legislature.ky.gov/Law/Statutes/Pages/default.aspx).",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154953",
+    "label": "Is your conviction one that could be used to increase the penalty for a later repeat offense?",
+    "immutableVariableName": "___ivn_101",
+    "datatype": "yesnoradio",
+    "required": false,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_101_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_101",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "M_Guilty"
+    }
+   ],
+   [
+    "894095",
+    {
+     "___ivn_147": true
+    }
+   ],
+   [
+    "894097",
+    {
+     "___ivn_136": false
+    }
+   ],
+   [
+    "894098",
+    {
+     "___ivn_158": "No"
+    }
+   ]
+  ]
+ },
+ "894109": {
+  "id": "894109",
+  "subquestion": "You have said that you were acquitted and that there are no futher proceedings pending.",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154980",
+    "label": "Did  your case end more than 60 days ago?",
+    "immutableVariableName": "___ivn_22",
+    "datatype": "yesnoradio",
+    "required": false,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155009",
+    "label": "YOU ARE ENTITLED TO AN EXPUNGEMENT.\r\n\r\n\r\nTHERE ARE NO FEES TO FILE FOR, OR OBTAIN, THE EXPUNEMENT OF AN AQUITTAL.\r\n\r\n\r\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSAY FORMS YOU CAN RETURN TO [ExpungeKY.com](https://expungeky.com/)[.](ExpungeKY.com)",
+    "immutableVariableName": "___ivn_23",
+    "datatype": "note",
+    "required": false,
+    "order": 2,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2293009",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155009",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___ivn_22",
+      "showIfFieldId": "1155009",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155021",
+    "label": "You are  not entitled to an expungement at this time. You must wait until the 60 days have passed.",
+    "immutableVariableName": "___ivn_35",
+    "datatype": "note",
+    "required": false,
+    "order": 3,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2292910",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155021",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___shortcut_22_false",
+      "showIfFieldId": "1155021",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_22_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_22",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "NC"
+    }
+   ],
+   [
+    "894106",
+    {
+     "___ivn_149": "NC_A"
+    }
+   ],
+   [
+    "894107",
+    {
+     "___ivn_181": true,
+     "___ivn_220": {
+      "Yes": false
+     }
+    }
+   ],
+   [
+    "894108",
+    {
+     "___ivn_20": false
+    }
+   ]
+  ]
+ },
+ "894112": {
+  "id": "894112",
+  "subquestion": "You have answered that your charge was dismissed with prejudice.and that there are no further proceedings.",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154954",
+    "label": "Was the dismissal of ths charge in exhange for you pleading guilty to some other charge?",
+    "immutableVariableName": "___ivn_48",
+    "datatype": "yesnoradio",
+    "required": true,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155002",
+    "label": "You are not entitiled to any expungement of this charge. The dismissal was part of a plea deal and hence not a true dismissal. However this charge can  most likely be expunged when the conviction resulting from the plea is expunged.",
+    "immutableVariableName": "___ivn_49",
+    "datatype": "note",
+    "required": false,
+    "order": 2,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2292999",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155002",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___ivn_48",
+      "showIfFieldId": "1155002",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_48_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_48",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "NC"
+    }
+   ],
+   [
+    "894106",
+    {
+     "___ivn_149": "NC_DWP"
+    }
+   ],
+   [
+    "894110",
+    {
+     "___ivn_184": true,
+     "___ivn_222": {
+      "Yes_Stop_App": false
+     }
+    }
+   ],
+   [
+    "894111",
+    {
+     "___ivn_39": false
+    }
+   ]
+  ]
+ },
+ "894116": {
+  "id": "894116",
+  "subquestion": "You have said that your case was  dismissed without prejudice and that there are no futher proceedings pending.",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154965",
+    "label": "Was your charge a Felony, a Misdemeanor or less serious charge?",
+    "immutableVariableName": "___ivn_201",
+    "datatype": "radio",
+    "required": true,
+    "order": 1,
+    "showIf": false,
+    "choices": [
+     {
+      "id": "765765",
+      "fieldId": "1154965",
+      "blockId": "894116",
+      "value": "NC_DWOP_F",
+      "label": "My Case was a felony",
+      "order": 1
+     },
+     {
+      "id": "765776",
+      "fieldId": "1154965",
+      "blockId": "894116",
+      "value": "NC_DWOP_M",
+      "label": "My Case was a misdemeanor or a lesser Charge.",
+      "order": 2
+     }
+    ],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_202_choice": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_201",
+      "rightHandValue": "\"NC_DWOP_F\"",
+      "operatorIdentifier": "string_equal",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   },
+   "___shortcut_203_choice": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_201",
+      "rightHandValue": "\"NC_DWOP_M\"",
+      "operatorIdentifier": "string_equal",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "NC"
+    }
+   ],
+   [
+    "894106",
+    {
+     "___ivn_149": "NC_DWOP"
+    }
+   ],
+   [
+    "894114",
+    {
+     "___ivn_61": false
+    }
+   ],
+   [
+    "894115",
+    {
+     "___ivn_54": false
+    }
+   ]
+  ]
+ },
+ "894092": {
+  "id": "894092",
+  "subquestion": "Click the icon below for your completed felony questionnaire/answers printout.  Be sure to download or print it before closing the browser window.  No copy is saved in the App. You may of course use this app again. Here is your printout.",
+  "type": "info",
+  "fields": [
+   {
+    "id": "1154950",
+    "label": "",
+    "immutableVariableName": "___ivn_233",
+    "datatype": "acknowledgement",
+    "required": true,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": true,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [
+   {
+    "id": "29235",
+    "order": null,
+    "scope": "1",
+    "blockId": "894092",
+    "writable": false,
+    "templateId": "28368",
+    "templateName": "List_of_Answers_Felony_Pardon(6-23)",
+    "globalTemplateId": "12",
+    "attachmentFilename": "TEST LABEL - Answers_Felony_Pardon",
+    "attachConditionally": true,
+    "attachmentCondition": "___ivn_110",
+    "runtimeOrder": null,
+    "kind": "pdf"
+   }
+  ],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_233_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_233",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {
+   "12": {
+    "status": "processing",
+    "url": null,
+    "message": null,
+    "hellosignIframeUrl": "",
+    "blockId": "894092",
+    "hellosign_mode": null,
+    "hellosign_error": null,
+    "file_extension": "pdf"
+   }
+  },
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "F_Guilty"
+    }
+   ],
+   [
+    "894088",
+    {
+     "___ivn_110": true
+    }
+   ],
+   [
+    "894085",
+    {
+     "___ivn_88": true
+    }
+   ],
+   [
+    "894086",
+    {
+     "___ivn_72": false
+    }
+   ],
+   [
+    "894087",
+    {
+     "___ivn_155": "No",
+     "___ivn_ce1402f53a4446068c75d0c17833bffe": {
+      "f_Wants": true
+     },
+     "___ivn_37ccfd9fb7e449c4a3d9f9590e5f7ca7": "TEST LABEL"
+    }
+   ]
+  ]
+ },
+ "894082": {
+  "id": "894082",
+  "subquestion": "Hope you have found this program useful.",
+  "type": "final",
+  "fields": [
+   {
+    "id": "1154990",
+    "label": "And thanks for your feedback. It is appreciated",
+    "immutableVariableName": "___ivn_a69e4300f39f4f44baf25f339b847f2e",
+    "datatype": "note",
+    "required": false,
+    "order": 1,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2292917",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "global",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1154990",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___shortcut_128_true_checkbox_choice",
+      "showIfFieldId": "1154990",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155016",
+    "label": "To exit this program close this window.",
+    "immutableVariableName": "___ivn_af99710c388143dcbf65616777f5901c",
+    "datatype": "note",
+    "required": false,
+    "order": 2,
+    "showIf": false,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_128_true_checkbox_choice": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_127",
+      "rightHandValue": "\"YES\"",
+      "operatorIdentifier": "has_truthy_value_at_key",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {
+   "___ivn_127": {
+    "YES": false
+   }
+  },
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "F_Guilty"
+    }
+   ],
+   [
+    "894088",
+    {
+     "___ivn_110": true
+    }
+   ],
+   [
+    "894085",
+    {
+     "___ivn_88": true
+    }
+   ],
+   [
+    "894086",
+    {
+     "___ivn_72": true
+    }
+   ],
+   [
+    "loop-review",
+    null
+   ],
+   [
+    "894081",
+    {
+     "___ivn_127": {
+      "YES": false
+     }
+    }
+   ]
+  ]
+ },
+ "894100": {
+  "id": "894100",
+  "subquestion": "",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154964",
+    "label": "Has the time expired in which this conviction could be used to enhance a future crime?",
+    "immutableVariableName": "___ivn_97",
+    "datatype": "yesnoradio",
+    "required": false,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155003",
+    "label": "You are **not** eligible. You must wait until the conviction can no longer be used to enhance the penalty for a future crime.",
+    "immutableVariableName": "___ivn_99",
+    "datatype": "note",
+    "required": false,
+    "order": 2,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2292966",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155003",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___shortcut_97_false",
+      "showIfFieldId": "1155003",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_97_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_97",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "M_Guilty"
+    }
+   ],
+   [
+    "894095",
+    {
+     "___ivn_147": true
+    }
+   ],
+   [
+    "894097",
+    {
+     "___ivn_136": false
+    }
+   ],
+   [
+    "894098",
+    {
+     "___ivn_158": "No"
+    }
+   ],
+   [
+    "894099",
+    {
+     "___ivn_101": true
+    }
+   ]
+  ]
+ },
+ "894101": {
+  "id": "894101",
+  "subquestion": "Any conviction for a misdemeanor, a violation or a traffic infraction can be expunged **EXCEPT** those that are:\n\n\nA Sex Offense\n\nor\n\nA Crime Aganist A Child",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154976",
+    "label": "Is your conviction for a crime a sex offense?",
+    "immutableVariableName": "___ivn_84",
+    "datatype": "yesnoradio",
+    "required": true,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155007",
+    "label": "Is your conviction a crime against a child?",
+    "immutableVariableName": "___ivn_85",
+    "datatype": "yesnoradio",
+    "required": true,
+    "order": 2,
+    "showIf": false,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155025",
+    "label": "You are **not** eligible. Your conviction is  not eleigible to be expunged.",
+    "immutableVariableName": "___ivn_86",
+    "datatype": "note",
+    "required": false,
+    "order": 3,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2292975",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155025",
+      "operator": {
+       "arity": 2,
+       "label": "or",
+       "value": "boolean_or",
+       "whitelist": [],
+       "returnType": "boolean",
+       "leftHandOperandType": "boolean",
+       "rightHandOperandType": "boolean",
+       "additionalPermittedLeftHandOperandTypes": [],
+       "additionalPermittedRightHandOperandTypes": []
+      },
+      "askIfBlockId": "",
+      "leftHandValue": "___ivn_84",
+      "showIfFieldId": "1155025",
+      "rightHandValue": "___ivn_85",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "boolean_or",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": "variable",
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155031",
+    "label": "YOUR ARE ELIGIBLE FOR AN EXPUNGEMENT.\r\n\r\n\r\nTO OBTAIN AN EXPUNGEMENT YOU WILL HAVE TO HAVE A CERTIFICATE FROM THE KENTUCKY STATE POLICE. IT COSTS $40. TO LEARN HOW TO ORDER THAT CERTIFICATE CLICK [\\*\\*HERE](https://kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx)\\*\\* AND GO TO THE \"STEPS TO OBTAIN AN EXPUNGEMENT CERTIFICATION.\" THE CERTIFICATE COULD TAKE UP TO 90 DAYS OR MORE TO ARRIVE. YOU CAN COPY ONE CERTIFICATE AND USE IT IN MULTIPLE CASES.\r\n\r\n\r\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSAY FORMS YOU CAN RETURN TO [ExpungeKY.com](https://expungeky.com) AND CLICK ON \"CREATE A PETITION.\"",
+    "immutableVariableName": "___ivn_148",
+    "datatype": "note",
+    "required": false,
+    "order": 4,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2292929",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155031",
+      "operator": {
+       "arity": 2,
+       "label": "and",
+       "value": "boolean_and",
+       "whitelist": [],
+       "returnType": "boolean",
+       "leftHandOperandType": "boolean",
+       "rightHandOperandType": "boolean",
+       "additionalPermittedLeftHandOperandTypes": [],
+       "additionalPermittedRightHandOperandTypes": []
+      },
+      "askIfBlockId": "",
+      "leftHandValue": "___shortcut_84_false",
+      "showIfFieldId": "1155031",
+      "rightHandValue": "___shortcut_85_false",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "boolean_and",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": "variable",
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155034",
+    "label": "Would you like a printout of your answers?",
+    "immutableVariableName": "___ivn_225",
+    "datatype": "checkboxes",
+    "required": false,
+    "order": 5,
+    "showIf": true,
+    "choices": [
+     {
+      "id": "765774",
+      "fieldId": "1155034",
+      "blockId": "894101",
+      "value": "Yes",
+      "label": "Yes",
+      "order": 1
+     }
+    ],
+    "default": {
+     "Yes": false
+    },
+    "showIfExpressions": [
+     {
+      "id": "2292919",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155034",
+      "operator": {
+       "arity": 2,
+       "label": "and",
+       "value": "boolean_and",
+       "whitelist": [],
+       "returnType": "boolean",
+       "leftHandOperandType": "boolean",
+       "rightHandOperandType": "boolean",
+       "additionalPermittedLeftHandOperandTypes": [],
+       "additionalPermittedRightHandOperandTypes": []
+      },
+      "askIfBlockId": "",
+      "leftHandValue": "___shortcut_84_false",
+      "showIfFieldId": "1155034",
+      "rightHandValue": "___shortcut_85_false",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "boolean_and",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": "variable",
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155036",
+    "label": "Would you like to identify this case on your answer sheet. If so type the information below. It can be as general as \"sholifting case.\" Otherwise leave this blank",
+    "immutableVariableName": "___ivn_227",
+    "datatype": "text",
+    "required": false,
+    "order": 6,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2292920",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155036",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___shortcut_226_true_checkbox_choice",
+      "showIfFieldId": "1155036",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_84_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_84",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   },
+   "___shortcut_85_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_85",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   },
+   "___shortcut_226_true_checkbox_choice": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_225",
+      "rightHandValue": "\"Yes\"",
+      "operatorIdentifier": "has_truthy_value_at_key",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   },
+   "___shortcut_226_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_225",
+      "rightHandValue": "\"Yes\"",
+      "operatorIdentifier": "has_falsy_value_at_key",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "M_Guilty"
+    }
+   ],
+   [
+    "894095",
+    {
+     "___ivn_147": true
+    }
+   ],
+   [
+    "894097",
+    {
+     "___ivn_136": false
+    }
+   ],
+   [
+    "894098",
+    {
+     "___ivn_158": "No"
+    }
+   ],
+   [
+    "894099",
+    {
+     "___ivn_101": true
+    }
+   ],
+   [
+    "894100",
+    {
+     "___ivn_97": true
+    }
+   ]
+  ]
+ },
+ "894113": {
+  "id": "894113",
+  "subquestion": "You have said that your case was  dismissed with prejudice, that there are no futher proceedings pending and it was not part of a plea deal.",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154979",
+    "label": "Did  your case end more than 60 days ago?",
+    "immutableVariableName": "___ivn_42",
+    "datatype": "yesnoradio",
+    "required": true,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155010",
+    "label": "YOU ARE ENTITLED TO AN EXPUNGEMENT.\r\n\r\n\r\nTHERE ARE NO FEES TO FILE FOR, OR OBTAIN, THE EXPUNEMENT OF A CHARGE THAT WAS DISMISSED  WITH PREJUDICE.\r\n\r\n\r\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSAY FORMS YOU CAN RETURN TO [ExpungeKY.com](https://expungeky.com)",
+    "immutableVariableName": "___ivn_43",
+    "datatype": "note",
+    "required": false,
+    "order": 2,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2292982",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155010",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___ivn_42",
+      "showIfFieldId": "1155010",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155024",
+    "label": "You are  not entitlle to an expungement. You must wait until the 60 days have passsed.",
+    "immutableVariableName": "___ivn_46",
+    "datatype": "note",
+    "required": false,
+    "order": 3,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2292985",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155024",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___shortcut_42_false",
+      "showIfFieldId": "1155024",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_42_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_42",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "NC"
+    }
+   ],
+   [
+    "894106",
+    {
+     "___ivn_149": "NC_DWP"
+    }
+   ],
+   [
+    "894110",
+    {
+     "___ivn_184": true,
+     "___ivn_222": {
+      "Yes_Stop_App": false
+     }
+    }
+   ],
+   [
+    "894111",
+    {
+     "___ivn_39": false
+    }
+   ],
+   [
+    "894112",
+    {
+     "___ivn_48": false
+    }
+   ]
+  ]
+ },
+ "894117": {
+  "id": "894117",
+  "subquestion": "You have said that your case was  a felony, was dismissed without prejudice, and that there are no futher proceedings pending.",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154967",
+    "label": "Did  your case end more than 3 years ago?",
+    "immutableVariableName": "___ivn_57",
+    "datatype": "yesnoradio",
+    "required": true,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155012",
+    "label": "YOU ARE ENTITLED TO AN EXPUNGEMENT.\r\n\r\n\r\nTHERE ARE NO FEES TO FILE FOR, OR OBTAIN, THE EXPUNEMENT OF A CHARGE THAT WAS DISMISSED WITHOUT PREJUDICE.\r\n\r\n\r\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSAY FORMS RETURN TO [ExpungeKY.com.](https://expungeky.com)",
+    "immutableVariableName": "___ivn_58",
+    "datatype": "note",
+    "required": false,
+    "order": 2,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2292988",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155012",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___ivn_57",
+      "showIfFieldId": "1155012",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155028",
+    "label": "You are not entitled to an expungement. You must wait until the 3 years have passed.",
+    "immutableVariableName": "___ivn_59",
+    "datatype": "note",
+    "required": false,
+    "order": 3,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2292993",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155028",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___shortcut_57_false",
+      "showIfFieldId": "1155028",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_57_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_57",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "NC"
+    }
+   ],
+   [
+    "894106",
+    {
+     "___ivn_149": "NC_DWOP"
+    }
+   ],
+   [
+    "894114",
+    {
+     "___ivn_61": false
+    }
+   ],
+   [
+    "894115",
+    {
+     "___ivn_54": false
+    }
+   ],
+   [
+    "894116",
+    {
+     "___ivn_201": "NC_DWOP_F"
+    }
+   ]
+  ]
+ },
+ "894118": {
+  "id": "894118",
+  "subquestion": "You have said that your case was  a misdemeanor or lesser charge, was dismissed without prejudice, and that there are no futher proceedings pending.",
+  "type": "question",
+  "fields": [
+   {
+    "id": "1154966",
+    "label": "Did  your case end more than 1 year ago?",
+    "immutableVariableName": "___ivn_193",
+    "datatype": "yesnoradio",
+    "required": true,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155013",
+    "label": "YOU ARE ENTITLED TO AN EXPUNGEMENT.\r\n\r\n\r\nTHERE ARE NO FEES TO FILE FOR, OR OBTAIN, THE EXPUNEMENT OF A CHARGE THAT WAS DISMISSED WITHOUT PREJUDICE.\r\n\r\n\r\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSAY FORMS RETURN TO [ExpungeKY.com](https://expungeky.com/).",
+    "immutableVariableName": "___ivn_194",
+    "datatype": "note",
+    "required": false,
+    "order": 2,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2293022",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155013",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___ivn_193",
+      "showIfFieldId": "1155013",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   },
+   {
+    "id": "1155020",
+    "label": "You are not entitled to an expungement. You must wait until a year has passed.",
+    "immutableVariableName": "___ivn_195",
+    "datatype": "note",
+    "required": false,
+    "order": 3,
+    "showIf": true,
+    "choices": [],
+    "default": null,
+    "showIfExpressions": [
+     {
+      "id": "2293020",
+      "key": "showIfExpressions",
+      "name": null,
+      "empty": false,
+      "order": 1,
+      "scope": "1",
+      "blockId": "",
+      "context": "showIf",
+      "fieldId": "1155020",
+      "operator": "",
+      "askIfBlockId": "",
+      "leftHandValue": "___shortcut_193_false",
+      "showIfFieldId": "1155020",
+      "rightHandValue": "",
+      "linkingOperator": "",
+      "linkingReturnType": "boolean",
+      "operatorIdentifier": "",
+      "leftHandSyntacticType": "variable",
+      "inlineTransformationId": null,
+      "rightHandSyntacticType": null,
+      "linkingOperatorIdentifier": "",
+      "variableAssignmentBlockId": "",
+      "variableInlineTransformationId": null
+     }
+    ],
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_193_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_193",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "NC"
+    }
+   ],
+   [
+    "894106",
+    {
+     "___ivn_149": "NC_DWOP"
+    }
+   ],
+   [
+    "894114",
+    {
+     "___ivn_61": false
+    }
+   ],
+   [
+    "894115",
+    {
+     "___ivn_54": false
+    }
+   ],
+   [
+    "894116",
+    {
+     "___ivn_201": "NC_DWOP_M"
+    }
+   ]
+  ]
+ },
+ "session-end": {
+  "id": "session-end",
+  "subquestion": "Thank you for using this app. Your session is complete.",
+  "type": "final",
+  "fields": [],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": null,
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {},
+  "_example_values": {},
+  "_assembledDocuments": {},
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "F_Guilty"
+    }
+   ],
+   [
+    "894088",
+    {
+     "___ivn_110": true
+    }
+   ],
+   [
+    "894085",
+    {
+     "___ivn_88": true
+    }
+   ],
+   [
+    "894086",
+    {
+     "___ivn_72": true
+    }
+   ],
+   [
+    "loop-review",
+    null
+   ],
+   [
+    "894081",
+    {
+     "___ivn_127": {
+      "YES": false
+     }
+    }
+   ],
+   [
+    "894082",
+    {}
+   ]
+  ]
+ },
+ "894104": {
+  "id": "894104",
+  "subquestion": "Here is your questionaire/answers printout.  Be sure to download or print it before closing the browser window.  No copy is saved in the App. You may of course use this app again. Click to get your printout.",
+  "type": "info",
+  "fields": [
+   {
+    "id": "1154955",
+    "label": "",
+    "immutableVariableName": "___ivn_239",
+    "datatype": "acknowledgement",
+    "required": true,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": true,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [
+   {
+    "id": "22341",
+    "order": "1",
+    "scope": "1",
+    "blockId": "894104",
+    "writable": false,
+    "templateId": "20567",
+    "templateName": "List_of_Answers_Misdemeanors(Voided_Enhanceable_Charges)",
+    "globalTemplateId": "7",
+    "attachmentFilename": "TEST LABEL ---List_of_Answers_Misdemeanors",
+    "attachConditionally": false,
+    "attachmentCondition": "",
+    "runtimeOrder": 1.0,
+    "kind": "pdf"
+   }
+  ],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_239_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_239",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {
+   "7": {
+    "status": "processing",
+    "url": null,
+    "message": null,
+    "hellosignIframeUrl": "",
+    "blockId": "894104",
+    "hellosign_mode": null,
+    "hellosign_error": null,
+    "file_extension": "pdf"
+   }
+  },
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "M_Guilty"
+    }
+   ],
+   [
+    "894095",
+    {
+     "___ivn_147": true
+    }
+   ],
+   [
+    "894097",
+    {
+     "___ivn_136": false
+    }
+   ],
+   [
+    "894098",
+    {
+     "___ivn_158": "No"
+    }
+   ],
+   [
+    "894099",
+    {
+     "___ivn_101": true
+    }
+   ],
+   [
+    "894100",
+    {
+     "___ivn_97": true
+    }
+   ],
+   [
+    "894101",
+    {
+     "___ivn_84": false,
+     "___ivn_85": false,
+     "___ivn_225": {
+      "Yes": true
+     },
+     "___ivn_227": "TEST LABEL"
+    }
+   ]
+  ]
+ },
+ "894103": {
+  "id": "894103",
+  "subquestion": "Here is your questionaire/answers printout. Be sure to download or print it before closing the browser window.  No copy is saved in the App. You may of course use this app again. Click to get your printout.",
+  "type": "info",
+  "fields": [
+   {
+    "id": "1154957",
+    "label": "",
+    "immutableVariableName": "___ivn_241",
+    "datatype": "acknowledgement",
+    "required": true,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": true,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [
+   {
+    "id": "22340",
+    "order": "1",
+    "scope": "1",
+    "blockId": "894103",
+    "writable": false,
+    "templateId": "20569",
+    "templateName": "List_of_Answers_Misdemeanors(Voided_No_Enhanceable_Charges)",
+    "globalTemplateId": "6",
+    "attachmentFilename": "TEST LABEL --List_of_Answers_Misdemeanors",
+    "attachConditionally": false,
+    "attachmentCondition": "",
+    "runtimeOrder": 1.0,
+    "kind": "pdf"
+   }
+  ],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_241_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_241",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {
+   "6": {
+    "status": "processing",
+    "url": null,
+    "message": null,
+    "hellosignIframeUrl": "",
+    "blockId": "894103",
+    "hellosign_mode": null,
+    "hellosign_error": null,
+    "file_extension": "pdf"
+   }
+  },
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "M_Guilty"
+    }
+   ],
+   [
+    "894095",
+    {
+     "___ivn_147": true
+    }
+   ],
+   [
+    "894097",
+    {
+     "___ivn_136": false
+    }
+   ],
+   [
+    "894098",
+    {
+     "___ivn_158": "No"
+    }
+   ],
+   [
+    "894099",
+    {
+     "___ivn_101": false
+    }
+   ],
+   [
+    "894101",
+    {
+     "___ivn_84": false,
+     "___ivn_85": false,
+     "___ivn_225": {
+      "Yes": true
+     },
+     "___ivn_227": "TEST LABEL"
+    }
+   ]
+  ]
+ },
+ "894105": {
+  "id": "894105",
+  "subquestion": "Here is your questionaire/answers printout. Be sure to download or print it before closing the browser window.  No copy is saved in the App. You may of course use this app again. Click to get your printout.",
+  "type": "info",
+  "fields": [
+   {
+    "id": "1154956",
+    "label": "",
+    "immutableVariableName": "___ivn_237",
+    "datatype": "acknowledgement",
+    "required": true,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": true,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [
+   {
+    "id": "22342",
+    "order": "1",
+    "scope": "1",
+    "blockId": "894105",
+    "writable": false,
+    "templateId": "20565",
+    "templateName": "List_of_Answers_Misdemeanors(No_Voided _Enhanceable_Charges)",
+    "globalTemplateId": "5",
+    "attachmentFilename": "TEST LABEL --List_of_Answers_Misdemeanors",
+    "attachConditionally": false,
+    "attachmentCondition": "",
+    "runtimeOrder": 1.0,
+    "kind": "pdf"
+   }
+  ],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_237_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_237",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {
+   "5": {
+    "status": "processing",
+    "url": null,
+    "message": null,
+    "hellosignIframeUrl": "",
+    "blockId": "894105",
+    "hellosign_mode": null,
+    "hellosign_error": null,
+    "file_extension": "pdf"
+   }
+  },
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "M_Guilty"
+    }
+   ],
+   [
+    "894095",
+    {
+     "___ivn_147": false
+    }
+   ],
+   [
+    "894096",
+    {
+     "___ivn_145": true
+    }
+   ],
+   [
+    "894097",
+    {
+     "___ivn_136": false
+    }
+   ],
+   [
+    "894098",
+    {
+     "___ivn_158": "No"
+    }
+   ],
+   [
+    "894099",
+    {
+     "___ivn_101": true
+    }
+   ],
+   [
+    "894100",
+    {
+     "___ivn_97": true
+    }
+   ],
+   [
+    "894101",
+    {
+     "___ivn_84": false,
+     "___ivn_85": false,
+     "___ivn_225": {
+      "Yes": true
+     },
+     "___ivn_227": "TEST LABEL"
+    }
+   ]
+  ]
+ },
+ "894102": {
+  "id": "894102",
+  "subquestion": "Here is your questionaire/answers printout.  Be sure to download or print it before closing the browser window.  No copy is saved in the App. You may of course use this app again. Click to get your printout.",
+  "type": "info",
+  "fields": [
+   {
+    "id": "1154960",
+    "label": "",
+    "immutableVariableName": "___ivn_229",
+    "datatype": "acknowledgement",
+    "required": true,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": true,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [
+   {
+    "id": "22339",
+    "order": "1",
+    "scope": "1",
+    "blockId": "894102",
+    "writable": false,
+    "templateId": "20566",
+    "templateName": "List_of_Answers_Misdemeanors(No_Voided_No_Enhace Charges)",
+    "globalTemplateId": "4",
+    "attachmentFilename": "TEST LABEL --List_of_Answers_Misdemeanors",
+    "attachConditionally": false,
+    "attachmentCondition": "",
+    "runtimeOrder": 1.0,
+    "kind": "pdf"
+   }
+  ],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": [],
+  "_variables_definitions": {
+   "___shortcut_229_false": {
+    "mode": "expressions",
+    "expressions": [
+     {
+      "order": 1,
+      "leftHandValue": "___ivn_229",
+      "rightHandValue": "",
+      "operatorIdentifier": "boolean_not",
+      "linkingOperatorIdentifier": null
+     }
+    ]
+   }
+  },
+  "_example_values": {},
+  "_assembledDocuments": {
+   "4": {
+    "status": "processing",
+    "url": null,
+    "message": null,
+    "hellosignIframeUrl": "",
+    "blockId": "894102",
+    "hellosign_mode": null,
+    "hellosign_error": null,
+    "file_extension": "pdf"
+   }
+  },
+  "_presigned": {},
+  "_first_path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "M_Guilty"
+    }
+   ],
+   [
+    "894095",
+    {
+     "___ivn_147": false
+    }
+   ],
+   [
+    "894096",
+    {
+     "___ivn_145": true
+    }
+   ],
+   [
+    "894097",
+    {
+     "___ivn_136": false
+    }
+   ],
+   [
+    "894098",
+    {
+     "___ivn_158": "No"
+    }
+   ],
+   [
+    "894099",
+    {
+     "___ivn_101": false
+    }
+   ],
+   [
+    "894101",
+    {
+     "___ivn_84": false,
+     "___ivn_85": false,
+     "___ivn_225": {
+      "Yes": true
+     },
+     "___ivn_227": "TEST LABEL"
+    }
+   ]
+  ]
+ }
+}

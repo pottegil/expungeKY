@@ -1,0 +1,723 @@
+{
+ "4*writable": {
+  "template": "2019 Re-Docket Form",
+  "block": "1571037",
+  "pdf": "generated-samples/block1571037__2019_Re-Docket_Form.pdf",
+  "txt": "generated-samples/block1571037__2019_Re-Docket_Form.pdf.txt",
+  "path": [
+   [
+    "1571027",
+    {}
+   ],
+   [
+    "1571028",
+    {
+     "___ivn_4": "[V4]",
+     "___ivn_5": "[V5]",
+     "___ivn_6": "[V6]",
+     "___ivn_7": "[V7]",
+     "___ivn_8": "[V8]",
+     "___ivn_9": "[V9]",
+     "___ivn_12": "[V12]"
+    }
+   ],
+   [
+    "1571029",
+    {
+     "___ivn_82": true,
+     "___ivn_196": "[V196]",
+     "___ivn_599": {
+      "Yes": false
+     }
+    }
+   ],
+   [
+    "1571043",
+    {
+     "___ivn_620": {
+      "Yes": false
+     }
+    }
+   ],
+   [
+    "1571044",
+    {}
+   ],
+   [
+    "1571045",
+    {
+     "___ivn_588": true
+    }
+   ],
+   [
+    "1571046",
+    {
+     "___ivn_590": true
+    }
+   ],
+   [
+    "1571047",
+    {
+     "___ivn_594": true
+    }
+   ],
+   [
+    "1571048",
+    {
+     "___ivn_16": "Felony"
+    }
+   ],
+   [
+    "1571050",
+    {
+     "___ivn_476": "CIRCUIT",
+     "___ivn_22": "[V22]",
+     "___ivn_33": "[V33]",
+     "___ivn_34": "[V34]",
+     "___ivn_35": "[V35]",
+     "___ivn_36": "[V36]",
+     "___ivn_78": "[V78]"
+    }
+   ],
+   [
+    "1571051",
+    {
+     "___ivn_506": "[V506]",
+     "___ivn_507": "[V507]",
+     "___ivn_508": "[V508]",
+     "___ivn_509": "[V509]",
+     "___ivn_510": "[V510]",
+     "___ivn_511": "[V511]",
+     "___ivn_512": "[V512]",
+     "___ivn_622": {
+      "Yes.": false
+     }
+    }
+   ],
+   [
+    "1571053",
+    {
+     "___ivn_44": "F Lower Court Yes"
+    }
+   ],
+   [
+    "1571056",
+    {
+     "___ivn_48": "[V48]",
+     "___ivn_49": "[V49]",
+     "___ivn_50": "[V50]",
+     "___ivn_51": "[V51]",
+     "___ivn_52": "[V52]",
+     "___ivn_53": "[V53]",
+     "___ivn_54": "[V54]",
+     "___ivn_626": {
+      "Yes": false
+     }
+    }
+   ],
+   [
+    "1571058",
+    {
+     "___ivn_6b93e2174bce45228f9318483dc47f7d": true
+    }
+   ],
+   [
+    "1571066",
+    {
+     "___ivn_187": "[V187]",
+     "___ivn_634": {
+      "Yes.": false
+     }
+    }
+   ],
+   [
+    "1571071",
+    {
+     "___ivn_359": true,
+     "___ivn_243": true,
+     "___ivn_244": true,
+     "___ivn_245": true,
+     "___ivn_638": {
+      "Yes": false
+     }
+    }
+   ],
+   [
+    "loop-review",
+    null
+   ],
+   [
+    "1571034",
+    {
+     "___ivn_201": true
+    }
+   ]
+  ],
+  "attachment": {
+   "id": "32133",
+   "order": "1",
+   "scope": "global",
+   "blockId": "1571037",
+   "writable": true,
+   "templateId": "30934",
+   "templateName": "2019 Re-Docket Form",
+   "globalTemplateId": "4*writable",
+   "attachmentFilename": "2019 Re-Docket Form",
+   "attachConditionally": false,
+   "attachmentCondition": "",
+   "runtimeOrder": 1.0,
+   "kind": "pdf"
+  }
+ },
+ "9*writable": {
+  "template": "In Forma Pauperis",
+  "block": "1571039",
+  "pdf": "generated-samples/block1571039__In_Forma_Pauperis.pdf",
+  "txt": "generated-samples/block1571039__In_Forma_Pauperis.pdf.txt",
+  "path": [
+   [
+    "1571027",
+    {}
+   ],
+   [
+    "1571028",
+    {
+     "___ivn_4": "[V4]",
+     "___ivn_5": "[V5]",
+     "___ivn_6": "[V6]",
+     "___ivn_7": "[V7]",
+     "___ivn_8": "[V8]",
+     "___ivn_9": "[V9]",
+     "___ivn_12": "[V12]"
+    }
+   ],
+   [
+    "1571029",
+    {
+     "___ivn_82": true,
+     "___ivn_196": "[V196]",
+     "___ivn_599": {
+      "Yes": false
+     }
+    }
+   ],
+   [
+    "1571043",
+    {
+     "___ivn_620": {
+      "Yes": false
+     }
+    }
+   ],
+   [
+    "1571044",
+    {}
+   ],
+   [
+    "1571045",
+    {
+     "___ivn_588": true
+    }
+   ],
+   [
+    "1571046",
+    {
+     "___ivn_590": true
+    }
+   ],
+   [
+    "1571047",
+    {
+     "___ivn_594": true
+    }
+   ],
+   [
+    "1571048",
+    {
+     "___ivn_16": "Felony"
+    }
+   ],
+   [
+    "1571050",
+    {
+     "___ivn_476": "CIRCUIT",
+     "___ivn_22": "[V22]",
+     "___ivn_33": "[V33]",
+     "___ivn_34": "[V34]",
+     "___ivn_35": "[V35]",
+     "___ivn_36": "[V36]",
+     "___ivn_78": "[V78]"
+    }
+   ],
+   [
+    "1571051",
+    {
+     "___ivn_506": "[V506]",
+     "___ivn_507": "[V507]",
+     "___ivn_508": "[V508]",
+     "___ivn_509": "[V509]",
+     "___ivn_510": "[V510]",
+     "___ivn_511": "[V511]",
+     "___ivn_512": "[V512]",
+     "___ivn_622": {
+      "Yes.": false
+     }
+    }
+   ],
+   [
+    "1571053",
+    {
+     "___ivn_44": "F Lower Court Yes"
+    }
+   ],
+   [
+    "1571056",
+    {
+     "___ivn_48": "[V48]",
+     "___ivn_49": "[V49]",
+     "___ivn_50": "[V50]",
+     "___ivn_51": "[V51]",
+     "___ivn_52": "[V52]",
+     "___ivn_53": "[V53]",
+     "___ivn_54": "[V54]",
+     "___ivn_626": {
+      "Yes": false
+     }
+    }
+   ],
+   [
+    "1571058",
+    {
+     "___ivn_6b93e2174bce45228f9318483dc47f7d": true
+    }
+   ],
+   [
+    "1571066",
+    {
+     "___ivn_187": "[V187]",
+     "___ivn_634": {
+      "Yes.": false
+     }
+    }
+   ],
+   [
+    "1571071",
+    {
+     "___ivn_359": true,
+     "___ivn_243": true,
+     "___ivn_244": true,
+     "___ivn_245": true,
+     "___ivn_638": {
+      "Yes": false
+     }
+    }
+   ],
+   [
+    "loop-review",
+    null
+   ],
+   [
+    "1571034",
+    {
+     "___ivn_201": true
+    }
+   ],
+   [
+    "1571037",
+    {
+     "___ivn_206": true
+    }
+   ],
+   [
+    "1571038",
+    {
+     "___ivn_406": true
+    }
+   ]
+  ],
+  "attachment": {
+   "id": "32134",
+   "order": "1",
+   "scope": "global",
+   "blockId": "1571039",
+   "writable": true,
+   "templateId": "30937",
+   "templateName": "In Forma Pauperis",
+   "globalTemplateId": "9*writable",
+   "attachmentFilename": "In Forma Pauperis",
+   "attachConditionally": false,
+   "attachmentCondition": "",
+   "runtimeOrder": 1.0,
+   "kind": "pdf"
+  }
+ },
+ "18": {
+  "template": "Felony Conviction petition (6-23)",
+  "block": "1571072",
+  "pdf": "generated-samples/block1571072__Felony_Conviction_petition_(6-23).pdf",
+  "txt": "generated-samples/block1571072__Felony_Conviction_petition_(6-23).pdf.txt",
+  "path": [
+   [
+    "1571027",
+    {}
+   ],
+   [
+    "1571028",
+    {
+     "___ivn_4": "[V4]",
+     "___ivn_5": "[V5]",
+     "___ivn_6": "[V6]",
+     "___ivn_7": "[V7]",
+     "___ivn_8": "[V8]",
+     "___ivn_9": "[V9]",
+     "___ivn_12": "[V12]"
+    }
+   ],
+   [
+    "1571029",
+    {
+     "___ivn_82": true,
+     "___ivn_196": "[V196]",
+     "___ivn_599": {
+      "Yes": false
+     }
+    }
+   ],
+   [
+    "1571043",
+    {
+     "___ivn_620": {
+      "Yes": false
+     }
+    }
+   ],
+   [
+    "1571044",
+    {}
+   ],
+   [
+    "1571045",
+    {
+     "___ivn_588": true
+    }
+   ],
+   [
+    "1571046",
+    {
+     "___ivn_590": true
+    }
+   ],
+   [
+    "1571047",
+    {
+     "___ivn_594": true
+    }
+   ],
+   [
+    "1571048",
+    {
+     "___ivn_16": "Felony"
+    }
+   ],
+   [
+    "1571050",
+    {
+     "___ivn_476": "CIRCUIT",
+     "___ivn_22": "[V22]",
+     "___ivn_33": "[V33]",
+     "___ivn_34": "[V34]",
+     "___ivn_35": "[V35]",
+     "___ivn_36": "[V36]",
+     "___ivn_78": "[V78]"
+    }
+   ],
+   [
+    "1571051",
+    {
+     "___ivn_506": "[V506]",
+     "___ivn_507": "[V507]",
+     "___ivn_508": "[V508]",
+     "___ivn_509": "[V509]",
+     "___ivn_510": "[V510]",
+     "___ivn_511": "[V511]",
+     "___ivn_512": "[V512]",
+     "___ivn_622": {
+      "Yes.": false
+     }
+    }
+   ],
+   [
+    "1571053",
+    {
+     "___ivn_44": "F Lower Court Yes"
+    }
+   ],
+   [
+    "1571056",
+    {
+     "___ivn_48": "[V48]",
+     "___ivn_49": "[V49]",
+     "___ivn_50": "[V50]",
+     "___ivn_51": "[V51]",
+     "___ivn_52": "[V52]",
+     "___ivn_53": "[V53]",
+     "___ivn_54": "[V54]",
+     "___ivn_626": {
+      "Yes": false
+     }
+    }
+   ],
+   [
+    "1571058",
+    {
+     "___ivn_6b93e2174bce45228f9318483dc47f7d": true
+    }
+   ],
+   [
+    "1571066",
+    {
+     "___ivn_187": "[V187]",
+     "___ivn_634": {
+      "Yes.": false
+     }
+    }
+   ],
+   [
+    "1571071",
+    {
+     "___ivn_359": true,
+     "___ivn_243": true,
+     "___ivn_244": true,
+     "___ivn_245": true,
+     "___ivn_638": {
+      "Yes": true
+     }
+    }
+   ]
+  ],
+  "attachment": {
+   "id": "32139",
+   "order": null,
+   "scope": "14",
+   "blockId": "1571072",
+   "writable": false,
+   "templateId": "30929",
+   "templateName": "Felony Conviction petition (6-23)",
+   "globalTemplateId": "18",
+   "attachmentFilename": "Felony Conviction petition (6-23)",
+   "attachConditionally": false,
+   "attachmentCondition": "",
+   "runtimeOrder": null,
+   "kind": "pdf"
+  }
+ },
+ "18*writable": {
+  "template": "Felony Conviction petition (6-23)",
+  "block": "1571076",
+  "pdf": "generated-samples/block1571076__Felony_Conviction_petition_(6-23).pdf",
+  "txt": "generated-samples/block1571076__Felony_Conviction_petition_(6-23).pdf.txt",
+  "path": [
+   [
+    "1571027",
+    {}
+   ],
+   [
+    "1571028",
+    {
+     "___ivn_4": "[V4]",
+     "___ivn_5": "[V5]",
+     "___ivn_6": "[V6]",
+     "___ivn_7": "[V7]",
+     "___ivn_8": "[V8]",
+     "___ivn_9": "[V9]",
+     "___ivn_12": "[V12]"
+    }
+   ],
+   [
+    "1571029",
+    {
+     "___ivn_82": true,
+     "___ivn_196": "[V196]",
+     "___ivn_599": {
+      "Yes": false
+     }
+    }
+   ],
+   [
+    "1571043",
+    {
+     "___ivn_620": {
+      "Yes": false
+     }
+    }
+   ],
+   [
+    "1571044",
+    {}
+   ],
+   [
+    "1571045",
+    {
+     "___ivn_588": true
+    }
+   ],
+   [
+    "1571046",
+    {
+     "___ivn_590": true
+    }
+   ],
+   [
+    "1571047",
+    {
+     "___ivn_594": true
+    }
+   ],
+   [
+    "1571048",
+    {
+     "___ivn_16": "Felony"
+    }
+   ],
+   [
+    "1571050",
+    {
+     "___ivn_476": "CIRCUIT",
+     "___ivn_22": "[V22]",
+     "___ivn_33": "[V33]",
+     "___ivn_34": "[V34]",
+     "___ivn_35": "[V35]",
+     "___ivn_36": "[V36]",
+     "___ivn_78": "[V78]"
+    }
+   ],
+   [
+    "1571051",
+    {
+     "___ivn_506": "[V506]",
+     "___ivn_507": "[V507]",
+     "___ivn_508": "[V508]",
+     "___ivn_509": "[V509]",
+     "___ivn_510": "[V510]",
+     "___ivn_511": "[V511]",
+     "___ivn_512": "[V512]",
+     "___ivn_622": {
+      "Yes.": false
+     }
+    }
+   ],
+   [
+    "1571053",
+    {
+     "___ivn_44": "F Lower Court Yes"
+    }
+   ],
+   [
+    "1571056",
+    {
+     "___ivn_48": "[V48]",
+     "___ivn_49": "[V49]",
+     "___ivn_50": "[V50]",
+     "___ivn_51": "[V51]",
+     "___ivn_52": "[V52]",
+     "___ivn_53": "[V53]",
+     "___ivn_54": "[V54]",
+     "___ivn_626": {
+      "Yes": false
+     }
+    }
+   ],
+   [
+    "1571058",
+    {
+     "___ivn_6b93e2174bce45228f9318483dc47f7d": true
+    }
+   ],
+   [
+    "1571066",
+    {
+     "___ivn_187": "[V187]",
+     "___ivn_634": {
+      "Yes.": false
+     }
+    }
+   ],
+   [
+    "1571071",
+    {
+     "___ivn_359": true,
+     "___ivn_243": false,
+     "___ivn_244": false,
+     "___ivn_245": true,
+     "___ivn_638": {
+      "Yes": false
+     }
+    }
+   ]
+  ],
+  "attachment": {
+   "id": "32142",
+   "order": null,
+   "scope": "14",
+   "blockId": "1571076",
+   "writable": true,
+   "templateId": "30929",
+   "templateName": "Felony Conviction petition (6-23)",
+   "globalTemplateId": "18*writable",
+   "attachmentFilename": "[V4] -[V22]  -Felony-Conviction-Petition (6-23)",
+   "attachConditionally": false,
+   "attachmentCondition": "",
+   "runtimeOrder": null,
+   "kind": "pdf"
+  }
+ },
+ "10": {
+  "template": "Sample_Petition",
+  "block": "1571030",
+  "pdf": "generated-samples/block1571030__Sample_Petition.pdf",
+  "txt": "generated-samples/block1571030__Sample_Petition.pdf.txt",
+  "path": [
+   [
+    "1571027",
+    {}
+   ],
+   [
+    "1571028",
+    {
+     "___ivn_4": "[V4]",
+     "___ivn_5": "[V5]",
+     "___ivn_6": "[V6]",
+     "___ivn_7": "[V7]",
+     "___ivn_8": "[V8]",
+     "___ivn_9": "[V9]",
+     "___ivn_12": "[V12]"
+    }
+   ],
+   [
+    "1571029",
+    {
+     "___ivn_82": true,
+     "___ivn_196": "[V196]",
+     "___ivn_599": {
+      "Yes": true
+     }
+    }
+   ]
+  ],
+  "attachment": {
+   "id": "32131",
+   "order": "1",
+   "scope": "global",
+   "blockId": "1571030",
+   "writable": false,
+   "templateId": "30930",
+   "templateName": "Sample_Petition",
+   "globalTemplateId": "10",
+   "attachmentFilename": "Sample Petition",
+   "attachConditionally": false,
+   "attachmentCondition": "",
+   "runtimeOrder": 1.0,
+   "kind": "pdf"
+  }
+ }
+}

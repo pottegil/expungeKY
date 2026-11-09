@@ -1,0 +1,438 @@
+{
+ "12": {
+  "template": "List_of_Answers_Felony_Pardon(6-23)",
+  "block": "894092",
+  "pdf": "generated-samples/block894092__List_of_Answers_Felony_Pardon(6-23).pdf",
+  "txt": "generated-samples/block894092__List_of_Answers_Felony_Pardon(6-23).pdf.txt",
+  "path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "F_Guilty"
+    }
+   ],
+   [
+    "894088",
+    {
+     "___ivn_110": true
+    }
+   ],
+   [
+    "894085",
+    {
+     "___ivn_88": true
+    }
+   ],
+   [
+    "894086",
+    {
+     "___ivn_72": false
+    }
+   ],
+   [
+    "894087",
+    {
+     "___ivn_155": "No",
+     "___ivn_ce1402f53a4446068c75d0c17833bffe": {
+      "f_Wants": true
+     },
+     "___ivn_37ccfd9fb7e449c4a3d9f9590e5f7ca7": "TEST LABEL"
+    }
+   ]
+  ],
+  "attachment": {
+   "id": "29235",
+   "order": null,
+   "scope": "1",
+   "blockId": "894092",
+   "writable": false,
+   "templateId": "28368",
+   "templateName": "List_of_Answers_Felony_Pardon(6-23)",
+   "globalTemplateId": "12",
+   "attachmentFilename": "TEST LABEL - Answers_Felony_Pardon",
+   "attachConditionally": true,
+   "attachmentCondition": "___ivn_110",
+   "runtimeOrder": null,
+   "kind": "pdf"
+  }
+ },
+ "11": {
+  "template": "List_of_Answers_Felony_No_Pardon(6-23)",
+  "block": "894092",
+  "pdf": "generated-samples/block894092__List_of_Answers_Felony_No_Pardon(6-23).pdf",
+  "txt": "generated-samples/block894092__List_of_Answers_Felony_No_Pardon(6-23).pdf.txt",
+  "path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "F_Guilty"
+    }
+   ],
+   [
+    "894088",
+    {
+     "___ivn_110": false
+    }
+   ],
+   [
+    "894090",
+    {
+     "___ivn_118": false
+    }
+   ],
+   [
+    "894085",
+    {
+     "___ivn_88": true
+    }
+   ],
+   [
+    "894086",
+    {
+     "___ivn_72": false
+    }
+   ],
+   [
+    "894087",
+    {
+     "___ivn_155": "No",
+     "___ivn_ce1402f53a4446068c75d0c17833bffe": {
+      "f_Wants": true
+     },
+     "___ivn_37ccfd9fb7e449c4a3d9f9590e5f7ca7": "TEST LABEL"
+    }
+   ]
+  ],
+  "attachment": {
+   "id": "29233",
+   "order": null,
+   "scope": "1",
+   "blockId": "894092",
+   "writable": false,
+   "templateId": "28367",
+   "templateName": "List_of_Answers_Felony_No_Pardon(6-23)",
+   "globalTemplateId": "11",
+   "attachmentFilename": "TEST LABEL - Answers_Felony_No_Pardon",
+   "attachConditionally": true,
+   "attachmentCondition": "___shortcut_118_false",
+   "runtimeOrder": null,
+   "kind": "pdf"
+  }
+ },
+ "7": {
+  "template": "List_of_Answers_Misdemeanors(Voided_Enhanceable_Charges)",
+  "block": "894104",
+  "pdf": "generated-samples/block894104__List_of_Answers_Misdemeanors(Voided_Enhanceable_Charges).pdf",
+  "txt": "generated-samples/block894104__List_of_Answers_Misdemeanors(Voided_Enhanceable_Charges).pdf.txt",
+  "path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "M_Guilty"
+    }
+   ],
+   [
+    "894095",
+    {
+     "___ivn_147": true
+    }
+   ],
+   [
+    "894097",
+    {
+     "___ivn_136": false
+    }
+   ],
+   [
+    "894098",
+    {
+     "___ivn_158": "No"
+    }
+   ],
+   [
+    "894099",
+    {
+     "___ivn_101": true
+    }
+   ],
+   [
+    "894100",
+    {
+     "___ivn_97": true
+    }
+   ],
+   [
+    "894101",
+    {
+     "___ivn_84": false,
+     "___ivn_85": false,
+     "___ivn_225": {
+      "Yes": true
+     },
+     "___ivn_227": "TEST LABEL"
+    }
+   ]
+  ],
+  "attachment": {
+   "id": "22341",
+   "order": "1",
+   "scope": "1",
+   "blockId": "894104",
+   "writable": false,
+   "templateId": "20567",
+   "templateName": "List_of_Answers_Misdemeanors(Voided_Enhanceable_Charges)",
+   "globalTemplateId": "7",
+   "attachmentFilename": "TEST LABEL ---List_of_Answers_Misdemeanors",
+   "attachConditionally": false,
+   "attachmentCondition": "",
+   "runtimeOrder": 1.0,
+   "kind": "pdf"
+  }
+ },
+ "6": {
+  "template": "List_of_Answers_Misdemeanors(Voided_No_Enhanceable_Charges)",
+  "block": "894103",
+  "pdf": "generated-samples/block894103__List_of_Answers_Misdemeanors(Voided_No_Enhanceable_Charges).pdf",
+  "txt": "generated-samples/block894103__List_of_Answers_Misdemeanors(Voided_No_Enhanceable_Charges).pdf.txt",
+  "path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "M_Guilty"
+    }
+   ],
+   [
+    "894095",
+    {
+     "___ivn_147": true
+    }
+   ],
+   [
+    "894097",
+    {
+     "___ivn_136": false
+    }
+   ],
+   [
+    "894098",
+    {
+     "___ivn_158": "No"
+    }
+   ],
+   [
+    "894099",
+    {
+     "___ivn_101": false
+    }
+   ],
+   [
+    "894101",
+    {
+     "___ivn_84": false,
+     "___ivn_85": false,
+     "___ivn_225": {
+      "Yes": true
+     },
+     "___ivn_227": "TEST LABEL"
+    }
+   ]
+  ],
+  "attachment": {
+   "id": "22340",
+   "order": "1",
+   "scope": "1",
+   "blockId": "894103",
+   "writable": false,
+   "templateId": "20569",
+   "templateName": "List_of_Answers_Misdemeanors(Voided_No_Enhanceable_Charges)",
+   "globalTemplateId": "6",
+   "attachmentFilename": "TEST LABEL --List_of_Answers_Misdemeanors",
+   "attachConditionally": false,
+   "attachmentCondition": "",
+   "runtimeOrder": 1.0,
+   "kind": "pdf"
+  }
+ },
+ "5": {
+  "template": "List_of_Answers_Misdemeanors(No_Voided _Enhanceable_Charges)",
+  "block": "894105",
+  "pdf": "generated-samples/block894105__List_of_Answers_Misdemeanors(No_Voided__Enhanceable_Charges).pdf",
+  "txt": "generated-samples/block894105__List_of_Answers_Misdemeanors(No_Voided__Enhanceable_Charges).pdf.txt",
+  "path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "M_Guilty"
+    }
+   ],
+   [
+    "894095",
+    {
+     "___ivn_147": false
+    }
+   ],
+   [
+    "894096",
+    {
+     "___ivn_145": true
+    }
+   ],
+   [
+    "894097",
+    {
+     "___ivn_136": false
+    }
+   ],
+   [
+    "894098",
+    {
+     "___ivn_158": "No"
+    }
+   ],
+   [
+    "894099",
+    {
+     "___ivn_101": true
+    }
+   ],
+   [
+    "894100",
+    {
+     "___ivn_97": true
+    }
+   ],
+   [
+    "894101",
+    {
+     "___ivn_84": false,
+     "___ivn_85": false,
+     "___ivn_225": {
+      "Yes": true
+     },
+     "___ivn_227": "TEST LABEL"
+    }
+   ]
+  ],
+  "attachment": {
+   "id": "22342",
+   "order": "1",
+   "scope": "1",
+   "blockId": "894105",
+   "writable": false,
+   "templateId": "20565",
+   "templateName": "List_of_Answers_Misdemeanors(No_Voided _Enhanceable_Charges)",
+   "globalTemplateId": "5",
+   "attachmentFilename": "TEST LABEL --List_of_Answers_Misdemeanors",
+   "attachConditionally": false,
+   "attachmentCondition": "",
+   "runtimeOrder": 1.0,
+   "kind": "pdf"
+  }
+ },
+ "4": {
+  "template": "List_of_Answers_Misdemeanors(No_Voided_No_Enhace Charges)",
+  "block": "894102",
+  "pdf": "generated-samples/block894102__List_of_Answers_Misdemeanors(No_Voided_No_Enhace_Charges).pdf",
+  "txt": "generated-samples/block894102__List_of_Answers_Misdemeanors(No_Voided_No_Enhace_Charges).pdf.txt",
+  "path": [
+   [
+    "894079",
+    {
+     "___ivn_68": true
+    }
+   ],
+   [
+    "894083",
+    {
+     "___ivn_122": "M_Guilty"
+    }
+   ],
+   [
+    "894095",
+    {
+     "___ivn_147": false
+    }
+   ],
+   [
+    "894096",
+    {
+     "___ivn_145": true
+    }
+   ],
+   [
+    "894097",
+    {
+     "___ivn_136": false
+    }
+   ],
+   [
+    "894098",
+    {
+     "___ivn_158": "No"
+    }
+   ],
+   [
+    "894099",
+    {
+     "___ivn_101": false
+    }
+   ],
+   [
+    "894101",
+    {
+     "___ivn_84": false,
+     "___ivn_85": false,
+     "___ivn_225": {
+      "Yes": true
+     },
+     "___ivn_227": "TEST LABEL"
+    }
+   ]
+  ],
+  "attachment": {
+   "id": "22339",
+   "order": "1",
+   "scope": "1",
+   "blockId": "894102",
+   "writable": false,
+   "templateId": "20566",
+   "templateName": "List_of_Answers_Misdemeanors(No_Voided_No_Enhace Charges)",
+   "globalTemplateId": "4",
+   "attachmentFilename": "TEST LABEL --List_of_Answers_Misdemeanors",
+   "attachConditionally": false,
+   "attachmentCondition": "",
+   "runtimeOrder": 1.0,
+   "kind": "pdf"
+  }
+ }
+}

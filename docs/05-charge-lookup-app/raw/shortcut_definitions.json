@@ -1,0 +1,14 @@
+{
+ "___shortcut_f533552684584d05ae2f40f2f6836f10_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_f533552684584d05ae2f40f2f6836f10",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ }
+}

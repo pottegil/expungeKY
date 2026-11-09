@@ -1,0 +1,38 @@
+{
+ "display_map": {
+  "Now": "Now",
+  "Today": "Today",
+  "ip_address": "IP address",
+  "cl_session_id": "session_id",
+  "Portal_group_id": "Portal_group_id",
+  "Portal_client_id": "Portal_client_id",
+  "___ivn_f533552684584d05ae2f40f2f6836f10": "Felony? is true",
+  "___shortcut_f533552684584d05ae2f40f2f6836f10_false": "Felony? is false"
+ },
+ "styles": {
+  "app_logo": "",
+  "app_name": "Find out what your charge is",
+  "style_name": "brooklyn",
+  "hide_navbar": false,
+  "custom_styles": {
+   "body_color": "F9F9F9",
+   "text_color": "212529",
+   "navbar_color": "f8f9fa",
+   "text_link_color": "007bff",
+   "progress_bar_color": "007bff",
+   "primary_btn_text_color": "fff",
+   "secondary_btn_text_color": "212529",
+   "primary_btn_background_color": "007bff",
+   "secondary_btn_background_color": "FFFFFF",
+   "primary_btn_background_color_hover": "0062cc",
+   "secondary_btn_background_color_hover": "e6e6e6"
+  },
+  "exit_button_url": "https://afterpattern.com"
+ },
+ "translations": "{\"en\":{\"exit\":\"Exit\",\"continue\":\"Continue\",\"clear\":\"Clear\",\"back\":\"Back\",\"yes\":\"Yes\",\"no\":\"No\",\"session-end-block\":\"Thank you for using this app. Your session is complete.\",\"upload-image\":\"Upload image\",\"upload-file\":\"Upload file\",\"redirecting\":\"Redirecting you...\",\"confirm\":\"Confirm\",\"cancel\":\"Cancel\",\"select-one\":\"Select one...\",\"select-one-or-create\":\"Select or type a value...\",\"hidden-content\":\"Hidden content\",\"async-placeholder\":\"Begin typing to see options\",\"unauthorized\":\"Unauthorized\",\"not-found\":\"Not found\",\"session-not-found\":\"Session not found\",\"welcome\":\"Welcome\",\"remove\":\"Remove\",\"choices\":\"Choices\",\"test-mode\":\"Test mode\",\"app-not-activated\":\"This app is not active\",\"sandbox-mode\":\"Sandbox mode\",\"app-is-sandbox\":\"Emails and 'send data' functions suppressed\",\"generic-error\":\"This app has encountered an error. The owner has been notified.\",\"save-and-continue\":{\"continue-later\":\"Continue later\",\"description\":\"Create a link that allows you to resume this session with your progress saved.\",\"email-address\":\"Email address\",\"send-link\":\"Send link\",\"copy-link-beginning\":\"You can also\",\"copy-link-link-portion\":\"copy the link now\",\"link-copied\":\"Copied to clipboard\",\"warning\":\"Anyone with this link can view the information you've entered so far. Be careful who you share this link with.\",\"email-sent\":\"Email has successfully been sent to\",\"email\":{\"click-link\":\"Click on the following link to continue the '%{interview_name}' app where you left off: %{interview_url}.\",\"automatically-generated\":\"This email was generated automatically; replies to it are not monitored.\"}},\"validations\":{\"required\":\"Required\",\"required-warning\":\"Please complete all required fields.\",\"number-too-small\":\"Value must be at least %{min}.\",\"number-too-large\":\"Value must be at most %{max}.\",\"number-range\":\"Value must be between %{min} and %{max}.\",\"number-exact\":\"Value must be exactly %{min}.\",\"string-too-small\":\"Value must be at least %{min} characters long.\",\"string-too-large\":\"Value must be at most %{max} characters long.\",\"string-range\":\"Value must be between %{min} and %{max} characters long.\",\"string-exact\":\"Value must be exactly %{min} characters long.\",\"email\":\"Value must be a valid email address.\",\"upload-failed\":\"Your upload of '%{filename}' failed. Please try again – if it keeps failing, you may need to go back a page and then click Continue again.\",\"upload-failed-network-error\":\"There was a problem uploading your file – this often means there was an issue with your network connection. Please check your connection and try again.\",\"upload-too-large\":\"The file '%{filename}' is too large – the file size limit for uploaded files is 100 MB. Please select a smaller file and try again.\",\"there-was-an-error\":\"There was an error\",\"there-was-an-error-refresh\":\"There was an error – please refresh the page and try again. If this persists, please contact the app author.\",\"there-was-an-error-go-back\":\"An error was encountered – you may need to go back a page and try again.\",\"table-not-found\":\"Table not found\",\"lawpay-out-of-date\":\"This app's Lawpay configuration is out of date. Please notify the app author.\",\"problem-assembling\":\"There was a problem assembling\",\"invalid-email\":\"Invalid email address\",\"invalid-date\":\"Invalid date\",\"year-too-big\":\"Year can't be more than 4 digits long\"},\"payments\":{\"cardholder-name\":\"Cardholder name\",\"cardholder-name-placeholder\":\"Name\",\"card-number\":\"Card number\",\"address-1\":\"Address 1\",\"address-2\":\"Address 2\",\"city\":\"City\",\"state\":\"State\",\"zip\":\"Zip code\",\"expiration-date\":\"Expiration date\",\"security-code\":\"Security code (CVV)\",\"security-code-placeholder\":\"Security code\",\"pay\":\"Pay\",\"billing-address\":\"Billing Address\",\"billing-information\":\"Billing Information\",\"processing-payment\":\"Processing your payment... please do not refresh or quit the page.\",\"completed\":\"You have already completed this payment.\"},\"loops\":{\"add\":\"Add\",\"delete\":\"Delete\",\"edit\":\"Edit\",\"continue\":\"Continue\",\"back-warning\":\"Going back will undo the entire loop. Are you sure you want to proceed?\"},\"hellosign\":{\"retrieving\":\"Retrieving your signed document...\",\"preparing\":\"Preparing your document for signature...\",\"already-signed\":\"You have already signed this document.\",\"error\":\"Got this error while preparing your document\",\"continue\":\"Continue\"}}}",
+ "save_and_continue_enabled": true,
+ "waypoints": [],
+ "include_exit_button": true,
+ "null_disposition": "weak",
+ "selected_language": "en"
+}
