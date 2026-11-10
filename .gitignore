@@ -1,0 +1,66 @@
+# --- macOS / OS files ---
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+Desktop.ini
+
+# --- Editors / IDEs ---
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Secrets and local environment (never commit) ---
+.env
+.env.*
+!.env.example
+# Wrangler local secrets
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# --- Node / package managers ---
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/*
+!.yarn/releases
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Cloudflare Workers / Wrangler ---
+.wrangler/
+.mf/
+
+# --- Build output ---
+dist/
+build/
+out/
+.output/
+.cache/
+*.tsbuildinfo
+
+# --- Tests and coverage ---
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+
+# --- Python (capture/verification scripts) ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# --- Logs ---
+logs/
+*.log
