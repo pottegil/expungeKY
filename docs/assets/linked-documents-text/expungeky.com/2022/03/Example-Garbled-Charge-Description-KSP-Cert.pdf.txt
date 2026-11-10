@@ -1,0 +1,74 @@
+Arrest Date:                                             Case:   05-M-01145          LAUREL           Eligible
+Charge: 1      *OBS* POSSESSION OF MARIJUANA                                                           YES
+Disposition:   07/06/2005 GUILTY
+
+
+Arrest Date:                                           Case: 05-M-01145              LAUREL           Eligible
+Charge: 2      *OBS* USE/POSSESS DRUG PARAPHERNALIA, 1ST OFFENSE                                       YES
+Disposition:   07/06/2005  GUILTY
+
+
+Arrest Date:                                             Case:   94-M-00501          OLDHAM           Eligible
+Charge: 1      *OBS* POSSESSION OF MARIJUANA                                                           YES
+Disposition:   11/09/1994 GUILTY
+
+
+
+
+                                                                                                                     50191053 : : 000003 of 000015
+Arrest Date:                                             Case:   05-M-00804          SHELBY           Eligible
+Charge: 1      *OBS* POSSESSION OF MARIJUANA                                                           YES
+Disposition:   02/01/2006 GUILTY
+
+
+Arrest Date:                                           Case: 05-M-00804              SHELBY           Eligible
+Charge: 2      *OBS* USE/POSSESS DRUG PARAPHERNALIA, 1ST OFFENSE                                       YES
+Disposition:   02/01/2006  GUILTY
+
+
+Arrest Date:                                        Case: 05-M-00804                 SHELBY           Eligible
+Charge: 3      OPERATING ON SUSPENDED/REVOKED OPERATORS LICENSE                                        YES
+Disposition:   02/01/2006 GUILTY
+
+
+Arrest Date:                                           Case: 05-M-00804              SHELBY           Eligible
+Charge: 4      DISPLAY/POSSESSION OF CANCELLED/FICTITIOUS OPERATO                                      YES
+Disposition:   02/01/2006 GUILTY
+
+
+Arrest Date:                                          Case: 05-M-00804               SHELBY           Eligible
+Charge: 5      FAILURE TO NOTIFY ADDRESS CHANGE TO DEPT OF TRANSP                                      YES
+Disposition:   02/01/2006  DISMISSED
+
+
+Arrest Date:                                             Case:   06-T-01976          SHELBY           Eligible
+Charge: 1      SPEED 17 MPH OVER (LIMITED ACCESS)                                                      YES
+Disposition:   01/09/2007 GUILTY
+                                             Garbled Charge Description on KSP Certificatiom
+Arrest Date:                                             Case:   06-T-01976          SHELBY           Eligible
+Charge: 2      LICENSE TO BE IN POSSESSION                                                             YES
+Disposition:   01/09/2007  GUILTY
+
+
+Arrest Date:   01/23/1998                              Case:     895968162           JEFFERSON        Eligible
+Charge: 1      THEFT BY DECEPTION-INCL COLD CHECKS (OBS)                                               YES
+Disposition:   01/23/1998 UNKNOWN
+
+
+Arrest Date:   01/23/1998                              Case:     895968162           JEFFERSON        Eligible
+Charge: 2      THEFT BY DECEPTION-INCL COLD CHECKS (OBS)                                               YES
+Disposition:   01/23/1998 UNKNOWN
+
+
+Arrest Date:   01/23/1998                                Case:   885968161           JEFFERSON        Eligible
+Charge: 1      SPEEDING (OBS)                                                                          YES
+Disposition:   01/23/1998 UNKNOWN
+
+
+                                                 ***** END OF NOTICE *****
+
+
+
+
+                             **Expungement certification expires 30 days from report date listed.**        Page: 2
+

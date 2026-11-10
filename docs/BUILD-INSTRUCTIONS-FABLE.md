@@ -59,10 +59,18 @@ Home, Start Here, FAQ (24 questions shown as an accordion, Q0–Q24), About, Con
 (the felony printout screen has two template variants chosen by the pardon answer; see that folder).
 
 ### 2.3 Petition app (`04-petition-app/`)
-The core product: collects personal and case information and generates filled court forms (petition, order and related
-documents) for felony, misdemeanor and non-conviction cases. It loops over cases and has shared closing steps (Jefferson County
-re-docket form, In Forma Pauperis motion, filing instructions, feedback). See that folder's README for the screen list,
-the document templates and which answers fill which blanks.
+The core product: 78 screens. It collects personal information once, then loops over court cases (one petition per case),
+branching on Felony / Misdemeanor / Non Conviction. It then runs shared closing steps (Jefferson County re-docket form,
+In Forma Pauperis motion, filing instructions, feedback). It generates **official AOC court forms filled with the user's
+answers** as fillable PDFs: AOC-496.3 + 496.4 (felony), AOC-496.2 (misdemeanor), AOC-497.2 + 497 (non-conviction), two "Addendum
+listing related court proceedings" forms, AOC-026 (In Forma Pauperis), the Jefferson re-docket form, and a sample petition.
+`04-petition-app/generated-samples/README.md` maps every template to its official form, explains the `[Vxx]` token convention
+(which answer fills which blank), and lists the captured variants (each eligibility basis / case ending ticks different
+statutory boxes). `04-petition-app/generated-samples/FIELD-MAP.md` gives the exact form-field name → question mapping (and which answers tick
+which boxes), taken from the fillable PDFs the live app produces. Recommended approach (your call): use those fillable PDFs
+as templates (clear the values) or the matching official AOC forms, and fill them with a PDF library so that every field matches
+the samples. The eligibility printouts are flattened PDFs; rebuild them from their sample text. Note the coverage
+statement in `04-petition-app/README.md`: a few routing rows are context-dependent and must be checked against the recorded paths.
 
 ### 2.4 Charge lookup helper (`05-charge-lookup-app/`)
 A single information page linked from FAQ Q10. It can be a plain content page.
@@ -123,7 +131,9 @@ You may modernize the visual design, but keep it recognizably ExpungeKY and keep
    collapse bodies) and from the WordPress raw HTML text nodes. Assert each appears exactly in your content source and in the
    rendered output (normalizing only `\r\n` → `\n`).
 2. **Flow test:** for every entry in each app's `raw/edges.json`, replay its `path` through your engine and assert you land on the
-   recorded next screen and show the recorded visible notes (`visible_notes`).
+   recorded next screen (`to`) and show the recorded visible notes (`visible_notes`, where present). Entries with a `variant`
+   field were added by targeted runs or manual verification and are just as authoritative. Entries with `to: null` are submissions
+   the app rejected (e.g. a required field was missing).
 3. **Document test:** for each sample in `generated-samples/`, replay its recorded path (`manifest.json`), generate your PDF, extract
    its text (e.g. pdftotext -layout) and diff it against the sample's `.txt`. Ignore only the date line and the order of
    identical whitespace. Get a human to compare layout side by side.

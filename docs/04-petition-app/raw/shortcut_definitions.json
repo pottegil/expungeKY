@@ -1,0 +1,2036 @@
+{
+ "___shortcut_82_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_82",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___ivn_233": {
+  "mode": "conditional",
+  "fallback": "",
+  "conditions": [
+   {
+    "id": "270749",
+    "empty": false,
+    "order": "1",
+    "scope": "global",
+    "value": "___ivn_232",
+    "blockId": "1571032",
+    "condition": "___ivn_82",
+    "wellFormed": true,
+    "valueSyntacticType": "variable",
+    "conditionSyntacticType": "variable"
+   }
+  ]
+ },
+ "___ivn_239": {
+  "mode": "conditional",
+  "fallback": "",
+  "conditions": [
+   {
+    "id": "270750",
+    "empty": false,
+    "order": "1",
+    "scope": "global",
+    "value": "___ivn_238",
+    "blockId": "1571036",
+    "condition": "___ivn_82",
+    "wellFormed": true,
+    "valueSyntacticType": "variable",
+    "conditionSyntacticType": "variable"
+   }
+  ]
+ },
+ "___shortcut_600_true_checkbox_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_599",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "has_truthy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_600_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_599",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "has_falsy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_621_true_checkbox_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_620",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "has_truthy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_621_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_620",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "has_falsy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_588_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_588",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_590_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_590",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_594_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_594",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_17_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_16",
+    "rightHandValue": "\"Felony\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_20_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_16",
+    "rightHandValue": "\"Misdemeanor\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_21_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_16",
+    "rightHandValue": "\"Non Conviction\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_477_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_476",
+    "rightHandValue": "\"CIRCUIT\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_478_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_476",
+    "rightHandValue": "\"DISTRICT\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_623_true_checkbox_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_622",
+    "rightHandValue": "\"Yes.\"",
+    "operatorIdentifier": "has_truthy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_623_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_622",
+    "rightHandValue": "\"Yes.\"",
+    "operatorIdentifier": "has_falsy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_46_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_44",
+    "rightHandValue": "\"F Lower Court NO\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_45_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_44",
+    "rightHandValue": "\"F Lower Court Yes\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___ivn_48f27ac9576245d6abb08e7e955148c2": {
+  "mode": "conditional",
+  "fallback": "",
+  "conditions": [
+   {
+    "id": "270751",
+    "empty": false,
+    "order": "1",
+    "scope": "14",
+    "value": "___ivn_642",
+    "blockId": "1571055",
+    "condition": "___shortcut_45_choice",
+    "wellFormed": true,
+    "valueSyntacticType": "variable",
+    "conditionSyntacticType": "variable"
+   }
+  ]
+ },
+ "___shortcut_627_true_checkbox_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_626",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "has_truthy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_627_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_626",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "has_falsy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_6b93e2174bce45228f9318483dc47f7d_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_6b93e2174bce45228f9318483dc47f7d",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___ivn_4b31c9195fd84cb8919ad38d0c7768a1": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "id": "3669064",
+    "key": "variableAssignmentExpressions",
+    "name": null,
+    "empty": false,
+    "order": 1,
+    "scope": "14",
+    "blockId": "1571067",
+    "context": "variableAssignment",
+    "fieldId": "",
+    "operator": {
+     "arity": 1,
+     "label": "character length",
+     "value": "string_length",
+     "whitelist": [],
+     "returnType": "number",
+     "leftHandOperandType": "string",
+     "rightHandOperandType": "n/a",
+     "additionalPermittedLeftHandOperandTypes": [],
+     "additionalPermittedRightHandOperandTypes": []
+    },
+    "askIfBlockId": "",
+    "leftHandValue": "___ivn_187",
+    "showIfFieldId": "",
+    "rightHandValue": "",
+    "linkingOperator": "",
+    "linkingReturnType": "number",
+    "operatorIdentifier": "string_length",
+    "leftHandSyntacticType": "variable",
+    "inlineTransformationId": null,
+    "rightHandSyntacticType": null,
+    "linkingOperatorIdentifier": "",
+    "variableAssignmentBlockId": "1571067",
+    "variableInlineTransformationId": null
+   },
+   {
+    "id": "3669118",
+    "key": "variableAssignmentExpressions",
+    "name": "Expression 2",
+    "empty": false,
+    "order": 2,
+    "scope": "14",
+    "blockId": "1571067",
+    "context": "variableAssignment",
+    "fieldId": "",
+    "operator": "",
+    "askIfBlockId": "",
+    "leftHandValue": "250",
+    "showIfFieldId": "",
+    "rightHandValue": "",
+    "linkingOperator": {
+     "arity": 2,
+     "label": "≥",
+     "value": "number_greater_or_equal",
+     "whitelist": [],
+     "returnType": "boolean",
+     "leftHandOperandType": "number",
+     "rightHandOperandType": "number",
+     "additionalPermittedLeftHandOperandTypes": [],
+     "additionalPermittedRightHandOperandTypes": []
+    },
+    "linkingReturnType": "boolean",
+    "operatorIdentifier": "",
+    "leftHandSyntacticType": "constant",
+    "inlineTransformationId": null,
+    "rightHandSyntacticType": null,
+    "linkingOperatorIdentifier": "number_greater_or_equal",
+    "variableAssignmentBlockId": "1571067",
+    "variableInlineTransformationId": null
+   }
+  ]
+ },
+ "___shortcut_4b31c9195fd84cb8919ad38d0c7768a1_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_4b31c9195fd84cb8919ad38d0c7768a1",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_635_true_checkbox_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_634",
+    "rightHandValue": "\"Yes.\"",
+    "operatorIdentifier": "has_truthy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_635_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_634",
+    "rightHandValue": "\"Yes.\"",
+    "operatorIdentifier": "has_falsy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_359_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_359",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___ivn_361": {
+  "mode": "conditional",
+  "fallback": "",
+  "conditions": [
+   {
+    "id": "270752",
+    "empty": false,
+    "order": "1",
+    "scope": "14",
+    "value": "___ivn_360",
+    "blockId": "1571074",
+    "condition": "___ivn_359",
+    "wellFormed": true,
+    "valueSyntacticType": "variable",
+    "conditionSyntacticType": "variable"
+   }
+  ]
+ },
+ "___shortcut_243_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_243",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_244_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_244",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_245_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_245",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_639_true_checkbox_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_638",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "has_truthy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_639_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_638",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "has_falsy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_201_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_201",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_206_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_206",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_406_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_406",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_408_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_408",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_216_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_216",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_226_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_226",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_644_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_644",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_189_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_189",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_637_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_637",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_915b42cf0a2c450d966b936d8beb6028_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_915b42cf0a2c450d966b936d8beb6028",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_f7fcab5351fb47c2afed1d1f06631d55_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_f7fcab5351fb47c2afed1d1f06631d55",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_90add5f3c252404f9e36ed6f2559b694_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_90add5f3c252404f9e36ed6f2559b694",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___ivn_3232bacad48e4527ad8ed6f3a40e7517": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "id": "3781887",
+    "key": "variableAssignmentExpressions",
+    "name": null,
+    "empty": false,
+    "order": 1,
+    "scope": "14",
+    "blockId": "1613574",
+    "context": "variableAssignment",
+    "fieldId": "",
+    "operator": "",
+    "askIfBlockId": "",
+    "leftHandValue": "___shortcut_90add5f3c252404f9e36ed6f2559b694_false",
+    "showIfFieldId": "",
+    "rightHandValue": "",
+    "linkingOperator": "",
+    "linkingReturnType": "boolean",
+    "operatorIdentifier": "",
+    "leftHandSyntacticType": "variable",
+    "inlineTransformationId": null,
+    "rightHandSyntacticType": null,
+    "linkingOperatorIdentifier": "",
+    "variableAssignmentBlockId": "1613574",
+    "variableInlineTransformationId": null
+   },
+   {
+    "id": "3781888",
+    "key": "variableAssignmentExpressions",
+    "name": "Expression 2",
+    "empty": false,
+    "order": 2,
+    "scope": "14",
+    "blockId": "1613574",
+    "context": "variableAssignment",
+    "fieldId": "",
+    "operator": {
+     "arity": 2,
+     "label": "and",
+     "value": "boolean_and",
+     "whitelist": [],
+     "returnType": "boolean",
+     "leftHandOperandType": "boolean",
+     "rightHandOperandType": "boolean",
+     "additionalPermittedLeftHandOperandTypes": [],
+     "additionalPermittedRightHandOperandTypes": []
+    },
+    "askIfBlockId": "",
+    "leftHandValue": "___shortcut_9c2571ce23034a7496248a6b421c7687_false",
+    "showIfFieldId": "",
+    "rightHandValue": "___ivn_213d4131ff86483991249b62e878f217",
+    "linkingOperator": {
+     "arity": 2,
+     "label": "or",
+     "value": "boolean_or",
+     "whitelist": [],
+     "returnType": "boolean",
+     "leftHandOperandType": "boolean",
+     "rightHandOperandType": "boolean",
+     "additionalPermittedLeftHandOperandTypes": [],
+     "additionalPermittedRightHandOperandTypes": []
+    },
+    "linkingReturnType": "boolean",
+    "operatorIdentifier": "boolean_and",
+    "leftHandSyntacticType": "variable",
+    "inlineTransformationId": null,
+    "rightHandSyntacticType": "variable",
+    "linkingOperatorIdentifier": "boolean_or",
+    "variableAssignmentBlockId": "1613574",
+    "variableInlineTransformationId": null
+   }
+  ]
+ },
+ "___shortcut_3232bacad48e4527ad8ed6f3a40e7517_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_3232bacad48e4527ad8ed6f3a40e7517",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_631_true_checkbox_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_630",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "has_truthy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_631_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_630",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "has_falsy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_633_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_633",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_2f92a10573274b3487f1fb2626ff3dd6_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_2f92a10573274b3487f1fb2626ff3dd6",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_9c2571ce23034a7496248a6b421c7687_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_9c2571ce23034a7496248a6b421c7687",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___ivn_dfac70735eed47c0aebba440c59fb7e4": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "id": "3781885",
+    "key": "variableAssignmentExpressions",
+    "name": null,
+    "empty": false,
+    "order": 1,
+    "scope": "14",
+    "blockId": "1613573",
+    "context": "variableAssignment",
+    "fieldId": "",
+    "operator": {
+     "arity": 2,
+     "label": "and",
+     "value": "boolean_and",
+     "whitelist": [],
+     "returnType": "boolean",
+     "leftHandOperandType": "boolean",
+     "rightHandOperandType": "boolean",
+     "additionalPermittedLeftHandOperandTypes": [],
+     "additionalPermittedRightHandOperandTypes": []
+    },
+    "askIfBlockId": "",
+    "leftHandValue": "___shortcut_9c2571ce23034a7496248a6b421c7687_false",
+    "showIfFieldId": "",
+    "rightHandValue": "___shortcut_213d4131ff86483991249b62e878f217_false",
+    "linkingOperator": "",
+    "linkingReturnType": "boolean",
+    "operatorIdentifier": "boolean_and",
+    "leftHandSyntacticType": "variable",
+    "inlineTransformationId": null,
+    "rightHandSyntacticType": "variable",
+    "linkingOperatorIdentifier": "",
+    "variableAssignmentBlockId": "1613573",
+    "variableInlineTransformationId": null
+   }
+  ]
+ },
+ "___shortcut_dfac70735eed47c0aebba440c59fb7e4_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_dfac70735eed47c0aebba440c59fb7e4",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_213d4131ff86483991249b62e878f217_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_213d4131ff86483991249b62e878f217",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_629_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_629",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_625_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_625",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_604_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_604",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_487_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_485",
+    "rightHandValue": "\"CIRCUIT\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_486_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_485",
+    "rightHandValue": "\"DISTRICT\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_663_true_checkbox_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_662",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "has_truthy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_663_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_662",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "has_falsy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_667_true_checkbox_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_666",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "has_truthy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_667_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_666",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "has_falsy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_764977b1f9a14d5f95fb6351be64c102_true_checkbox_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_e99c07d2e8c44e16ba8128c1f0299462",
+    "rightHandValue": "\"yes\"",
+    "operatorIdentifier": "has_truthy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_764977b1f9a14d5f95fb6351be64c102_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_e99c07d2e8c44e16ba8128c1f0299462",
+    "rightHandValue": "\"yes\"",
+    "operatorIdentifier": "has_falsy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___ivn_667ab8db22ce4f758d2b89eb42e5c759": {
+  "mode": "conditional",
+  "fallback": "",
+  "conditions": [
+   {
+    "id": "270755",
+    "empty": false,
+    "order": "1",
+    "scope": "14",
+    "value": "___ivn_a2f277bd8d6c43beb7928898cc1844b5",
+    "blockId": "1571105",
+    "condition": "___shortcut_764977b1f9a14d5f95fb6351be64c102_true_checkbox_choice",
+    "wellFormed": true,
+    "valueSyntacticType": "variable",
+    "conditionSyntacticType": "variable"
+   }
+  ]
+ },
+ "___shortcut_262_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_261",
+    "rightHandValue": "\"Acquittal\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_264_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_261",
+    "rightHandValue": "\"DWOP\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_263_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_261",
+    "rightHandValue": "\"DWP\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_67a2adf9a9054b5489024b62607d288a_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_261",
+    "rightHandValue": "\"NC_Deferred\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_265_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_261",
+    "rightHandValue": "\"Ref_GJ\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_552_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_550",
+    "rightHandValue": "\"No\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_551_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_550",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___ivn_0b134cdb348b47b194385e3b3788b940": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "id": "3668896",
+    "key": "variableAssignmentExpressions",
+    "name": null,
+    "empty": false,
+    "order": 1,
+    "scope": "14",
+    "blockId": "1571111",
+    "context": "variableAssignment",
+    "fieldId": "",
+    "operator": {
+     "arity": 2,
+     "label": "or",
+     "value": "boolean_or",
+     "whitelist": [],
+     "returnType": "boolean",
+     "leftHandOperandType": "boolean",
+     "rightHandOperandType": "boolean",
+     "additionalPermittedLeftHandOperandTypes": [],
+     "additionalPermittedRightHandOperandTypes": []
+    },
+    "askIfBlockId": "",
+    "leftHandValue": "___shortcut_552_choice",
+    "showIfFieldId": "",
+    "rightHandValue": "___shortcut_542_choice",
+    "linkingOperator": "",
+    "linkingReturnType": "boolean",
+    "operatorIdentifier": "boolean_or",
+    "leftHandSyntacticType": "variable",
+    "inlineTransformationId": null,
+    "rightHandSyntacticType": "variable",
+    "linkingOperatorIdentifier": "",
+    "variableAssignmentBlockId": "1571111",
+    "variableInlineTransformationId": null
+   }
+  ]
+ },
+ "___shortcut_0b134cdb348b47b194385e3b3788b940_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_0b134cdb348b47b194385e3b3788b940",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_542_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_540",
+    "rightHandValue": "\"No\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_541_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_540",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_274_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_274",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___ivn_aa66626cbe8940e4bb24be3dc15133be": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "id": "3669059",
+    "key": "variableAssignmentExpressions",
+    "name": null,
+    "empty": false,
+    "order": 1,
+    "scope": "14",
+    "blockId": "1571123",
+    "context": "variableAssignment",
+    "fieldId": "",
+    "operator": {
+     "arity": 1,
+     "label": "character length",
+     "value": "string_length",
+     "whitelist": [],
+     "returnType": "number",
+     "leftHandOperandType": "string",
+     "rightHandOperandType": "n/a",
+     "additionalPermittedLeftHandOperandTypes": [],
+     "additionalPermittedRightHandOperandTypes": []
+    },
+    "askIfBlockId": "",
+    "leftHandValue": "___ivn_170",
+    "showIfFieldId": "",
+    "rightHandValue": "",
+    "linkingOperator": "",
+    "linkingReturnType": "number",
+    "operatorIdentifier": "string_length",
+    "leftHandSyntacticType": "variable",
+    "inlineTransformationId": null,
+    "rightHandSyntacticType": null,
+    "linkingOperatorIdentifier": "",
+    "variableAssignmentBlockId": "1571123",
+    "variableInlineTransformationId": null
+   },
+   {
+    "id": "3669121",
+    "key": "variableAssignmentExpressions",
+    "name": "Expression 2",
+    "empty": false,
+    "order": 2,
+    "scope": "14",
+    "blockId": "1571123",
+    "context": "variableAssignment",
+    "fieldId": "",
+    "operator": "",
+    "askIfBlockId": "",
+    "leftHandValue": "250",
+    "showIfFieldId": "",
+    "rightHandValue": "",
+    "linkingOperator": {
+     "arity": 2,
+     "label": "≥",
+     "value": "number_greater_or_equal",
+     "whitelist": [],
+     "returnType": "boolean",
+     "leftHandOperandType": "number",
+     "rightHandOperandType": "number",
+     "additionalPermittedLeftHandOperandTypes": [],
+     "additionalPermittedRightHandOperandTypes": []
+    },
+    "linkingReturnType": "boolean",
+    "operatorIdentifier": "",
+    "leftHandSyntacticType": "constant",
+    "inlineTransformationId": null,
+    "rightHandSyntacticType": null,
+    "linkingOperatorIdentifier": "number_greater_or_equal",
+    "variableAssignmentBlockId": "1571123",
+    "variableInlineTransformationId": null
+   }
+  ]
+ },
+ "___shortcut_aa66626cbe8940e4bb24be3dc15133be_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_aa66626cbe8940e4bb24be3dc15133be",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_671_true_checkbox_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_670",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "has_truthy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_671_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_670",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "has_falsy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_30_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_30",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_673_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_673",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_472_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_464",
+    "rightHandValue": "\"No.\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_470_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_464",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_534_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_532",
+    "rightHandValue": "\"No\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_533_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_532",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___ivn_e1c428cf59354fa98923d6b0141429ba": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "id": "3668894",
+    "key": "variableAssignmentExpressions",
+    "name": null,
+    "empty": false,
+    "order": 1,
+    "scope": "14",
+    "blockId": "1571116",
+    "context": "variableAssignment",
+    "fieldId": "",
+    "operator": {
+     "arity": 2,
+     "label": "or",
+     "value": "boolean_or",
+     "whitelist": [],
+     "returnType": "boolean",
+     "leftHandOperandType": "boolean",
+     "rightHandOperandType": "boolean",
+     "additionalPermittedLeftHandOperandTypes": [],
+     "additionalPermittedRightHandOperandTypes": []
+    },
+    "askIfBlockId": "",
+    "leftHandValue": "___shortcut_534_choice",
+    "showIfFieldId": "",
+    "rightHandValue": "___shortcut_299_choice",
+    "linkingOperator": "",
+    "linkingReturnType": "boolean",
+    "operatorIdentifier": "boolean_or",
+    "leftHandSyntacticType": "variable",
+    "inlineTransformationId": null,
+    "rightHandSyntacticType": "variable",
+    "linkingOperatorIdentifier": "",
+    "variableAssignmentBlockId": "1571116",
+    "variableInlineTransformationId": null
+   }
+  ]
+ },
+ "___shortcut_e1c428cf59354fa98923d6b0141429ba_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_e1c428cf59354fa98923d6b0141429ba",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_530_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_528",
+    "rightHandValue": "\"No\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_529_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_528",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_300_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_298",
+    "rightHandValue": "\"No\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_299_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_298",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_548_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_548",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_285_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_284",
+    "rightHandValue": "\"Felony\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_286_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_284",
+    "rightHandValue": "\"Misdemeanor\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_288_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_288",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_290_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_290",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_292_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_292",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_bd64dd2caa514d58b5b175425be634a6_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_bd64dd2caa514d58b5b175425be634a6",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_500b99ca8cd6419fb68173a9e5cdd046_true_checkbox_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_44b6b605596c4bd085d0c43044d364ec",
+    "rightHandValue": "\"yes\"",
+    "operatorIdentifier": "has_truthy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_500b99ca8cd6419fb68173a9e5cdd046_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_44b6b605596c4bd085d0c43044d364ec",
+    "rightHandValue": "\"yes\"",
+    "operatorIdentifier": "has_falsy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_863b822cc48947b7b0df84fdcf638100_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_863b822cc48947b7b0df84fdcf638100",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_669_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_669",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_665_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_665",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_480_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_479",
+    "rightHandValue": "\"CIRCUIT\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_481_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_479",
+    "rightHandValue": "\"DISTRICT\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_646_true_checkbox_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_645",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "has_truthy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_646_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_645",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "has_falsy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_650_true_checkbox_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_649",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "has_truthy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_650_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_649",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "has_falsy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___ivn_199fb86d105a4dbea7a7e1286dc7f00d": {
+  "mode": "conditional",
+  "fallback": "",
+  "conditions": [
+   {
+    "id": "270753",
+    "empty": false,
+    "order": "1",
+    "scope": "14",
+    "value": "___ivn_a669e53c84aa464096a890a45a3e4c5e",
+    "blockId": "1571084",
+    "condition": "___ivn_03fc832455924db4934045bd6360546c",
+    "wellFormed": true,
+    "valueSyntacticType": "variable",
+    "conditionSyntacticType": "variable"
+   }
+  ]
+ },
+ "___shortcut_03fc832455924db4934045bd6360546c_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_03fc832455924db4934045bd6360546c",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_1f680741fb0943e7af7c4e9bebb8c3bb_true_checkbox_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_3fa97b591b7b4c78adb46a9279a653b8",
+    "rightHandValue": "\"yes\"",
+    "operatorIdentifier": "has_truthy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_1f680741fb0943e7af7c4e9bebb8c3bb_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_3fa97b591b7b4c78adb46a9279a653b8",
+    "rightHandValue": "\"yes\"",
+    "operatorIdentifier": "has_falsy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_0da54d407f154b7b8f11e81688419267_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_0da54d407f154b7b8f11e81688419267",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___ivn_380": {
+  "mode": "conditional",
+  "fallback": "",
+  "conditions": [
+   {
+    "id": "270754",
+    "empty": false,
+    "order": "1",
+    "scope": "14",
+    "value": "___ivn_379",
+    "blockId": "1571088",
+    "condition": "___ivn_0da54d407f154b7b8f11e81688419267",
+    "wellFormed": true,
+    "valueSyntacticType": "variable",
+    "conditionSyntacticType": "variable"
+   }
+  ]
+ },
+ "___shortcut_84e8094d2a09472282cfddb78b704341_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_84e8094d2a09472282cfddb78b704341",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_fa8fffeb424344c6a22f66aebeeaa429_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_1254603fb4094071bf8bba6f3cb1d710",
+    "rightHandValue": "\"275\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_fc6a909fed59451480e16cac5ee2649d_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_1254603fb4094071bf8bba6f3cb1d710",
+    "rightHandValue": "\"276\"",
+    "operatorIdentifier": "string_equal",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___ivn_b939362f13f54e159d1bc6e04f98afcb": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "id": "3669062",
+    "key": "variableAssignmentExpressions",
+    "name": null,
+    "empty": false,
+    "order": 1,
+    "scope": "14",
+    "blockId": "1571093",
+    "context": "variableAssignment",
+    "fieldId": "",
+    "operator": {
+     "arity": 1,
+     "label": "character length",
+     "value": "string_length",
+     "whitelist": [],
+     "returnType": "number",
+     "leftHandOperandType": "string",
+     "rightHandOperandType": "n/a",
+     "additionalPermittedLeftHandOperandTypes": [],
+     "additionalPermittedRightHandOperandTypes": []
+    },
+    "askIfBlockId": "",
+    "leftHandValue": "___ivn_168",
+    "showIfFieldId": "",
+    "rightHandValue": "",
+    "linkingOperator": "",
+    "linkingReturnType": "number",
+    "operatorIdentifier": "string_length",
+    "leftHandSyntacticType": "variable",
+    "inlineTransformationId": null,
+    "rightHandSyntacticType": null,
+    "linkingOperatorIdentifier": "",
+    "variableAssignmentBlockId": "1571093",
+    "variableInlineTransformationId": null
+   },
+   {
+    "id": "3669109",
+    "key": "variableAssignmentExpressions",
+    "name": "Expression 2",
+    "empty": false,
+    "order": 2,
+    "scope": "14",
+    "blockId": "1571093",
+    "context": "variableAssignment",
+    "fieldId": "",
+    "operator": "",
+    "askIfBlockId": "",
+    "leftHandValue": "250",
+    "showIfFieldId": "",
+    "rightHandValue": "",
+    "linkingOperator": {
+     "arity": 2,
+     "label": "≥",
+     "value": "number_greater_or_equal",
+     "whitelist": [],
+     "returnType": "boolean",
+     "leftHandOperandType": "number",
+     "rightHandOperandType": "number",
+     "additionalPermittedLeftHandOperandTypes": [],
+     "additionalPermittedRightHandOperandTypes": []
+    },
+    "linkingReturnType": "boolean",
+    "operatorIdentifier": "",
+    "leftHandSyntacticType": "constant",
+    "inlineTransformationId": null,
+    "rightHandSyntacticType": null,
+    "linkingOperatorIdentifier": "number_greater_or_equal",
+    "variableAssignmentBlockId": "1571093",
+    "variableInlineTransformationId": null
+   }
+  ]
+ },
+ "___shortcut_b939362f13f54e159d1bc6e04f98afcb_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_b939362f13f54e159d1bc6e04f98afcb",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_654_true_checkbox_choice": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_653",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "has_truthy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_654_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_653",
+    "rightHandValue": "\"Yes\"",
+    "operatorIdentifier": "has_falsy_value_at_key",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_368_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_368",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_369_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_369",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_370_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_370",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_376_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_376",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_372_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_372",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_28_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_28",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_656_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_656",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_2f1a61ebbf144312b1fddd48772e8805_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_2f1a61ebbf144312b1fddd48772e8805",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_495e78b6affc4c6dacd13da7c8e8df25_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_495e78b6affc4c6dacd13da7c8e8df25",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_652_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_652",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ },
+ "___shortcut_648_false": {
+  "mode": "expressions",
+  "expressions": [
+   {
+    "order": 1,
+    "leftHandValue": "___ivn_648",
+    "rightHandValue": "",
+    "operatorIdentifier": "boolean_not",
+    "linkingOperatorIdentifier": null
+   }
+  ]
+ }
+}

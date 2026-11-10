@@ -1,0 +1,180 @@
+{
+ "target": "1571097",
+ "overrides": {
+  "1571081": {
+   "___ivn_03fc832455924db4934045bd6360546c": false
+  },
+  "1571086": {
+   "___ivn_0da54d407f154b7b8f11e81688419267": false
+  },
+  "1571089": {
+   "___ivn_84e8094d2a09472282cfddb78b704341": false
+  },
+  "1571090": {
+   "___ivn_2f1a61ebbf144312b1fddd48772e8805": true
+  }
+ },
+ "path": [
+  [
+   "1571027",
+   {}
+  ],
+  [
+   "1571028",
+   {
+    "___ivn_4": "[V4]",
+    "___ivn_5": "[V5]",
+    "___ivn_6": "[V6]",
+    "___ivn_7": "[V7]",
+    "___ivn_8": "[V8]",
+    "___ivn_9": "[V9]",
+    "___ivn_12": "[V12]"
+   }
+  ],
+  [
+   "1571029",
+   {
+    "___ivn_82": true,
+    "___ivn_196": "[V196]",
+    "___ivn_599": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571043",
+   {
+    "___ivn_620": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571044",
+   {}
+  ],
+  [
+   "1571045",
+   {
+    "___ivn_588": true
+   }
+  ],
+  [
+   "1571046",
+   {
+    "___ivn_590": true
+   }
+  ],
+  [
+   "1571047",
+   {
+    "___ivn_594": true
+   }
+  ],
+  [
+   "1571048",
+   {
+    "___ivn_16": "Misdemeanor"
+   }
+  ],
+  [
+   "1571077",
+   {
+    "___ivn_479": "CIRCUIT",
+    "___ivn_87": "[V87]",
+    "___ivn_89": "[V89]",
+    "___ivn_90": "[V90]",
+    "___ivn_92": "[V92]",
+    "___ivn_91": "[V91]",
+    "___ivn_404": "[V404]",
+    "___ivn_645": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571079",
+   {
+    "___ivn_514": "[V514]",
+    "___ivn_515": "[V515]",
+    "___ivn_516": "[V516]",
+    "___ivn_517": "[V517]",
+    "___ivn_518": "[V518]",
+    "___ivn_519": "[V519]",
+    "___ivn_649": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571081",
+   {
+    "___ivn_03fc832455924db4934045bd6360546c": false
+   }
+  ],
+  [
+   "1571086",
+   {
+    "___ivn_0da54d407f154b7b8f11e81688419267": false
+   }
+  ],
+  [
+   "1571089",
+   {
+    "___ivn_84e8094d2a09472282cfddb78b704341": false
+   }
+  ],
+  [
+   "1571090",
+   {
+    "___ivn_2f1a61ebbf144312b1fddd48772e8805": true
+   }
+  ],
+  [
+   "1571091",
+   {
+    "___ivn_158": "[V158]",
+    "___ivn_159": "[V159]"
+   }
+  ],
+  [
+   "1571092",
+   {
+    "___ivn_168": "[V168]",
+    "___ivn_653": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571095",
+   {
+    "___ivn_368": false,
+    "___ivn_369": false,
+    "___ivn_370": true,
+    "___ivn_376": true,
+    "___ivn_372": false
+   }
+  ]
+ ],
+ "templates": {
+  "2*writable": {
+   "id": "32152",
+   "order": "1",
+   "scope": "14",
+   "blockId": "1571097",
+   "writable": true,
+   "templateId": "30938",
+   "templateName": " Misdemeanor  Conviction",
+   "globalTemplateId": "2*writable",
+   "attachmentFilename": "[V4] -[V87] -Misdemeanor-Conviction-Petition",
+   "attachConditionally": false,
+   "attachmentCondition": "",
+   "runtimeOrder": 1.0,
+   "kind": "pdf"
+  }
+ },
+ "files": [
+  "/Users/gillpotter/code/expungeKY/docs/04-petition-app/generated-samples/variant_Misd_notVoided_CDno___Misdemeanor__Conviction.pdf"
+ ]
+}

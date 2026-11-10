@@ -25,8 +25,8 @@
 > [screens.md](screens.md) / [raw/blocks.json](raw/blocks.json) and must be reproduced from there exactly.
 
 The app evaluates **one charge at a time**, inside a loop. Each evaluation ends at the loop review screen **S16**
-("Do you want to check another charge or conviction?"), where the user can **Add** another charge (restart at S02) or **Continue**
-to the feedback screen (S23) → thank-you screen (S29) → session end (S35).
+("Do you want to check another charge or conviction?"), where the user can **Add** another charge (the charge questions run
+again; the exact re-entry screen was not recorded) or **Continue** to the feedback screen (S23) → thank-you screen (S29) → session end (S35).
 
 The verdict for a charge is shown **on the question screen itself** as a conditional message that appears as soon as the user picks
 an answer (e.g. *"You are **not** eligible…"* or *"YOU ARE ENTITLED TO AN EXPUNGEMENT…"*). The user then presses Continue and goes
@@ -73,7 +73,8 @@ S01 intro → S02 "What kind of record do you want to expunge?"
 
 Exact choice labels and stored values for S05 and S27 are in [screens.md](screens.md).
 
-On S10 and S11, ticking *"Yes, I'll stop this app on this charge"* goes straight to S16 instead of continuing.
+On S10 and S11, ticking the optional "stop" box (labels differ: S10 *"Yes, I'll stop this app on this charge"*, S11 *"Yes, I would
+like to stop and check this charge."*) goes straight to S16 instead of continuing.
 
 ## Generated documents (printouts)
 

@@ -18,6 +18,21 @@ The owner says links are correct, but these returned errors on 2026-11-09:
 | FAQ | "*Here*" (DPA Lawyer's Guide) | https://dpa.ky.gov/wp-content/uploads/2022/02/Lawyers-Guide-to-Expungement-2020-update.pdf | 404 | newer DPA guide |
 | FAQ | "Here" (AOC expungement FAQs) | https://kycourts.gov/Expungement/Pages/faqs.aspx | 404 / 403 | current AOC expungement page |
 
+Broken links **inside the apps** (full list: [assets/app-embedded-links.md](assets/app-embedded-links.md)):
+
+| App screen | Anchor | URL | Result |
+|---|---|---|---|
+| Eligibility S11 (dismissed with prejudice after July 14, 2020 note) | "Auto Expungements" | https://kycourts.gov/expungement/Pages/default.aspx | 404 |
+| Petition S08 ("GETTING STARTED") | "." | https://expungeky.com/wp-content/uploads/2020/06/APP-MISDEMEANOR-CHECK-LIST.pdf | 404 |
+| Eligibility S25 | "." | `ExpungeKY.com` (relative URL) | resolves to the Afterpattern domain |
+
+The petition app also contains about 16 "report a glitch" `mailto:expungeky@gmail.com?subject=…` links (one per screen, each with
+its own subject line). They work, and they confirm the owner's address for app feedback.
+
+The petition app links to older copies of the coordinated form sets (`/2020/08/Felony-1-Set.pdf`, `/2020/08/Misdemeanor-1-Set.pdf`,
+`/2020/08/Non-Conviction-1-Set.pdf`, `/2020/11/AOC-026-…`, `/2020/11/AOC-497.3-…`), while the WordPress menu links newer ones
+(`/2021/11/…`, `/2023/07/…`). Both sets are mirrored. **Which versions should the apps link to?**
+
 Other link oddities (these work, but aren't clean):
 - Several links still use the old `/stage/` path (header **CONTACT** button `http://expungeky.com/stage/contact`, About page
   contact link, FAQ misdemeanor checklist, FAQ void-and-seal motion `.doc`). They work through redirects or a leftover copy of

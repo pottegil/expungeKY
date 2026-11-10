@@ -1,0 +1,64 @@
+UOR Code   KRS          UOR Description                                                Class Level
+0011310    226.080       MAXIMUM INTEREST                                                     Violation
+0011311    226.080       ATT MAXIMUM INTEREST                                                 Violation
+0011312    226.080       SOLC MAXIMUM INTEREST                                                Violation
+0011313    226.080       CONS MAXIMUM INTEREST                                                Violation
+0011314    226.080       FACL MAXIMUM INTEREST                                                Violation
+0011315    226.080       COMP MAXIMUM INTEREST                                                Violation
+0011320    226.050(1)    PAWN BROKERS TO GIVE TICKET & RECEIPT FOR ARTICLES                   Violation
+0011321    226.050(1)    ATT PAWN BROKERS TO GIVE TICKET & RECEIPT FOR ARTICLES               Violation
+0011322    226.050(1)    SOLC PAWN BROKERS TO GIVE TICKET & RECEIPT FOR ARTICLES              Violation
+0011323    226.050(1)    CONS PAWN BROKERS TO GIVE TICKET & RECEIPT FOR ARTICLES              Violation
+0011324    226.050(1)    FACL PAWN BROKERS TO GIVE TICKET & RECEIPT FOR ARTICLES              Violation
+0011325    226.050(1)    COMP PAWN BROKERS TO GIVE TICKET & RECEIPT FOR ARTICLES              Violation
+0011330    226.050(2)    PAWNBROKER SALE AFTER 60 DAYS NOTICE BEFORE SALE                     Violation
+0011490    431.005       *OBS* DUI (PROBABLE CAUSE)                                      B    Misdemeanor
+0011500    431.015(3)    FAILURE TO APPEAR, CITATION FOR MISDEMEANOR                          Other
+0011510    431.064       *OBS* VIOLATION OF CONDITION OF RELEASE                         A    Misdemeanor
+0011511    431.064       *OBS* ATT VIOLATION OF CONDITION OF RELEASE                     B    Misdemeanor
+0011512    431.064       *OBS* SOLC VIOLATION OF CONDITION OF RELEASE                    B    Misdemeanor
+0011513    431.064       *OBS* CONS VIOLATION OF CONDITION OF RELEASE                    B    Misdemeanor
+0011514    431.064       *OBS* FACL VIOLATION OF CONDITION OF RELEASE                    B    Misdemeanor
+0011515    431.064       *OBS* COMP VIOLATION OF CONDITION OF RELEASE                    A    Misdemeanor
+0011520    431.064       VIOLATION OF CONDITIONS OF RELEASE                              A    Misdemeanor
+0011521    431.064       ATT VIOLATION OF CONDITIONS OF RELEASE                          B    Misdemeanor
+0011522    431.064       SOLC VIOLATION OF CONDITIONS OF RELEASE                         B    Misdemeanor
+0011523    431.064       CONS VIOLATION OF CONDITIONS OF RELEASE                         B    Misdemeanor
+0011524    431.064       FACL VIOLATION OF CONDITIONS OF RELEASE                         B    Misdemeanor
+0011525    431.064       COMP VIOLATION OF CONDITIONS OF RELEASE                         A    Misdemeanor
+0012000    514.070       THEFT BY FAILURE TO MAKE REQUIRED DISPOSITION OF PRP            A    Misdemeanor
+0012001    514.070       ATT THEFT BY FAILURE TO MAKE REQUIRED DISPOSITION OF PRP        B    Misdemeanor
+0012002    514.070       SOLC THEFT BY FAILURE TO MAKE REQUIRED DISPOSITION OF PRP       B    Misdemeanor
+0012003    514.070       CONS THEFT BY FAILURE TO MAKE REQUIRED DISPOSITION OF PRP       B    Misdemeanor
+0012004    514.070       FACL THEFT BY FAILURE TO MAKE REQUIRED DISPOSITION OF PRP       B    Misdemeanor
+0012005    514.070       COMP THEFT BY FAILURE TO MAKE REQUIRED DISPOSITION OF PRP       A    Misdemeanor
+0012010    517.110       MISAPPLICATION OF ENTRUSTED PROPERTY                            A    Misdemeanor
+0012011    517.110       ATT MISAPPLICATION OF ENTRUSTED PROPERTY                        B    Misdemeanor
+0012012    517.110       SOLC MISAPPLICATION OF ENTRUSTED PROPERTY                       B    Misdemeanor
+0012013    517.110       CONS MISAPPLICATION OF ENTRUSTED PROPERTY                       B    Misdemeanor
+0012014    517.110       FACL MISAPPLICATION OF ENTRUSTED PROPERTY                       B    Misdemeanor
+0012015    517.110       COMP MISAPPLICATION OF ENTRUSTED PROPERTY                       A    Misdemeanor
+0012020    514.070       *OBS* EMBEZZLEMENT U/$100                                       A    Misdemeanor
+0012021    514.070       *OBS* ATT EMBEZZLEMENT U/$100                                   B    Misdemeanor
+0012022    514.070       *OBS* SOLC EMBEZZLEMENT U/$100                                  B    Misdemeanor
+0012023    514.070       *OBS* CONS EMBEZZLEMENT U/$100                                  B    Misdemeanor
+0012024    514.070       *OBS* FACL EMBEZZLEMENT U/$100                                  B    Misdemeanor
+0012025    514.070       *OBS* COMP EMBEZZLEMENT U/$100                                  A    Misdemeanor
+0013000    514.110       *OBS* RECEIVING STOLEN PROPERTY UNDER $300                      A    Misdemeanor
+0013001    514.110       *OBS* ATT RECEIVING STOLEN PROPERTY UNDER $300                  B    Misdemeanor
+0013002    514.110       *OBS* SOLC RECEIVING STOLEN PROPERTY UNDER $300                 B    Misdemeanor
+0013003    514.110       *OBS* CONS RECEIVING STOLEN PROPERTY UNDER $300                 B    Misdemeanor
+0013004    514.110       *OBS* FACL RECEIVING STOLEN PROPERTY UNDER $300                 B    Misdemeanor
+0013005    514.110       *OBS* COMP RECEIVING STOLEN PROPERTY UNDER $300                 A    Misdemeanor
+0014000    512.020       *OBS* CRIMINAL MISCHIEF - 1ST DEGREE                            D    Felony
+0014001    512.020       *OBS* ATT CRIMINAL MISCHIEF - 1ST DEGREE                        A    Misdemeanor
+0014002    512.020       *OBS* SOLC CRIMINAL MISCHIEF - 1ST DEGREE                       A    Misdemeanor
+0014003    512.020       *OBS* CONS CRIMINAL MISCHIEF - 1ST DEGREE                       A    Misdemeanor
+0014004    512.020       *OBS* FACL CRIMINAL MISCHIEF - 1ST DEGREE                       A    Misdemeanor
+0014005    512.020       *OBS* COMP CRIMINAL MISCHIEF - 1ST DEGREE                       D    Felony
+0014010    512.020       CRIMINAL MISCHIEF, 1ST DEGREE                                   D    Felony
+0014011    512.020       ATT CRIMINAL MISCHIEF, 1ST DEGREE                               A    Misdemeanor
+0014012    512.020       SOLC CRIMINAL MISCHIEF, 1ST DEGREE                              A    Misdemeanor
+
+                                                      Page 43 of 338                 Run Date: 7/16/2018
+

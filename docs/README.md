@@ -41,9 +41,10 @@ verbatim sources are:
   possible answer on every screen** (radio choices, yes/no, checkboxes; text fields filled with placeholder tokens like `[V22]`
   so their position in the generated PDFs is visible), recording each screen definition and each transition. Conditional field
   visibility was evaluated exactly as the app defines it, so recorded paths are ones a real user can take.
-  For the petition app, identical sub-trees reached by the same earlier radio answers were explored once (see its README for the
-  exact coverage statement).
-- Generated PDFs: produced by the live apps for test answers and downloaded.
+  For the petition app, identical sub-trees reached by the same earlier radio answers were explored once. Document variants that
+  depend on other answers were then captured with targeted runs, and every ambiguous transition was re-verified by replaying it
+  against the live app (see the petition README's coverage statement).
+- Generated PDFs: produced by the live apps for test answers and downloaded. Form-field maps were extracted from the fillable ones.
 - Linked documents: downloaded from their live URLs; HTTP status recorded for every link.
 
 Capture tooling is not part of the product; it lived in a scratch directory and is not needed for the rebuild.
