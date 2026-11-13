@@ -41,6 +41,25 @@ change because the layout changed (Start Here panel positions, 07 §B4).
 
 | ID | Location | Current text | Proposed text | Status |
 |---|---|---|---|---|
+| W01 | page:start-here | `middle of the lower half of the homepage` | `lower right portion of the homepage` | proposed |
+| W02 | page:start-here | `found in the lower right panel` | `found in the panel across the bottom of the home page` | proposed |
+| N01 | new:skip-link | (none) | `Skip to main content` | proposed |
+| N02 | new:menu-button | (none) | `Menu` | proposed |
+| N03 | new:menu-screen-reader-name | (none) | `Main menu` | proposed |
+| N04 | new:page-not-found | (none) | `Page not found` | proposed |
+
+Notes:
+
+- **W01, W02 (07 §B4).** The new home page keeps the arrangement of the current one: the two main apps side by side
+  (lower left and lower right) under the sunrise picture, and the forms panel across the bottom. The introduction of Start
+  Here already describes it that way. Two later sentences describe an older arrangement (the petition app "in the middle",
+  the forms app "lower right"); they are wrong on the live site today as well. W01 and W02 bring those two sentences in
+  line with the introduction. Start Here also calls the apps "Do You Qualify?", "Create A Petition" and "Just Forms", which
+  are not the panel headings; that is left for the owner to decide and nothing is proposed.
+- **N01–N04.** Small navigation labels the old site did not have, needed for phones and for screen-reader and keyboard
+  users. Unlike the other rows they are already in use on the test site, because the pages cannot work accessibly without
+  them. N01 is a link shown only to keyboard users; N02 is the button that opens the menu on a phone; N03 is read aloud by
+  screen readers and never shown; N04 is the heading of the page shown for a wrong address. Say if you want other words.
 
 ## C. Replacement links
 

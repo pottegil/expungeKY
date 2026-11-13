@@ -13,6 +13,28 @@ for (const [path, status] of [["/", 200], ["/robots.txt", 200], ["/no-such-page/
   check(res.headers.get("x-content-type-options") === "nosniff", `${path} has security headers`);
   if (path === "/robots.txt") check((await res.text()).includes("Disallow: /"), "robots.txt disallows everything");
 }
+// Old WordPress addresses must redirect (build instructions rule 1.6), and old file addresses must still serve the file.
+for (const [from, to] of [
+  ["/start_here_4-29-26/", "/start-here/"], ["/contact-from-memo/", "/contact/"], ["/stage/contact", "/contact/"],
+  ["/stage/contact/", "/contact/"], ["/ufaqs/how-much-does-an-expungement-cost/", "/faq/"],
+] as const) {
+  const res = await fetch(new URL(from, base), { redirect: "manual" });
+  const loc = res.headers.get("location") ?? "";
+  check(res.status === 301 && new URL(loc, base).pathname === to, `${from} redirects to ${to} (${res.status} ${loc})`);
+  check((res.headers.get("x-robots-tag") ?? "").includes("noindex"), `${from} redirect has X-Robots-Tag: noindex`);
+}
+for (const path of ["/start-here/", "/faq/", "/about/", "/contact/", "/find-out-what-your-charge-is/"]) {
+  const res = await fetch(new URL(path, base), { redirect: "manual" });
+  check(res.status === 200, `${path} status ${res.status}`);
+}
+{
+  const res = await fetch(new URL("/wp-content/uploads/2023/08/FELONY-CHECKLIST.pdf", base));
+  const bytes = new Uint8Array(await res.arrayBuffer());
+  const sha = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const want = (await import("./copy-files.ts")).mirroredFiles().find((f) => f.urlPath.endsWith("/2023/08/FELONY-CHECKLIST.pdf"))!;
+  check(res.status === 200 && sha.startsWith(want.sha256Prefix), `mirrored PDF is served byte-identical (${res.status})`);
+  check((res.headers.get("x-robots-tag") ?? "").includes("noindex"), "mirrored PDF has X-Robots-Tag: noindex");
+}
 const http = await fetch(base.replace(/^https:/, "http:"), { redirect: "manual" });
 check(http.status >= 300 && http.status < 400 && (http.headers.get("location") ?? "").startsWith("https://"), `http redirects to https (${http.status})`);
 

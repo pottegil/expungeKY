@@ -195,4 +195,8 @@ raw responses: [08-live-checks/](08-live-checks/README.md).
   from the 250-character condition, so the 48 recorded edges are a capture artifact. S32 and S64 were not checked separately.
   **For the owner:** the notice text says "300 characters" while the app triggers at 250. The rebuild keeps both as they are.
 - **Exit button.** The apps hide the navigation bar, so no Exit button is shown. The rebuild shows none.
+- **B4 Start Here panel wording (2026-11-13).** The rebuilt home page keeps the current arrangement (two app panels side by
+  side, forms panel across the bottom, under a sunrise picture), so the Start Here introduction stays accurate. Two later
+  sentences describe an older arrangement and are already wrong on the live site; fixes are proposed as W01 and W02 in
+  `owner-approvals.md`.
 
