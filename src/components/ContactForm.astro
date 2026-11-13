@@ -1,0 +1,20 @@
+---
+import type { FormField } from "../lib/content.ts";
+interface Props { fields: FormField[]; submitLabel: string; noJsMessage: string }
+const { fields, submitLabel, noJsMessage } = Astro.props;
+const autocomplete = (f: FormField) => (f.type === "email" ? "email" : f.type === "text" ? "name" : undefined);
+---
+<form class="contact-form" data-not-wired="true">
+  <noscript class="no-js">{noJsMessage}</noscript>
+  {fields.map((f, i) => (
+    <div class="field">
+      <label for={`field-${i}`}>{f.requiredMarker ? `${f.label} ${f.requiredMarker}` : f.label}</label>
+      {f.type === "textarea" ? (
+        <textarea id={`field-${i}`} name={f.name} required={f.required} rows="7"></textarea>
+      ) : (
+        <input id={`field-${i}`} name={f.name} type={f.type} required={f.required} autocomplete={autocomplete(f)} />
+      )}
+    </div>
+  ))}
+  <button class="btn btn-cta" type="submit" disabled>{submitLabel}</button>
+</form>

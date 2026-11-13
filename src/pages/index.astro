@@ -1,8 +1,9 @@
 ---
-// M0 placeholder. The real home page is generated from the captured content in M1.
 import Base from "../layouts/Base.astro";
+import Sections from "../components/Sections.astro";
+import { pages } from "../lib/content.ts";
+const p = pages.home;
 ---
-<Base title="ExpungeKY rebuild: test site">
-  <h1>ExpungeKY rebuild: test site</h1>
-  <p>Milestone 0 placeholder. Site content arrives in milestone 1.</p>
+<Base title={p.documentTitle} paper={false} wrapperClass="page-home">
+  <Sections sections={p.sections} hero />
 </Base>

@@ -1,0 +1,11 @@
+---
+// Big icon drawn inside a panel button (no text; the button is named by its panel heading).
+interface Props { icon?: string }
+const { icon = "" } = Astro.props;
+const kind = icon.includes("check") ? "check" : icon.includes("edit") ? "edit" : "download";
+---
+<svg class="panel-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  {kind === "check" && <><rect x="7" y="7" width="34" height="34" rx="8"/><path d="M15 25l7 7 12-14"/></>}
+  {kind === "edit" && <><path d="M8 40l2-9 22-22 7 7-22 22z"/><path d="M28 13l7 7"/><path d="M26 41h14"/></>}
+  {kind === "download" && <><path d="M24 7v24M13 22l11 11 11-11"/><path d="M8 41h32"/></>}
+</svg>

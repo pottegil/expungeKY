@@ -1,0 +1,66 @@
+---
+import { siteData } from "../lib/content.ts";
+import { link } from "../lib/links.ts";
+import { NAV_LABEL, MENU_TOGGLE } from "../ui-strings.ts";
+import MenuList from "./MenuList.astro";
+---
+<header id="site-header" class="site-header">
+  <div class="header-top">
+    <div class="brand">
+      <a class="brand-link" href={link(siteData.homeHref)}>
+        <img class="brand-logo" src="/logo.svg" alt="" width="56" height="56" />
+        <span class="brand-title">{siteData.siteTitle}</span>
+      </a>
+      <p class="tagline">{siteData.tagline}</p>
+    </div>
+    <a class="btn btn-contact" href={link(siteData.contactButton.href)}>{siteData.contactButton.label}</a>
+  </div>
+  <nav id="site-nav" class="site-nav" aria-label={NAV_LABEL} data-toggle-label={MENU_TOGGLE}>
+    <MenuList items={siteData.menu} />
+  </nav>
+</header>
+<script is:inline>
+(function () {
+  var nav = document.getElementById("site-nav");
+  if (!nav) return;
+  var list = nav.querySelector(".menu-root");
+  var wide = window.matchMedia("(min-width: 900px)");
+  // Toggle button for narrow screens (created here so the no-JS page has no dead control).
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "menu-toggle";
+  btn.textContent = nav.getAttribute("data-toggle-label");
+  list.id = "site-menu";
+  btn.setAttribute("aria-controls", "site-menu");
+  btn.setAttribute("aria-expanded", "false");
+  nav.insertBefore(btn, list);
+  var root = document.documentElement;
+  root.classList.add("js");
+  function setOpen(o) { btn.setAttribute("aria-expanded", String(o)); root.classList.toggle("menu-open", o); }
+  btn.addEventListener("click", function () { setOpen(btn.getAttribute("aria-expanded") !== "true"); });
+  function tops() { return nav.querySelectorAll(".menu-root > li > details"); }
+  function closeAll() { tops().forEach(function (d) { d.open = false; }); }
+  // One open top-level group at a time on desktop.
+  tops().forEach(function (d) {
+    d.addEventListener("toggle", function () {
+      if (d.open && wide.matches) tops().forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
+  document.addEventListener("click", function (e) {
+    if (!nav.contains(e.target)) { if (wide.matches) closeAll(); }
+  });
+  nav.addEventListener("focusout", function (e) {
+    if (wide.matches && e.relatedTarget && !nav.contains(e.relatedTarget)) closeAll();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var openTop = Array.prototype.find.call(tops(), function (d) { return d.open; });
+    var focusIn = nav.contains(document.activeElement);
+    if (openTop) {
+      closeAll();
+      if (focusIn) openTop.querySelector("summary").focus();
+    } else if (btn.getAttribute("aria-expanded") === "true") { setOpen(false); btn.focus(); }
+  });
+  wide.addEventListener("change", function () { closeAll(); setOpen(false); });
+})();
+</script>

@@ -1,0 +1,8 @@
+---
+import Base from "../../layouts/Base.astro";
+import { siteData } from "../../lib/content.ts";
+import { APP_PLACEHOLDER } from "../../ui-strings.ts";
+---
+<Base title={siteData.siteTitle} placeholder wrapperClass="page-placeholder">
+  <p>{APP_PLACEHOLDER}</p>
+</Base>

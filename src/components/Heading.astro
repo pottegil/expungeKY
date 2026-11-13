@@ -1,0 +1,7 @@
+---
+import { rewriteHrefs } from "../lib/links.ts";
+interface Props { level: number; html: string; id?: string; class?: string }
+const { level, html, id, class: cls } = Astro.props;
+const Tag = `h${Math.min(Math.max(level, 1), 6)}` as "h1";
+---
+<Tag id={id} class={cls} set:html={rewriteHrefs(html)} />

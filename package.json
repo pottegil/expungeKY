@@ -28,5 +28,9 @@
   "allowScripts": {
     "esbuild@0.28.2": true,
     "workerd@1.20261113.1": true
+  },
+  "dependencies": {
+    "@fontsource-variable/nunito": "^5.3.0",
+    "marked": "^18.2.0"
   }
 }

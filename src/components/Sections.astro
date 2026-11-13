@@ -1,0 +1,60 @@
+---
+// Renders content sections in source order. Consecutive panels share one grid wrapper; on the home page
+// the heading+button run after the banner is wrapped with the hero illustration.
+import { rewriteHrefs, link } from "../lib/links.ts";
+import type { Section } from "../lib/content.ts";
+import Heading from "./Heading.astro";
+import Faq from "./Faq.astro";
+import ContactForm from "./ContactForm.astro";
+import HeroScene from "./HeroScene.astro";
+import PanelArt from "./PanelArt.astro";
+import PanelIcon from "./PanelIcon.astro";
+interface Props { sections: Section[]; hero?: boolean }
+const { sections, hero = false } = Astro.props;
+
+type Group = { type: "hero" | "panels"; items: Section[] } | { type: "one"; item: Section };
+const groups: Group[] = [];
+for (const s of sections) {
+  const last = groups[groups.length - 1];
+  if (hero && (s.kind === "heading" || s.kind === "button")) {
+    if (last && last.type === "hero") last.items.push(s);
+    else groups.push({ type: "hero", items: [s] });
+  } else if (s.kind === "panel") {
+    if (last && last.type === "panels") last.items.push(s);
+    else groups.push({ type: "panels", items: [s] });
+  } else groups.push({ type: "one", item: s });
+}
+let panelNo = 0;
+const panelId = () => `panel-heading-${++panelNo}`;
+---
+{groups.map((g) => {
+  if (g.type === "panels") {
+    return (
+      <div class="panels">
+        {g.items.map((p) => { if (p.kind !== "panel") return null; const id = panelId(); return (
+          <section class={p.position.columns === 1 ? "panel panel--wide" : "panel"}>
+            <PanelArt icon={p.button.icon} />
+            <Heading level={p.heading.level} html={p.heading.html} id={id} class="panel-heading" />
+            <div class="panel-body prose" set:html={rewriteHrefs(p.body)} />
+            <a class="panel-button" href={link(p.button.href)} aria-labelledby={id}>
+              <PanelIcon icon={p.button.icon} />
+            </a>
+          </section>
+        ); })}
+      </div>
+    );
+  }
+  const items = g.type === "hero" ? g.items : [g.item];
+  const body = items.map((s) => {
+    switch (s.kind) {
+      case "banner": return <div class="banner" role="note"><svg class="banner-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M16 4L29 27H3z"/><path d="M16 13v6M16 23v.5"/></svg><p set:html={rewriteHrefs(s.html)} /></div>;
+      case "heading": return <Heading level={s.level} html={s.html} class="page-heading" />;
+      case "richtext": return <div class="prose" set:html={rewriteHrefs(s.html)} />;
+      case "button": return <p class="button-row"><a class="btn btn-cta" href={link(s.href)}>{s.label}</a></p>;
+      case "faq": return <Faq items={s.items} />;
+      case "form": return <ContactForm fields={s.fields} submitLabel={s.submitLabel} noJsMessage={s.noJsMessage} />;
+      default: return null;
+    }
+  });
+  return g.type === "hero" ? <div class="hero"><div class="hero-text">{body}</div><HeroScene /></div> : body;
+})}
