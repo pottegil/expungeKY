@@ -45,7 +45,46 @@ change because the layout changed (Start Here panel positions, 07 §B4).
 ## C. Replacement links
 
 Broken links (07 §A) and links moved to the newest version of a document (07 §A version mapping). For links, the current
-and proposed text are the full URLs.
+and proposed text are the full URLs. `link:all` means every link to that URL, wherever it appears (pages, menu, apps).
+The old file addresses themselves keep serving their original files, because printed copies link to them.
+
+Rows L01–L09 are the owner's "newest version everywhere" decision of 2026-11-13 (07 §A), listed here for a final glance.
+They are already applied. To undo one, change its Status to `rejected`.
 
 | ID | Location | Current text | Proposed text | Status |
 |---|---|---|---|---|
+| L01 | link:all | `https://expungeky.com/wp-content/uploads/2020/08/Felony-1-Set.pdf` | `https://expungeky.com/wp-content/uploads/2023/07/1-Felony-1-Set_6-23.pdf` | approved |
+| L02 | link:all | `https://expungeky.com/wp-content/uploads/2020/08/Misdemeanor-1-Set.pdf` | `https://expungeky.com/wp-content/uploads/2021/11/Misdemeanor_1_Set_N_RE.pdf` | approved |
+| L03 | link:all | `https://expungeky.com/wp-content/uploads/2020/08/Non-Conviction-1-Set.pdf` | `https://expungeky.com/wp-content/uploads/2021/11/Non-Conviction-1-Set__N_RE.pdf` | approved |
+| L04 | link:all | `https://expungeky.com/wp-content/uploads/2020/11/AOC-026-Rev-10-18-In-Forma-PauperisRE.pdf` | `https://expungeky.com/wp-content/uploads/2021/11/In-Forma-Pauperis_N_RE.pdf` | approved |
+| L05 | link:all | `https://expungeky.com/wp-content/uploads/2020/11/AOC-497.3-Rev-7-20-Order-Auto-ExpungeRE.pdf` | `https://expungeky.com/wp-content/uploads/2021/11/AOC-497.3-Rev-7-20-Order-Auto-Expunge_N_RE.pdf` | approved |
+| L06 | link:all | `https://expungeky.com/stage/wp-content/uploads/2020/08/MISDEMEANOR-CHECKLIST.pdf` | `https://expungeky.com/wp-content/uploads/2020/08/MISDEMEANOR-CHECKLIST.pdf` | approved |
+| L07 | link:all | `https://expungeky.com/wp-content/uploads/2021/01/FELONY-CHECKLIST.pdf` | `https://expungeky.com/wp-content/uploads/2023/08/FELONY-CHECKLIST.pdf` | approved |
+| L08 | link:all | `https://expungeky.com/wp-content/uploads/2020/08/NON-CONVICTIONS-CHECKLIST.pdf` | `https://expungeky.com/wp-content/uploads/2021/11/NON-CONVICTIONS-CHECKLIST.pdf` | approved |
+| L09 | link:all | `https://expungeky.com/stage/wp-content/uploads/2020/08/NON-CONVICTIONS-CHECKLIST.pdf` | `https://expungeky.com/wp-content/uploads/2021/11/NON-CONVICTIONS-CHECKLIST.pdf` | approved |
+| L10 | link:all | `https://www.kybar.org/page/LegalaidProg` | `https://kybar.org/For-Public/Legal-Aid` | proposed |
+| L11 | link:all | `https://lablaw.org/diy` | `https://lablaw.org/criminal-record-expungement` | proposed |
+| L12 | link:all | `https://dpa.ky.gov/wp-content/uploads/2022/03/Expungement-Guidebook-10.07.2020.pdf` | `https://dpa.ky.gov/wp-content/uploads/2024/07/Expungement-Guidebook-updated-11.30.2023.pdf` | proposed |
+| L13 | link:all | `https://dpa.ky.gov/wp-content/uploads/2022/02/Lawyers-Guide-to-Expungement-2020-update.pdf` | `https://dpa.ky.gov/wp-content/uploads/2023/07/Lawyers-Guide-to-Expungement-6.16.2023-Update-Final.docx` | proposed |
+| L14 | link:all | `https://kycourts.gov/Expungement/Pages/faqs.aspx` | `https://www.kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx` | proposed |
+| L15 | link:all | `https://kycourts.gov/expungement/Pages/default.aspx` | `https://www.kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx` | proposed |
+| L16 | link:all | `https://expungeky.com/stage/wp-content/uploads/2020/08/AOC-026-Rev-10-18-In_Forma_Pauperis.pdf` | `https://expungeky.com/wp-content/uploads/2021/11/In-Forma-Pauperis_N_RE.pdf` | proposed |
+| L17 | link:all | `https://expungeky.com/wp-content/uploads/2020/06/APP-MISDEMEANOR-CHECK-LIST.pdf` | `https://expungeky.com/wp-content/uploads/2020/08/MISDEMEANOR-CHECKLIST.pdf` | proposed |
+| L18 | link:all | `ExpungeKY.com` | `https://expungeky.com/` | proposed |
+
+Notes on the proposed rows (each proposed address was checked on 2026-11-13 and loads):
+
+- **L10** Kentucky Bar Association, "Legal Aid Programs in Kentucky". Linked from the KBA home page.
+- **L11** The old "DIY" page is gone and no direct successor was found. The proposed page is the site's "Criminal Record
+  Expungement" page; the site now calls itself Legal Aid of the Bluegrass. Alternative: the home page, `https://lablaw.org/`.
+- **L12** The DPA "Expungement Guidebook", updated 11.30.2023: the successor of the 2020 guidebook and the one the Checklists
+  menu already links. Alternative: the DPA "Guide to Expungement in Kentucky", May 2024, which the Miscellaneous menu links.
+- **L13** The DPA "Lawyer's Guide to Expungement", 6.16.2023 update. It is a Word file, not a PDF. Alternative: the DPA
+  expungement page, `https://dpa.ky.gov/kentucky-department-of-public-advocacy/findhelp/expungement/`.
+- **L14** No separate AOC FAQ page exists any more. The proposed AOC expungement page has a question-and-answer section.
+- **L15** Eligibility app S11, "Auto Expungements". The proposed AOC page has an "Auto Expungement" section.
+- **L16** FAQ In Forma Pauperis link. Proposed: the site's own newest copy of the form (the same file row L04 uses).
+  Alternative: the official blank, `https://www.kycourts.gov/Legal-Forms/Legal%20Forms/026.pdf`, which is now Rev. 10-22.
+- **L17** Petition app S08. The old file is gone; proposed is the current misdemeanor checklist that the menu links.
+- **L18** Eligibility app S25: the final period is a link to the relative address `ExpungeKY.com`, which goes nowhere.
+  Proposed: point it at the home page, like the link beside it.
