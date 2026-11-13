@@ -9,7 +9,8 @@ and links are correct**; the rebuild must reproduce them.
 The site produces court filings. Its wording (screen text, questions, choice labels, eligibility messages, PDF template text,
 form labels) has specific legal meaning. **Every piece of user-facing text must be reproduced exactly as captured**, including
 spelling mistakes, odd capitalization, spacing and punctuation. Do not "clean up", rephrase, summarize, or fix typos unless the
-owner approves a specific change in writing. Where a summary appears in these docs it is labeled as a navigation aid; the
+owner approves a specific change in writing (the rebuild tracks approved typo corrections in `owner-approvals.md`; see
+[BUILD-INSTRUCTIONS-FABLE.md](BUILD-INSTRUCTIONS-FABLE.md) rule 1.8). Where a summary appears in these docs it is labeled as a navigation aid; the
 verbatim sources are:
 
 | Source of truth | For |
@@ -30,7 +31,7 @@ verbatim sources are:
 | [05-charge-lookup-app/](05-charge-lookup-app/README.md) | "Find out what your charge is" one-page helper app. |
 | [06-app-platform-behavior.md](06-app-platform-behavior.md) | Behavior shared by the apps (Back, Continue later, loops, live conditional messages, document download, UI strings, colors). |
 | [07-known-issues-and-owner-questions.md](07-known-issues-and-owner-questions.md) | Broken links, oddities and decisions the owner must make. **Read before building.** |
-| [assets/](assets/) | Linked documents + extracted text, logo and hero image, screenshots, list of links embedded inside app screens. |
+| [assets/](assets/) | Linked documents + extracted text, the official blank court forms behind each generated PDF ([official-forms/](assets/official-forms/README.md)), logo and hero image, screenshots, list of links embedded inside app screens. |
 | [BUILD-INSTRUCTIONS-FABLE.md](BUILD-INSTRUCTIONS-FABLE.md) | Instructions for the model that will build the new site. |
 
 ## How this was captured

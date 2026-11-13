@@ -3,6 +3,28 @@
 Found while documenting (2026-11-09). **Nothing below has been changed in the documentation.** The verbatim captures still show
 the site exactly as it is. The rebuild should reproduce the current behavior unless the owner decides otherwise.
 
+## Owner decisions
+
+Decisions are recorded inline as **Decision (date):** lines under each item, and summarized here. Anything without a decision
+is still open: use the stated default and keep building. When the owner answers a question during the build, record it here and
+inline straight away. Proposed wording, typo fixes and replacement links that need sign-off go in
+[owner-approvals.md](owner-approvals.md) (created by the builder) and take effect only once marked approved.
+
+| Item | Decision (2026-11-13) |
+|---|---|
+| A. Broken links | Builder proposes a current replacement for each in `owner-approvals.md`; applied once approved. |
+| A. Duplicate document versions | Link the **newest version everywhere** (mapping below). |
+| B1 `/contact-from-memo/` | Redirect to the contact page. |
+| B2 `/ufaqs/how-much-does-an-expungement-cost/` | Redirect to the FAQ. No comments rebuilt. |
+| B3 Start Here URL | Clean URL of the builder's choosing, with the old dated URL redirecting to it. |
+| B4 Start Here panel wording | Builder proposes updated wording to match the new layout; owner approves before it goes live. |
+| B5 June 2023 law-change banner | Keep. |
+| C1 Contact form | Send to ExpungeKY@gmail.com. Builder drafts the confirmation message for approval. |
+| C2 App feedback | Send to ExpungeKY@gmail.com. |
+| C3 Continue later | Keep resume links, encrypted in the browser so the server cannot read the answers, and expiring. FAQ Q22 stays as it is. |
+| C4 PDF templates | No templates in the Afterpattern account. The official blank forms were found instead: see [assets/official-forms/](assets/official-forms/README.md). |
+| C5 AOC form currency | Launch with the forms as they are today; the owner reviews AOC revisions later as a separate change. (Checked 2026-11-13: all match the current kycourts.gov revisions except AOC-026, where 10-22 has replaced 10-18 with cosmetic changes.) |
+
 ## A. Broken links on the live site (verify, then decide: keep, fix, or remove)
 
 The owner says links are correct, but these returned errors on 2026-11-09:
@@ -26,6 +48,10 @@ Broken links **inside the apps** (full list: [assets/app-embedded-links.md](asse
 | Petition S08 ("GETTING STARTED") | "." | https://expungeky.com/wp-content/uploads/2020/06/APP-MISDEMEANOR-CHECK-LIST.pdf | 404 |
 | Eligibility S25 | "." | `ExpungeKY.com` (relative URL) | resolves to the Afterpattern domain |
 
+**Decision (2026-11-13):** for every broken link above (site and apps, including the S25 relative link), the builder finds the current
+equivalent and lists old URL → proposed URL in `owner-approvals.md`. Links change only once approved; until then they stay as
+they are. Where the fix is a newer copy of a document already mirrored here, use the version mapping below.
+
 The petition app also contains about 16 "report a glitch" `mailto:expungeky@gmail.com?subject=…` links (one per screen, each with
 its own subject line). They work, and they confirm the owner's address for app feedback.
 
@@ -40,6 +66,24 @@ Other link oddities (these work, but aren't clean):
 - Two different files called `MISDEMEANOR-CHECKLIST.pdf` exist: `/2020/08/` (linked from Start Here and the menu) and
   `/stage/2020/08/` (linked from FAQ Q2). They differ (148,490 vs 92,505 bytes). There are also two `FELONY-CHECKLIST.pdf`
   versions: `/2021/01/` (Start Here) and `/2023/08/` (menu, FAQ). **Which version should each link use?**
+
+**Decision (2026-11-13):** every link to one of these documents points to the **newest version**. Old file URLs keep serving their
+original bytes (rule 6 of the build instructions), because printed copies link to them. "Newest" was judged from the upload
+folder and the PDF modification date (shown in brackets):
+
+| Linked today (where) | Link instead to |
+|---|---|
+| `2020/08/Felony-1-Set.pdf` (petition app S06) | `2023/07/1-Felony-1-Set_6-23.pdf` |
+| `2020/08/Misdemeanor-1-Set.pdf` (petition app S06) | `2021/11/Misdemeanor_1_Set_N_RE.pdf` |
+| `2020/08/Non-Conviction-1-Set.pdf` (petition app S06, S07) | `2021/11/Non-Conviction-1-Set__N_RE.pdf` |
+| `2020/11/AOC-026-Rev-10-18-In-Forma-PauperisRE.pdf` (petition app S18) | `2021/11/In-Forma-Pauperis_N_RE.pdf` |
+| `2020/11/AOC-497.3-Rev-7-20-Order-Auto-ExpungeRE.pdf` (petition app S07) | `2021/11/AOC-497.3-Rev-7-20-Order-Auto-Expunge_N_RE.pdf` |
+| `stage/2020/08/MISDEMEANOR-CHECKLIST.pdf` (FAQ Q2) [2020-08] | `2020/08/MISDEMEANOR-CHECKLIST.pdf` [2024-09] |
+| `2021/01/FELONY-CHECKLIST.pdf` (Start Here) [2021-11] | `2023/08/FELONY-CHECKLIST.pdf` [2026-01] |
+| `2020/08/NON-CONVICTIONS-CHECKLIST.pdf`, `stage/…` (Start Here, FAQ Q2; 404) | `2021/11/NON-CONVICTIONS-CHECKLIST.pdf` |
+
+All paths are under `https://expungeky.com/wp-content/uploads/`. The builder should confirm the full set of affected links with a
+search of the link inventories and list the resulting link changes in `owner-approvals.md` for a final glance.
 - Eligibility app screen S25 ends with `[ExpungeKY.com](https://expungeky.com/)[.](ExpungeKY.com)`: the final period is a
   link to a relative URL that resolves to the Afterpattern domain. Harmless, but broken.
 - `kycourts.gov` blocks plain command-line clients (403) but serves browsers normally; those links are fine.
@@ -47,31 +91,48 @@ Other link oddities (these work, but aren't clean):
 ## B. Pages and content to decide on
 
 1. **`/contact-from-memo/`**: a duplicate of the contact page that nothing links to. Keep, redirect to `/contact/`, or drop?
+   **Decision (2026-11-13):** redirect to the contact page.
 2. **`/ufaqs/how-much-does-an-expungement-cost/`**: a stray single-FAQ post (2022) that duplicates FAQ Q4 and has only spam
    comments awaiting moderation. Recommend redirecting it to the FAQ. Comments should not be rebuilt.
+   **Decision (2026-11-13):** redirect to the FAQ; no comments.
 3. **Start Here slug** `start_here_4-29-26` contains a date. Is a cleaner URL wanted (with a redirect from the old one)?
+   **Decision (2026-11-13):** yes: a clean URL, with the old one redirecting to it.
 4. **Start Here text** refers to home-page panels by position and older names ("lower left", "Do You Qualify?", "lower right …
    'Just Forms'", "middle of the lower half … 'Create A Petition'"). If the new layout moves the panels, the text would no longer
    match. The text must not be edited without the owner's approval, so either keep the panel arrangement or get approval for
    wording changes.
+   **Decision (2026-11-13):** the layout may change. The builder proposes updated wording in `owner-approvals.md`, and it goes live only once
+   approved.
 5. The home-page banner about the June 2023 law change: still wanted?
+   **Decision (2026-11-13):** keep it.
 
 ## C. Behavior / delivery questions
 
 1. **Contact form destination and success message**: where do WPForms submissions go today (probably ExpungeKY@gmail.com)?
    What confirmation text should users see after submitting?
+   **Decision (2026-11-13):** send to ExpungeKY@gmail.com. The builder drafts the confirmation message in `owner-approvals.md` for approval.
 2. **App feedback**: both apps collect feedback text and an optional email. The eligibility app says *"You must continue by
    hittng the "continue" button to send your email."* Where should feedback go in the new site (same inbox as the contact form?).
+   **Decision (2026-11-13):** ExpungeKY@gmail.com, the same inbox as the contact form.
 3. **"Continue later" / resume links**: Afterpattern stores sessions (including SSN/DOB if entered). Keep an equivalent
    resume feature (it requires storing sensitive data server-side, encrypted and expiring), or replace it with a local
    save in the browser? FAQ Q22 describes the current feature, so changing it means the FAQ text needs owner-approved changes.
+   **Decision (2026-11-13):** keep resume links. Encrypt the answers in the browser, with the key carried only in the link (for example in the
+   URL fragment), so the server stores only data it cannot read. Links expire. FAQ Q22 and the platform's warning text stay as they are.
 4. **PDF templates**: the original fillable template files live inside the Afterpattern account and can't be downloaded from
    outside. The documentation includes real generated outputs for every template reached. If the owner can export the template
    PDFs (or the Afterpattern project) from the Afterpattern editor, add them to `docs/assets/afterpattern-templates/`. That
    is the most reliable basis for pixel-accurate court forms.
+   **Decision (2026-11-13):** the owner found no templates to export in Afterpattern. The official blank forms were traced
+   instead and are documented in [assets/official-forms/](assets/official-forms/README.md). Every AOC form is mirrored at the
+   revision the app uses. The Jefferson re-docket form is a local form not published online; the mirrored copy is the only source.
+   The two addenda were made by the author and exist only as generated samples.
 5. **AOC form currency**: the generated petitions are based on AOC forms as of their last update in Afterpattern (template names
    carry dates such as "6-23"). The rebuild reproduces them as they are; whether any AOC form revision since then needs adopting
    is a legal decision for the owner.
+   **Decision (2026-11-13):** launch with the forms as they are today. The owner reviews AOC revisions after launch, as a separate change.
+   Checked 2026-11-13: AOC-496.2/496, 496.3/496.4 and 497.2/497 are still current on kycourts.gov. AOC-026 is now Rev. 10-22
+   (the app uses 10-18); the changes are cosmetic, listed in [assets/official-forms/](assets/official-forms/README.md).
 
 ## D. Side effects of the documentation capture (for transparency)
 
