@@ -6,9 +6,15 @@
 //    else a constant (JSON literal such as "F_Guilty" or the number 250).
 //  * Truthy: true, a non-empty string, a non-zero number, a non-empty array, an object with at least one truthy value
 //    (a checkbox group with a ticked box). Unset (undefined/null) is falsy.
-//  * boolean_not(unset) = true; has_falsy_value_at_key(unset) = true. That is the "lenient" mode used for show-if.
-//    With `strictUnset` an unset operand makes both false. The attachment conditions need it: the felony printout screen
-//    offers only the Pardon template when Pardon = Yes, although "not F_EXCLUDED" is then true for an unset variable.
+//  * Null disposition (content `app.nullDisposition`, default "strong"), one rule for show-if, attachments and shortcuts:
+//      - "strong": any operator applied to an UNSET operand yields unset (falsy when finally tested): boolean_not,
+//        string_equal, has_truthy/has_falsy_value_at_key, string_length, number_greater_or_equal. boolean_and / boolean_or
+//        use three-valued (SQL-like) logic: false AND unset = false, true AND unset = unset, true OR unset = true,
+//        false OR unset = unset. So "not F_EXCLUDED" with F_EXCLUDED never answered is NOT true; this is why S06's
+//        "not eligible" note is hidden before answering and why S28 offers only the Pardon template when Pardon = Yes.
+//      - "weak": unset is simply false, so boolean_not(unset) = true and has_falsy_value_at_key(unset) = true.
+//    A rendered checkbox group holds an object (initialDraft makes it all-false), so has_falsy on it is true; only a group
+//    never shown/answered is unset.
 //  * Multi-expression definitions combine left to right. Expression 1 supplies the first value. For expression i >= 2 the
 //    `linkingOperatorIdentifier` on that expression joins the running result to the value of expression i
 //    (boolean_or / boolean_and / number_greater_or_equal). With no linking operator the later value replaces the running one.
@@ -19,9 +25,11 @@
 import type { Answers, Field, ShortcutDefinition, ShortcutExpression, Shortcuts } from "./types.ts";
 
 export interface EvalOptions {
-  /** An unset operand makes boolean_not and has_falsy_value_at_key false instead of true. */
-  strictUnset?: boolean;
+  /** From the app content (`app.nullDisposition`). Default "strong". */
+  nullDisposition?: string | null;
 }
+
+const isStrong = (opts: EvalOptions): boolean => opts.nullDisposition !== "weak";
 
 type Value = unknown;
 
@@ -59,15 +67,21 @@ function operand(raw: string | undefined, type: string | null | undefined, answe
 }
 
 function applyOperator(op: string, left: Value, right: Value, opts: EvalOptions): Value {
+  if (op === "") return left;
+  const strong = isStrong(opts);
+  if (op === "boolean_and" || op === "boolean_or") {
+    const lu = isUnset(left);
+    const ru = isUnset(right);
+    if (!strong) return op === "boolean_and" ? isTruthy(left) && isTruthy(right) : isTruthy(left) || isTruthy(right);
+    const l = lu ? undefined : isTruthy(left);
+    const r = ru ? undefined : isTruthy(right);
+    if (op === "boolean_and") return l === false || r === false ? false : l === undefined || r === undefined ? undefined : true;
+    return l === true || r === true ? true : l === undefined || r === undefined ? undefined : false;
+  }
+  if (strong && isUnset(left)) return undefined;
   switch (op) {
-    case "":
-      return left;
     case "boolean_not":
-      return opts.strictUnset && isUnset(left) ? false : !isTruthy(left);
-    case "boolean_and":
-      return isTruthy(left) && isTruthy(right);
-    case "boolean_or":
-      return isTruthy(left) || isTruthy(right);
+      return !isTruthy(left);
     case "string_equal":
       return !isUnset(left) && String(left) === String(right);
     case "has_truthy_value_at_key": {
@@ -75,7 +89,6 @@ function applyOperator(op: string, left: Value, right: Value, opts: EvalOptions)
       return !!obj && typeof obj === "object" && isTruthy(obj[String(right)]);
     }
     case "has_falsy_value_at_key": {
-      if (opts.strictUnset && isUnset(left)) return false;
       const obj = left as Record<string, unknown> | null | undefined;
       return !(obj && typeof obj === "object" && isTruthy(obj[String(right)]));
     }
@@ -138,12 +151,12 @@ export function evalText(name: string, answers: Answers, shortcuts: Shortcuts, o
 }
 
 /** Show-if of a field: `showIf` alone, or `showIf <showIfOperator> showIfRight`. No showIf = always visible. */
-export function isFieldShown(field: Pick<Field, "showIf" | "showIfOperator" | "showIfRight">, answers: Answers, shortcuts: Shortcuts): boolean {
+export function isFieldShown(field: Pick<Field, "showIf" | "showIfOperator" | "showIfRight">, answers: Answers, shortcuts: Shortcuts, opts: EvalOptions = {}): boolean {
   if (!field.showIf) return true;
   if (field.showIfOperator) {
-    const left = resolveName(field.showIf, answers, shortcuts);
-    const right = field.showIfRight ? operand(field.showIfRight, null, answers, shortcuts, {}, 0) : undefined;
-    return isTruthy(applyOperator(field.showIfOperator, left, right, {}));
+    const left = resolveName(field.showIf, answers, shortcuts, opts);
+    const right = field.showIfRight ? operand(field.showIfRight, null, answers, shortcuts, opts, 0) : undefined;
+    return isTruthy(applyOperator(field.showIfOperator, left, right, opts));
   }
-  return evalCondition(field.showIf, answers, shortcuts);
+  return evalCondition(field.showIf, answers, shortcuts, opts);
 }

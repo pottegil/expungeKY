@@ -450,11 +450,27 @@ describe("session end", () => {
   });
 });
 
+describe("S06 note under the strong null rule", () => {
+  const NOTE = "___ivn_89";
+  const toS06 = (): State => steps(start(app), [intro, ["S02", { [V.F_M_NC]: "F_Guilty" }], ["S03", { [V.F_PARDON]: true }]]);
+  it("is hidden when unanswered, shown for No, hidden again after Clear and for Yes", () => {
+    const s = toS06();
+    expect(s.screen).toBe("S06");
+    expect(visibleNotes(app, s, {})).toEqual([]);
+    expect(visibleNotes(app, s, { [V.F_FIN_SENT_5YRS]: false })).toEqual([NOTE]);
+    expect(visibleNotes(app, s, {})).toEqual([]); // Clear
+    expect(visibleNotes(app, s, { [V.F_FIN_SENT_5YRS]: true })).toEqual([]);
+  });
+});
+
 describe("conditions", () => {
   const sc = app.content.shortcuts;
-  it("unset is falsy and boolean_not of unset is true", () => {
+  it("strong null disposition: operators on an unset operand are unset (falsy), weak: unset is false", () => {
+    expect(app.content.app.nullDisposition).toBe("strong");
     expect(evalCondition(V.F_PARDON, {}, sc)).toBe(false);
-    expect(evalCondition("___shortcut_110_false", {}, sc)).toBe(true);
+    expect(evalCondition("___shortcut_110_false", {}, sc)).toBe(false);
+    expect(evalCondition("___shortcut_110_false", {}, sc, { nullDisposition: "weak" })).toBe(true);
+    expect(evalCondition("___shortcut_110_false", { [V.F_PARDON]: false }, sc)).toBe(true);
     expect(evalCondition("___shortcut_110_false", { [V.F_PARDON]: true }, sc)).toBe(false);
   });
   it("string_equal, has_truthy_value_at_key, has_falsy_value_at_key", () => {
@@ -464,8 +480,26 @@ describe("conditions", () => {
     expect(evalCondition("___shortcut_128_true_checkbox_choice", { ___ivn_127: { YES: true } }, sc)).toBe(true);
     expect(evalCondition("___shortcut_128_true_checkbox_choice", { ___ivn_127: { YES: false } }, sc)).toBe(false);
     expect(evalCondition("___shortcut_128_false", { ___ivn_127: { YES: false } }, sc)).toBe(true);
-    expect(evalCondition("___shortcut_128_false", {}, sc)).toBe(true);
-    expect(evalCondition("___shortcut_128_false", {}, sc, { strictUnset: true })).toBe(false);
+    // a rendered, untouched checkbox group is an object (all false): has_falsy is true; a never-shown group is unset
+    expect(evalCondition("___shortcut_128_false", { ___ivn_127: {} }, sc)).toBe(true);
+    expect(evalCondition("___shortcut_128_false", {}, sc)).toBe(false);
+    expect(evalCondition("___shortcut_128_false", {}, sc, { nullDisposition: "weak" })).toBe(true);
+    const s23 = steps(start(app), [intro]);
+    const at23 = loopContinue(app, atReviewWithOneItem());
+    expect(initialDraft(app, at23)["___ivn_127"]).toEqual({ YES: false });
+    expect(evalCondition("___shortcut_128_false", initialDraft(app, at23), sc)).toBe(true);
+    expect(s23.screen).toBe("S02");
+  });
+  it("three-valued and/or with unset", () => {
+    const d = { mode: "expressions", expressions: [{ order: 1, leftHandValue: "___ivn_a", rightHandValue: "___ivn_b", operatorIdentifier: "boolean_and" }] };
+    const o = { mode: "expressions", expressions: [{ order: 1, leftHandValue: "___ivn_a", rightHandValue: "___ivn_b", operatorIdentifier: "boolean_or" }] };
+    const n = { mode: "expressions", expressions: [{ order: 1, leftHandValue: "___ivn_x", operatorIdentifier: "boolean_not" }] };
+    const sh = { ___shortcut_d: d, ___shortcut_o: o, n, nd: { mode: "expressions", expressions: [{ order: 1, leftHandValue: "___shortcut_d", operatorIdentifier: "boolean_not" }] }, no: { mode: "expressions", expressions: [{ order: 1, leftHandValue: "___shortcut_o", operatorIdentifier: "boolean_not" }] } };
+    expect(evalCondition("nd", { ___ivn_a: false }, sh)).toBe(true); // not (false AND unset) = not false
+    expect(evalCondition("nd", { ___ivn_a: true }, sh)).toBe(false); // not (true AND unset) = unset
+    expect(evalCondition("no", { ___ivn_a: true }, sh)).toBe(false); // not (true OR unset) = not true
+    expect(evalCondition("no", { ___ivn_a: false }, sh)).toBe(false); // not (false OR unset) = unset
+    expect(evalCondition("n", {}, sh)).toBe(false);
   });
   it("compound show-if (boolean_or / boolean_and) on S31", () => {
     const note86 = app.screenById["S31"]!.fields.find((f) => f.var === "___ivn_86")!;
@@ -473,7 +507,7 @@ describe("conditions", () => {
     expect(isFieldShown(note86, {}, sc)).toBe(false);
     expect(isFieldShown(note86, { [V.M_SEX_OFF]: true }, sc)).toBe(true);
     expect(isFieldShown(note86, { [V.M_CHILD]: true }, sc)).toBe(true);
-    expect(isFieldShown(note148, {}, sc)).toBe(true);
+    expect(isFieldShown(note148, {}, sc)).toBe(false); // unset under the strong rule
     expect(isFieldShown(note148, { [V.M_CHILD]: true }, sc)).toBe(false);
     expect(isFieldShown(note148, { [V.M_SEX_OFF]: false, [V.M_CHILD]: false }, sc)).toBe(true);
   });

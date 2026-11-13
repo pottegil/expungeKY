@@ -3,6 +3,7 @@
 // Scope rule: conditions and routing see `globals` merged with the in-progress loop item's answers (item wins).
 // A screen "inside the loop" stores its answers in the in-progress item; screens outside the loop store globally.
 
+import type { EvalOptions } from "./conditions.ts";
 import { evalCondition, evalText, isFieldShown, isUnset } from "./conditions.ts";
 import { nextScreenFor } from "./routing.ts";
 import type { Answers, AnswerValue, App, Field, FieldErrors, OfferedAttachment, Screen, State, SubmitResult } from "./types.ts";
@@ -13,6 +14,10 @@ function screenOf(app: App, state: State): Screen {
   const s = app.screenById[state.screen];
   if (!s) throw new Error(`Unknown screen ${state.screen}`);
   return s;
+}
+
+function evalOpts(app: App): EvalOptions {
+  return { nullDisposition: app.content.app.nullDisposition ?? "strong" };
 }
 
 /** True when `screenId` belongs to the loop (including its review screen). */
@@ -50,7 +55,7 @@ function acceptedAnswers(app: App, state: State, draft: Answers): Answers {
   const kept: Answers = {};
   for (const f of screenOf(app, state).fields) {
     if (f.datatype === "note") continue;
-    if (!isFieldShown(f, { ...base, ...kept }, app.content.shortcuts)) continue;
+    if (!isFieldShown(f, { ...base, ...kept }, app.content.shortcuts, evalOpts(app))) continue;
     const v = draft[f.var];
     if (!isEmptyAnswer(v)) kept[f.var] = v as AnswerValue;
   }
@@ -77,7 +82,7 @@ export function visibleFields(app: App, state: State, draft: Answers = {}): Fiel
   const kept: Answers = {};
   const out: Field[] = [];
   for (const f of screenOf(app, state).fields) {
-    if (!isFieldShown(f, { ...base, ...kept }, app.content.shortcuts)) continue;
+    if (!isFieldShown(f, { ...base, ...kept }, app.content.shortcuts, evalOpts(app))) continue;
     out.push(f);
     const v = draft[f.var];
     if (f.datatype !== "note" && !isEmptyAnswer(v)) kept[f.var] = v as AnswerValue;
@@ -285,9 +290,9 @@ export function attachments(app: App, state: State): OfferedAttachment[] {
   const shortcuts = app.content.shortcuts;
   const out: OfferedAttachment[] = [];
   for (const a of screenOf(app, state).attachments) {
-    if (a.attachConditionally && a.condition && !evalCondition(a.condition, scope, shortcuts, { strictUnset: true })) continue;
+    if (a.attachConditionally && a.condition && !evalCondition(a.condition, scope, shortcuts, evalOpts(app))) continue;
     const filename = a.filenameParts
-      .map((p) => (p.var !== undefined ? evalText(p.var, scope, shortcuts) : (p.text ?? "")))
+      .map((p) => (p.var !== undefined ? evalText(p.var, scope, shortcuts, evalOpts(app)) : (p.text ?? "")))
       .join("");
     out.push({ templateName: a.templateName, globalTemplateId: a.globalTemplateId, writable: a.writable, filename });
   }

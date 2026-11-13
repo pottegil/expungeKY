@@ -179,6 +179,11 @@ change because the layout changed (Start Here panel positions, 07 §B4).
 | N02 | new:menu-button | (none) | `Menu` | proposed |
 | N03 | new:menu-screen-reader-name | (none) | `Main menu` | proposed |
 | N04 | new:page-not-found | (none) | `Page not found` | proposed |
+| N05 | new:app-needs-javascript | (none) | `This tool needs JavaScript. Please turn it on in your browser and reload this page.` | proposed |
+| N06 | new:document-preparing | (none) | `Preparing your document...` | proposed |
+| N07 | new:document-error | (none) | `Your document could not be prepared. Please try again.` | proposed |
+| N08 | new:label-too-long | (none) | `The label you typed is too long to fit on the printout. Please go back and make it shorter.` | proposed |
+| N09 | new:label-characters-changed | (none) | `These characters in your label cannot be printed, so the printout shows a plain letter or ? instead:` | proposed |
 
 Notes:
 
@@ -188,6 +193,10 @@ Notes:
   the forms app "lower right"); they are wrong on the live site today as well. W01 and W02 bring those two sentences in
   line with the introduction. Start Here also calls the apps "Do You Qualify?", "Create A Petition" and "Just Forms", which
   are not the panel headings; that is left for the owner to decide and nothing is proposed.
+- **N05–N09.** Messages in the eligibility app that the old platform handled itself or never needed, also already in use
+  on the test site: N05 is shown if the browser has JavaScript switched off; N06 while a printout is being made; N07 if
+  making it fails; N08 if the optional label is too long to fit on the printout; N09 if the label has characters the
+  printout cannot show (for example "Ł" prints as "L").
 - **N01–N04.** Small navigation labels the old site did not have, needed for phones and for screen-reader and keyboard
   users. Unlike the other rows they are already in use on the test site, because the pages cannot work accessibly without
   them. N01 is a link shown only to keyboard users; N02 is the button that opens the menu on a phone; N03 is read aloud by

@@ -83,7 +83,7 @@ export type Shortcuts = Record<string, ShortcutDefinition>;
 
 /** The generated content file (content/apps/<app>.json), the parts the engine reads. */
 export interface AppContent {
-  app: { key: string; loopVariable?: string | null };
+  app: { key: string; loopVariable?: string | null; nullDisposition?: string | null };
   screens: Screen[];
   shortcuts: Shortcuts;
   strings: Record<string, string>;
