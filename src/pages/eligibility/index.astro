@@ -1,8 +1,17 @@
 ---
+import "../../styles/app.css";
 import Base from "../../layouts/Base.astro";
-import { siteData } from "../../lib/content.ts";
-import { APP_PLACEHOLDER } from "../../ui-strings.ts";
+import EligibilityApp from "../../apps/EligibilityApp.tsx";
+import { engineContent, prepareApp } from "../../apps/prepare.ts";
+import eligibility from "../../../content/apps/eligibility.json";
+import type { AppContent } from "../../engine/index.ts";
+import { APP_NEEDS_JS } from "../../ui-strings.ts";
+
+const content = eligibility as unknown as AppContent & { app: { title: string }; screens: Array<AppContent["screens"][number] & { body: string }> };
+const prepared = prepareApp(content);
+const slim = engineContent(content);
 ---
-<Base title={siteData.siteTitle} placeholder wrapperClass="page-placeholder">
-  <p>{APP_PLACEHOLDER}</p>
+<Base title={content.app.title} paper={false} wrapperClass="page-app">
+  <noscript><p class="app-noscript">{APP_NEEDS_JS}</p></noscript>
+  <EligibilityApp client:load content={slim} prepared={prepared} filesBase="/app-files/eligibility/" />
 </Base>
