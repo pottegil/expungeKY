@@ -1,0 +1,27 @@
+{
+  "slug": "about",
+  "oldPath": "/about/",
+  "title": null,
+  "documentTitle": "ABOUT – ExpungeKY",
+  "sections": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "html": "USE OF THIS WEBSITE IS FREE"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "html": "AND"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "html": "IT DOES NOT STEER YOU TO ANY FOR-PROFIT ENTITY"
+    },
+    {
+      "kind": "richtext",
+      "html": "<p><strong>Why this website?</strong></p><p>A retired lawyer volunteering at Legal Aid in Louisville became interested in expungements and thought he saw a need. With the help of many people this website, which is not sponsored by Legal Aid, is the result.</p><p><strong>What does this website do?</strong></p><p>This website is designed to help people with a criminal record (or their lawyer) to  determine whether any part of their record is eligible to be expunged. And if they have a conviction or charge that is eligible, help prepare the necessary paperwork to obtain an expungement.  It is organized using simple straight forward questions so that a non-lawyer with a simple straight forward record can prepare the necessary paperwork.</p><p><strong>Hopefully you will find this website useful.</strong></p><p>If you have any comments or suggestion, please email them to <a href=\"mailto:ExpungeKY@gmail.com?subject=FROM ABOUT PAGE\"><u>ExpungeKY@gmail.com</u></a> or use the <a href=\"https://expungeky.com/stage/contact/\"><u>contact page</u>.</a></p>"
+    }
+  ]
+}

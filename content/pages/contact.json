@@ -1,0 +1,37 @@
+{
+  "slug": "contact",
+  "oldPath": "/contact/",
+  "title": null,
+  "documentTitle": "Contact-Let us hear from you – ExpungeKY",
+  "sections": [
+    {
+      "kind": "form",
+      "fields": [
+        {
+          "name": "wpforms[fields][0]",
+          "type": "text",
+          "required": true,
+          "label": "Name",
+          "requiredMarker": "*"
+        },
+        {
+          "name": "wpforms[fields][1]",
+          "type": "email",
+          "required": false,
+          "label": "Email (Optional) BUT REMEMBER you cannot receive a response unless you submit an email.",
+          "requiredMarker": null
+        },
+        {
+          "name": "wpforms[fields][2]",
+          "type": "textarea",
+          "required": true,
+          "label": "Comment or Message",
+          "requiredMarker": "*"
+        }
+      ],
+      "submitLabel": "Submit",
+      "sendingLabel": "Sending...",
+      "noJsMessage": "Please enable JavaScript in your browser to complete this form."
+    }
+  ]
+}
