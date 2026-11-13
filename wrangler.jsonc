@@ -1,0 +1,54 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Top level = local development only. Deploy with `--env test` or `--env production`.
+  "name": "expungeky-dev",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  "vars": { "SITE_ENV": "dev" },
+
+  // Bindings and vars are not inherited: each environment declares its own.
+  "env": {
+    "test": {
+      "name": "expungeky-test",
+      "workers_dev": false,
+      "preview_urls": false,
+      "routes": [{ "pattern": "expungeky.gill-potter.com", "custom_domain": true }],
+      // Every request goes through the Worker so that every response, including
+      // redirects and 404s, carries X-Robots-Tag: noindex.
+      "assets": {
+        "directory": "./dist",
+        "binding": "ASSETS",
+        "html_handling": "force-trailing-slash",
+        "not_found_handling": "404-page",
+        "run_worker_first": true
+      },
+      "vars": { "SITE_ENV": "test" }
+    },
+    "production": {
+      // No routes on purpose: production is not deployed and DNS is not touched
+      // until the owner gives the go-ahead (see the cutover checklist, M6).
+      "name": "expungeky-production",
+      "workers_dev": false,
+      "preview_urls": false,
+      // Static pages are served without invoking the Worker, so they do not count
+      // against the free plan's 100,000 requests/day.
+      "assets": {
+        "directory": "./dist",
+        "binding": "ASSETS",
+        "html_handling": "force-trailing-slash",
+        "not_found_handling": "404-page",
+        "run_worker_first": ["/api/*"]
+      },
+      "vars": { "SITE_ENV": "production" }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "expungeky",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "generate": "node scripts/generate-content.ts",
+    "dev": "astro dev",
+    "build": "astro build && node scripts/postbuild.ts",
+    "build:test": "SITE_ENV=test npm run build",
+    "build:production": "SITE_ENV=production npm run build",
+    "preview": "npm run build:test && wrangler dev --env test",
+    "deploy:test": "npm run build:test && wrangler deploy --env test",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261113.1",
+    "@types/node": "^26.6.6",
+    "astro": "^7.4.12",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0",
+    "wrangler": "^4.162.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261113.1": true
+  }
+}
