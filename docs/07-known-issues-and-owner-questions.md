@@ -199,4 +199,12 @@ raw responses: [08-live-checks/](08-live-checks/README.md).
   side, forms panel across the bottom, under a sunrise picture), so the Start Here introduction stays accurate. Two later
   sentences describe an older arrangement and are already wrong on the live site; fixes are proposed as W01 and W02 in
   `owner-approvals.md`.
+- **Unanswered optional questions (eligibility app, checked 2026-11-13).** Most eligibility questions are not marked
+  required. On the live app, pressing Continue without answering one always goes straight to the "check another charge"
+  screen (S16), with no message; observed on all 11 screens tried
+  ([08-live-checks/unanswered-routes.md](08-live-checks/unanswered-routes.md)). The rebuild does the same. **For the owner:**
+  a user who skips a question is silently sent to the end of that charge with no verdict. Marking those questions required
+  would be a change to the flow, so it needs the owner's decision; nothing is changed now.
+- **Printout with no label.** The file name starts with a space (` - Answers_Felony_Pardon`) and the label line on the
+  PDF is blank. The rebuild does the same.
 
