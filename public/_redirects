@@ -1,0 +1,9 @@
+# Old WordPress addresses -> new pages (build instructions rule 1.6). 301 = permanent.
+/start_here_4-29-26 /start-here/ 301
+/start_here_4-29-26/ /start-here/ 301
+/contact-from-memo /contact/ 301
+/contact-from-memo/ /contact/ 301
+/stage/contact /contact/ 301
+/stage/contact/ /contact/ 301
+/ufaqs/how-much-does-an-expungement-cost /faq/ 301
+/ufaqs/how-much-does-an-expungement-cost/ /faq/ 301
