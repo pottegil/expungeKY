@@ -12,6 +12,9 @@ project. The specification is in [docs/](docs/README.md); the rules for working 
 | `scripts/generate-content.ts` | Builds `content/` from the captured data. Site text is never typed by hand. |
 | `content/` | Generated content. Do not edit; change the script or `docs/owner-approvals.md` and regenerate. |
 | `src/pages`, `src/layouts` | Astro pages, built to static files in `dist/`. |
+| `src/engine/` | The flow engine shared by both apps (conditions, routing, loops, documents). Each app's routing table is in `src/engine/apps/`. |
+| `src/apps/` | The interview UI (Preact), driven only by the engine and `content/`. |
+| `src/pdf/`, `templates/` | Document generation in the browser. `templates/` is built from the captured sample PDFs by `node scripts/build-templates.ts`. |
 | `src/worker/` | The Worker: API routes and response headers. |
 | `src/shared/headers.ts` | Security and noindex headers, used by both the Worker and the generated `_headers` file. |
 | `tests/` | Acceptance tests (build instructions §6) and unit tests. |
