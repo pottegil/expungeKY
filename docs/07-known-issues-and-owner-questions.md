@@ -177,3 +177,22 @@ Found while planning the rebuild. Answers were given by the project owner in the
    storage, so a refresh loses unsaved work; "Continue later" is the way to keep it.
 7. **Logo.** The site's 103×95 logo file was not mirrored (only a 119×110 version).
    **Decision (2026-11-13):** create a totally new logo that fits the new design. The old logo is not reused.
+
+### Results of the live checks (2026-11-13)
+
+Run under the limits of E2: 5 sessions, about 125 requests, placeholder answers, no feedback screen reached. Evidence and
+raw responses: [08-live-checks/](08-live-checks/README.md).
+
+- **E2 loops.** *Add* re-enters at **S02** in the eligibility app and at **S04** in the petition app (S02 and S03, personal
+  information and the lawyer question, are outside the loop and are not asked again). *Edit* lands on the same screen with
+  that item's answers filled in, and returns to the review screen at the end. *Delete* is immediate, with no confirmation, and
+  the remaining items renumber; deleting the last item leaves an empty list that still offers Add and Continue. Review rows
+  are labelled with their number only (`1`, `2`, …). Back from the first screen of an added item returns to the review screen
+  without adding an item. The "Going back will undo the entire loop" warning is shown by the page, not the server.
+  Still not checked: whether Edit pre-fills in the petition app (proven in the eligibility app only), and a second petition
+  with a different case type.
+- **E3 overflow notes.** Confirmed on S46: the notice is hidden for 0 and 6 characters and shown for 364. The page decides
+  from the 250-character condition, so the 48 recorded edges are a capture artifact. S32 and S64 were not checked separately.
+  **For the owner:** the notice text says "300 characters" while the app triggers at 250. The rebuild keeps both as they are.
+- **Exit button.** The apps hide the navigation bar, so no Exit button is shown. The rebuild shows none.
+

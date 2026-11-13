@@ -1,0 +1,12 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/sessions/34177684",
+  "body": null
+ },
+ "status": 200,
+ "response": {
+  "success": false,
+  "message": "Unauthorized"
+ }
+}
