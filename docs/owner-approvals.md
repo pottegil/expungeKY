@@ -39,8 +39,8 @@ Worth a separate look, because they are typing slips but not misspellings of a s
 
 - rows that change "Your are" / "YOUR ARE" to "You are" / "YOU ARE" (3 rows);
 - rows that remove a word typed twice, such as "the the" or "that that" (7 rows);
-- three words that are real words but wrong in their sentence:  →  (petition S48),  →  (FAQ),
-   →  (petition S68).
+- three words that are real words but wrong in their sentence: `oa` → `or` (petition S48), `wold` → `would` (FAQ),
+  `completer` → `complete` (petition S68).
 
 Left alone on purpose: "Informa Pauperis" in the menu (spacing, not spelling), "Pauperus" (a legal term), "expungable"
 (a variant spelling), "erors [sic]" (may be deliberate), and one word split by bold formatting. Some of the same misspellings
