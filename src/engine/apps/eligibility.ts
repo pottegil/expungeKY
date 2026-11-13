@@ -57,17 +57,41 @@ export const V = {
 const names: Record<string, string> = Object.fromEntries(Object.entries(V).map(([name, id]) => [id, name]));
 
 const yes = (v: string): Expr => ({ op: "truthy", var: v });
-const no = (v: string): Expr => ({ op: "not", of: yes(v) });
+/** Explicit "No" only: an unanswered question is not "No". */
+const no = (v: string): Expr => ({ op: "no", var: v });
 const is = (v: string, value: string): Expr => ({ op: "eq", var: v, value });
 const ticked = (v: string, key: string): Expr => ({ op: "ticked", var: v, key });
 const all = (...of: Expr[]): Expr => ({ op: "all", of });
 
+const REVIEW = "S16";
+
+/** Question + optional "stop" box (shown only after answering Yes to the question): ticked -> review, else `next`. */
+const yesNoStop = (q: string, box: string, key: string, next: string): Route => ({
+  rules: [
+    { when: all(yes(q), ticked(box, key)), to: REVIEW },
+    { when: no(q), to: next },
+    { when: yes(q), to: next },
+  ],
+  otherwise: REVIEW,
+});
+
 /** Always the same next screen. */
 const always = (to: string): Route => ({ rules: [], otherwise: to });
-/** Yes goes to `ifYes`, anything else (No or unanswered) to `ifNo`. */
-const yesNo = (v: string, ifYes: string, ifNo: string): Route => ({ rules: [{ when: yes(v), to: ifYes }], otherwise: ifNo });
+/**
+ * Explicit Yes -> `ifYes`, explicit No -> `ifNo`; anything else (the question left unanswered) falls through to the end of
+ * the loop, the review screen. Live check 2026-11-13 (docs/08-live-checks/unanswered-routes.md) observed this for all 11
+ * optional yes/no and radio questions (S02, S03, S04, S06, S07, S08, S09, S15, S24, S25, S30). The other question screens'
+ * main questions are required, so validation stops an unanswered submit before routing; the same rule is applied to them
+ * for consistency (unobserved, unreachable).
+ */
+const yesNo = (v: string, ifYes: string, ifNo: string): Route => ({
+  rules: [
+    { when: yes(v), to: ifYes },
+    { when: no(v), to: ifNo },
+  ],
+  otherwise: REVIEW,
+});
 
-const REVIEW = "S16";
 
 export const eligibilityDef: AppDefinition = {
   key: "eligibility",
@@ -101,6 +125,7 @@ export const eligibilityDef: AppDefinition = {
     S15: yesNo(V.F_CLEAN_FIVE_YR, REVIEW, "S22"), // convicted in the past 5 years -> not eligible
     // pending charges: Yes -> not eligible; No -> entitled, and the optional printout box leads to S28
     S22: {
+      // F_PENDING and the box group are required, so only the label is optional (empty label still goes to S28).
       rules: [{ when: all(is(V.F_PENDING, "No"), ticked(V.F_PRINTOUT, "f_Wants")), to: "S28" }],
       otherwise: REVIEW,
     },
@@ -110,7 +135,7 @@ export const eligibilityDef: AppDefinition = {
     S04: yesNo(V.M_VOID, "S08", "S09"), // voided and sealed -> skip the 5-year sentence question
     S09: yesNo(V.M_FIN_SENT_5YRS, "S08", REVIEW),
     S08: yesNo(V.M_FIVE_YR, REVIEW, "S17"),
-    S17: { rules: [{ when: is(V.M_PENDING, "Yes"), to: REVIEW }], otherwise: "S24" },
+    S17: { rules: [{ when: is(V.M_PENDING, "Yes"), to: REVIEW }, { when: is(V.M_PENDING, "No"), to: "S24" }], otherwise: REVIEW }, // required radio
     S24: yesNo(V.M_IS_ENHANC, "S30", "S31"), // could the conviction enhance a later offense?
     S30: yesNo(V.M_ENHANC_EXPIRED, "S31", REVIEW), // enhancement period must have expired
     // sex offense or crime against a child -> not eligible. Both No: eligible; printout box -> one of four screens
@@ -144,12 +169,13 @@ export const eligibilityDef: AppDefinition = {
     S14: always(REVIEW),
 
     // acquittal: [stop box] -> further proceedings? -> over 60 days?
-    S10: { rules: [{ when: ticked(V.NC_A_STOP_APP, "Yes"), to: REVIEW }], otherwise: "S18" },
+    // stop box: ticked or (unticked = absent) -> S18; S10's yes/no is required
+    S10: yesNoStop(V.NC_A_AFTER_7_14, V.NC_A_STOP_APP, "Yes", "S18"),
     S18: yesNo(V.NC_A_OVER, REVIEW, "S25"),
     S25: always(REVIEW),
 
     // dismissed with prejudice: [stop box] -> further proceedings? -> plea deal? -> over 60 days?
-    S11: { rules: [{ when: ticked(V.NC_DWP_AFTER_STOP, "Yes_Stop_App"), to: REVIEW }], otherwise: "S19" },
+    S11: yesNoStop(V.NC_DWP_AFTER_7_14, V.NC_DWP_AFTER_STOP, "Yes_Stop_App", "S19"),
     S19: yesNo(V.NC_DWP_FURTHER, REVIEW, "S26"),
     S26: yesNo(V.NC_DWP_DEAL, REVIEW, "S32"),
     S32: always(REVIEW),

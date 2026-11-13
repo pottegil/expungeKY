@@ -14,6 +14,8 @@ export function evalExpr(e: Expr, answers: Answers, shortcuts: Shortcuts): boole
       return answers[e.var] === e.value;
     case "truthy":
       return isTruthy(answers[e.var]);
+    case "no":
+      return answers[e.var] === false;
     case "ticked": {
       const g = answers[e.var];
       return typeof g === "object" && g !== null && g[e.key] === true;
@@ -41,6 +43,8 @@ export function formatExpr(e: Expr, names: Record<string, string>): string {
       return `${n(e.var)} = "${e.value}"`;
     case "truthy":
       return `${n(e.var)} is Yes/set`;
+    case "no":
+      return `${n(e.var)} = No (answered)`;
     case "ticked":
       return `${n(e.var)} has "${e.key}" ticked`;
     case "shortcut":

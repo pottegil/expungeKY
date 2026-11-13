@@ -1,4 +1,5 @@
 // Build instructions 6.2: replay every recorded eligibility edge through the engine, then report what the capture never covered.
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   attachments,
@@ -60,6 +61,36 @@ describe("eligibility: every recorded edge replays", () => {
       expect(offered).toEqual(recorded);
       expect(offered.map((a) => a.id).sort()).toEqual(Object.keys(edge.docs ?? {}).sort());
     });
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// Live check 2026-11-13: Continue on an unanswered optional question always goes to the review screen.
+
+interface Unanswered {
+  screen: string;
+  variable: string;
+  to: string;
+  source: string;
+  evidence: string;
+}
+const unanswered = JSON.parse(readFileSync(new URL("./fixtures/eligibility-unanswered.json", import.meta.url), "utf8")) as Unanswered[];
+
+/** State sitting on `screenId`, reached by the shortest recorded path prefix that ends there. */
+function stateOn(screenId: string): State {
+  const blockId = app.screenById[screenId]!.blockId;
+  const edge = edges.filter((e) => e.from === blockId).sort((a, b) => a.path.length - b.path.length)[0]!;
+  return replayPrefix(app, edge.path);
+}
+
+describe("eligibility: unanswered optional questions (live check)", () => {
+  it.each(unanswered)("$screen unanswered -> $to ($source)", ({ screen, variable, to }) => {
+    const before = stateOn(screen);
+    expect(before.screen).toBe(screen);
+    expect(visibleFields(app, before, {}).some((f) => f.var === variable && !f.required)).toBe(true);
+    const r = submit(app, before, {});
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.state.screen).toBe(to);
   });
 });
 
@@ -129,6 +160,11 @@ describe("eligibility: coverage of the engine's transitions", () => {
       const before = replayPrefix(app, e.path);
       const fromId = app.screenByBlock[e.from]!.id;
       recorded.add(`${fromId}|${comboKey(before, e.answer ?? {})}|${app.screenByBlock[e.to!]?.id ?? e.to}`);
+    }
+
+    for (const u of unanswered) {
+      const before = stateOn(u.screen);
+      recorded.add(`${u.screen}|${comboKey(before, {})}|${u.to}`); // source: live check 2026-11-13
     }
 
     const seenStates = new Set<string>();

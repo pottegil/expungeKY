@@ -392,6 +392,23 @@ describe("documents", () => {
     }
   });
 
+  it("an empty label gives the file name with a leading space (live check 2026-11-13)", () => {
+    const s = go(steps(start(app), felonyToS22), { [V.F_PENDING]: "No", [V.F_PRINTOUT]: { f_Wants: true } });
+    expect(s.screen).toBe("S28");
+    expect(attachments(app, s)[0]!.filename).toBe(" - Answers_Felony_Pardon");
+    const m = steps(start(app), [
+      intro,
+      ["S02", { [V.F_M_NC]: "M_Guilty" }],
+      ["S04", { [V.M_VOID]: true }],
+      ["S08", { [V.M_FIVE_YR]: false }],
+      ["S17", { [V.M_PENDING]: "No" }],
+      ["S24", { [V.M_IS_ENHANC]: false }],
+    ]);
+    const s37 = go(m, { [V.M_SEX_OFF]: false, [V.M_CHILD]: false, [V.M_WANT_PRINTOUT]: { Yes: true } });
+    expect(s37.screen).toBe("S37");
+    expect(attachments(app, s37)[0]!.filename).toBe(" --List_of_Answers_Misdemeanors");
+  });
+
   it("offers nothing on screens without attachments", () => {
     expect(attachments(app, start(app))).toEqual([]);
   });

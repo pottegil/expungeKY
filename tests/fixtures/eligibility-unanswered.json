@@ -1,0 +1,79 @@
+[
+ {
+  "screen": "S02",
+  "variable": "___ivn_122",
+  "to": "S16",
+  "source": "live check 2026-11-13",
+  "evidence": "docs/08-live-checks/raw/elig3_s1_s02_empty.json (docs/08-live-checks/unanswered-routes.md)"
+ },
+ {
+  "screen": "S03",
+  "variable": "___ivn_110",
+  "to": "S16",
+  "source": "live check 2026-11-13",
+  "evidence": "docs/08-live-checks/raw/elig3_s1_i2_s03_empty.json (docs/08-live-checks/unanswered-routes.md)"
+ },
+ {
+  "screen": "S04",
+  "variable": "___ivn_147",
+  "to": "S16",
+  "source": "live check 2026-11-13",
+  "evidence": "docs/08-live-checks/raw/elig3_s1_i7_s04_empty.json (docs/08-live-checks/unanswered-routes.md)"
+ },
+ {
+  "screen": "S06",
+  "variable": "___ivn_88",
+  "to": "S16",
+  "source": "live check 2026-11-13",
+  "evidence": "docs/08-live-checks/raw/elig3_s1_i4_s06_empty.json (docs/08-live-checks/unanswered-routes.md)"
+ },
+ {
+  "screen": "S07",
+  "variable": "___ivn_118",
+  "to": "S16",
+  "source": "live check 2026-11-13",
+  "evidence": "docs/08-live-checks/raw/elig3_s1_i3_s07_empty.json (docs/08-live-checks/unanswered-routes.md)"
+ },
+ {
+  "screen": "S08",
+  "variable": "___ivn_136",
+  "to": "S16",
+  "source": "live check 2026-11-13",
+  "evidence": "docs/08-live-checks/raw/elig3_s1_i9_s08_empty.json (docs/08-live-checks/unanswered-routes.md)"
+ },
+ {
+  "screen": "S09",
+  "variable": "___ivn_145",
+  "to": "S16",
+  "source": "live check 2026-11-13",
+  "evidence": "docs/08-live-checks/raw/elig3_s1_i8_s09_empty.json (docs/08-live-checks/unanswered-routes.md)"
+ },
+ {
+  "screen": "S15",
+  "variable": "___ivn_72",
+  "to": "S16",
+  "source": "live check 2026-11-13",
+  "evidence": "docs/08-live-checks/raw/elig3_s1_i5_s15_empty.json (docs/08-live-checks/unanswered-routes.md)"
+ },
+ {
+  "screen": "S24",
+  "variable": "___ivn_101",
+  "to": "S16",
+  "source": "live check 2026-11-13",
+  "evidence": "docs/08-live-checks/raw/elig3_s1_i10_s24_empty.json (docs/08-live-checks/unanswered-routes.md)"
+ },
+ {
+  "screen": "S25",
+  "variable": "___ivn_22",
+  "to": "S16",
+  "source": "live check 2026-11-13",
+  "evidence": "docs/08-live-checks/raw/elig3_s1_i13_s25_empty.json (docs/08-live-checks/unanswered-routes.md)"
+ },
+ {
+  "screen": "S30",
+  "variable": "___ivn_97",
+  "to": "S16",
+  "source": "live check 2026-11-13",
+  "evidence": "docs/08-live-checks/raw/elig3_s1_i11_s30_empty.json (docs/08-live-checks/unanswered-routes.md)"
+ }
+]

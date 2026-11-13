@@ -99,6 +99,8 @@ export type Expr =
   | { op: "eq"; var: string; value: string }
   /** answer of `var` is truthy (yes/no answered Yes, acknowledgement given, text non-empty) */
   | { op: "truthy"; var: string }
+  /** `var` was explicitly answered No (value false). An unanswered question is neither truthy nor "no". */
+  | { op: "no"; var: string }
   /** checkbox group `var` has `key` ticked */
   | { op: "ticked"; var: string; key: string }
   /** a named shortcut condition is truthy */
