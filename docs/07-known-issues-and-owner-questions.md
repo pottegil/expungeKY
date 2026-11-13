@@ -24,6 +24,12 @@ inline straight away. Proposed wording, typo fixes and replacement links that ne
 | C3 Continue later | Keep resume links, encrypted in the browser so the server cannot read the answers, and expiring. FAQ Q22 stays as it is. |
 | C4 PDF templates | No templates in the Afterpattern account. The official blank forms were found instead: see [assets/official-forms/](assets/official-forms/README.md). |
 | C5 AOC form currency | Launch with the forms as they are today; the owner reviews AOC revisions later as a separate change. (Checked 2026-11-13: all match the current kycourts.gov revisions except AOC-026, where 10-22 has replaced 10-18 with cosmetic changes.) |
+| E1 Continue later: emailing the link | "Send link" opens a draft in the user's own mail app; the server never sends or sees the link. Copy link stays. UI strings unchanged. |
+| E2 Loop behaviour (Add / Edit / Delete) | Not recorded in the capture. The builder may check the live apps (limits in §E). |
+| E3 Overflow notes (agencies text) | Show only at 250+ characters, after one live check. The 48 recorded edges are known exceptions in the flow test. |
+| E4 Resume link expiry | 30 days. |
+| E5 PDF cases never sampled | The builder captures the missing cases from the live app (limits in §E). |
+| E6 In-progress answers | Kept in memory only, with a leave-page warning. Nothing in browser storage. |
 
 ## A. Broken links on the live site (verify, then decide: keep, fix, or remove)
 
@@ -143,3 +149,28 @@ search of the link inventories and list the resulting link changes in `owner-app
   owner, those messages came from this capture and can be ignored.
 - Running three capture jobs at once briefly caused HTTP 500 errors from Afterpattern; after that, captures ran at most two
   at a time with back-off.
+
+## E. Questions raised by the build plan (2026-11-13)
+
+Found while planning the rebuild. Answers were given by the project owner in the build session.
+
+1. **Emailing the resume link.** The platform's dialog emails the link from the server. With the key carried only in the link
+   (C3), a server that emails the link would see the key; sending to arbitrary addresses also needs a paid Workers plan.
+   **Decision (2026-11-13):** "Send link" opens a draft in the user's own mail app, alongside "copy the link now". The server
+   never sends or sees the link. The dialog's UI strings stay as captured.
+2. **Second loop iteration.** No recorded path repeats a screen, so the Add re-entry screen, the Edit and Delete behaviour and
+   the item labels on the review screen are unknown for both apps.
+   **Decision (2026-11-13):** the builder may check the live Afterpattern apps: at most two sessions at a time with back-off,
+   placeholder answers only, and never the feedback screens.
+3. **Overflow notes.** 48 petition edges record the notes `___ivn_5570…` (S32), `___ivn_bb57…` (S46) and `___ivn_319a…` (S64) as
+   visible, although their condition (agencies text of 250 or more characters) is false for the placeholder answers.
+   **Decision (2026-11-13):** implement the real condition (visible at 250+ characters), after one live check confirms it. The
+   flow test lists these 48 edges as known exceptions.
+4. **Resume link expiry.**
+   **Decision (2026-11-13):** 30 days.
+5. **PDF behaviour never sampled.** Every sample has attorney = Yes; several conditional fixed-text fields and the duplicate
+   checkboxes on later pages have no documented rule.
+   **Decision (2026-11-13):** reproduce the samples, and capture the missing cases from the live app under the limits in item 2.
+6. **In-progress answers in the browser.**
+   **Decision (2026-11-13):** keep them in memory only, with a warning before leaving the page. Nothing is written to browser
+   storage, so a refresh loses unsaved work; "Continue later" is the way to keep it.
