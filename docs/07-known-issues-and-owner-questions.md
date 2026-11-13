@@ -30,6 +30,7 @@ inline straight away. Proposed wording, typo fixes and replacement links that ne
 | E4 Resume link expiry | 30 days. |
 | E5 PDF cases never sampled | The builder captures the missing cases from the live app (limits in §E). |
 | E6 In-progress answers | Kept in memory only, with a leave-page warning. Nothing in browser storage. |
+| E7 Logo | A totally new logo, designed to fit the new visual design. The old logo is not reused. |
 
 ## A. Broken links on the live site (verify, then decide: keep, fix, or remove)
 
@@ -174,3 +175,5 @@ Found while planning the rebuild. Answers were given by the project owner in the
 6. **In-progress answers in the browser.**
    **Decision (2026-11-13):** keep them in memory only, with a warning before leaving the page. Nothing is written to browser
    storage, so a refresh loses unsaved work; "Continue later" is the way to keep it.
+7. **Logo.** The site's 103×95 logo file was not mirrored (only a 119×110 version).
+   **Decision (2026-11-13):** create a totally new logo that fits the new design. The old logo is not reused.
