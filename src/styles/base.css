@@ -24,6 +24,8 @@ h1 { font-size: 2.2rem; }
 h2 { font-size: 1.7rem; }
 h3 { font-size: 1.4rem; }
 h4, h5, h6 { font-size: 1.15rem; }
+/* A heading whose level was changed for the page outline (src/lib/headings.ts) keeps the size of its captured level. */
+.hs-1 { font-size: 2.2rem; } .hs-2 { font-size: 1.7rem; } .hs-3 { font-size: 1.4rem; } .hs-4, .hs-5, .hs-6 { font-size: 1.15rem; }
 p { margin: 0 0 1em; }
 ul, ol { margin: 0 0 1em; padding-left: 1.4em; }
 li { margin-bottom: 0.4em; }

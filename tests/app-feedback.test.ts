@@ -104,6 +104,24 @@ describe("eligibility feedback", () => {
     expect(posts[0]!.body).not.toContain(SECRET);
     expect(api.turnstile.removes).toBe(1); // the widget is gone once the screen is left
   });
+  it("while sending, Continue is aria-disabled (not disabled, so keyboard focus is not lost) and a second press sends nothing more", async () => {
+    let release: (r: Response) => void = () => {};
+    api.reply.feedback = () => new Promise<Response>((res) => { release = res; });
+    await mount(elig, eligAt);
+    await click(q(E.optIn));
+    await typeInto(E.message, "hello");
+    const btn = q<HTMLButtonElement>("[data-action=continue]");
+    btn.focus();
+    await cont();
+    await waitFor(() => api.posts("/api/feedback").length === 1, "the request");
+    expect(btn.getAttribute("aria-disabled")).toBe("true");
+    expect(btn.disabled).toBe(false);
+    expect(document.activeElement).toBe(btn);
+    await click(btn);
+    expect(api.posts("/api/feedback")).toHaveLength(1);
+    release(json({ ok: true }));
+    await waitFor(() => screenId() === "S29", "S29");
+  });
   it("sends an empty email as an empty string", async () => {
     await mount(elig, eligAt);
     await click(q(E.optIn));

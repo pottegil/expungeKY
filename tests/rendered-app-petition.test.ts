@@ -37,10 +37,12 @@ describe("petition field markup", () => {
     expect(ac("Street_Address")).toBe("street-address");
     expect(ac("Phone_Number")).toBe("tel");
     for (const n of ["City__State__Zip_Code", "DOB", "SSN", "Personal_Information"]) expect(ac(n), n).toBe("off");
-    // no other text field on the site may be given an autofill hint
+    // the visitor's own email on the feedback screen is the one other field with a hint (WCAG 1.3.5); no other field gets one
+    const email = fields.find((x) => x.sid === "S76" && (x.f as { name?: string }).name === "User_Email")!;
+    expect(r.renderScreen("S76").$(`#f-${email.f.var}`).attr("autocomplete")).toBe("email");
     for (const s of app.content.screens)
       for (const f of s.fields.filter((x) => x.datatype === "text" || x.datatype === "area")) {
-        if (s.id === "S02") continue;
+        if (s.id === "S02" || f.var === email.f.var) continue;
         expect(r.renderScreen(s.id).$(`#f-${f.var}`).attr("autocomplete"), `${s.id} ${f.var}`).toBe("off");
       }
   });

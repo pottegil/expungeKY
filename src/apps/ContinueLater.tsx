@@ -149,13 +149,13 @@ export function ContinueLater({ strings, title, ensureLink, onClose }: ContinueL
             </p>
           )}
         </div>
-        <button type="submit" class="btn btn-primary" disabled={busy}>
+        <button type="submit" class="btn btn-primary" aria-disabled={busy || undefined}>
           {S("send-link")}
         </button>
       </form>
       <p class="later-copy">
         {S("copy-link-beginning")}{" "}
-        <button type="button" class="link-btn" disabled={busy} onClick={() => void onCopy()}>
+        <button type="button" class="link-btn" aria-disabled={busy || undefined} onClick={() => void onCopy()}>
           {S("copy-link-link-portion")}
         </button>
       </p>

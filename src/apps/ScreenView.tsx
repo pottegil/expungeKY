@@ -22,7 +22,7 @@ export interface ScreenViewProps {
   extra?: ComponentChildren;
   /** A second button before Continue (shown after the feedback could not be sent). */
   retry?: { label: string; onClick: () => void };
-  /** A request is under way: the buttons are disabled. */
+  /** A request is under way: the buttons are marked aria-disabled (not disabled, so keyboard focus stays where it is) and do nothing. */
   busy?: boolean;
   onChange?: (field: Field, value: AnswerValue | undefined) => void;
   onContinue?: () => void;
@@ -136,11 +136,11 @@ export function ScreenView(p: ScreenViewProps) {
           {p.extra}
           <div class="screen-actions">
             {p.retry && (
-              <button type="button" class="btn btn-secondary" data-action="retry" disabled={p.busy} onClick={p.retry.onClick}>
+              <button type="button" class="btn btn-secondary" data-action="retry" aria-disabled={p.busy || undefined} onClick={p.retry.onClick}>
                 {p.retry.label}
               </button>
             )}
-            <button type="submit" class="btn btn-primary" data-action="continue" disabled={p.busy}>
+            <button type="submit" class="btn btn-primary" data-action="continue" aria-disabled={p.busy || undefined}>
               {strings["continue"]}
             </button>
           </div>

@@ -40,7 +40,8 @@ function RadioGroup(p: FieldViewProps & { choices: Array<{ value: string | boole
   const legendId = `${id}-legend`;
   const hasLabel = prepared.labelHtml !== "";
   return (
-    <fieldset class="q-field" data-field={field.var} aria-required={field.required || undefined} aria-describedby={error ? `${id}-err` : undefined}>
+    // aria-required is not allowed on a fieldset: "required" is exposed on each radio. With no legend, the screen text names the group.
+    <fieldset class="q-field" data-field={field.var} aria-labelledby={hasLabel ? undefined : p.labelledBy} aria-describedby={error ? `${id}-err` : undefined}>
       {hasLabel && (
         <legend id={legendId}>
           <Html html={prepared.labelHtml} part="label" />
@@ -54,6 +55,7 @@ function RadioGroup(p: FieldViewProps & { choices: Array<{ value: string | boole
               name={id}
               id={`${id}-${i}`}
               checked={value === c.value}
+              required={field.required || undefined}
               aria-invalid={error ? true : undefined}
               onChange={() => onChange(c.value)}
             />
@@ -101,7 +103,7 @@ export function FieldView(p: FieldViewProps) {
       const ticks = (typeof value === "object" && value !== null ? value : {}) as Record<string, boolean>;
       const Wrap = hasLabel ? "fieldset" : "div";
       return (
-        <Wrap class="q-field" data-field={field.var} role={hasLabel ? undefined : "group"} aria-describedby={error ? `${id}-err` : undefined}>
+        <Wrap class="q-field" data-field={field.var} role={hasLabel ? undefined : "group"} aria-labelledby={hasLabel ? undefined : p.labelledBy} aria-describedby={error ? `${id}-err` : undefined}>
           {hasLabel && (
             <legend>
               <Html html={prepared.labelHtml} part="label" />

@@ -9,6 +9,7 @@ import ContactForm from "./ContactForm.astro";
 import HeroScene from "./HeroScene.astro";
 import PanelArt from "./PanelArt.astro";
 import PanelIcon from "./PanelIcon.astro";
+import { createHeadingNormalizer } from "../lib/headings.ts";
 interface Props { sections: Section[]; hero?: boolean }
 const { sections, hero = false } = Astro.props;
 
@@ -24,6 +25,9 @@ for (const s of sections) {
     else groups.push({ type: "panels", items: [s] });
   } else groups.push({ type: "one", item: s });
 }
+// One outline for the whole page: one h1, no skipped levels, no empty headings (see src/lib/headings.ts).
+const hn = createHeadingNormalizer();
+const head = (h: { level: number; html: string }, cls?: string) => { const r = hn.next(h.level, h.html); return { level: r.level, empty: r.empty, class: [cls, r.sizeClass].filter(Boolean).join(" ") || undefined }; };
 let panelNo = 0;
 const panelId = () => `panel-heading-${++panelNo}`;
 ---
@@ -31,11 +35,11 @@ const panelId = () => `panel-heading-${++panelNo}`;
   if (g.type === "panels") {
     return (
       <div class="panels">
-        {g.items.map((p) => { if (p.kind !== "panel") return null; const id = panelId(); return (
+        {g.items.map((p) => { if (p.kind !== "panel") return null; const id = panelId(); const ph = head(p.heading, "panel-heading"); return (
           <section class={p.position.columns === 1 ? "panel panel--wide" : "panel"}>
             <PanelArt icon={p.button.icon} />
-            <Heading level={p.heading.level} html={p.heading.html} id={id} class="panel-heading" />
-            <div class="panel-body prose" set:html={rewriteHrefs(p.body)} />
+            <Heading level={ph.level} html={p.heading.html} id={id} class={ph.class} empty={ph.empty} />
+            <div class="panel-body prose" set:html={hn.rewrite(rewriteHrefs(p.body))} />
             <a class="panel-button" href={link(p.button.href)} aria-labelledby={id}>
               <PanelIcon icon={p.button.icon} />
             </a>
@@ -48,8 +52,8 @@ const panelId = () => `panel-heading-${++panelNo}`;
   const body = items.map((s) => {
     switch (s.kind) {
       case "banner": return <div class="banner" role="note"><svg class="banner-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M16 4L29 27H3z"/><path d="M16 13v6M16 23v.5"/></svg><p set:html={rewriteHrefs(s.html)} /></div>;
-      case "heading": return <Heading level={s.level} html={s.html} class="page-heading" />;
-      case "richtext": return <div class="prose" set:html={rewriteHrefs(s.html)} />;
+      case "heading": { const h = head(s, "page-heading"); return <Heading level={h.level} html={s.html} class={h.class} empty={h.empty} />; }
+      case "richtext": return <div class="prose" set:html={hn.rewrite(rewriteHrefs(s.html))} />;
       case "button": return <p class="button-row"><a class="btn btn-cta" href={link(s.href)}>{s.label}</a></p>;
       case "faq": return <Faq items={s.items} />;
       case "form": return <ContactForm fields={s.fields} submitLabel={s.submitLabel} noJsMessage={s.noJsMessage} />;

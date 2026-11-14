@@ -14,14 +14,17 @@
     "preview": "npm run build:test && wrangler dev --env test",
     "deploy:test": "npm run build:test && wrangler deploy --env test",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "a11y": "node scripts/a11y-audit.ts"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261113.1",
     "@types/node": "^26.6.6",
     "astro": "^7.4.12",
+    "axe-core": "^4.14.0",
     "cheerio": "^1.2.0",
     "happy-dom": "^21.0.4",
+    "playwright": "^1.65.1",
     "preact-render-to-string": "^6.8.3",
     "typescript": "^7.0.2",
     "vitest": "^5.1.0",

@@ -6,6 +6,8 @@ const BY_NAME: Record<string, string> = {
   Full_Name: "name",
   Street_Address: "street-address",
   Phone_Number: "tel",
+  USER_EMAIL: "email", // eligibility feedback screen: "Your email."
+  User_Email: "email", // petition feedback screen: "Your email (optional)"
 };
 
 export function autocompleteFor(name: string | null): string {

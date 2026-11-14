@@ -9,7 +9,7 @@
 .brand-link:visited { color: var(--ink); }
 .brand-link:hover { color: var(--ink); }
 .brand-logo { width: 3.1rem; height: 3.1rem; flex: none; }
-.brand-title { font-size: 2rem; font-weight: 900; line-height: 1.1; }
+.brand-title { font-size: 2rem; font-weight: 900; line-height: 1.1; overflow-wrap: anywhere; }
 .tagline { margin: 0.2rem 0 0; color: var(--muted); font-weight: 700; font-size: 1rem; line-height: 1.35; }
 
 .site-nav { background: var(--blue-pale); border-top: var(--line); }
