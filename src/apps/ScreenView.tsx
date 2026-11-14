@@ -32,6 +32,7 @@ export function ScreenView(p: ScreenViewProps) {
   const strings = app.content.strings;
   const shown = (f: Field): boolean => !p.visible || p.visible.has(f.var);
   const body = prepared.bodyHtml.trim() !== "" ? prepared.bodyHtml : "";
+  const bodyId = `body-${screen.id}`;
 
   // Consecutive notes share one live region that is always present, so changes to it are announced.
   const parts: ComponentChildren[] = [];
@@ -63,6 +64,7 @@ export function ScreenView(p: ScreenViewProps) {
         value={draft[f.var]}
         error={errors[f.var]}
         strings={strings}
+        labelledBy={body ? bodyId : undefined}
         onChange={(v) => (p.onChange ?? noop)(f, v)}
       />,
     );
@@ -77,7 +79,7 @@ export function ScreenView(p: ScreenViewProps) {
     const n = p.itemCount ?? 0;
     return (
       <section class="screen" data-screen={screen.id} data-type="loop_review">
-        {body && <div class="screen-body" data-part="body" dangerouslySetInnerHTML={{ __html: body }} />}
+        {body && <div class="screen-body" id={bodyId} data-part="body" dangerouslySetInnerHTML={{ __html: body }} />}
         {n > 0 && (
           <ol class="loop-list">
             {Array.from({ length: n }, (_v, i) => (
@@ -107,7 +109,7 @@ export function ScreenView(p: ScreenViewProps) {
 
   return (
     <section class="screen" data-screen={screen.id} data-type={screen.type}>
-      {body && <div class="screen-body" data-part="body" dangerouslySetInnerHTML={{ __html: body }} />}
+      {body && <div class="screen-body" id={bodyId} data-part="body" dangerouslySetInnerHTML={{ __html: body }} />}
       {bodyText && <p>{bodyText}</p>}
       {!ended && (
         <form

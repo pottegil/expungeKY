@@ -15,16 +15,18 @@ import type { PreparedApp } from "./types.ts";
 export interface InterviewViewProps {
   app: App;
   prepared: PreparedApp;
-  /** Builds a document in the browser; omit when the app has none. */
+  /** Builds a document in the browser. Omit it and the offered documents show as non-interactive items (filename only). */
   buildDocument?: DocumentBuilder;
+  /** Start from this session state instead of the first screen (used by tests that replay a recorded path). */
+  initial?: State;
 }
 
 const reducedMotion = (): boolean => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function Interview({ app, prepared, buildDocument }: InterviewViewProps) {
+export function Interview({ app, prepared, buildDocument, initial }: InterviewViewProps) {
   const strings = app.content.strings;
-  const [state, setState] = useState<State>(() => start(app));
-  const [draft, setDraft] = useState<Answers>(() => initialDraft(app, start(app)));
+  const [state, setState] = useState<State>(() => initial ?? start(app));
+  const [draft, setDraft] = useState<Answers>(() => initialDraft(app, initial ?? start(app)));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [summary, setSummary] = useState<string | null>(null);
   const [confirmBack, setConfirmBack] = useState(false);
@@ -107,7 +109,7 @@ export function Interview({ app, prepared, buildDocument }: InterviewViewProps) 
   const itemCount = state.items.length;
   const offered = attachments(app, state);
   const documents =
-    offered.length > 0 && buildDocument ? (
+    offered.length > 0 ? (
       <Documents items={offered.map((o) => ({ offered: o, label: labelOf(app, state, o) }))} build={buildDocument} />
     ) : undefined;
 

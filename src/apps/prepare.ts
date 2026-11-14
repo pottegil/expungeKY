@@ -6,7 +6,8 @@
 //   * in a screen body, the FIRST heading line that consists only of bold text is the screen's one real heading (<h1>);
 //   * every other heading line becomes a paragraph with class "app-emph" (emphasised, not a heading);
 //   * notes and labels never contain a real heading.
-// Links go through resolveLink (src/lib/links.ts) and open in a new tab, so a user's answers (kept in memory only) are not lost.
+// Only explicit Markdown links become links (no auto-linking of bare addresses).
+// Links go through resolveLink (src/lib/links.ts) and open in a new tab (mailto: links are left as captured), so a user's answers (kept in memory only) are not lost.
 import { Marked, type Tokens } from "marked";
 import { rewriteHrefs } from "../lib/links.ts";
 import type { AppContent } from "../engine/index.ts";
@@ -18,6 +19,9 @@ function newMarked(allowHeading: boolean): Marked {
   let seen = false;
   const md = new Marked({ gfm: true, breaks: false });
   md.use({
+    // No GFM "bare address" links: only links the author wrote as Markdown links (a bare e-mail address or "mailto:" text in the
+    // captured screens is plain text there; linking it would add links the captured link inventory does not have).
+    tokenizer: { url: () => undefined },
     renderer: {
       heading(this: Renderer, token: Tokens.Heading) {
         if (!token.text.trim()) return "";
@@ -34,7 +38,8 @@ function newMarked(allowHeading: boolean): Marked {
   return md;
 }
 
-const newTab = (html: string): string => html.replace(/<a href=/g, '<a target="_blank" rel="noopener noreferrer" href=');
+// A mailto: link is left exactly as captured: it opens the mail program, and a new-tab target would only leave a blank tab.
+const newTab = (html: string): string => html.replace(/<a href=(?!"mailto:)/gi, '<a target="_blank" rel="noopener noreferrer" href=');
 
 /** Block Markdown to HTML. */
 export function blockHtml(src: string, allowHeading: boolean): string {

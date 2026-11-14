@@ -227,8 +227,8 @@ describe("no extra visible text", () => {
   });
 
   it("placeholder app pages are marked x-placeholder", () => {
-    // /eligibility/ is the real app now (tests/rendered-app-eligibility.test.ts); /petition/ is still a placeholder.
-    for (const r of PLACEHOLDER_ROUTES.filter((x) => x !== "/eligibility/")) expect(loadRoute(r)("meta[name='x-placeholder']").attr("content"), r).toBe("true");
+    // /eligibility/ and /petition/ are real apps now (tests/rendered-app-*.test.ts); no route is a placeholder any more.
+    for (const r of PLACEHOLDER_ROUTES.filter((x) => x !== "/eligibility/" && x !== "/petition/")) expect(loadRoute(r)("meta[name='x-placeholder']").attr("content"), r).toBe("true");
   });
 });
 

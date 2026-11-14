@@ -83,6 +83,9 @@ main.page-app { max-width: 52rem; }
 }
 .doc-button:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
 .doc-button[aria-disabled="true"] { cursor: progress; border-style: dashed; box-shadow: none; }
+.doc-static .doc-button { cursor: default; border-style: dashed; box-shadow: none; opacity: 0.85; }
+.doc-static .doc-button:hover { transform: none; box-shadow: none; }
+.doc-static .doc-name { text-decoration: none; }
 .doc-icon { flex: none; color: var(--ink); }
 .doc-name { min-width: 0; overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 2px; }
 .doc-status { margin: 0.5rem 0 0; font-weight: 700; }

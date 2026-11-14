@@ -1,6 +1,7 @@
 // One question field, by datatype. Text comes from the prepared (build-time) HTML; the only words added here are platform
 // strings from app.content.strings (Yes, No, Clear...). No datatype or screen id is hard-coded to an app.
 import type { AnswerValue, Field } from "../engine/index.ts";
+import { autocompleteFor } from "./autocomplete.ts";
 import type { PreparedField } from "./types.ts";
 
 export interface FieldViewProps {
@@ -9,6 +10,8 @@ export interface FieldViewProps {
   value: AnswerValue | undefined;
   error: string | undefined;
   strings: Record<string, string>;
+  /** id of an element that names the field when the content gives it no label of its own (see the text/area case). */
+  labelledBy?: string;
   onChange: (value: AnswerValue | undefined) => void;
 }
 
@@ -132,15 +135,20 @@ export function FieldView(p: FieldViewProps) {
         value: typeof value === "string" ? value : "",
         maxLength: field.max ?? undefined,
         "aria-required": field.required || undefined,
+        // A field whose label is empty in the content gets no <label>; the screen text above it names the field instead.
+        "aria-labelledby": hasLabel ? undefined : p.labelledBy,
         "aria-invalid": error ? true : undefined,
         "aria-describedby": error ? `${id}-err` : undefined,
-        autoComplete: "off",
+        // `name` is the author's variable name carried in the content (not part of the engine's Field type).
+        autoComplete: autocompleteFor((field as { name?: string | null }).name ?? null),
       };
       return (
         <div class="q-field" data-field={field.var}>
-          <label for={id} class="field-label">
-            <Html html={prepared.labelHtml} part="label" />
-          </label>
+          {hasLabel && (
+            <label for={id} class="field-label">
+              <Html html={prepared.labelHtml} part="label" />
+            </label>
+          )}
           {field.datatype === "area" ? (
             <textarea {...common} rows={6} onInput={(e) => onChange((e.currentTarget as HTMLTextAreaElement).value)} />
           ) : (

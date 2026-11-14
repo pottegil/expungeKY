@@ -51,13 +51,29 @@ function DocumentRow({ item, build }: { item: DocumentItem; build: DocumentBuild
   );
 }
 
-export function Documents({ items, build }: { items: DocumentItem[]; build: DocumentBuilder }) {
+/** A document the app offers but cannot build yet: the icon and the filename only, not focusable, not clickable. */
+function StaticDocumentRow({ item }: { item: DocumentItem }) {
+  return (
+    <li class="doc doc-static" aria-disabled="true">
+      <span class="doc-button">
+        <FileIcon />
+        <span class="doc-name" data-part="filename">
+          {item.offered.filename}
+        </span>
+      </span>
+    </li>
+  );
+}
+
+/** With no `build` the items are shown as non-interactive entries (an app whose generator is not plugged in yet). */
+export function Documents({ items, build }: { items: DocumentItem[]; build?: DocumentBuilder }) {
   if (items.length === 0) return null;
   return (
     <ul class="docs">
-      {items.map((it) => (
-        <DocumentRow key={`${it.offered.globalTemplateId}-${it.offered.writable}`} item={it} build={build} />
-      ))}
+      {items.map((it) => {
+        const key = `${it.offered.globalTemplateId}-${it.offered.writable}`;
+        return build ? <DocumentRow key={key} item={it} build={build} /> : <StaticDocumentRow key={key} item={it} />;
+      })}
     </ul>
   );
 }

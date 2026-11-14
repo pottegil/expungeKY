@@ -326,7 +326,13 @@ describe("(f) no new tabs, no third-party loads", () => {
     const bad: string[] = [];
     for (const f of distHtmlFiles()) {
       const $ = loadHtml(readFileSync(f, "utf8"));
-      $("a[target], area[target], form[target]").each(() => void bad.push(routeOfHtml(f)));
+      // App pages open their links in a new tab on purpose (answers live in memory only); mailto: links never do.
+      // tests/rendered-app-petition.test.ts checks both rules on every screen.
+      const isApp = ["/eligibility/", "/petition/"].includes(routeOfHtml(f));
+      $("a[target], area[target], form[target]").each((_i, el) => {
+        if (isApp && el.tagName === "a" && $(el).attr("target") === "_blank" && ($(el).attr("rel") ?? "").includes("noopener") && !($(el).attr("href") ?? "").startsWith("mailto:")) return;
+        bad.push(routeOfHtml(f));
+      });
     }
     expect(bad).toEqual([]);
   });
