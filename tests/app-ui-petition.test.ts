@@ -61,11 +61,11 @@ describe("the opening sequence", () => {
     await toS07();
   });
 
-  it("S02 fields: text inputs with their maxlength, none required, autofill hints only where unambiguous", async () => {
+  it("S02 fields: text inputs without a maxlength, none required, autofill hints only where unambiguous", async () => {
     m = await mountInterview(app, stateAt("S02"));
     for (const f of app.screenById["S02"]!.fields.filter((x) => x.datatype === "text")) {
       const el = m.q<HTMLInputElement>(`#f-${f.var}`);
-      expect(el.getAttribute("maxlength")).toBe(String(f.max));
+      expect(el.getAttribute("maxlength")).toBeNull(); // too-long text is reported on Continue, never cut off silently
       expect(el.hasAttribute("required")).toBe(false);
       expect(el.hasAttribute("aria-required")).toBe(false);
     }

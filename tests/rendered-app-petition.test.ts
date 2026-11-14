@@ -14,13 +14,13 @@ await describeScreens(r, 78, "petition");
 describe("petition field markup", () => {
   const fields = app.content.screens.flatMap((s) => s.fields.map((f) => ({ sid: s.id, f })));
 
-  it("text and area fields carry maxlength from the content, and nothing is required unless the content says so", () => {
+  it("text and area fields carry no maxlength (as on the original app), and nothing is required unless the content says so", () => {
     for (const s of app.content.screens) {
       const { $ } = r.renderScreen(s.id);
       for (const f of s.fields.filter((x) => x.datatype === "text" || x.datatype === "area")) {
         const el = $(`#f-${f.var}`);
         expect(el.length, `${s.id} ${f.var}`).toBe(1);
-        expect(el.attr("maxlength"), `${s.id} ${f.var} maxlength`).toBe(f.max === null ? undefined : String(f.max));
+        expect(el.attr("maxlength"), `${s.id} ${f.var} maxlength`).toBeUndefined();
         expect(el.attr("aria-required"), `${s.id} ${f.var} aria-required`).toBe(f.required ? "true" : undefined);
         expect(el.attr("required"), `${s.id} ${f.var} required`).toBeUndefined();
       }

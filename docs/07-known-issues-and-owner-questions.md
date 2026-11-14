@@ -208,4 +208,13 @@ raw responses: [08-live-checks/](08-live-checks/README.md).
   would be a change to the flow, so it needs the owner's decision; nothing is changed now.
 - **Printout with no label.** The file name starts with a space (` - Answers_Felony_Pardon`) and the label line on the
   PDF is blank. The rebuild does the same.
+- **Petition app live checks (2026-11-13).** Evidence: [08-live-checks/petition-checks.md](08-live-checks/petition-checks.md).
+  - *Skipped optional questions:* on S07, S41 (each of its three questions), S63 and S70 the petition ends for that case
+    with no message (the user lands on the review screen with no petition); S56 continues to S46; S68 continues to S74. The
+    rebuild does the same. **For the owner:** as in the eligibility app, a skipped question quietly ends the case.
+  - *S70 "not eligible, wait" note:* shown only when the user answers No to "has the enhancement period passed?". The
+    capture recorded it as visible in 47 other transitions; the real app does not show it there, and neither does the rebuild.
+  - *Edit* fills in the stored answers, and answers on screens that are no longer on the user's path are cleared.
+  - *Text that is too long:* the original has no typing limit; on Continue it shows "Value must be at most N characters
+    long." The rebuild does the same, so pasted text is never cut off silently.
 

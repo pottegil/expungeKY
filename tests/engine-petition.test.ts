@@ -284,12 +284,15 @@ describe("routing details", () => {
     expect(go(toS70(), { ...base, [V.M_SEX_OFF]: true, [V.M_ENHANC]: false }).screen).toBe("S47");
   });
 
-  it("S70 pass-note: hidden while M_Enhanc_Pass is unset, shown for an explicit No (strong null rule)", () => {
+  it("S70 notes, live check cases (a)-(e) (docs/08-live-checks/petition-checks.md question 2)", () => {
     const s = steps(start(app), [...before, ...misdemeanor("M", false).slice(0, 9)]);
-    expect(visibleNotes(app, s, { [V.M_ENHANC]: false })).not.toContain("___ivn_377");
-    expect(visibleNotes(app, s, { [V.M_ENHANC]: true })).not.toContain("___ivn_377");
-    expect(visibleNotes(app, s, { [V.M_ENHANC]: true, [V.M_ENHANC_PASS]: false })).toContain("___ivn_377");
-    expect(visibleNotes(app, s, { [V.M_ENHANC]: true, [V.M_ENHANC_PASS]: true })).not.toContain("___ivn_377");
+    const base = { [V.M_SEX_OFF]: false, [V.M_5YR]: false, [V.M_PEND_CHG]: false };
+    const notes = (d: Answers) => visibleNotes(app, s, d);
+    expect(notes({})).toEqual(["___ivn_434"]); // (a) before answering
+    expect(notes({ ...base, [V.M_ENHANC]: false })).toEqual(["___ivn_434"]); // (b) not enhanceable: no 377
+    expect(notes({ ...base, [V.M_ENHANC]: true })).toEqual(["___ivn_434"]); // (c) pass unanswered
+    expect(notes({ ...base, [V.M_ENHANC]: true, [V.M_ENHANC_PASS]: true })).toEqual(["___ivn_434"]); // (d)
+    expect(notes({ ...base, [V.M_ENHANC]: true, [V.M_ENHANC_PASS]: false }).sort()).toEqual(["___ivn_377", "___ivn_434"]); // (e)
   });
 });
 
@@ -391,6 +394,17 @@ describe("validation", () => {
     expect(submit(app, s, { [V.FULL_NAME]: long }).ok).toBe(false);
   });
 
+  it("a 20-character answer in a 15-character field gives the server's message and the required banner (live check)", () => {
+    const s = steps(start(app), [...before, ["S07", { [V.TYPE_OF_EXPUNGEMENT]: "Misdemeanor" }]]);
+    expect(s.screen).toBe("S11");
+    const r = submit(app, s, { ___ivn_479: "CIRCUIT", ___ivn_87: "x".repeat(20) });
+    expect(r.ok).toBe(false);
+    if (!r.ok) {
+      expect(r.errors["___ivn_87"]).toBe("Value must be at most 15 characters long.");
+      expect(r.summary).toBe("Please complete all required fields.");
+    }
+  });
+
   it("agencies text allows 600 characters, not 601", () => {
     let s = steps(start(app), [...before, ...felony("C").slice(0, 5)]);
     expect(s.screen).toBe("S32");
@@ -400,23 +414,25 @@ describe("validation", () => {
   });
 });
 
-describe("provisional defaults", () => {
+describe("unanswered optional questions (live-checked)", () => {
   interface Row {
     screen: string;
     variable: string;
-    provisionalTarget: string;
+    observedTarget: string;
     inLoop: boolean;
     edgeIndex: number;
     pathPrefix: [string, Answers][];
   }
-  const rows = JSON.parse(readFileSync(new URL("./fixtures/petition-provisional.json", import.meta.url), "utf8")) as Row[];
+  const rows = JSON.parse(readFileSync(new URL("./fixtures/petition-unanswered.json", import.meta.url), "utf8")) as Row[];
 
   const edgesAnswer = (i: number): Answers =>
     (JSON.parse(readFileSync(new URL("../docs/04-petition-app/raw/edges.json", import.meta.url), "utf8")) as { answer: Answers }[])[i]!.answer;
 
   it("the fixture matches the table: every provisional route is listed, with a reachable path prefix", () => {
-    const fromTable = Object.entries(app.def.routing).flatMap(([screen, r]) => (r.provisional ? r.provisional.vars.map((v) => `${screen}|${v}|${r.otherwise}`) : []));
-    expect(rows.map((r) => `${r.screen}|${r.variable}|${r.provisionalTarget}`).sort()).toEqual(fromTable.sort());
+    const fromTable = Object.entries(app.def.routing).flatMap(([screen, r]) =>
+      r.verified || r.provisional ? [...(r.verified ?? r.provisional)!.vars].map((v) => `${screen}|${v}|${r.otherwise}`) : [],
+    );
+    expect(rows.map((r) => `${r.screen}|${r.variable}|${r.observedTarget}`).sort()).toEqual(fromTable.sort());
     for (const row of rows) {
       let s = start(app);
       for (const [block, answer] of row.pathPrefix) {
@@ -427,9 +443,9 @@ describe("provisional defaults", () => {
       // submit the recorded answer without the provisional variable(s); S70 needs M_Enhanc = Yes for its variable to matter
       const route = app.def.routing[row.screen]!;
       const recorded = { ...(edgesAnswer(row.edgeIndex)) };
-      for (const v of route.provisional!.vars) delete recorded[v];
+      for (const v of (route.verified ?? route.provisional)!.vars) delete recorded[v];
       if (row.screen === "S70") recorded[V.M_ENHANC] = true;
-      expect(go(s, recorded).screen).toBe(row.provisionalTarget);
+      expect(go(s, recorded).screen).toBe(row.observedTarget);
     }
   });
 
@@ -437,7 +453,7 @@ describe("provisional defaults", () => {
     return e.op === "all" || e.op === "any" ? e.of.flatMap(varsOf) : e.op === "not" ? varsOf(e.of) : e.op === "shortcut" ? [] : [e.var];
   }
 
-  it("every optional yes/no or radio question that drives routing is marked provisional", () => {
+  it("every optional yes/no or radio question that drives routing is marked verified or provisional", () => {
     for (const [screenId, route] of Object.entries(app.def.routing)) {
       const optional = new Set(
         app.screenById[screenId]!.fields.filter((f) => !f.required && (f.datatype === "yesnoradio" || f.datatype === "radio")).map((f) => f.var),
@@ -445,7 +461,7 @@ describe("provisional defaults", () => {
       const routed = new Set(route.rules.flatMap((r) => varsOf(r.when)));
       for (const v of routed) {
         if (optional.has(v) && v !== V.F_COND_DISC) {
-          expect(route.provisional?.vars ?? [], `${screenId} ${v}`).toContain(v);
+          expect((route.verified ?? route.provisional)?.vars ?? [], `${screenId} ${v}`).toContain(v);
         }
       }
     }

@@ -133,7 +133,8 @@ export function FieldView(p: FieldViewProps) {
         id,
         name: id,
         value: typeof value === "string" ? value : "",
-        maxLength: field.max ?? undefined,
+        // No maxlength attribute, as on the original app: a browser would silently cut off pasted text.
+        // Text that is too long is reported by validate() with the platform's message when Continue is pressed.
         "aria-required": field.required || undefined,
         // A field whose label is empty in the content gets no <label>; the screen text above it names the field instead.
         "aria-labelledby": hasLabel ? undefined : p.labelledBy,

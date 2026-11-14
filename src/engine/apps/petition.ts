@@ -6,8 +6,9 @@
 //
 // UNANSWERED optional questions. The live eligibility app sends them to the end of the loop (the review screen). That has
 // NOT been observed in the petition app, so every in-loop optional routing question here falls through to the review screen
-// S47 as a PROVISIONAL default, marked `provisional` on the route (listed in tests/fixtures/petition-provisional.json).
-// Outside the loop (S59-S76) the best provisional target is the screen the question would skip to, see the comments.
+// S47 as a default. Live checks (docs/08-live-checks/petition-checks.md) confirmed every such default except S56; confirmed
+// routes carry a `verified` note. `provisional` stays available for any future unverified guess.
+// Outside the loop only S68 is optional (unanswered -> S74, confirmed).
 
 import type { AppDefinition, Expr, Route } from "../types.ts";
 
@@ -98,10 +99,10 @@ const yesNo = (v: string, ifYes: string, ifNo: string): Route => ({
   ],
   otherwise: REVIEW,
 });
-/** Same, for an OPTIONAL in-loop question: unanswered -> review screen is a provisional guess. */
+/** Same, for an OPTIONAL in-loop question: unanswered -> review screen (verified live). */
 const yesNoOptional = (v: string, ifYes: string, ifNo: string): Route => ({
   ...yesNo(v, ifYes, ifNo),
-  provisional: { vars: [v], why: "unanswered optional in-loop question assumed to end the petition like the eligibility app (review screen)" },
+  verified: { vars: [v], evidence: "docs/08-live-checks/petition-checks.md section 1, raw/pet3_C_t6_S63_unanswered" },
 });
 /** Radio with named choices; an unmatched/unanswered radio goes to the review screen (required radios cannot be unanswered). */
 const choice = (v: string, pairs: [string, string][], otherwise = REVIEW): Route => ({
@@ -146,7 +147,7 @@ export const petitionDef: AppDefinition = {
     S08: always("S12"),
     S12: always("S18"),
     S18: always("S07"),
-    // Type of case. Optional radio: unanswered goes to the review screen (provisional).
+    // Type of case. Optional radio: unanswered goes to the review screen (verified live).
     S07: {
       rules: [
         { when: is(V.TYPE_OF_EXPUNGEMENT, "Felony"), to: "S09" },
@@ -154,7 +155,7 @@ export const petitionDef: AppDefinition = {
         { when: is(V.TYPE_OF_EXPUNGEMENT, "Non Conviction"), to: "S10" },
       ],
       otherwise: REVIEW,
-      provisional: { vars: [V.TYPE_OF_EXPUNGEMENT], why: "unanswered type of case assumed to end the petition (review screen)" },
+      verified: { vars: [V.TYPE_OF_EXPUNGEMENT], evidence: "docs/08-live-checks/petition-checks.md section 1, raw/pet3_A_t0_S07_unanswered" },
     },
 
     // ---- felony conviction ----
@@ -186,9 +187,9 @@ export const petitionDef: AppDefinition = {
         { when: felonyEligible, to: "S53" },
       ],
       otherwise: REVIEW,
-      provisional: {
+      verified: {
         vars: [V.F_CONV_LAST_5, V.F_PEND_CHG, V.F_FINISH_5_AGO],
-        why: "the three Affirmations answers are optional; any unanswered one counts as not eligible (review screen), so a petition needs explicit eligible answers",
+        evidence: "docs/08-live-checks/petition-checks.md section 1, raw/pet3_A_t1_S41_243_unanswered, _t2_S41_244_, _t3_S41_245_ (any one unanswered -> S47)",
       },
     },
     S52: { rules: [{ when: felonyEligible, to: "S53" }], otherwise: REVIEW }, // preview: only an eligible set of answers continues to the petition
@@ -212,10 +213,7 @@ export const petitionDef: AppDefinition = {
     S70: {
       rules: [{ when: misdemeanorEligible, to: "S75" }],
       otherwise: REVIEW,
-      provisional: {
-        vars: [V.M_ENHANC_PASS],
-        why: "M_Enhanc_Pass is optional; with M_Enhanc = Yes and it unanswered the offence is treated as not eligible (review screen)",
-      },
+      verified: { vars: [V.M_ENHANC_PASS], evidence: "docs/08-live-checks/petition-checks.md section 1, raw/pet3_B_t4_S70_376_unanswered" },
     },
     S75: always(REVIEW),
 
@@ -244,11 +242,12 @@ export const petitionDef: AppDefinition = {
       ["Yes", REVIEW], // user stops here
       ["No", "S56"],
     ]),
+    // "60 days passed?" is optional; answered Yes, answered No and UNANSWERED all lead to the agencies screen
+    // (live check 2026-11-13, raw/pet3_C_t5_S56_unanswered: the earlier guess "review screen" was refuted).
     S56: {
-      // "60 days passed?" optional; both answers lead to the agencies screen
-      rules: [{ when: any(yes(V.NC_A_60_D), no(V.NC_A_60_D)), to: "S46" }],
-      otherwise: REVIEW,
-      provisional: { vars: [V.NC_A_60_D], why: "unanswered optional question assumed to end the petition (review screen)" },
+      rules: [],
+      otherwise: "S46",
+      verified: { vars: [V.NC_A_60_D], evidence: "docs/08-live-checks/petition-checks.md section 1, raw/pet3_C_t5_S56_unanswered" },
     },
     // dismissed with / without prejudice: plea deal? Yes -> no petition
     S35: {
@@ -306,11 +305,11 @@ export const petitionDef: AppDefinition = {
       otherwise: "S68", // required question; cannot be unanswered
     },
     S67: always("S68"),
-    // In Forma Pauperis motion? Optional. Unanswered is treated like No (skip the motion): provisional, outside the loop.
+    // In Forma Pauperis motion? Optional. Unanswered is treated like No (skip the motion), verified live; outside the loop.
     S68: {
       rules: [{ when: yes(V.IFP), to: "S73" }],
       otherwise: "S74",
-      provisional: { vars: [V.IFP], why: "unanswered optional IFP question assumed to skip the motion, like No (S74)" },
+      verified: { vars: [V.IFP], evidence: "docs/08-live-checks/petition-checks.md section 1, raw/pet3_C_t7_S68_unanswered" },
     },
     S73: always("S74"),
     S74: always("S76"),

@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { attachments, formatRouting, start, submit, visibleNotes } from "../src/engine/index.ts";
 import { applyStep, loadEdges, loadPetitionApp, replayPrefix } from "./helpers/replay.ts";
 import type { Edge } from "./helpers/replay.ts";
+import type { Answers } from "../src/engine/index.ts";
 
 const app = loadPetitionApp();
 const edges = loadEdges("04-petition-app");
@@ -100,6 +101,37 @@ describe("petition: overflow notes use the real >= 250 characters condition", ()
     expect(visibleNotes(app, before, { [textField]: "x".repeat(250) })).toContain(note);
     expect(visibleNotes(app, before, {})).not.toContain(note);
     expect(overflow.threshold).toBe(250);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// Live check 2026-11-13 (docs/08-live-checks/petition-checks.md section 1): Continue with an optional question unanswered.
+
+interface Unanswered {
+  screen: string;
+  variable: string;
+  observedTarget: string;
+  evidence: string;
+  edgeIndex: number;
+  pathPrefix: [string, Answers][];
+}
+const unanswered = JSON.parse(readFileSync(new URL("./fixtures/petition-unanswered.json", import.meta.url), "utf8")) as Unanswered[];
+
+describe("petition: unanswered optional questions (live check)", () => {
+  it.each(unanswered)("$screen $variable unanswered -> $observedTarget", (row) => {
+    let state = start(app);
+    for (const [block, answer] of row.pathPrefix) state = applyStep(app, state, block, answer);
+    expect(state.screen).toBe(row.screen);
+    // the recorded answer for this screen without the question under test (other answers as the live check used them)
+    const answer: Answers = { ...edges[row.edgeIndex]!.answer };
+    delete answer[row.variable];
+    if (row.screen === "S41") {
+      for (const v of ["___ivn_243", "___ivn_244", "___ivn_245"]) if (v !== row.variable) answer[v] = v === "___ivn_245";
+    }
+    if (row.screen === "S70") Object.assign(answer, { ___ivn_368: false, ___ivn_369: false, ___ivn_372: false, ___ivn_370: true });
+    const r = submit(app, state, answer);
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.state.screen).toBe(row.observedTarget);
   });
 });
 

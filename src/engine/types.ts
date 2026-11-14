@@ -120,6 +120,8 @@ export interface Route {
    * live app. `vars` lists the optional variables the guess is about; `why` says what was assumed.
    */
   provisional?: { vars: string[]; why: string };
+  /** Same variables, but the unanswered behaviour was checked on the live app; `evidence` names the file. */
+  verified?: { vars: string[]; evidence: string };
 }
 
 export interface LoopConfig {
