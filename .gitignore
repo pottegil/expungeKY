@@ -67,3 +67,6 @@ logs/
 
 # --- Astro ---
 .astro/
+
+# --- Generated side-by-side PDF review pack (node scripts/make-review.ts) ---
+review/
