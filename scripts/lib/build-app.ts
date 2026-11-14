@@ -1,7 +1,7 @@
 // Builds one app's content file from the captured raw JSON in docs/<app>/raw/.
 // User-facing text is copied programmatically; the only transformation is \r\n -> \n.
 
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 export interface AppConfig {
@@ -9,11 +9,16 @@ export interface AppConfig {
   dir: string; // folder under docs/
   file: string; // output file name
   afterpatternId: number;
+  /**
+   * Optional folder under docs/ with blocks captured live later (`block_*.json`, each `{ block: <served block> }`): a third
+   * attachment source, for attachments that only appear with answers the original capture never gave.
+   */
+  liveBlocks?: string;
 }
 
 export const APP_CONFIGS: AppConfig[] = [
   { key: "eligibility", dir: "03-eligibility-app", file: "eligibility.json", afterpatternId: 586980 },
-  { key: "petition", dir: "04-petition-app", file: "petition.json", afterpatternId: 587023 },
+  { key: "petition", dir: "04-petition-app", file: "petition.json", afterpatternId: 587023, liveBlocks: "08-live-checks/pdf" },
   { key: "charge-lookup", dir: "05-charge-lookup-app", file: "charge-lookup.json", afterpatternId: 588038 },
 ];
 
@@ -203,6 +208,35 @@ export function buildApp(cfg: AppConfig, repoRoot: string, uiKeys: string[]): Bu
       rawByKey.set(key, a);
       order.push(key);
       edgeOnly.push({ screen: sid, templateName: a.templateName, globalTemplateId: a.globalTemplateId, writable: a.writable });
+    }
+  }
+
+  // Third source: blocks served live for answers the capture never gave (e.g. the agencies addenda for 250+ characters).
+  if (cfg.liveBlocks) {
+    const dir = join(repoRoot, "docs", cfg.liveBlocks);
+    for (const f of readdirSync(dir).filter((f) => /^block_.*\.json$/.test(f)).sort()) {
+      const live: Json = readJson(join(dir, f)).block;
+      const sid = blockToScreen.get(live?.id);
+      if (!sid) throw new Error(`${cfg.key}: live block ${f} is not a known screen`);
+      for (const a of live.pdfAttachments ?? []) {
+        if (a.blockId !== live.id) throw new Error(`${cfg.key}: live block ${f} has an attachment of another block`);
+        const key = attachmentKey(sid, a);
+        const existing = seen.get(key);
+        if (existing) {
+          const r = rawByKey.get(key);
+          if (
+            r.templateId !== a.templateId ||
+            r.attachmentFilename !== a.attachmentFilename ||
+            (r.attachmentCondition || "") !== (a.attachmentCondition || "")
+          ) {
+            throw new Error(`${cfg.key} ${sid}: live block ${f} disagrees about attachment ${a.globalTemplateId}`);
+          }
+          continue;
+        }
+        seen.set(key, buildAttachment(a, "live"));
+        rawByKey.set(key, a);
+        order.push(key);
+      }
     }
   }
 

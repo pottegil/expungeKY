@@ -30,6 +30,10 @@
     ],
     "source": "variant_Misd_VS275___Misdemeanor__Conviction.pdf",
     "sameAs": [
+      "A_misd_nolawyer__2writable.pdf",
+      "D2_misd_second_petition__2writable.pdf",
+      "E2_misd_agencies260__2writable.pdf",
+      "F_misd_blank_dob_ssn__2writable.pdf",
       "variant_Misd_no_other_court___Misdemeanor__Conviction.pdf",
       "variant_Misd_notVoided_CDno___Misdemeanor__Conviction.pdf",
       "variant_Misd_notVoided_CDyes___Misdemeanor__Conviction.pdf",
@@ -1379,7 +1383,9 @@
       }
     ],
     "source": "block1571037__2019_Re-Docket_Form.pdf",
-    "sameAs": [],
+    "sameAs": [
+      "D3_redocket__4writable.pdf"
+    ],
     "previews": [],
     "fields": [
       {
@@ -1895,6 +1901,8 @@
     ],
     "source": "block1571126__Non_Conviction_Petition.pdf",
     "sameAs": [
+      "C_nc_nolawyer__8writable.pdf",
+      "E1_nc_agencies260__8writable.pdf",
       "variant_NC_Acquittal__Non_Conviction_Petition.pdf",
       "variant_NC_DWOP_Felony__Non_Conviction_Petition.pdf",
       "variant_NC_DWOP_Misdemeanor__Non_Conviction_Petition.pdf",
@@ -3329,7 +3337,9 @@
       }
     ],
     "source": "block1571039__In_Forma_Pauperis.pdf",
-    "sameAs": [],
+    "sameAs": [
+      "D4_ifp__9writable.pdf"
+    ],
     "previews": [],
     "fields": [
       {
@@ -5990,6 +6000,705 @@
       }
     ]
   },
+  "felony-agencies-addendum": {
+    "key": "felony-agencies-addendum",
+    "templateName": "Addendum-Agencies-Felony-Conviction",
+    "globalTemplateIds": [
+      "13",
+      "13*writable"
+    ],
+    "kind": "fillable",
+    "file": "felony-agencies-addendum.pdf",
+    "sha256": "6ebd20aaf488b9c65496180cbf3ae0d873e70f2b68120bdc83c39647724053ce",
+    "pages": 1,
+    "pageSizes": [
+      {
+        "width": 612,
+        "height": 792
+      }
+    ],
+    "source": "H2_felony_agencies260__13writable.pdf",
+    "sameAs": [],
+    "previews": [
+      "H1_felony_preview__13.pdf"
+    ],
+    "fields": [
+      {
+        "index": 0,
+        "name": "F_Lower_Ct_Label",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          510.66666,
+          771.3333,
+          596.6666,
+          786
+        ],
+        "fontSize": 10,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 1,
+        "name": "F_Lower_Ct_Case_No",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          498.66666,
+          753.3333,
+          606.6666,
+          768
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 2,
+        "name": "F_Case_Number",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          464,
+          732.6667,
+          574.6667,
+          748
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 3,
+        "name": "F_Court",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          442,
+          715.3334,
+          575.3333,
+          730.6667
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 4,
+        "name": "F_County",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          451.33334,
+          694,
+          565.3334,
+          710.6667
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 5,
+        "name": "F_Division",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          453.33334,
+          673.3334,
+          575.3334,
+          688.6667
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 6,
+        "name": "Personal_Information",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          344.66666,
+          621.3333,
+          544,
+          642
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 7,
+        "name": "Full_Name",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          41.333332,
+          611.3333,
+          308,
+          629.3333
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 8,
+        "name": "Street_Address",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          40,
+          593.3334,
+          306.66666,
+          608.6667
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 9,
+        "name": "City__State__Zip_Code",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          40,
+          575.3333,
+          295.3333,
+          593.3333
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 10,
+        "name": "Phone_Number",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          40.666668,
+          558,
+          223.33334,
+          574.6667
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 11,
+        "name": "DOB",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          141.33333,
+          541.3333,
+          218.66666,
+          556
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 12,
+        "name": "SSN",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          304,
+          540.6667,
+          382,
+          560.6667
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 13,
+        "name": "F_Agencies*t*182679",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          73.333336,
+          52.666656,
+          576,
+          274.66666
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 14,
+        "name": "F_Addl_Info_case",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          367.33334,
+          577.3334,
+          559.3334,
+          602.6667
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      }
+    ]
+  },
+  "non-conviction-agencies-addendum": {
+    "key": "non-conviction-agencies-addendum",
+    "templateName": "Addendum-Agencies-Non-Conviction",
+    "globalTemplateIds": [
+      "16*writable"
+    ],
+    "kind": "fillable",
+    "file": "non-conviction-agencies-addendum.pdf",
+    "sha256": "65dddef0e473518b5ccf873089860ebbcc04590043ba73c826d660a8c7ce1fb5",
+    "pages": 1,
+    "pageSizes": [
+      {
+        "width": 612,
+        "height": 792
+      }
+    ],
+    "source": "E1_nc_agencies260__16writable.pdf",
+    "sameAs": [],
+    "previews": [],
+    "fields": [
+      {
+        "index": 0,
+        "name": "NC_Related_Case_Label",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          290,
+          615.3333,
+          392,
+          633.3333
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 1,
+        "name": "NC_Court",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          444.66666,
+          685.3333,
+          594.6666,
+          704
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 2,
+        "name": "NC_County",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          444,
+          665.3333,
+          594,
+          684
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 3,
+        "name": "NC_Division",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          454.66666,
+          645.3333,
+          577.3333,
+          664
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 4,
+        "name": "NC_other_Ct_Case_No",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          393.33334,
+          614.6666,
+          584,
+          631.3333
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 5,
+        "name": "Personal_Information",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          328.66666,
+          585.3333,
+          595.3333,
+          603.3333
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 6,
+        "name": "Full_Name",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          38.666668,
+          574.6666,
+          305.3333,
+          589.3333
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 7,
+        "name": "Street_Address",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          40.666668,
+          558.6666,
+          307.3333,
+          571.3333
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 8,
+        "name": "City__State__Zip_Code",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          40,
+          537.3333,
+          300.66666,
+          552
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 9,
+        "name": "Phone_Number",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          72.666664,
+          520.6666,
+          224.66666,
+          533.3333
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 10,
+        "name": "DOB",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          138,
+          497.33334,
+          229.33334,
+          512
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 11,
+        "name": "SSN",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          318,
+          497.33334,
+          414.66666,
+          511.33334
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 12,
+        "name": "NC_Agencies*t*182706",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          52,
+          8.6666565,
+          581.3333,
+          233.33333
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 13,
+        "name": "NC_Case_No",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          461.33334,
+          708,
+          590,
+          724
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      }
+    ]
+  },
+  "misdemeanor-agencies-addendum": {
+    "key": "misdemeanor-agencies-addendum",
+    "templateName": "Addendum- Agencies-Misdemeaor-Conviction",
+    "globalTemplateIds": [
+      "17*writable"
+    ],
+    "kind": "fillable",
+    "file": "misdemeanor-agencies-addendum.pdf",
+    "sha256": "3434533628d19c3fc65252157e492b59e778913d7805ba2c208a7d1ac1bf2421",
+    "pages": 1,
+    "pageSizes": [
+      {
+        "width": 612,
+        "height": 792
+      }
+    ],
+    "source": "E2_misd_agencies260__17writable.pdf",
+    "sameAs": [],
+    "previews": [],
+    "fields": [
+      {
+        "index": 0,
+        "name": "M_Related_Case _Label",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          285.33334,
+          724.6666,
+          422,
+          741.3333
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 1,
+        "name": "M_Other_Ct_No*t*182737",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          424,
+          724,
+          562,
+          740
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 2,
+        "name": "M_Agencies*t*182696",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          60.666668,
+          14,
+          605.3334,
+          220.66667
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 3,
+        "name": "SSN",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          306.66666,
+          472.6667,
+          456.66666,
+          491.33334
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 4,
+        "name": "DOB",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          136.66667,
+          472,
+          219.33334,
+          488
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 5,
+        "name": "Phone_Number",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          40,
+          494.6667,
+          222.66667,
+          511.33334
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 6,
+        "name": "City__State__Zip_Code",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          38.666668,
+          517.3333,
+          308.66666,
+          538
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 7,
+        "name": "Street_Address",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          40,
+          543.3333,
+          306.66666,
+          560
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 8,
+        "name": "Full_Name",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          36.666668,
+          566.6666,
+          303.3333,
+          585.3333
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 9,
+        "name": "M_Division",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          460.66666,
+          638.6666,
+          571.3333,
+          657.3333
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 10,
+        "name": "M_County",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          446.66666,
+          656.6666,
+          596.6666,
+          675.3333
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 11,
+        "name": "M_Court",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          462,
+          680.6666,
+          572.6667,
+          693.3333
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      },
+      {
+        "index": 12,
+        "name": "M_Case_Number",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          462,
+          698.6666,
+          572.6667,
+          711.3333
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null
+      }
+    ]
+  },
   "felony": {
     "key": "felony",
     "templateName": "Felony Conviction petition (6-23)",
@@ -6033,6 +6742,8 @@
     ],
     "source": "block1571076__Felony_Conviction_petition_(6-23).pdf",
     "sameAs": [
+      "B_felony_nolawyer__18writable.pdf",
+      "H2_felony_agencies260__18writable.pdf",
       "variant_Felony_classD_multiple__Felony_Conviction_petition_(6-23).pdf",
       "variant_Felony_listed_multiple_separate__Felony_Conviction_petition_(6-23).pdf",
       "variant_Felony_listed_multiple_series__Felony_Conviction_petition_(6-23).pdf",
@@ -6041,7 +6752,8 @@
       "variant_Felony_no_pardon_classD__Felony_Conviction_petition_(6-23).pdf"
     ],
     "previews": [
-      "block1571072__Felony_Conviction_petition_(6-23).pdf"
+      "block1571072__Felony_Conviction_petition_(6-23).pdf",
+      "H1_felony_preview__18.pdf"
     ],
     "fields": [
       {

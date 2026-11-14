@@ -15,11 +15,15 @@
 // PREVIEWS are drawn like the captured previews: each value in Helvetica at the field's left edge, wrapped to the field width,
 // a ticked box as the glyph the captured previews use ("X", from constants.json), then all form fields removed.
 //
-// Characters outside WinAnsi (e.g. "Łukasz", "Nguyễn"): /V always holds the exact text (UTF-16), so a viewer that
-// regenerates appearances from /V (Acrobat, pdf.js, poppler with NeedAppearances) can show it if it has a suitable font.
-// The drawn appearance (and previews) can only use WinAnsi Helvetica, so there such characters are folded to their base
-// letter ("Ł" -> "L", "ễ" -> "e") or shown as "?". Nothing throws; every affected field is reported (`fallbacks`) so the
-// UI can warn. A full solution needs a Unicode TrueType/OpenType font file embedded with @pdf-lib/fontkit (see UNSAMPLED.md).
+// Characters outside WinAnsi (e.g. "Łukasz", "Nguyễn"): /V always holds the exact text (UTF-16). The forms' own font is
+// WinAnsi Helvetica, so the caller should check needsUnicodeFont(values) and, when true, pass the bytes of
+// templates/fonts/NotoSans-Regular.ttf (Noto Sans Regular, SIL OFL 1.1, OFL.txt beside it; from Google Fonts via
+// @expo-google-fonts/noto-sans 0.4.2) as `unicodeFont`. Then only the affected text fields change: the font is embedded
+// as a subset (@pdf-lib/fontkit, loaded lazily), registered in the AcroForm /DR as /NotoSansU, named in those fields' /DA
+// and used for their appearance streams (finals) or drawn text (previews). Noto Sans covers Latin (incl. Vietnamese),
+// Greek and Cyrillic; characters it lacks (CJK, Arabic, Hebrew, emoji, ...) and every non-WinAnsi character when no font
+// is passed are folded to a base letter or shown as "?" in the drawn text, and reported per field (`fallbacks`) so the
+// UI can warn. Nothing throws and /V is never changed.
 import {
   PDFArray,
   PDFDict,
@@ -27,6 +31,7 @@ import {
   PDFHexString,
   PDFName,
   PDFRef,
+  PDFString,
   StandardFontEmbedder,
   StandardFonts,
 } from "pdf-lib";
@@ -38,7 +43,7 @@ import { MAPPINGS } from "./mapping.ts";
 import type { FieldRule } from "./mapping.ts";
 import type { PetitionTemplateEntry, TemplateField } from "./templates.ts";
 import { templateKeyFor } from "./templates.ts";
-import { displayable, pdfLiteral } from "./winansi.ts";
+import { displayable, pdfLiteral, winAnsiByte } from "./winansi.ts";
 
 export type FieldValue = string | boolean;
 /** Field (or Sample_Petition slot) name -> text for a text field, true/false for a checkbox. Missing = empty / unticked. */
@@ -91,6 +96,7 @@ function ruleValue(app: App, rule: FieldRule, globals: Answers, item: Answers | 
   switch (fill.kind) {
     case "answer":
     case "length": {
+      if (fill.when && !evalExpr(fill.when, scope, shortcuts)) return "";
       const v = (fill.scope === "global" ? globals : (item ?? {}))[fill.var];
       if (v === undefined || v === null) return "";
       if (typeof v !== "string") throw new Error(`${rule.field}: answer ${fill.var} is not text`);
@@ -105,6 +111,12 @@ function ruleValue(app: App, rule: FieldRule, globals: Answers, item: Answers | 
       if (!evalCondition(branches[0]!.condition, scope, shortcuts, opts)) return "";
       const text = (!writable ? (constants.preview as Record<string, string>)[rule.field] : undefined) ?? (constants.final as Record<string, string>)[rule.field];
       if (text === undefined) throw new Error(`${rule.field}: no constant text extracted from the samples`);
+      return text;
+    }
+    case "constant": {
+      if (!evalExpr(fill.when, scope, shortcuts)) return "";
+      const text = (constants.final as Record<string, string>)[rule.field];
+      if (text === undefined) throw new Error(`${rule.field}: no constant text extracted from the captures`);
       return text;
     }
     case "check":
@@ -186,8 +198,12 @@ export function wrapLines(text: string, size: number, width: number, measure: (t
   return out;
 }
 
-/** Two decimals, trailing zeros dropped, like the captured appearance streams ("83.33", "9.3", "22", "-6.88"). */
+/**
+ * Numbers as in the captured appearance streams: two decimals, trailing zeros dropped ("83.33", "9.3", "22", "-6.88");
+ * below 0.1 two significant digits ("-0.044", live capture E2).
+ */
 function num(n: number): string {
+  if (n !== 0 && Math.abs(n) < 0.1) return String(Number(n.toPrecision(2)));
   const r = Math.round(n * 100) / 100;
   return Object.is(r, -0) ? "0" : String(r);
 }
@@ -203,23 +219,107 @@ function displayLines(value: string): { lines: string[]; substituted: string[] }
   return { lines, substituted };
 }
 
+/** How an appearance stream shows text: the font's resource name, its width measure, and its string encoding. */
+interface TextRenderer {
+  fontName: string;
+  measure: (text: string, size: number) => number;
+  encode: (line: string) => string;
+  lines: (value: string) => { lines: string[]; substituted: string[] };
+}
+const HELV: TextRenderer = { fontName: "Helv", measure: plainWidth, encode: pdfLiteral, lines: displayLines };
+
 /** Content of a text widget's normal appearance, in the captured finals' format. */
-export function textAppearance(value: string, field: Pick<TemplateField, "rect" | "fontSize">): { content: string; width: number; height: number; substituted: string[] } {
+export function textAppearance(
+  value: string,
+  field: Pick<TemplateField, "rect" | "fontSize">,
+  renderer: TextRenderer = HELV,
+): { content: string; width: number; height: number; substituted: string[] } {
   const size = field.fontSize ?? 12;
   const exactWidth = field.rect[2] - field.rect[0];
   const exactHeight = field.rect[3] - field.rect[1];
   const width = Math.round(exactWidth * 100) / 100;
   const height = Math.round(exactHeight * 100) / 100;
-  const shown = displayLines(value);
-  const lines = wrapLines(shown.lines.join("\n"), size, exactWidth - 4);
+  const shown = renderer.lines(value);
+  const lines = wrapLines(shown.lines.join("\n"), size, exactWidth - 4, renderer.measure);
   const first = exactHeight + 1 - (BBOX_TOP / 1000) * size;
   const step = ((BBOX_TOP - BBOX_BOTTOM) / 1000) * size;
   let body = "";
   // The captured streams drop trailing spaces ("Related Case No.  " is shown as "Related Case No.").
   lines.map((l) => l.replace(/ +$/, "")).forEach((line, i) => {
-    body += `1 0 0 1 2 ${num(first - i * step)} Tm ${i === 0 ? `/Helv ${num(size)} Tf ` : ""}0 0 0 rg ${pdfLiteral(line)}Tj 0 g `;
+    body += `1 0 0 1 2 ${num(first - i * step)} Tm ${i === 0 ? `/${renderer.fontName} ${num(size)} Tf ` : ""}0 0 0 rg ${renderer.encode(line)}Tj 0 g `;
   });
   return { content: `q Q /Tx BMC q 0 0 ${num(width)} ${num(height)} re W n BT ${body}ET Q EMC `, width, height, substituted: shown.substituted };
+}
+
+// ---- Unicode font (names outside WinAnsi) -------------------------------------------------------------------------------
+
+export interface FillOptions {
+  /**
+   * Bytes of a Unicode TrueType/OpenType font (templates/fonts/NotoSans-Regular.ttf). Used only for text fields whose value
+   * has characters outside WinAnsi; embedded as a subset. Without it those fields fall back to fold-and-report.
+   */
+  unicodeFont?: Uint8Array;
+}
+
+/** Resource name of the embedded Unicode font in the AcroForm /DR and in appearance streams. */
+export const UNICODE_FONT_NAME = "NotoSansU";
+
+function hasNonWinAnsi(text: string): boolean {
+  for (const ch of text.normalize("NFC")) {
+    const cp = ch.codePointAt(0)!;
+    if (winAnsiByte(cp) === undefined && !(cp < 0x20 || cp === 0x7f || (cp >= 0x80 && cp < 0xa0))) return true;
+  }
+  return false;
+}
+
+/** True when some value has characters the forms' Helvetica cannot show: load the Unicode font and pass it in. */
+export function needsUnicodeFont(values: FieldValues): boolean {
+  return Object.values(values).some((v) => typeof v === "string" && hasNonWinAnsi(v));
+}
+
+async function embedUnicodeFont(doc: PDFDocument, bytes: Uint8Array): Promise<PDFFont> {
+  const fontkit = (await import("@pdf-lib/fontkit")).default;
+  doc.registerFontkit(fontkit);
+  return doc.embedFont(bytes, { subset: true });
+}
+
+/**
+ * Lines of a value as the Unicode font shows them: characters the font has are kept, others folded to a base letter the
+ * font has, else "?" (reported). Control characters become spaces.
+ */
+function unicodeDisplayLines(font: PDFFont): (value: string) => { lines: string[]; substituted: string[] } {
+  const has = new Set(font.getCharacterSet());
+  return (value) => {
+    const substituted: string[] = [];
+    const lines = value.split(/\r\n|\r|\n/).map((line) => {
+      let out = "";
+      for (const ch of line.normalize("NFC")) {
+        const cp = ch.codePointAt(0)!;
+        if (cp < 0x20 || cp === 0x7f || (cp >= 0x80 && cp < 0xa0)) {
+          out += " ";
+          continue;
+        }
+        if (has.has(cp)) {
+          out += ch;
+          continue;
+        }
+        if (!substituted.includes(ch)) substituted.push(ch);
+        const stripped = ch.normalize("NFD").replace(/[\u0300-\u036f\u200d\ufe0e\ufe0f]/g, "");
+        out += stripped !== ch && [...stripped].every((c) => has.has(c.codePointAt(0)!)) ? stripped : "?";
+      }
+      return out;
+    });
+    return { lines, substituted };
+  };
+}
+
+function unicodeRenderer(font: PDFFont): TextRenderer {
+  return {
+    fontName: UNICODE_FONT_NAME,
+    measure: (t, size) => font.widthOfTextAtSize(t, size),
+    encode: (line) => font.encodeText(line).toString(),
+    lines: unicodeDisplayLines(font),
+  };
 }
 
 // ---- documents ----------------------------------------------------------------------------------------------------------
@@ -250,8 +350,17 @@ function fieldWidgets(doc: PDFDocument, entry: PetitionTemplateEntry): { field: 
   });
 }
 
-/** Fill a FINAL (fillable) document. */
-export async function fillPetitionDocumentWithReport(templateBytes: Uint8Array, entry: PetitionTemplateEntry, values: FieldValues): Promise<FilledDocument> {
+/**
+ * Fill a FINAL (fillable) document. A text field whose value has characters outside WinAnsi gets, when `unicodeFont` is
+ * given, its appearance drawn with that font, its /DA pointed at it and the font registered in the AcroForm /DR (so viewers
+ * honouring NeedAppearances rebuild it with the right glyphs); every other field is written exactly as without the font.
+ */
+export async function fillPetitionDocumentWithReport(
+  templateBytes: Uint8Array,
+  entry: PetitionTemplateEntry,
+  values: FieldValues,
+  options: FillOptions = {},
+): Promise<FilledDocument> {
   if (entry.kind !== "fillable") throw new Error(`${entry.key} is not a fillable template`);
   checkValues(entry, values);
   const doc = await PDFDocument.load(templateBytes, { updateMetadata: false });
@@ -259,6 +368,9 @@ export async function fillPetitionDocumentWithReport(templateBytes: Uint8Array, 
   const helv = acro.lookup(N("DR"), PDFDict).lookup(N("Font"), PDFDict).get(N("Helv"));
   if (!(helv instanceof PDFRef)) throw new Error(`${entry.key}: no /Helv font in the AcroForm resources`);
   acro.set(N("NeedAppearances"), doc.context.obj(true));
+  const unicode = options.unicodeFont && needsUnicodeFont(values) ? await embedUnicodeFont(doc, options.unicodeFont) : null;
+  if (unicode) acro.lookup(N("DR"), PDFDict).lookup(N("Font"), PDFDict).set(N(UNICODE_FONT_NAME), unicode.ref);
+  const unicodeR = unicode ? unicodeRenderer(unicode) : null;
   const fallbacks: AppearanceFallback[] = [];
   for (const { field, dict } of fieldWidgets(doc, entry)) {
     if (!field.name) continue;
@@ -273,7 +385,12 @@ export async function fillPetitionDocumentWithReport(templateBytes: Uint8Array, 
     dict.delete(N("AP"));
     if (typeof v !== "string" || v === "") continue;
     dict.set(N("V"), PDFHexString.fromText(v));
-    const ap = textAppearance(v, field);
+    const useUnicode = unicodeR !== null && hasNonWinAnsi(v);
+    if (useUnicode) {
+      const da = (dict.get(N("DA")) as PDFString | PDFHexString | undefined)?.decodeText() ?? "";
+      dict.set(N("DA"), PDFString.of(da.replace(/\/Helv\b/, `/${UNICODE_FONT_NAME}`)));
+    }
+    const ap = textAppearance(v, field, useUnicode ? unicodeR : HELV);
     if (ap.substituted.length && !fallbacks.some((f) => f.field === field.name)) fallbacks.push({ field: field.name, characters: ap.substituted });
     const stream = doc.context.flateStream(ap.content, {
       Type: "XObject",
@@ -281,7 +398,7 @@ export async function fillPetitionDocumentWithReport(templateBytes: Uint8Array, 
       FormType: 1,
       BBox: [0, 0, ap.width, ap.height],
       Matrix: [1, 0, 0, 1, 0, 0],
-      Resources: { ProcSet: ["PDF", "Text", "ImageB", "ImageC", "ImageI"], Font: { Helv: helv } },
+      Resources: { ProcSet: ["PDF", "Text", "ImageB", "ImageC", "ImageI"], Font: useUnicode ? { [UNICODE_FONT_NAME]: unicode!.ref } : { Helv: helv } },
     });
     dict.set(N("AP"), doc.context.obj({ N: doc.context.register(stream) }));
   }
@@ -289,8 +406,8 @@ export async function fillPetitionDocumentWithReport(templateBytes: Uint8Array, 
   return { bytes, fallbacks };
 }
 
-export async function fillPetitionDocument(templateBytes: Uint8Array, entry: PetitionTemplateEntry, values: FieldValues): Promise<Uint8Array> {
-  return (await fillPetitionDocumentWithReport(templateBytes, entry, values)).bytes;
+export async function fillPetitionDocument(templateBytes: Uint8Array, entry: PetitionTemplateEntry, values: FieldValues, options: FillOptions = {}): Promise<Uint8Array> {
+  return (await fillPetitionDocumentWithReport(templateBytes, entry, values, options)).bytes;
 }
 
 /** Kerned width, as the captured previews measure (their text is drawn with kerning). */
@@ -298,10 +415,17 @@ function kernedWidth(font: PDFFont): (t: string, s: number) => number {
   return (t, s) => font.widthOfTextAtSize(t, s);
 }
 
-function drawLines(page: PDFPage, font: PDFFont, lines: string[], x: number, top: number, size: number): void {
+/**
+ * Draw lines from the baseline `top` downwards. With `bottom`, a line whose middle (half way between the font bounding
+ * box's top and bottom) falls below it is not drawn: the captured previews do this (a short box shows "INTENTIONALLY
+ * LEFT" without "BLANK"; rule fitted on three captured boxes). Previews only; finals keep every line in /V and appearance.
+ */
+function drawLines(page: PDFPage, font: PDFFont, lines: string[], x: number, top: number, size: number, bottom?: number): void {
   const step = ((BBOX_TOP - BBOX_BOTTOM) / 1000) * size;
   lines.forEach((line, i) => {
-    if (line !== "") page.drawText(line, { x, y: top - i * step, size, font });
+    const y = top - i * step;
+    if (bottom !== undefined && y + ((BBOX_TOP + BBOX_BOTTOM) / 2000) * size < bottom) return;
+    if (line !== "") page.drawText(line, { x, y, size, font });
   });
 }
 
@@ -311,10 +435,20 @@ function drawLines(page: PDFPage, font: PDFFont, lines: string[], x: number, top
  * font bounding-box height, lines wrapped to the field width; a ticked box = the preview check glyph sized 10/9 of the box
  * height, baseline 2pt above (top - ascender).
  */
-export async function flattenPreviewWithReport(templateBytes: Uint8Array, entry: PetitionTemplateEntry, values: FieldValues): Promise<FilledDocument> {
+export async function flattenPreviewWithReport(
+  templateBytes: Uint8Array,
+  entry: PetitionTemplateEntry,
+  values: FieldValues,
+  options: FillOptions = {},
+): Promise<FilledDocument> {
   checkValues(entry, values);
   const doc = await PDFDocument.load(templateBytes, { updateMetadata: false });
   const font = await doc.embedFont(StandardFonts.Helvetica);
+  const unicode = options.unicodeFont && needsUnicodeFont(values) ? await embedUnicodeFont(doc, options.unicodeFont) : null;
+  const unicodeLines = unicode ? unicodeDisplayLines(unicode) : null;
+  /** The font and lines for one value: the Unicode font only for a value Helvetica cannot show. */
+  const render = (v: string): { font: PDFFont; shown: { lines: string[]; substituted: string[] } } =>
+    unicode && unicodeLines && hasNonWinAnsi(v) ? { font: unicode, shown: unicodeLines(v) } : { font, shown: displayLines(v) };
   const pages = doc.getPages();
   const fallbacks: AppearanceFallback[] = [];
   const note = (name: string, chars: string[]) => {
@@ -324,11 +458,11 @@ export async function flattenPreviewWithReport(templateBytes: Uint8Array, entry:
     for (const slot of entry.slots ?? []) {
       const v = values[slot.slot];
       if (typeof v !== "string" || v === "") continue;
-      const shown = displayLines(v);
-      note(slot.slot, shown.substituted);
+      const r = render(v);
+      note(slot.slot, r.shown.substituted);
       // The sample prints each slot on one line at a fixed baseline; the slot width is unknown (no form fields), so a long
       // value is not wrapped (see UNSAMPLED.md).
-      drawLines(pages[slot.page]!, font, [shown.lines.join(" ")], slot.x, slot.y, slot.fontSize);
+      drawLines(pages[slot.page]!, r.font, [r.shown.lines.join(" ")], slot.x, slot.y, slot.fontSize);
     }
     return { bytes: await doc.save({ useObjectStreams: false, addDefaultPage: false, updateFieldAppearances: false }), fallbacks };
   }
@@ -346,10 +480,10 @@ export async function flattenPreviewWithReport(templateBytes: Uint8Array, entry:
     }
     if (typeof v !== "string" || v === "") continue;
     const size = field.fontSize ?? 12;
-    const shown = displayLines(v);
-    note(field.name, shown.substituted);
-    const lines = wrapLines(shown.lines.join("\n"), size, x2 - x1, kernedWidth(font));
-    drawLines(page, font, lines, x1, y2 - 1 - (ASCENDER / 1000) * size, size);
+    const r = render(v);
+    note(field.name, r.shown.substituted);
+    const lines = wrapLines(r.shown.lines.join("\n"), size, x2 - x1, kernedWidth(r.font));
+    drawLines(page, r.font, lines, x1, y2 - 1 - (ASCENDER / 1000) * size, size, y1);
   }
   // Remove the form: widget annotations from the pages, the widgets themselves, and the AcroForm.
   const widgetRefs = new Set(widgets.map((w) => w.ref.toString()));
@@ -365,8 +499,8 @@ export async function flattenPreviewWithReport(templateBytes: Uint8Array, entry:
   return { bytes: await doc.save({ useObjectStreams: false, addDefaultPage: false, updateFieldAppearances: false }), fallbacks };
 }
 
-export async function flattenPreview(templateBytes: Uint8Array, entry: PetitionTemplateEntry, values: FieldValues): Promise<Uint8Array> {
-  return (await flattenPreviewWithReport(templateBytes, entry, values)).bytes;
+export async function flattenPreview(templateBytes: Uint8Array, entry: PetitionTemplateEntry, values: FieldValues, options: FillOptions = {}): Promise<Uint8Array> {
+  return (await flattenPreviewWithReport(templateBytes, entry, values, options)).bytes;
 }
 
 /** Fields whose drawn text would substitute characters (for a UI warning before generating). */

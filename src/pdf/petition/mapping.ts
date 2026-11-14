@@ -9,6 +9,8 @@
 //   answer     the answer to `var` as typed. scope "global" = asked once before the loop (personal information, lawyer);
 //              "item" = asked inside the petition loop (the current petition).
 //   length     the number of characters (Unicode code points) of the answer to `var` (see M_Agencies*t*182678).
+//              answer / length may carry `when`: filled only when it holds (the agencies fields empty on overflow).
+//   constant   a constant text (extracted from the captures into constants.json under the field's name) when `when` holds.
 //   selector   a constant text under a condition: `selector` names one of the app's "conditional" text selectors
 //              (content shortcuts, mode "conditional"). Its CONDITION comes from that definition; its TEXT (whose variable
 //              no screen defines) is the constant extracted from the samples into constants.json under the field's name.
@@ -22,8 +24,9 @@ import { V } from "../../engine/apps/petition.ts";
 export type Scope = "global" | "item";
 
 export type Fill =
-  | { kind: "answer"; var: string; scope: Scope }
-  | { kind: "length"; var: string; scope: Scope }
+  | { kind: "answer"; var: string; scope: Scope; when?: Expr }
+  | { kind: "length"; var: string; scope: Scope; when?: Expr }
+  | { kind: "constant"; when: Expr }
   | { kind: "selector"; selector: string }
   | { kind: "check"; when: Expr }
   | { kind: "never"; why: string };
@@ -145,11 +148,22 @@ const is = (v: string, value: string): Expr => ({ op: "eq", var: v, value });
 const all = (...of: Expr[]): Expr => ({ op: "all", of });
 const shortcut = (name: string): Expr => ({ op: "shortcut", name });
 
-const UNSAMPLED_NO_ATTORNEY = "attorney = No never captured (every sample has a lawyer)";
+const UNSAMPLED_NO_ATTORNEY_HERE = "attorney = No captured on the misdemeanor, felony and non-conviction finals and Sample_Petition, not on this form";
 const UNSAMPLED_TRANSFORM =
   "the field name's *t* suffix suggests an Afterpattern inline transformation; with the digit-only sample tokens an upper-case/capitalise transformation would be invisible. Implemented: the answer exactly as typed";
-const OVERFLOW_WHY = "empty in every sample; the text it would get (agencies list of 250+ characters, 'see addendum') was never captured";
-const UNSAMPLED_OVERFLOW = "agencies answer of 250+ characters (overflow) never captured";
+/** Agencies "overflow" (string_length >= 250): the app's own variables, also the agencies addenda's attach conditions. */
+const OVERFLOW = {
+  felony: shortcut("___ivn_4b31c9195fd84cb8919ad38d0c7768a1"),
+  misdemeanor: shortcut("___ivn_b939362f13f54e159d1bc6e04f98afcb"),
+  nonConviction: shortcut("___ivn_aa66626cbe8940e4bb24be3dc15133be"),
+};
+const UNSAMPLED_THRESHOLD = "overflow captured with 260 characters only; the 250 threshold is the served definition, 249/250 not probed";
+const shortAnswer = (field: string, v: string, overflow: Expr): FieldRule => ({
+  field,
+  fill: { kind: "answer", var: v, scope: "item", when: { op: "not", of: overflow } },
+  unsampled: `${UNSAMPLED_THRESHOLD}; ${UNSAMPLED_TRANSFORM}`,
+});
+const onOverflow = (field: string, overflow: Expr): FieldRule => ({ field, fill: { kind: "constant", when: overflow }, unsampled: UNSAMPLED_THRESHOLD });
 
 /** Personal information and lawyer: same on every form that has them. */
 const personal = {
@@ -157,11 +171,11 @@ const personal = {
   street: g("Street_Address", P.STREET),
   city: g("City__State__Zip_Code", P.CITY),
   phone: g("Phone_Number", P.PHONE),
-  dob: g("DOB", P.DOB, "DOB left blank never captured (implemented: field simply empty)"),
-  ssn: g("SSN", P.SSN, "SSN left blank never captured (implemented: field simply empty)"),
+  dob: g("DOB", P.DOB),
+  ssn: g("SSN", P.SSN),
   info: g("Personal_Information", P.PERSONAL_INFO),
-  attorneyName: g("Attorney_Name_Address_Phone", P.ATTORNEY_NAME, UNSAMPLED_NO_ATTORNEY),
-  attorneyLabel: sel("AttorneyB", SEL_ATTORNEY_LABEL, UNSAMPLED_NO_ATTORNEY),
+  attorneyName: g("Attorney_Name_Address_Phone", P.ATTORNEY_NAME),
+  attorneyLabel: sel("AttorneyB", SEL_ATTORNEY_LABEL),
 };
 
 // ---- the templates ----------------------------------------------------------------------------------------------------
@@ -196,8 +210,8 @@ const felony: FieldRule[] = [
   it("F_Impact", F.IMPACT),
   it("F_difference", F.DIFFERENCE),
   it("F_Add_Info_for_Judge", F.ADD_INFO_FOR_JUDGE),
-  it("F_Agencies*t*182709", F.AGENCIES, `${UNSAMPLED_OVERFLOW}; ${UNSAMPLED_TRANSFORM}`),
-  it("F_Agencies*t*182710", F.AGENCIES, `${UNSAMPLED_OVERFLOW}; ${UNSAMPLED_TRANSFORM}`),
+  shortAnswer("F_Agencies*t*182709", F.AGENCIES, OVERFLOW.felony),
+  shortAnswer("F_Agencies*t*182710", F.AGENCIES, OVERFLOW.felony),
   sel("F_Cond_Discharge", F.SEL_COND_DISCHARGE, "F_Cond_Disc = No never captured (every felony sample answered Yes)"),
   sel("F_Cond_Discharge*t*182708", F.SEL_COND_DISCHARGE, "F_Cond_Disc = No never captured (every felony sample answered Yes)"),
   // KRS 431.073(1) grounds. Page 1 (application) and page 4 (order) each have one box per ground.
@@ -214,8 +228,9 @@ const felony: FieldRule[] = [
   check("F_Single_(1)(d) is true*t*182741", shortcut(F.SINGLE_1D)),
   check("F_Multiple_(1)(d) is true*t*182977", shortcut(F.MULTIPLE_1D)),
   check("F_Multiple_(1)(d) is true*t*186652", shortcut(F.MULTIPLE_1D)),
+  // Long agencies list: "SEE ADDENDUM" / "INTENTIONALLY LEFT BLANK" instead of the list (live capture H2).
   ...["See_Addendum*t*182713", "See_Addendum*t*182714", "See_Addendum*t*182717", "See_Addendum*t*182718", "Left_Blank*t*182711", "Left_Blank*t*182712", "Left_Blank*t*182715", "Left_Blank*t*182716"].map((f) =>
-    never(f, OVERFLOW_WHY, UNSAMPLED_OVERFLOW),
+    onOverflow(f, OVERFLOW.felony),
   ),
 ];
 
@@ -243,12 +258,13 @@ const misdemeanor: FieldRule[] = [
   sel("M_Related_Case _Label", M.SEL_RELATED_CASE_LABEL),
   sel("M_Cond_Discharge", M.SEL_COND_DISCHARGE),
   sel("M_Cond_Discharge*t*182684", M.SEL_COND_DISCHARGE),
-  it("M_Agencies*t*182674", M.AGENCIES, `${UNSAMPLED_OVERFLOW}; ${UNSAMPLED_TRANSFORM}`),
+  shortAnswer("M_Agencies*t*182674", M.AGENCIES, OVERFLOW.misdemeanor),
   {
+    // The character count of the agencies answer (samples "6" for [V168]; live D2 "7" for [V168b]; empty on overflow, E2).
+    // Almost certainly an authoring error on the live form (a number where the list belongs): owner decision.
     field: "M_Agencies*t*182678",
-    fill: { kind: "length", var: M.AGENCIES, scope: "item" },
-    unsampled:
-      "every sample shows \"6\" = the length of the 6-character token; could also be the length of another 6-character answer or a constant \"6\". Probably an authoring error in the live template (the petition page shows a number where the agencies list belongs); empty agencies answer never captured (implemented: empty)",
+    fill: { kind: "length", var: M.AGENCIES, scope: "item", when: { op: "not", of: OVERFLOW.misdemeanor } },
+    unsampled: `${UNSAMPLED_THRESHOLD}; empty agencies answer never captured (implemented: empty)`,
   },
   // Voided and sealed under KRS 218A.275(8) / 218A.276(8) (page 1).
   check("M_Void&Sael is true*t*182682", all(yes(V.M_VOID_SEAL), is(V.M_VS_STATUTE, "275"))),
@@ -265,8 +281,9 @@ const misdemeanor: FieldRule[] = [
   never("*t*182725", "unticked in every sample; the name has no variable"),
   never("*t*182726", "unticked in every sample; the name has no variable"),
   never("*t*182727", "unticked in every sample; the name has no variable"),
+  // Long agencies list (live capture E2).
   ...["See_Addendum*t*182676", "See_Addendum*t*182677", "See_Addendum*t*182723", "See_Addendum*t*182724", "Left_Blank*t*182672", "Left_Blank*t*182673", "Left_Blank*t*182675"].map((f) =>
-    never(f, OVERFLOW_WHY, UNSAMPLED_OVERFLOW),
+    onOverflow(f, OVERFLOW.misdemeanor),
   ),
 ];
 
@@ -306,8 +323,8 @@ const nonConviction: FieldRule[] = [
   ...NC.CHARGES.map((v, i) => it(`NC_Charge_${i + 1}`, v)),
   it("NC_other_Ct_Case_No", NC.OTHER_CT_CASE_NO),
   sel("NC_Related_Case_Label", NC.SEL_RELATED_CASE_LABEL),
-  it("NC_Agencies*t*182700", NC.AGENCIES, `${UNSAMPLED_OVERFLOW}; ${UNSAMPLED_TRANSFORM}`),
-  it("NC_Agencies*t*182701", NC.AGENCIES, `${UNSAMPLED_OVERFLOW}; ${UNSAMPLED_TRANSFORM}`),
+  shortAnswer("NC_Agencies*t*182700", NC.AGENCIES, OVERFLOW.nonConviction),
+  shortAnswer("NC_Agencies*t*182701", NC.AGENCIES, OVERFLOW.nonConviction),
   // KRS 431.076 grounds on the petition (page 1); each box has two widgets there.
   check("NC_A_60D_T is true*t*182690", shortcut(NC.A_60D_T), "acquittal with 'after July 14, 2020?' = No never captured (definition ticks it)"),
   check("NC_A_60D_T is true*t*182748", shortcut(NC.A_60D_T), "acquittal with 'after July 14, 2020?' = No never captured (definition ticks it)"),
@@ -329,9 +346,10 @@ const nonConviction: FieldRule[] = [
     "NC_GJ_6_Mo_Ago? is true*t*182691",
     "NC_GJ_6_Mo_Ago? is true*t*182732",
   ].map((f) => never(f, "order-page box: unticked in every sample, also when the matching page-1 box is ticked")),
-  ...["See_Addendum*t*182698", "See_Addendum*t*182699", "See_Addendum*t*182702", "See_Addendum*t*182703", "Left_Blank*t*182697", "Left_Blank*t*182704", "Left_Blank*t*182705"].map((f) =>
-    never(f, OVERFLOW_WHY, UNSAMPLED_OVERFLOW),
-  ),
+  // Long agencies list (live capture E1). Only Left_Blank*t*182697 gets text; the page-1 Left_Blank widgets stay empty.
+  ...["See_Addendum*t*182698", "See_Addendum*t*182699", "See_Addendum*t*182702", "See_Addendum*t*182703", "Left_Blank*t*182697"].map((f) => onOverflow(f, OVERFLOW.nonConviction)),
+  never("Left_Blank*t*182704", "empty in every capture, also with a long agencies list (E1)"),
+  never("Left_Blank*t*182705", "empty in every capture, also with a long agencies list (E1)"),
 ];
 
 const nonConvictionAddendum: FieldRule[] = [
@@ -357,8 +375,8 @@ const inFormaPauperis: FieldRule[] = [
   personal.city,
   personal.phone,
   personal.dob,
-  personal.attorneyName,
-  personal.attorneyLabel,
+  { ...personal.attorneyName, unsampled: UNSAMPLED_NO_ATTORNEY_HERE },
+  { ...personal.attorneyLabel, unsampled: UNSAMPLED_NO_ATTORNEY_HERE },
 ];
 
 const redocket: FieldRule[] = [
@@ -368,10 +386,10 @@ const redocket: FieldRule[] = [
   personal.phone,
   personal.dob,
   personal.ssn,
-  personal.attorneyName,
-  personal.attorneyLabel,
+  { ...personal.attorneyName, unsampled: UNSAMPLED_NO_ATTORNEY_HERE },
+  { ...personal.attorneyLabel, unsampled: UNSAMPLED_NO_ATTORNEY_HERE },
   // The "SEE BELOW" selector's condition in the app definition is "Attorney is true" (___ivn_82), not anything about the case.
-  ...["Redocket_SeeBelowB*t*182733", "Redocket_SeeBelowB*t*182734", "Redocket_SeeBelowB*t*182735"].map((f) => sel(f, SEL_REDOCKET_SEE_BELOW, UNSAMPLED_NO_ATTORNEY)),
+  ...["Redocket_SeeBelowB*t*182733", "Redocket_SeeBelowB*t*182734", "Redocket_SeeBelowB*t*182735"].map((f) => sel(f, SEL_REDOCKET_SEE_BELOW, `${UNSAMPLED_NO_ATTORNEY_HERE} (D3, after two petitions, had a lawyer)`)),
 ];
 
 /** Sample_Petition: values drawn at the sample's slots (flat template, no form fields). Only answers known before the loop. */
@@ -387,6 +405,56 @@ const samplePetition: FieldRule[] = [
   personal.attorneyLabel,
 ];
 
+// "Addendum listing agencies to be notified" (attached when the agencies answer has 250+ characters; live E1/E2/H1/H2).
+const felonyAgenciesAddendum: FieldRule[] = [
+  personal.fullName,
+  personal.street,
+  personal.city,
+  personal.phone,
+  personal.dob,
+  personal.ssn,
+  personal.info,
+  it("F_Court", F.COURT),
+  it("F_Case_Number", F.CASE_NUMBER),
+  it("F_County", F.COUNTY),
+  it("F_Division", F.DIVISION),
+  it("F_Addl_Info_case", F.ADDL_INFO_CASE),
+  sel("F_Lower_Ct_Label", F.SEL_LOWER_CT_LABEL, "lower-court case = Yes with a long agencies list never captured (H1/H2 had none)"),
+  it("F_Lower_Ct_Case_No", F.LOWER_CT_CASE_NO, "lower-court case = Yes with a long agencies list never captured (H1/H2 had none)"),
+  it("F_Agencies*t*182679", F.AGENCIES, UNSAMPLED_TRANSFORM),
+];
+const misdemeanorAgenciesAddendum: FieldRule[] = [
+  personal.fullName,
+  personal.street,
+  personal.city,
+  personal.phone,
+  personal.dob,
+  personal.ssn,
+  it("M_Court", M.COURT),
+  it("M_Case_Number", M.CASE_NUMBER),
+  it("M_County", M.COUNTY),
+  it("M_Division", M.DIVISION),
+  sel("M_Related_Case _Label", M.SEL_RELATED_CASE_LABEL, "other court = Yes with a long agencies list never captured (E2 had none)"),
+  it("M_Other_Ct_No*t*182737", M.OTHER_CT_NO, `other court = Yes with a long agencies list never captured (E2 had none); ${UNSAMPLED_TRANSFORM}`),
+  it("M_Agencies*t*182696", M.AGENCIES, UNSAMPLED_TRANSFORM),
+];
+const nonConvictionAgenciesAddendum: FieldRule[] = [
+  personal.fullName,
+  personal.street,
+  personal.city,
+  personal.phone,
+  personal.dob,
+  personal.ssn,
+  personal.info,
+  it("NC_Court", NC.COURT),
+  it("NC_Case_No", NC.CASE_NO),
+  it("NC_County", NC.COUNTY),
+  it("NC_Division", NC.DIVISION),
+  sel("NC_Related_Case_Label", NC.SEL_RELATED_CASE_LABEL, "other court ticked with a long agencies list never captured (E1 had none)"),
+  it("NC_other_Ct_Case_No", NC.OTHER_CT_CASE_NO, "other court ticked with a long agencies list never captured (E1 had none)"),
+  it("NC_Agencies*t*182706", NC.AGENCIES, UNSAMPLED_TRANSFORM),
+];
+
 export const MAPPINGS: Record<string, FieldRule[]> = {
   felony,
   misdemeanor,
@@ -396,4 +464,7 @@ export const MAPPINGS: Record<string, FieldRule[]> = {
   "in-forma-pauperis": inFormaPauperis,
   redocket,
   "sample-petition": samplePetition,
+  "felony-agencies-addendum": felonyAgenciesAddendum,
+  "misdemeanor-agencies-addendum": misdemeanorAgenciesAddendum,
+  "non-conviction-agencies-addendum": nonConvictionAgenciesAddendum,
 };

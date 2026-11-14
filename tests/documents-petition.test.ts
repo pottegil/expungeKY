@@ -15,11 +15,14 @@ import { createHash } from "node:crypto";
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
+import { PDFArray, PDFDict, PDFDocument, PDFName, PDFString } from "pdf-lib";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { attachments, isInLoop, loopAdd, start, submit } from "../src/engine/index.ts";
+import { attachments, isInLoop, loopAdd, loopContinue, start, submit } from "../src/engine/index.ts";
 import type { Answers, App, State } from "../src/engine/index.ts";
 import constants from "../src/pdf/petition/constants.json" with { type: "json" };
 import {
+  UNICODE_FONT_NAME,
+  needsUnicodeFont,
   appearanceFallbacks,
   fillPetitionDocument,
   fillPetitionDocumentWithReport,
@@ -99,17 +102,54 @@ const NO_PATH = "block1571124__Non_Conviction_Petition.pdf";
     note: "no recorded path: replayed with every recorded acquittal edge into S58 in a District Court case (the sample prints DISTRICT)",
   });
 }
+const sampleDir = new Map<string, string>([...sampleMap.keys()].map((f) => [f, samplesDir]));
+
+// Live captures of the cases the samples never covered (docs/08-live-checks/pdf; README.md there): `<name>__<id>.pdf` with
+// `<name>__<id>.path.json` (<id> = global template id without "*"). File names the app gave: the README table (A-G) and the
+// served blocks (block_*_overflow.json) for the agencies cases.
+const liveDir = join(root, "docs/08-live-checks/pdf");
+const LIVE = readdirSync(liveDir).filter((f) => f.endsWith(".pdf")).sort();
+{
+  const names = new Map<string, string>();
+  const readme = readFileSync(join(liveDir, "README.md"), "utf8");
+  for (const row of readme.split("\n").filter((l) => /^\| [A-Z]\d?\. /.test(l))) {
+    const cols = row.split(" | ");
+    const files = [...cols[2]!.matchAll(/`([^`]+)`/g)].map((m) => m[1]!);
+    const given = [...cols[3]!.matchAll(/`([^`]+)`/g)].map((m) => m[1]!);
+    files.forEach((f, i) => names.set(f, given[i] ?? given[0]!));
+  }
+  const served = new Map<string, string>(); // "<block>|<gid>" -> file name
+  for (const f of readdirSync(liveDir).filter((f) => /^block_.*\.json$/.test(f))) {
+    const b = (JSON.parse(readFileSync(join(liveDir, f), "utf8")) as { block: { id: string; pdfAttachments: { globalTemplateId: string; attachmentFilename: string }[] } }).block;
+    for (const a of b.pdfAttachments) served.set(`${b.id}|${a.globalTemplateId}`, a.attachmentFilename);
+  }
+  for (const file of LIVE) {
+    const m = /^(.*)__(\d+)(writable)?\.pdf$/.exec(file)!;
+    const gid = m[3] ? `${m[2]}*writable` : m[2]!;
+    const p = JSON.parse(readFileSync(join(liveDir, file.replace(/\.pdf$/, ".path.json")), "utf8")) as { target: string; path: Path };
+    const filename = names.get(`${m[1]}__${m[2]}${m[3] ?? ""}`) ?? served.get(`${p.target}|${gid}`);
+    if (filename === undefined) throw new Error(`no recorded file name for ${file}`);
+    sampleMap.set(file, { file, gid, writable: !!m[3], block: p.target, filename, paths: [p.path] });
+    sampleDir.set(file, liveDir);
+  }
+}
 const samples = [...sampleMap.values()].sort((a, b) => (a.file < b.file ? -1 : 1));
 
 // ---- helpers ----------------------------------------------------------------------------------------------------------
 
+/** Replay a recorded path. Live paths mark loop actions as "REPEAT_LOOP ..." (Add) and "TERMINATE_LOOP ..." (Continue). */
 function replay(path: Path): State {
   let state = start(app);
-  for (const [block, answer] of path) state = applyStep(app, state, block, answer);
+  for (const [recorded, answer] of path) {
+    const block = recorded.split(" ")[0]!; // live paths may annotate the block id, e.g. "1571072 (preview S52, ...)"
+    if (block.startsWith("REPEAT_LOOP")) state = loopAdd(app, state);
+    else if (block.startsWith("TERMINATE_LOOP")) state = loopContinue(app, state);
+    else state = applyStep(app, state, block, answer);
+  }
   return state;
 }
-const sampleBytes = (file: string) => new Uint8Array(readFileSync(join(samplesDir, file)));
-const sampleText = (file: string) => readFileSync(join(samplesDir, `${file}.txt`), "utf8");
+const sampleBytes = (file: string) => new Uint8Array(readFileSync(join(sampleDir.get(file)!, file)));
+const sampleText = (file: string) => readFileSync(join(sampleDir.get(file)!, `${file}.txt`), "utf8");
 const templateBytes = (e: PetitionTemplateEntry) => new Uint8Array(readFileSync(join(templatesDir, e.file)));
 const DATE = /(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}|\b\d{1,2}\/\d{1,2}\/\d{2,4}\b|\b20\d\d-\d\d-\d\d\b/;
 
@@ -142,11 +182,12 @@ afterEach(() => {
 // ---- sample inventory ---------------------------------------------------------------------------------------------------
 
 describe("sample inventory", () => {
-  it("covers all 31 captured PDFs: 24 finals, 7 flattened (6 previews + Sample_Petition)", async () => {
-    const pdfs = readdirSync(samplesDir).filter((f) => f.endsWith(".pdf")).sort();
+  it("covers all 31 samples and 16 live captures: 37 finals, 10 flattened", async () => {
+    const pdfs = [...readdirSync(samplesDir).filter((f) => f.endsWith(".pdf")), ...LIVE].sort((a, b) => (a < b ? -1 : 1));
     expect(samples.map((s) => s.file)).toEqual(pdfs);
-    expect(samples.filter((s) => s.writable)).toHaveLength(24);
-    expect(samples.filter((s) => !s.writable)).toHaveLength(7);
+    expect(LIVE).toHaveLength(16);
+    expect(samples.filter((s) => s.writable)).toHaveLength(37);
+    expect(samples.filter((s) => !s.writable)).toHaveLength(10);
     for (const s of samples) expect((await widgets(sampleBytes(s.file))).length > 0).toBe(s.writable);
   });
 
@@ -220,7 +261,19 @@ describe("preview difference fixture", () => {
 describe("templates", () => {
   it("one per form; pages equal the captures; reproducible from the samples (rebuild into a temp dir)", () => {
     expect(Object.keys(index).sort()).toEqual(
-      ["felony", "in-forma-pauperis", "misdemeanor", "misdemeanor-addendum", "non-conviction", "non-conviction-addendum", "redocket", "sample-petition"],
+      [
+        "felony",
+        "felony-agencies-addendum",
+        "in-forma-pauperis",
+        "misdemeanor",
+        "misdemeanor-addendum",
+        "misdemeanor-agencies-addendum",
+        "non-conviction",
+        "non-conviction-addendum",
+        "non-conviction-agencies-addendum",
+        "redocket",
+        "sample-petition",
+      ],
     );
     for (const e of Object.values(index)) expect(createHash("sha256").update(templateBytes(e)).digest("hex"), e.file).toBe(e.sha256);
     const dir = mkdtempSync(join(tmpdir(), "petition-tpl-"));
@@ -264,9 +317,12 @@ describe("templates", () => {
   });
 
   it("every captured final of a form has the identical field set (verified by the build) and the index records it", () => {
-    expect(index["felony"]!.sameAs).toHaveLength(6);
-    expect(index["misdemeanor"]!.sameAs).toHaveLength(5);
-    expect(index["non-conviction"]!.sameAs).toHaveLength(6);
+    // 7 felony / 6 misdemeanor / 7 non-conviction sample finals plus the live captures B, H2 / A, D2, E2, F / C, E1.
+    expect(index["felony"]!.sameAs).toHaveLength(8);
+    expect(index["misdemeanor"]!.sameAs).toHaveLength(9);
+    expect(index["non-conviction"]!.sameAs).toHaveLength(8);
+    expect(index["redocket"]!.sameAs).toEqual(["D3_redocket__4writable.pdf"]);
+    expect(index["in-forma-pauperis"]!.sameAs).toEqual(["D4_ifp__9writable.pdf"]);
   });
 });
 
@@ -360,22 +416,48 @@ describe("unsampled branches", () => {
     expect(pdftotext(bytes)).not.toMatch(/\[V8\]|\[V9\]/);
   });
 
-  it("agencies of 250+ characters (the overflow notice threshold): no truncation, full text in /V and in the drawn appearance; See_Addendum/Left_Blank stay empty", async () => {
+  it.each([
+    ["misdemeanor", "1571092", "___ivn_168", "S75", "2*writable", "17*writable", "M_Agencies*t*182674", "M_Agencies*t*182696"],
+  ] as const)("%s: the agencies addendum is offered exactly when the petition switches to SEE ADDENDUM (249 vs 250 characters)", (_k, block, v, screen, petition, addendum, petField, addField) => {
+    for (const n of [249, 250, 600]) {
+      const text = "A".repeat(n);
+      const state = misdState((p) => setAnswer(p, block, { [v]: text }));
+      expect(state.screen).toBe(screen);
+      const offered = attachments(app, state).map((a) => a.globalTemplateId);
+      const pet = resolveDocumentValues(app, state, { globalTemplateId: petition }).values;
+      const overflow = n >= 250;
+      expect(offered.includes(addendum), `${n}`).toBe(overflow);
+      expect(pet["See_Addendum*t*182676"] !== "", `${n}`).toBe(overflow);
+      expect(pet["Left_Blank*t*182675"] !== "", `${n}`).toBe(overflow);
+      expect(pet[petField]).toBe(overflow ? "" : text);
+      expect(pet["M_Agencies*t*182678"]).toBe(overflow ? "" : String(n));
+      if (overflow) expect(resolveDocumentValues(app, state, { globalTemplateId: addendum }).values[addField]).toBe(text);
+    }
+  });
+
+  it("felony and non-conviction: the addendum switch follows the same 250-character definitions", () => {
+    const felonyPath = (JSON.parse(readFileSync(join(samplesDir, "variant_Felony_no_lower_court.path.json"), "utf8")) as { path: Path }).path;
+    const ncPath = (JSON.parse(readFileSync(join(samplesDir, "variant_NC_Acquittal.path.json"), "utf8")) as { path: Path }).path;
+    for (const n of [249, 250]) {
+      const f = replay(setAnswer(structuredClone(felonyPath), "1571066", { ___ivn_187: "B".repeat(n) }));
+      expect(attachments(app, f).some((a) => a.globalTemplateId === "13*writable")).toBe(n >= 250);
+      expect(resolveDocumentValues(app, f, { globalTemplateId: "18*writable" }).values["See_Addendum*t*182713"] !== "").toBe(n >= 250);
+      const c = replay(setAnswer(structuredClone(ncPath), "1571122", { ___ivn_170: "C".repeat(n) }));
+      expect(attachments(app, c).some((a) => a.globalTemplateId === "16*writable")).toBe(n >= 250);
+      expect(resolveDocumentValues(app, c, { globalTemplateId: "8*writable" }).values["See_Addendum*t*182698"] !== "").toBe(n >= 250);
+    }
+  });
+
+  it("a long agencies list is never truncated in the addendum (/V and drawn appearance hold all of it)", async () => {
     const long = Array.from({ length: 25 }, (_, i) => `Agency${i + 1} (Dept. ${i + 1})`).join(", ");
-    expect(long.length).toBeGreaterThan(450);
     expect(long.length).toBeLessThanOrEqual(600); // the screen's own limit
     const state = misdState((p) => setAnswer(p, "1571092", { ___ivn_168: long }));
-    const { values } = resolveDocumentValues(app, state, { globalTemplateId: "2*writable" });
-    expect(values["M_Agencies*t*182674"]).toBe(long);
-    expect(values["M_Agencies*t*182678"]).toBe(String(long.length));
-    expect(Object.keys(values).some((k) => /See_Addendum|Left_Blank/.test(k))).toBe(false);
-    const e = index["misdemeanor"]!;
-    const bytes = await fillPetitionDocument(templateBytes(e), e, values);
-    const w = (await widgets(bytes)).find((w) => w.name === "M_Agencies*t*182674")!;
+    const { values } = resolveDocumentValues(app, state, { globalTemplateId: "17*writable" });
+    const e = index["misdemeanor-agencies-addendum"]!;
+    const w = (await widgets(await fillPetitionDocument(templateBytes(e), e, values))).find((w) => w.name === "M_Agencies*t*182696")!;
     expect(w.v).toBe(long);
     const shown = [...w.ap!.matchAll(/\(((?:[^()\\]|\\.)*)\)Tj/g)].map((m) => m[1]!.replace(/\\(.)/g, "$1")).join(" ");
     expect(shown.replace(/\s+/g, " ")).toBe(long.replace(/\s+/g, " "));
-    for (const x of (await widgets(bytes)).filter((x) => /See_Addendum|Left_Blank/.test(x.name))) expect(x.v).toBeNull();
   });
 
   it("wrapLines never drops text and breaks over-long words between characters", () => {
@@ -385,7 +467,7 @@ describe("unsampled branches", () => {
     expect(wrapLines("a  b\nc", 10, 100, measure)).toEqual(["a  b", "c"]);
   });
 
-  it("names outside WinAnsi: never throw, /V exact, appearance folded, affected fields reported", async () => {
+  it("names outside WinAnsi WITHOUT the Unicode font: never throw, /V exact, appearance folded, affected fields reported", async () => {
     const name = "Łukasz Nguyễn 日本";
     const state = misdState((p) => setAnswer(p, S02, { ___ivn_4: name }));
     const { values } = resolveDocumentValues(app, state, { globalTemplateId: "2*writable" });
@@ -408,6 +490,76 @@ describe("unsampled branches", () => {
     expect(sample.fallbacks.map((f) => f.field)).toEqual(["Full_Name"]);
     // What poppler shows when it regenerates the appearance from /V (NeedAppearances): recorded, not asserted as correct.
     console.log(`poppler (${poppler}) shows the name as: ${JSON.stringify(pdftotext(bytes).split("\n").find((l) => l.includes("ukasz"))?.trim())}`);
+  });
+
+  it("names outside WinAnsi WITH the Unicode font: the name comes out intact (finals, previews, Sample_Petition); only CJK is folded", async () => {
+    const name = "Łukasz Nguyễn 日本";
+    const unicodeFont = new Uint8Array(readFileSync(join(root, "templates/fonts/NotoSans-Regular.ttf")));
+    const state = misdState((p) => setAnswer(p, S02, { ___ivn_4: name }));
+    const { values } = resolveDocumentValues(app, state, { globalTemplateId: "2*writable" });
+    expect(needsUnicodeFont(values)).toBe(true);
+    const e = index["misdemeanor"]!;
+    const { bytes, fallbacks } = await fillPetitionDocumentWithReport(templateBytes(e), e, values, { unicodeFont });
+    expect(fallbacks).toEqual([{ field: "Full_Name", characters: ["日", "本"] }]);
+    const text = pdftotext(bytes);
+    expect(text).toContain("Łukasz Nguyễn");
+    expect(text).not.toContain("Lukasz");
+    // Only the Full_Name widgets change: their /DA names the embedded font, registered in the AcroForm /DR.
+    const doc = await PDFDocument.load(bytes);
+    const acro = doc.catalog.lookup(PDFName.of("AcroForm"), PDFDict);
+    expect(acro.lookup(PDFName.of("DR"), PDFDict).lookup(PDFName.of("Font"), PDFDict).get(PDFName.of(UNICODE_FONT_NAME))).toBeDefined();
+    const plain = await widgets(await fillPetitionDocument(templateBytes(e), e, values));
+    const withFont = await widgets(bytes);
+    for (let i = 0; i < plain.length; i++) {
+      if (plain[i]!.name === "Full_Name") {
+        expect(withFont[i]!.v).toBe(name);
+        expect(withFont[i]!.ap).toContain(`/${UNICODE_FONT_NAME} 12 Tf`);
+      } else {
+        expect(withFont[i], plain[i]!.name).toEqual(plain[i]);
+      }
+    }
+    for (const ref of acro.lookup(PDFName.of("Fields"), PDFArray).asArray()) {
+      const d = doc.context.lookup(ref, PDFDict);
+      const da = (d.get(PDFName.of("DA")) as PDFString | undefined)?.decodeText() ?? "";
+      expect(da.includes(UNICODE_FONT_NAME)).toBe((d.get(PDFName.of("T")) as PDFString).decodeText() === "Full_Name");
+    }
+    const preview = await flattenPreviewWithReport(templateBytes(e), e, resolveDocumentValues(app, state, { globalTemplateId: "2" }).values, { unicodeFont });
+    expect(pdftotext(preview.bytes)).toContain("Łukasz Nguyễn ??");
+    const sp = index["sample-petition"]!;
+    const sample = await flattenPreviewWithReport(templateBytes(sp), sp, resolveDocumentValues(app, state, { globalTemplateId: "10" }).values, { unicodeFont });
+    expect(pdftotext(sample.bytes)).toContain("Łukasz Nguyễn ??");
+    console.log(`Unicode font: ${unicodeFont.length} bytes; final grows by ${bytes.length - (await fillPetitionDocument(templateBytes(e), e, values)).length} bytes (subset)`);
+  });
+
+  it("the Unicode font file is Noto Sans Regular with its OFL licence beside it", () => {
+    const ttf = readFileSync(join(root, "templates/fonts/NotoSans-Regular.ttf"));
+    expect(createHash("sha256").update(ttf).digest("hex")).toBe("fe8c022f48d8dd29f17b744d16f9346f4357e16f7d4f7be58b000ae7c291b614");
+    expect(readFileSync(join(root, "templates/fonts/OFL.txt"), "utf8")).toContain("SIL Open Font License");
+  });
+
+  it("the Unicode font changes nothing when every value is WinAnsi (samples stay byte for byte)", async () => {
+    const unicodeFont = new Uint8Array(readFileSync(join(root, "templates/fonts/NotoSans-Regular.ttf")));
+    const { values } = resolveDocumentValues(app, misdState(), { globalTemplateId: "2*writable" });
+    expect(needsUnicodeFont(values)).toBe(false);
+    const e = index["misdemeanor"]!;
+    const a = await fillPetitionDocument(templateBytes(e), e, values);
+    const b = await fillPetitionDocument(templateBytes(e), e, values, { unicodeFont });
+    expect(Buffer.from(b).equals(Buffer.from(a))).toBe(true);
+  });
+
+  it("D2: two petitions in one session; the second final uses the second item's answers and the shared personal information", () => {
+    const p = JSON.parse(readFileSync(join(liveDir, "D2_misd_second_petition__2writable.path.json"), "utf8")) as { path: Path };
+    const state = replay(p.path);
+    expect(state.screen).toBe("S75");
+    expect(state.items).toHaveLength(1); // the first (non-conviction) petition, committed
+    expect(state.items[0]!["___ivn_121"]).toBe("[V121]");
+    const { values } = resolveDocumentValues(app, state, { globalTemplateId: "2*writable" });
+    expect(values["M_Case_Number"]).toBe("[V87b]");
+    expect(values["M_Agencies*t*182674"]).toBe("[V168b]");
+    expect(values["M_Agencies*t*182678"]).toBe("7");
+    expect(values["Full_Name"]).toBe("[V4]");
+    expect(values["Attorney_Name_Address_Phone"]).toBe("[V196]");
+    expect(Object.values(values).some((v) => typeof v === "string" && /\[V(121|123|124|170|52\d)\]/.test(v))).toBe(false);
   });
 
   it("a second petition fills from ITS answers plus the shared personal information", async () => {

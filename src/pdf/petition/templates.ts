@@ -11,6 +11,10 @@ export const TEMPLATE_KEYS: Record<string, string> = {
   "9": "in-forma-pauperis",
   "4": "redocket",
   "10": "sample-petition",
+  // "Addendum listing agencies to be notified": attached when the agencies answer has 250+ characters (live capture).
+  "13": "felony-agencies-addendum",
+  "16": "non-conviction-agencies-addendum",
+  "17": "misdemeanor-agencies-addendum",
 };
 
 /** "18*writable" -> "felony". Throws for an unknown id. */

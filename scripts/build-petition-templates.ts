@@ -80,10 +80,25 @@ for (const f of readdirSync(samplesDir).filter((f) => f.endsWith(".pdf"))) {
 }
 if (samples.size !== 31) throw new Error(`expected 31 sample PDFs, found ${samples.size}`);
 
+// Live captures of cases the samples never covered (docs/08-live-checks/pdf): `<name>__<id>.pdf` with `<name>__<id>.path.json`,
+// where <id> is the global template id with "*" dropped ("2writable" = "2*writable"). They join the same checks (identical
+// field inventory and page content per form) and the constant extraction; the agencies addenda exist only there.
+const liveDir = join(root, "docs/08-live-checks/pdf");
+const dirOf = new Map<string, string>();
+for (const f of samples.keys()) dirOf.set(f, samplesDir);
+for (const f of readdirSync(liveDir).filter((f) => f.endsWith(".pdf")).sort()) {
+  const m = /__(\d+)(writable)?\.pdf$/.exec(f);
+  if (!m) throw new Error(`live capture without a template id: ${f}`);
+  const path = (JSON.parse(readFileSync(join(liveDir, f.replace(/\.pdf$/, ".path.json")), "utf8")) as { path: Path }).path;
+  samples.set(f, { file: f, path, globalTemplateId: m[2] ? `${m[1]}*writable` : m[1]! });
+  dirOf.set(f, liveDir);
+}
+
 function templateFileStem(gid: string): string {
   const stems: Record<string, string> = {
     "18": "Felony_Conviction_petition", "2": "_Misdemeanor__Conviction", "11": "Addendum-Lower_court-Misdemeaor-Conviction",
     "8": "Non_Conviction_Petition", "12": "Addendum_-Lower_CT-Non_Conviction", "9": "In_Forma_Pauperis", "4": "2019_Re-Docket_Form", "10": "Sample_Petition",
+    "13": "Addendum-Agencies-Felony", "16": "Addendum-Agencies-Non-Conviction", "17": "Addendum-Agencies-Misdemeaor",
   };
   const stem = stems[gid.replace(/\*writable$/, "")];
   if (!stem) throw new Error(`unknown template ${gid}`);
@@ -100,6 +115,10 @@ const SOURCES: Record<string, string> = {
   "in-forma-pauperis": manifestPdf("9*writable"),
   redocket: manifestPdf("4*writable"),
   "sample-petition": manifestPdf("10"),
+  // The agencies addenda were only captured live (one final each).
+  "felony-agencies-addendum": "H2_felony_agencies260__13writable.pdf",
+  "misdemeanor-agencies-addendum": "E2_misd_agencies260__17writable.pdf",
+  "non-conviction-agencies-addendum": "E1_nc_agencies260__16writable.pdf",
 };
 function manifestPdf(gid: string): string {
   return basename(manifest[gid]!.pdf);
@@ -141,7 +160,7 @@ const text = (o: PDFObject | undefined): string | null =>
 const num = (o: PDFObject | undefined): number => (o instanceof PDFNumber ? o.asNumber() : NaN);
 
 async function load(file: string): Promise<PDFDocument> {
-  return PDFDocument.load(readFileSync(join(samplesDir, file)), { updateMetadata: false });
+  return PDFDocument.load(readFileSync(join(dirOf.get(file) ?? samplesDir, file)), { updateMetadata: false });
 }
 
 function widgetsOf(doc: PDFDocument): { ref: PDFRef; dict: PDFDict }[] {
@@ -330,7 +349,7 @@ interface Constants {
   /** The glyph the flattened previews draw for a ticked checkbox. */
   previewCheck: string;
   /** Values that are not constants but derived from an answer (kept for the record; the mapping implements the rule). */
-  derived: Record<string, { value: string; rule: string; samples: string[] }>;
+  derived: Record<string, { rule: string; values: Record<string, string> }>;
   sources: Record<string, string[]>;
 }
 const constants: Constants = {
@@ -368,17 +387,16 @@ for (const s of [...samples.values()].sort((a, b) => a.file.localeCompare(b.file
     if (!(v instanceof PDFString || v instanceof PDFHexString)) continue;
     const value = v.decodeText();
     const name = text(dict.get(N("T"))) ?? "";
-    if (value === "" || TOKEN.test(value)) {
-      if (TOKEN.test(value)) tokenVar(value);
+    if (value === "" || answers.has(value)) continue;
+    if (TOKEN.test(value)) {
+      tokenVar(value);
       continue;
     }
-    if (answers.has(value)) continue;
     const sameLength = [...answers].filter((a) => TOKEN.test(a) && String([...a].length) === value).sort();
     if (/^\d+$/.test(value) && sameLength.length) {
-      const rule = `a number equal to the character length of answer tokens on the sample's path (${value} characters: ${sameLength.length} tokens such as ${sameLength.slice(0, 3).join(", ")}); the samples cannot tell which answer`;
-      const d = (constants.derived[name] ??= { value, rule, samples: [] });
-      if (d.value !== value) throw new Error(`derived value for ${name} differs`);
-      if (!d.samples.includes(s.file)) d.samples.push(s.file);
+      const rule = "a number equal to the character length of an answer token on the capture's path (not a constant)";
+      const d = (constants.derived[name] ??= { rule, values: {} });
+      d.values[s.file] = value;
       continue;
     }
     addConstant("final", name, value, s.file);
@@ -431,10 +449,15 @@ for (const key of Object.values(TEMPLATE_KEYS)) {
           constants.previewCheck = shown;
           continue;
         }
-        if (TOKEN.test(shown) || answers.has(shown) || constants.derived[f.name]?.value === shown) continue;
+        // A long answer wrapped between characters comes back joined with spaces: compare it without them too.
+        const joined = rs.map((r) => r.text).join("");
+        if (TOKEN.test(shown) || answers.has(shown) || answers.has(joined) || Object.values(constants.derived[f.name]?.values ?? {}).includes(shown)) continue;
         const fin = constants.final[f.name];
         if (fin === undefined) throw new Error(`${p.file}: preview prints ${JSON.stringify(shown)} in ${f.name}, which has no constant in the finals`);
-        if (shown !== fin.trim()) addConstant("preview", f.name, shown, p.file);
+        // The previews drop lines that fall below the field (e.g. "INTENTIONALLY LEFT" without "BLANK" in a short box):
+        // a word-wise prefix of the final text is the same constant, cut by the box.
+        const cut = fin.trim().startsWith(shown) && (fin.trim().length === shown.length || fin.trim()[shown.length] === " ");
+        if (!cut) addConstant("preview", f.name, shown, p.file);
       }
     }
   }
