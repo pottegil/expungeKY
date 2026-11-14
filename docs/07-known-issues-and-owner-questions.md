@@ -33,6 +33,7 @@ inline straight away. Proposed wording, typo fixes and replacement links that ne
 | E7 Logo | A totally new logo, designed to fit the new visual design. The old logo is not reused. |
 | Approvals (2026-11-13) | All rows then in `owner-approvals.md` approved: typo fixes T001–T116, new labels N01–N09, Start Here wording W01–W02, links L01–L18. L12 → DPA "Guide to Expungement in Kentucky" (May 2024); L16 → the official blank AOC-026 on kycourts.gov. |
 | M5 setup (2026-11-13) | N10 approved. The test site's contact and feedback email goes to a test address supplied by the project owner (stored as the Worker secret `CONTACT_TO`, not in the repository). Turnstile keys for the test hostname supplied; the secret key is stored as the Worker secret `TURNSTILE_SECRET`. |
+| M5 review (2026-11-13) | Contact form and the copied Continue later link confirmed working on the test site by the project owner. N11–N18 approved. Email links ("Send link" and the petition app's feedback links) showed the leave-page warning and a blank window; fixed, see §G. |
 
 ## A. Broken links on the live site (verify, then decide: keep, fix, or remove)
 
@@ -264,3 +265,9 @@ changed without the owner's decision. Full list of mapping decisions no capture 
    it must not be bypassed. Sending a real contact message, sending app feedback and making a resume link on the test site
    have therefore been checked only with automated tests against stand-ins, not against the live services.
 
+5. **Email links tripped the leave-page warning (found in the M5 review, fixed).** "Send link" and the petition app's
+   feedback links (`mailto:` links, as captured) opened in the app's own tab, so the browser showed its leave-page warning.
+   They now open in a new tab, which the site closes again if a separate mail program took the link. If the browser blocks
+   new tabs, the link opens in the app's tab without the warning. **Limit:** a `mailto:` link only works on a computer that
+   has a mail program or a web mail handler set up. Where none is set up the browser shows a blank window or does nothing;
+   the site cannot detect this. "Copy the link" in the Continue later box does not depend on it.

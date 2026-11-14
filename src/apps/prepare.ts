@@ -38,7 +38,8 @@ function newMarked(allowHeading: boolean): Marked {
   return md;
 }
 
-// A mailto: link is left exactly as captured: it opens the mail program, and a new-tab target would only leave a blank tab.
+// A mailto: link keeps its captured markup; the interview opens it through mail.open (src/lib/client/mail.ts) so it neither
+// trips the leave-page warning nor replaces the app.
 const newTab = (html: string): string => html.replace(/<a href=(?!"mailto:)/gi, '<a target="_blank" rel="noopener noreferrer" href=');
 
 /** Block Markdown to HTML. */

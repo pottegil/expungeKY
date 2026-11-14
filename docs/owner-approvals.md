@@ -188,14 +188,14 @@ change because the layout changed (Start Here panel positions, 07 §B4).
 | N08 | new:label-too-long | (none) | `The label you typed is too long to fit on the printout. Please go back and make it shorter.` | approved |
 | N09 | new:label-characters-changed | (none) | `These characters in your label cannot be printed, so the printout shows a plain letter or ? instead:` | approved |
 | N10 | new:form-characters-changed | (none) | `These characters cannot be printed on the form, so it shows a plain letter or ? instead:` | approved |
-| N11 | new:contact-required | (none) | `This field is required.` | proposed |
-| N12 | new:contact-check-field | (none) | `Please check this field.` | proposed |
-| N13 | new:contact-success | (none) | `Thank you. Your message was sent. We can only reply if you gave an email address.` | proposed |
-| N14 | new:contact-error | (none) | `Your message could not be sent. Please try again.` | proposed |
-| N15 | new:feedback-error | (none) | `Your feedback could not be sent. You can try again, or continue without sending it.` | proposed |
-| N16 | new:feedback-try-again | (none) | `Try again` | proposed |
-| N17 | new:resume-link-error | (none) | `The link could not be made. Please try again.` | proposed |
-| N18 | new:resume-link-invalid | (none) | `This link is no longer valid or has expired. You can start again below.` | proposed |
+| N11 | new:contact-required | (none) | `This field is required.` | approved |
+| N12 | new:contact-check-field | (none) | `Please check this field.` | approved |
+| N13 | new:contact-success | (none) | `Thank you. Your message was sent. We can only reply if you gave an email address.` | approved |
+| N14 | new:contact-error | (none) | `Your message could not be sent. Please try again.` | approved |
+| N15 | new:feedback-error | (none) | `Your feedback could not be sent. You can try again, or continue without sending it.` | approved |
+| N16 | new:feedback-try-again | (none) | `Try again` | approved |
+| N17 | new:resume-link-error | (none) | `The link could not be made. Please try again.` | approved |
+| N18 | new:resume-link-invalid | (none) | `This link is no longer valid or has expired. You can start again below.` | approved |
 
 Notes:
 
@@ -209,7 +209,7 @@ Notes:
   on the test site: N05 is shown if the browser has JavaScript switched off; N06 while a printout is being made; N07 if
   making it fails; N08 if the optional label is too long to fit on the printout; N09 if the label has characters the
   printout cannot show (for example "Ł" prints as "L").
-- **N11–N18 (not yet approved; in use on the test site).** N13 is the contact form's confirmation message, which the
+- **N11–N18 (approved 2026-11-13).** N13 is the contact form's confirmation message, which the
   owner asked the builder to draft (07 §C1). N11, N12 and N14 are the contact form's error messages. N15 and N16 appear
   on an app's feedback screen only if sending the feedback fails. N17 appears in the "Continue later" box if the link
   cannot be made, and N18 when someone opens a link that has expired or is damaged.

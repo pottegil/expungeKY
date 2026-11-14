@@ -9,6 +9,7 @@ import {
 } from "../engine/index.ts";
 import type { Answers, AnswerValue, App, Field, State } from "../engine/index.ts";
 import { postFeedback } from "../lib/client/api.ts";
+import { handleMailtoClick, leaveAllowed } from "../lib/client/mail.ts";
 import { createResumeLink, type MakeLink } from "../lib/client/resume.ts";
 import { FEEDBACK_ERROR, FEEDBACK_RETRY } from "../ui-strings.ts";
 import { ConfirmDialog } from "./ConfirmDialog.tsx";
@@ -82,6 +83,7 @@ export function Interview({ app, prepared, buildDocument, initial }: InterviewVi
   useEffect(() => {
     if (!hasAnswers) return;
     const handler = (e: BeforeUnloadEvent): void => {
+      if (leaveAllowed()) return; // a mailto: link, which does not leave the page
       e.preventDefault();
       e.returnValue = "";
     };
@@ -190,7 +192,7 @@ export function Interview({ app, prepared, buildDocument, initial }: InterviewVi
     ) : undefined;
 
   return (
-    <div class="app" ref={root}>
+    <div class="app" ref={root} onClick={handleMailtoClick}>
       <div class="app-top">
         {canBack(app, state) && (
           <button type="button" class="btn-back" ref={backBtn} onClick={onBack}>
