@@ -247,3 +247,20 @@ changed without the owner's decision. Full list of mapping decisions no capture 
    Korean, Arabic and Hebrew characters and emoji cannot be printed by the built-in font; the user is told, and the form
    field keeps what they typed so they can fix it in a PDF program. The old platform's behaviour here was not checked.
 
+## G. Found while building contact, feedback and Continue later (2026-11-13)
+
+1. **Cloudflare was adding an analytics script to the pages.** The `gill-potter.com` zone has Cloudflare Web Analytics set to
+   inject its script (`static.cloudflareinsights.com/beacon.min.js`) into every page automatically. The About page promises
+   no tracking, so every response now carries `Cache-Control: no-transform`, which stops the injection, and the deploy check
+   fails if the script ever appears. **For the owner at cutover:** check the same setting on the `expungeky.com` zone
+   (dashboard: Analytics & Logs > Web Analytics) and switch automatic setup off there; the header is the safety net.
+2. **"Continue later" saves the answers already submitted with Continue.** Text typed on the current screen but not yet
+   submitted is not in the link.
+3. **"Send link" opens the user's own mail program** with the platform's sentence and the link (decision E1). The platform's
+   second sentence ("This email was generated automatically; replies to it are not monitored.") is left out, because the
+   user sends this message to themselves; the "Email has successfully been sent to" message is never shown, because the site
+   sends nothing.
+4. **End-to-end checks that need a person:** Turnstile's bot check does not pass in the builder's automated browser, and
+   it must not be bypassed. Sending a real contact message, sending app feedback and making a resume link on the test site
+   have therefore been checked only with automated tests against stand-ins, not against the live services.
+
