@@ -16,7 +16,7 @@ describe("resolveLink", () => {
       "mailto:expungeky@gmail.com?subject=Feedback_X",
       "#",
       "ExpungeKY.com",
-    ]) expect(resolveLink(href)).toBe(href);
+    ]) expect(resolveLink(href, {})).toBe(href);
   });
 
   it("maps old page addresses to the new routes", () => {
@@ -44,9 +44,12 @@ describe("resolveLink", () => {
   it("applies the owner's newest-version decisions, and nothing unapproved", () => {
     expect(resolveLink(U + "2021/01/FELONY-CHECKLIST.pdf")).toBe("/wp-content/uploads/2023/08/FELONY-CHECKLIST.pdf");
     expect(resolveLink("https://expungeky.com/stage/wp-content/uploads/2020/08/MISDEMEANOR-CHECKLIST.pdf")).toBe("/wp-content/uploads/2020/08/MISDEMEANOR-CHECKLIST.pdf");
-    // broken links without an approved replacement stay as they are
-    expect(resolveLink("https://www.kybar.org/page/LegalaidProg")).toBe("https://www.kybar.org/page/LegalaidProg");
-    expect(resolveLink(U + "2020/06/APP-MISDEMEANOR-CHECK-LIST.pdf")).toBe("/wp-content/uploads/2020/06/APP-MISDEMEANOR-CHECK-LIST.pdf");
+    // links without an approved replacement stay as they are (shown here with an empty approval list)
+    expect(resolveLink("https://www.kybar.org/page/LegalaidProg", {})).toBe("https://www.kybar.org/page/LegalaidProg");
+    expect(resolveLink(U + "2020/06/APP-MISDEMEANOR-CHECK-LIST.pdf", {})).toBe("/wp-content/uploads/2020/06/APP-MISDEMEANOR-CHECK-LIST.pdf");
+    // approved 2026-11-13: broken links point at their replacements, including the bare relative link on eligibility S25
+    expect(resolveLink("https://www.kybar.org/page/LegalaidProg")).toBe("https://kybar.org/For-Public/Legal-Aid");
+    expect(resolveLink("ExpungeKY.com")).toBe("/");
   });
 });
 

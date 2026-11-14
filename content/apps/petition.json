@@ -11,7 +11,7 @@
       "id": "S01",
       "blockId": "1571027",
       "type": "question",
-      "body": "# **WELCOME TO THE KENTUCKY EXPUNGEMENT APP**\n## If you are practicing with this program, have at it. As they say, practice makes perfect.\n## But  if you are preparing forms you plan to use in court, you should have a copy of your Kentucky State Police Certification handy and be familiar with it. If you would like to see a replica of a KSP Certification click [Here](https://expungeky.com/wp-content/uploads/2022/01/Replica_KSP_Certification1-03-22.pdf). If you don't already have a KSP Certification click [HERE](https://kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx) and select \"Steps to Obtain an Expungement Certification\" to find out how to obtain one.\n## You do not need a KSP Certification to expunge a case that ended without a conviction, but you still have to know the particulars of your case (case name, case number, charges, etc.), which you can get by contacting the [Circuit Clerk](https://www.kycourts.gov/Courts/County-Information/Pages/default.aspx) in the county where the case arose.\n## This program will use simple questions to walk you through the petitions, applications and orders needed to expunge eligible convictions and charges from your criminal record.\n## This process should be able to handle the majority of eligible expungements.  However, some may fall into a gray area, in which case you should consider contacting a lawyer or getting other outside help. For example you should consider outside help if what you want to does not square with the opinion expressed in the KSP certification. Although they are not binding on a court, KSP certifications are most often correct, and if its opinion doesn't agree with your view of the situation, it is a red flag that you may need extra help.\n## Let's start by getting the basics out of the way, infromation about you, and if you have one, your lawyer.",
+      "body": "# **WELCOME TO THE KENTUCKY EXPUNGEMENT APP**\n## If you are practicing with this program, have at it. As they say, practice makes perfect.\n## But  if you are preparing forms you plan to use in court, you should have a copy of your Kentucky State Police Certification handy and be familiar with it. If you would like to see a replica of a KSP Certification click [Here](https://expungeky.com/wp-content/uploads/2022/01/Replica_KSP_Certification1-03-22.pdf). If you don't already have a KSP Certification click [HERE](https://kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx) and select \"Steps to Obtain an Expungement Certification\" to find out how to obtain one.\n## You do not need a KSP Certification to expunge a case that ended without a conviction, but you still have to know the particulars of your case (case name, case number, charges, etc.), which you can get by contacting the [Circuit Clerk](https://www.kycourts.gov/Courts/County-Information/Pages/default.aspx) in the county where the case arose.\n## This program will use simple questions to walk you through the petitions, applications and orders needed to expunge eligible convictions and charges from your criminal record.\n## This process should be able to handle the majority of eligible expungements.  However, some may fall into a gray area, in which case you should consider contacting a lawyer or getting other outside help. For example you should consider outside help if what you want to does not square with the opinion expressed in the KSP certification. Although they are not binding on a court, KSP certifications are most often correct, and if its opinion doesn't agree with your view of the situation, it is a red flag that you may need extra help.\n## Let's start by getting the basics out of the way, information about you, and if you have one, your lawyer.",
       "backButton": false,
       "fields": [],
       "attachments": []
@@ -208,7 +208,7 @@
           "var": "___ivn_599",
           "name": "See_Sample",
           "datatype": "checkboxes",
-          "label": "If you woulld like to see  your information on a sample petition Click below.   You will be able to use the \"Back\" button above to make corrections. You will not be able to make corrections to this information once you  move on to the next sectin. Of course, if you later discover an error you can start over, make electronic corrections once it is downloaded, and make handwritten corrections after the forms are printed.",
+          "label": "If you would like to see  your information on a sample petition Click below.   You will be able to use the \"Back\" button above to make corrections. You will not be able to make corrections to this information once you  move on to the next section. Of course, if you later discover an error you can start over, make electronic corrections once it is downloaded, and make handwritten corrections after the forms are printed.",
           "collapseBody": "",
           "required": true,
           "order": 3,
@@ -235,7 +235,7 @@
       "id": "S04",
       "blockId": "1571043",
       "type": "question",
-      "body": "**Skip directly to answering questions**\n\n\nIf you are familiar with this app or you just want to  skip the background information that follows in the next few pages and get started,  click below.\n\n\nYou can always come back or visit the Frequently Asked Questioons (FAQ) on the Menu if you have questions.",
+      "body": "**Skip directly to answering questions**\n\n\nIf you are familiar with this app or you just want to  skip the background information that follows in the next few pages and get started,  click below.\n\n\nYou can always come back or visit the Frequently Asked Questions (FAQ) on the Menu if you have questions.",
       "backButton": true,
       "fields": [
         {
@@ -270,7 +270,7 @@
       "id": "S05",
       "blockId": "1571030",
       "type": "info",
-      "body": "Here's what you've done so far. You can use the \"Back\" button above to make correcitons. This is a sample using the form for a misdemeanor conviction. Future samples will use your petition.",
+      "body": "Here's what you've done so far. You can use the \"Back\" button above to make corrections. This is a sample using the form for a misdemeanor conviction. Future samples will use your petition.",
       "backButton": true,
       "fields": [
         {
@@ -316,7 +316,7 @@
       "id": "S06",
       "blockId": "1571044",
       "type": "question",
-      "body": "## **This program is built around three different forms.**\n## They are:\n## 1. An application to expunge conviction(s) for **class D felonies**. A felony is a crime with a penalty of 1-5 years in prison.  A felony remains a felony even if you are probated and do not go to prison.   If you want to see a blank set of forms, click [Here](https://expungeky.com/wp-content/uploads/2020/08/Felony-1-Set.pdf).\n## Note: This form also covers any crime, even if more serious than a class D felony, for which you have received a full pardon from the governor.  Pardons are relatively rare and are not the same as the restoration of your civil rights.  For more information on the restoration of civil rights, click [Here](https://corrections.ky.gov/Probation-and-Parole/Pages/CivilRights.aspx) or [Here](https://civilrightsrestoration.ky.gov/Pages/home.aspx) (Do not overlook the tabs across the top, particularly the \"Check Your Status\" or \"Can You Vote?\" buttons).\n## Starting June 29, 2023 it has been possible to expunge more than one qualifying felony.\n## 2.  A petition to expunge convictions for **misdemeanors** and lesser offenses.  A misdemeanor is a crime with a maximum penalty of 12 months in jail.  A misdemeanor remains a misdemeanor even if you are probated and do not go to jail.   If you want to see a blank form, click [Here](https://expungeky.com/wp-content/uploads/2020/08/Misdemeanor-1-Set.pdf).\n## 3. A petition to expunge the record of any charge that ended with **no conviction** - for example, if you were found not guilty or the charge was dismissed.  If you want to see a blank form, click [Here](https://expungeky.com/wp-content/uploads/2020/08/Non-Conviction-1-Set.pdf).\n## Starting July 15, 2020 certain cases involving felonies and misdemeanors that end completely through an aquittal or a dimissal with prejudice should be expunged automatically after 30 days unless you object.  Charges ending prior to July 15, 2020 and minor charges after that date will not be expunged automatically. To learn more, click [Here](https://kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx) and then select \"Auto Expungement.\"\n##\n## The information needed for each form falls into two categories.  The first category is information about you (name, address, etc.).  This information is the same in all petitions, and you will only have to enter it once. You have already entered that information and it will be the same for every petition. The second category is information about the particular case you want to expunge (case number, charge, etc.).  This information will change with each petition.\n## With this program you will be able to create the form(s) necessary for all three types of expungements.",
+      "body": "## **This program is built around three different forms.**\n## They are:\n## 1. An application to expunge conviction(s) for **class D felonies**. A felony is a crime with a penalty of 1-5 years in prison.  A felony remains a felony even if you are probated and do not go to prison.   If you want to see a blank set of forms, click [Here](https://expungeky.com/wp-content/uploads/2020/08/Felony-1-Set.pdf).\n## Note: This form also covers any crime, even if more serious than a class D felony, for which you have received a full pardon from the governor.  Pardons are relatively rare and are not the same as the restoration of your civil rights.  For more information on the restoration of civil rights, click [Here](https://corrections.ky.gov/Probation-and-Parole/Pages/CivilRights.aspx) or [Here](https://civilrightsrestoration.ky.gov/Pages/home.aspx) (Do not overlook the tabs across the top, particularly the \"Check Your Status\" or \"Can You Vote?\" buttons).\n## Starting June 29, 2023 it has been possible to expunge more than one qualifying felony.\n## 2.  A petition to expunge convictions for **misdemeanors** and lesser offenses.  A misdemeanor is a crime with a maximum penalty of 12 months in jail.  A misdemeanor remains a misdemeanor even if you are probated and do not go to jail.   If you want to see a blank form, click [Here](https://expungeky.com/wp-content/uploads/2020/08/Misdemeanor-1-Set.pdf).\n## 3. A petition to expunge the record of any charge that ended with **no conviction** - for example, if you were found not guilty or the charge was dismissed.  If you want to see a blank form, click [Here](https://expungeky.com/wp-content/uploads/2020/08/Non-Conviction-1-Set.pdf).\n## Starting July 15, 2020 certain cases involving felonies and misdemeanors that end completely through an acquittal or a dismissal with prejudice should be expunged automatically after 30 days unless you object.  Charges ending prior to July 15, 2020 and minor charges after that date will not be expunged automatically. To learn more, click [Here](https://kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx) and then select \"Auto Expungement.\"\n##\n## The information needed for each form falls into two categories.  The first category is information about you (name, address, etc.).  This information is the same in all petitions, and you will only have to enter it once. You have already entered that information and it will be the same for every petition. The second category is information about the particular case you want to expunge (case number, charge, etc.).  This information will change with each petition.\n## With this program you will be able to create the form(s) necessary for all three types of expungements.",
       "backButton": true,
       "fields": [],
       "attachments": []
@@ -366,7 +366,7 @@
           "var": "___ivn_255",
           "name": null,
           "datatype": "note",
-          "label": "**ADDITIONAL BACKGROUND**:\n\n\nIf you have worked with expungements in the past you may notice some recent changes regarding cases that ended without a conviction.\n\n\nIn 2020 a new law  loosened the requirements to expunge  cases that ended without  a conviction.\n\n\nAfter July 14, 2020 Felony and Misdemeanor charges that end with an acquittal (that is you were found \"Not Guilty\" after a trial by a judge or jury) should automatically be expunged after 30 days. To see AOC explination, click [Here](https://www.kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx) and select \"Auto Expungement.\"\n\n\nSimilarly,  Felony and Misdemeanor charges that are dismissed with prejudice  should likewise automatically be expunged after 30 days provided 1) all of the charges in the case  were similarly dismissed and 2) the dismissal(s) was not in return for a plea in another case. See AOC explination, click [Here](https://www.kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx) ](https://)[and select \"Auto Expungement.\"\n\n\n\nFor cases that end with a dismissal without prejudice the waiting period has been reduced. If the charge was a felony, the period was reduced from 5 years to 3 years. If the charge was a misdemeanor or less, the waiting period was reduced from 5 years to 1 year.\n\n\nIf the case was submitted to the grand jury without further action the waiting period was reduced from 12 months to 6 months.\n\n\nYou can get a copy of the new automatic order (AOC 497.3 (Rev 7-20)) by clicking [HERE](https://expungeky.com/wp-content/uploads/2020/11/AOC-497.3-Rev-7-20-Order-Auto-ExpungeRE.pdf).\n\nYou can get a copy of the new law (KRS 431.076) by clicking [HERE](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=50191).\n\nYou can get a copy of the updated petition (AOC 397.2 (Rev 7-20)) and Order (AOC 497 (Rev 7-20)) by clicking [HERE](https://expungeky.com/wp-content/uploads/2020/08/Non-Conviction-1-Set.pdf).",
+          "label": "**ADDITIONAL BACKGROUND**:\n\n\nIf you have worked with expungements in the past you may notice some recent changes regarding cases that ended without a conviction.\n\n\nIn 2020 a new law  loosened the requirements to expunge  cases that ended without  a conviction.\n\n\nAfter July 14, 2020 Felony and Misdemeanor charges that end with an acquittal (that is you were found \"Not Guilty\" after a trial by a judge or jury) should automatically be expunged after 30 days. To see AOC explanation, click [Here](https://www.kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx) and select \"Auto Expungement.\"\n\n\nSimilarly,  Felony and Misdemeanor charges that are dismissed with prejudice  should likewise automatically be expunged after 30 days provided 1) all of the charges in the case  were similarly dismissed and 2) the dismissal(s) was not in return for a plea in another case. See AOC explanation, click [Here](https://www.kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx) ](https://)[and select \"Auto Expungement.\"\n\n\n\nFor cases that end with a dismissal without prejudice the waiting period has been reduced. If the charge was a felony, the period was reduced from 5 years to 3 years. If the charge was a misdemeanor or less, the waiting period was reduced from 5 years to 1 year.\n\n\nIf the case was submitted to the grand jury without further action the waiting period was reduced from 12 months to 6 months.\n\n\nYou can get a copy of the new automatic order (AOC 497.3 (Rev 7-20)) by clicking [HERE](https://expungeky.com/wp-content/uploads/2020/11/AOC-497.3-Rev-7-20-Order-Auto-ExpungeRE.pdf).\n\nYou can get a copy of the new law (KRS 431.076) by clicking [HERE](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=50191).\n\nYou can get a copy of the updated petition (AOC 397.2 (Rev 7-20)) and Order (AOC 497 (Rev 7-20)) by clicking [HERE](https://expungeky.com/wp-content/uploads/2020/08/Non-Conviction-1-Set.pdf).",
           "collapseBody": "",
           "required": false,
           "order": 2,
@@ -383,7 +383,7 @@
           "var": "___ivn_3b4c0e0a309d4615948f083f54bea872",
           "name": null,
           "datatype": "note",
-          "label": "**Additional Background**\n\n\nIf you have worked with expungements in the past you may notice some recent changes regarding felony convictions.\n\n\nIn July 2023 there was a big change regarding felony expungements. Previously you were baically limitedd to expunging one felony. Unless the felonies all arose from single incident or were part of a series you could only expunge one. Now there is no limit on the number of expungements provided each qualifies as an eligible felony. This is a BIG change.",
+          "label": "**Additional Background**\n\n\nIf you have worked with expungements in the past you may notice some recent changes regarding felony convictions.\n\n\nIn July 2023 there was a big change regarding felony expungements. Previously you were basically limited to expunging one felony. Unless the felonies all arose from single incident or were part of a series you could only expunge one. Now there is no limit on the number of expungements provided each qualifies as an eligible felony. This is a BIG change.",
           "collapseBody": "",
           "required": false,
           "order": 3,
@@ -429,7 +429,7 @@
       "id": "S09",
       "blockId": "1571050",
       "type": "question",
-      "body": "**Infomation on your case**\n\n\nAnswer these questions with information on the **FELONY** case you wish to expunge. First give information about the case and then about the charges.",
+      "body": "**Information on your case**\n\n\nAnswer these questions with information on the **FELONY** case you wish to expunge. First give information about the case and then about the charges.",
       "backButton": true,
       "fields": [
         {
@@ -594,7 +594,7 @@
           "var": "___ivn_485",
           "name": "NC_Court",
           "datatype": "radio",
-          "label": "**What Court was the case in?**   All Ciruit Court Case numbers are styled as: 12-CR-34567. Other case numbers (F,M,T) are in District Court.",
+          "label": "**What Court was the case in?**   All Circuit Court Case numbers are styled as: 12-CR-34567. Other case numbers (F,M,T) are in District Court.",
           "collapseBody": "",
           "required": true,
           "order": 1,
@@ -690,7 +690,7 @@
           "var": "___ivn_138",
           "name": "NC_jail_ID",
           "datatype": "text",
-          "label": "What was the Defendant's **Jail ID number**?       Leave blsnk if you do not know.",
+          "label": "What was the Defendant's **Jail ID number**?       Leave blank if you do not know.",
           "collapseBody": "",
           "required": false,
           "order": 6,
@@ -938,7 +938,7 @@
           "choices": [
             {
               "value": "Yes",
-              "label": "If you would like to see your petiton, click this box.",
+              "label": "If you would like to see your petition, click this box.",
               "order": 1
             }
           ]
@@ -1087,7 +1087,7 @@
           "var": "___ivn_512",
           "name": "F_Victims",
           "datatype": "area",
-          "label": "List the names and addresse of all victims of the crimes listed above (if known):",
+          "label": "List the names and addresses of all victims of the crimes listed above (if known):",
           "collapseBody": "",
           "required": false,
           "order": 7,
@@ -1131,7 +1131,7 @@
       "id": "S14",
       "blockId": "1571100",
       "type": "question",
-      "body": "**Charges**\n\n\nNow list the charges  in the case. If the name is too long, abreviate as best you can.",
+      "body": "**Charges**\n\n\nNow list the charges  in the case. If the name is too long, abbreviate as best you can.",
       "backButton": true,
       "fields": [
         {
@@ -1439,7 +1439,7 @@
           "choices": [
             {
               "value": "Yes",
-              "label": "If you would like to see your petiton, click this box.",
+              "label": "If you would like to see your petition, click this box.",
               "order": 1
             }
           ]
@@ -1608,7 +1608,7 @@
       "id": "S21",
       "blockId": "1571102",
       "type": "question",
-      "body": "**Other Court**\n\n\nIf your case was in another court that court should be be listed so that the charges there can also be expunged.",
+      "body": "**Other Court**\n\n\nIf your case was in another court that court should be listed so that the charges there can also be expunged.",
       "backButton": true,
       "fields": [
         {
@@ -1689,7 +1689,7 @@
       "id": "S23",
       "blockId": "1571081",
       "type": "question",
-      "body": "**Another Court**\n\n\nIf your case was in another court that court should be be listed so that the charges there can also be expunged.",
+      "body": "**Another Court**\n\n\nIf your case was in another court that court should be listed so that the charges there can also be expunged.",
       "backButton": true,
       "fields": [
         {
@@ -1964,7 +1964,7 @@
           "choices": [
             {
               "value": "Acquittal",
-              "label": "There was an acquital. There was a trial before a judge or jury and the verdict was not guilty.",
+              "label": "There was an acquittal. There was a trial before a judge or jury and the verdict was not guilty.",
               "order": 1
             },
             {
@@ -2013,7 +2013,7 @@
       "id": "S28",
       "blockId": "1571103",
       "type": "question",
-      "body": "**Information about other case**\n\n\nAnswer these questions about your case in the other court. This information will be listed in an addentdum that you should attach to your petition.",
+      "body": "**Information about other case**\n\n\nAnswer these questions about your case in the other court. This information will be listed in an addendum that you should attach to your petition.",
       "backButton": true,
       "fields": [
         {
@@ -2309,7 +2309,7 @@
           "choices": [
             {
               "value": "yes",
-              "label": "If you would like to see your petiton, click this box.",
+              "label": "If you would like to see your petition, click this box.",
               "order": 1
             }
           ]
@@ -2321,7 +2321,7 @@
       "id": "S30",
       "blockId": "1571086",
       "type": "question",
-      "body": "Most convictions end with a punishment, probation, or both. Some end with the sentence being \"conditionally discharged.\"  Often abbreviated \"CD.\" It is in effect probation but it is unsupervised. You are asked if your sentence was conditionally discharged soley so this information can be put on the form. In all other respects you will be treated as if you were probated.",
+      "body": "Most convictions end with a punishment, probation, or both. Some end with the sentence being \"conditionally discharged.\"  Often abbreviated \"CD.\" It is in effect probation but it is unsupervised. You are asked if your sentence was conditionally discharged solely so this information can be put on the form. In all other respects you will be treated as if you were probated.",
       "backButton": true,
       "fields": [
         {
@@ -2329,7 +2329,7 @@
           "var": "___ivn_0da54d407f154b7b8f11e81688419267",
           "name": "M_CD'd_? is true",
           "datatype": "yesnoradio",
-          "label": "Was your sentence conidtionally discharged?",
+          "label": "Was your sentence conditionally discharged?",
           "collapseBody": "",
           "required": true,
           "order": 1,
@@ -2394,7 +2394,7 @@
       "id": "S32",
       "blockId": "1571066",
       "type": "question",
-      "body": "**Agencies**\n\n\nList all agencies that that might have a record of your arrest, your court proceeding or your sentence. You want all these agencies to get a copy of your expungement order.\n\nRemember records may be held at multiple agencies.\n\n\nThe form says to list  agencies with their address.  However, the clerk may take abbreviations of well know state or local agencies. If you're in doubt ask the clerk when you file. If you still do not have enought space use an attached sheet.\n\n\nAll cases should include the Administrative Office of the Courts (AOC), the Kentucky State Police (KSP). Also consider the sheriff for the county in which the charge arose, any Jail in that County (or adjoining county, if used), any municipal police force in the county, Kentucky  Dept of Corrections, any penitentiary or jail in which you served time, Department of Probation and Parole, any agency in any other county that had contact with your case (if for example, you were arrested on a bench warrant in another county). You may consider contacting the Circuit Court Clerk of the appropriate county for assistance. Click [Here](https://kycourts.gov/courts/clerks/pages/default.aspx) for a list of clerks and select the county you want.\n\n\nIf you look at the “RAP” sheet portion of your KSP certification (the middle section) it may list police agencies connected with your case.\n\n\nFor example, appropriate Agencies in Jefferson County might include AOC, KSP, LMPD [Louisville metropolitan Police Department], LMDC [Louisville Metropolitan Department of Corrections],  and JCSD [Jefferson County Sheriff’s Department]. Other counties will have different agencies.",
+      "body": "**Agencies**\n\n\nList all agencies that might have a record of your arrest, your court proceeding or your sentence. You want all these agencies to get a copy of your expungement order.\n\nRemember records may be held at multiple agencies.\n\n\nThe form says to list  agencies with their address.  However, the clerk may take abbreviations of well know state or local agencies. If you're in doubt ask the clerk when you file. If you still do not have enough space use an attached sheet.\n\n\nAll cases should include the Administrative Office of the Courts (AOC), the Kentucky State Police (KSP). Also consider the sheriff for the county in which the charge arose, any Jail in that County (or adjoining county, if used), any municipal police force in the county, Kentucky  Dept of Corrections, any penitentiary or jail in which you served time, Department of Probation and Parole, any agency in any other county that had contact with your case (if for example, you were arrested on a bench warrant in another county). You may consider contacting the Circuit Court Clerk of the appropriate county for assistance. Click [Here](https://kycourts.gov/courts/clerks/pages/default.aspx) for a list of clerks and select the county you want.\n\n\nIf you look at the “RAP” sheet portion of your KSP certification (the middle section) it may list police agencies connected with your case.\n\n\nFor example, appropriate Agencies in Jefferson County might include AOC, KSP, LMPD [Louisville metropolitan Police Department], LMDC [Louisville Metropolitan Department of Corrections],  and JCSD [Jefferson County Sheriff’s Department]. Other counties will have different agencies.",
       "backButton": true,
       "fields": [
         {
@@ -2480,7 +2480,7 @@
       "id": "S33",
       "blockId": "1571059",
       "type": "question",
-      "body": "Certain Felony convictions are specificlly listed and can be expunged with less paperwork. To see a list of these felonies click [HERE.](https://expungeky.com/wp-content/uploads/2023/08/Listed-eligible-felonies.pdf)",
+      "body": "Certain Felony convictions are specifically listed and can be expunged with less paperwork. To see a list of these felonies click [HERE.](https://expungeky.com/wp-content/uploads/2023/08/Listed-eligible-felonies.pdf)",
       "backButton": true,
       "fields": [
         {
@@ -2661,7 +2661,7 @@
       "id": "S37",
       "blockId": "1571127",
       "type": "info",
-      "body": "**Deferred Prosecution**\n\n\nYou have indicated that prosecution in your case was deferred. This is a good thing.\n\n\nWhen  prosecution is deferred,  the prosecutor withholds actually entering the conviction in the court record on  the condition that the defendant perform certain acts, which can vary from  remaining on good behavior, to paying restitution, to sucessfully completing substance abuse treatment.  Upon the defendant's sucessfully completing the requirements the prosecution or the court should dismiss the case.  This does not always happen.\n\n\nUnless you or the court have followed through and gotten your case dismissed, obtaining an expungment is usually a two-step process, getting the case dismissed and then filing for an expungement. While not complicated, this two-part process  is beyound the scope of this app.\n\n\nIf your case has been dismissed  as the result of a deferred prosecution, you may use this app, treating the case as you would any other dismissal.",
+      "body": "**Deferred Prosecution**\n\n\nYou have indicated that prosecution in your case was deferred. This is a good thing.\n\n\nWhen  prosecution is deferred,  the prosecutor withholds actually entering the conviction in the court record on  the condition that the defendant perform certain acts, which can vary from  remaining on good behavior, to paying restitution, to successfully completing substance abuse treatment.  Upon the defendant's successfully completing the requirements the prosecution or the court should dismiss the case.  This does not always happen.\n\n\nUnless you or the court have followed through and gotten your case dismissed, obtaining an expungement is usually a two-step process, getting the case dismissed and then filing for an expungement. While not complicated, this two-part process  is beyond the scope of this app.\n\n\nIf your case has been dismissed  as the result of a deferred prosecution, you may use this app, treating the case as you would any other dismissal.",
       "backButton": true,
       "fields": [
         {
@@ -2964,7 +2964,7 @@
           "var": "___ivn_245",
           "name": "F_Finish_5_ago is true",
           "datatype": "yesnoradio",
-          "label": "Did  you complete your sentence,  successfully complete  your probation or parole or sucessfully discharge your conditionally discharged sentence (whichever occurs later), more than 5 years ago?",
+          "label": "Did  you complete your sentence,  successfully complete  your probation or parole or successfully discharge your conditionally discharged sentence (whichever occurs later), more than 5 years ago?",
           "collapseBody": "",
           "required": false,
           "order": 6,
@@ -2981,7 +2981,7 @@
           "var": "___ivn_248",
           "name": null,
           "datatype": "note",
-          "label": "Your are **not** eligibe for an expungement. You must wait until the 5 years are up",
+          "label": "You are **not** eligible for an expungement. You must wait until the 5 years are up",
           "collapseBody": "",
           "required": false,
           "order": 7,
@@ -3123,7 +3123,7 @@
           "var": "___ivn_2f92a10573274b3487f1fb2626ff3dd6",
           "name": "F_Class_D is true",
           "datatype": "yesnoradio",
-          "label": "Is your conviction a clas D felony?",
+          "label": "Is your conviction a class D felony?",
           "collapseBody": "",
           "required": true,
           "order": 1,
@@ -3140,7 +3140,7 @@
           "var": "___ivn_811c10b3b4d945b2a73ea4a9e7d16c11",
           "name": null,
           "datatype": "note",
-          "label": "You are  not entitled to an exungement. Unless you have a pardon from the Governor your felony cannot be more seriuos than a class \"D.\"",
+          "label": "You are  not entitled to an expungement. Unless you have a pardon from the Governor your felony cannot be more serious than a class \"D.\"",
           "collapseBody": "",
           "required": false,
           "order": 2,
@@ -3197,7 +3197,7 @@
       "id": "S46",
       "blockId": "1571122",
       "type": "question",
-      "body": "**Agencies**\n\n\nList all agencies that that might have a record of your arrest, your court proceeding or your sentence. You want all these agencies to get a copy of your expungement order.\n\nRemember records may be held at multiple agencies.\n\n\nThe form says to list  agencies with their address.  However, the clerk will take abbreviations of well know state agencies and names without addresses of many others locally known agencies. If you're in doubt ask the clerk when you file. If you still do not have enough space use an attached sheet.\n\n\nAll cases should include the Administrative Office of the Courts (AOC), the Kentucky State Police (KSP). Also consider the sheriff for the county in which the charge arose, any Jail in that County (or adjoining county, if used), any municipal police force in the county, Kentucky  Dept of Corrections, any penitentiary or jail in which you served time, Department of Probation and Parole, any agency in any other county that had contact with your case (if for example, you were arrested on a bench warrant in another county). You may consider contacting the Circuit Court Clerk of the appropriate county for assistance. Click [Here](https://kycourts.gov/courts/clerks/pages/default.aspx) for a list of clerks and select the county you want.\n\n\nIf you look at the “rap” sheet portion of your KSP certification it may list police agencies connected with your case.\n\n\nFor example, appropriate Agencies in Jefferson County might include AOC, KSP, LMPD [Louisville metropolitan Police Department], LMDC [Louisville Metropolitan Department of Corrections],  and JCSD [Jefferson County Sheriff’s Department]. Other counties will have different agencies.",
+      "body": "**Agencies**\n\n\nList all agencies that might have a record of your arrest, your court proceeding or your sentence. You want all these agencies to get a copy of your expungement order.\n\nRemember records may be held at multiple agencies.\n\n\nThe form says to list  agencies with their address.  However, the clerk will take abbreviations of well know state agencies and names without addresses of many others locally known agencies. If you're in doubt ask the clerk when you file. If you still do not have enough space use an attached sheet.\n\n\nAll cases should include the Administrative Office of the Courts (AOC), the Kentucky State Police (KSP). Also consider the sheriff for the county in which the charge arose, any Jail in that County (or adjoining county, if used), any municipal police force in the county, Kentucky  Dept of Corrections, any penitentiary or jail in which you served time, Department of Probation and Parole, any agency in any other county that had contact with your case (if for example, you were arrested on a bench warrant in another county). You may consider contacting the Circuit Court Clerk of the appropriate county for assistance. Click [Here](https://kycourts.gov/courts/clerks/pages/default.aspx) for a list of clerks and select the county you want.\n\n\nIf you look at the “rap” sheet portion of your KSP certification it may list police agencies connected with your case.\n\n\nFor example, appropriate Agencies in Jefferson County might include AOC, KSP, LMPD [Louisville metropolitan Police Department], LMDC [Louisville Metropolitan Department of Corrections],  and JCSD [Jefferson County Sheriff’s Department]. Other counties will have different agencies.",
       "backButton": true,
       "fields": [
         {
@@ -3222,7 +3222,7 @@
           "var": "___ivn_bb57802729de4ec3b6a4571edceb1475",
           "name": null,
           "datatype": "note",
-          "label": "**NOTICE**: The form may not easily handle more than 300 characters. You have entered over 300 charactes. You can, as you prefer, shorten your answer or keep typing. If you keep typing your list of agencies it can have up to 600 characters, and your list will appear in  an addendum which you can attach to your petition.",
+          "label": "**NOTICE**: The form may not easily handle more than 300 characters. You have entered over 300 characters. You can, as you prefer, shorten your answer or keep typing. If you keep typing your list of agencies it can have up to 600 characters, and your list will appear in  an addendum which you can attach to your petition.",
           "collapseBody": "",
           "required": false,
           "order": 2,
@@ -3292,7 +3292,7 @@
       "id": "S48",
       "blockId": "1571113",
       "type": "question",
-      "body": "**Before oa after July 15, 2020**\n\n\nYou have stated that your case was dismissed with prejudice. The law changed on July 15, 2020 to provide that in the future certain dismissals with prejudice  would be expunged automatically.",
+      "body": "**Before or after July 15, 2020**\n\n\nYou have stated that your case was dismissed with prejudice. The law changed on July 15, 2020 to provide that in the future certain dismissals with prejudice  would be expunged automatically.",
       "backButton": true,
       "fields": [
         {
@@ -3368,7 +3368,7 @@
       "id": "S50",
       "blockId": "1571091",
       "type": "question",
-      "body": "List the Names of Victims, if any, and person with relevnt information.",
+      "body": "List the Names of Victims, if any, and person with relevant information.",
       "backButton": true,
       "fields": [
         {
@@ -3437,7 +3437,7 @@
           "var": "___ivn_2f1a61ebbf144312b1fddd48772e8805",
           "name": "M_Finis_Sent_5Yrs is true",
           "datatype": "yesnoradio",
-          "label": "Did you you finish your sentence or probation (or conditional discharge, if applicable) 5 years or more ago?",
+          "label": "Did you finish your sentence or probation (or conditional discharge, if applicable) 5 years or more ago?",
           "collapseBody": "",
           "required": true,
           "order": 1,
@@ -3519,7 +3519,7 @@
       "id": "S53",
       "blockId": "1571076",
       "type": "info",
-      "body": "**The End-- Your Felony Expungement Petitiion**\n\n\nClick below for your completed Felony petition. It will download.   No copy is saved in the App after it is closed.\n\n\nYou should read the petition carefully before closing this window. Not only to make sure it is accurate, but to ensure that all of your answers were completely transcribed into the petition.  For example, some of the blanks on the state form may  not be large enough to accept all of your answer. If your complete answer is not in the form, you can rephrase or shorten your answer. You can complete it using an addendum, which can be a simple typed or handwritten sheet.\n\n\nAfter the petition is downloaded you should be able to open it and make correction. And of course, you may correct or add to it by hand after it is printed.",
+      "body": "**The End-- Your Felony Expungement Petition**\n\n\nClick below for your completed Felony petition. It will download.   No copy is saved in the App after it is closed.\n\n\nYou should read the petition carefully before closing this window. Not only to make sure it is accurate, but to ensure that all of your answers were completely transcribed into the petition.  For example, some of the blanks on the state form may  not be large enough to accept all of your answer. If your complete answer is not in the form, you can rephrase or shorten your answer. You can complete it using an addendum, which can be a simple typed or handwritten sheet.\n\n\nAfter the petition is downloaded you should be able to open it and make correction. And of course, you may correct or add to it by hand after it is printed.",
       "backButton": true,
       "fields": [
         {
@@ -3618,7 +3618,7 @@
       "id": "S55",
       "blockId": "1571063",
       "type": "question",
-      "body": "Even if your conviction is a class D felony, certain serious class D felonies are not eligible for expungement.\n\n\nFelonies that have any one of the following attributes are not elogible:\n\n\n1__It is a violation of Kentucky Revised Statute 189A.010 (Driving Unde the Influence - 4th Offense)\n\n\n2__It is a violation of Kentucky Revised Statute 508.032 (Assault of family member or    member of an unmarried couple - 3rd Offense)\n\n\n3__It  is a violation of Kentucky Revised Statute 519.055 (Impersonating a peace officer )\n\n\n4__It involved abuse of a public office.\n\n\n5__It is a sex offense.\n\n\n6__It is an offense committed against a child.\n\n\n7__It resulted in serious bodily injury or death",
+      "body": "Even if your conviction is a class D felony, certain serious class D felonies are not eligible for expungement.\n\n\nFelonies that have any one of the following attributes are not eligible:\n\n\n1__It is a violation of Kentucky Revised Statute 189A.010 (Driving Unde the Influence - 4th Offense)\n\n\n2__It is a violation of Kentucky Revised Statute 508.032 (Assault of family member or    member of an unmarried couple - 3rd Offense)\n\n\n3__It  is a violation of Kentucky Revised Statute 519.055 (Impersonating a peace officer )\n\n\n4__It involved abuse of a public office.\n\n\n5__It is a sex offense.\n\n\n6__It is an offense committed against a child.\n\n\n7__It resulted in serious bodily injury or death",
       "backButton": true,
       "fields": [
         {
@@ -3626,7 +3626,7 @@
           "var": "___ivn_9c2571ce23034a7496248a6b421c7687",
           "name": "F_Seven_Exclusions is true",
           "datatype": "yesnoradio",
-          "label": "Does your cconviction have any of the above features?",
+          "label": "Does your conviction have any of the above features?",
           "collapseBody": "",
           "required": true,
           "order": 1,
@@ -3643,7 +3643,7 @@
           "var": "___ivn_87f02fc3604045278142c106230f3117",
           "name": null,
           "datatype": "note",
-          "label": "Your conviction is not eoigible for an expungement.",
+          "label": "Your conviction is not eligible for an expungement.",
           "collapseBody": "",
           "required": false,
           "order": 2,
@@ -3706,7 +3706,7 @@
       "id": "S57",
       "blockId": "1571126",
       "type": "info",
-      "body": "**The End-- Your Non-Conviction  Expungement Petitiion**\n\n\nClick below for your completed Non-Conviction petition. It will download.   No copy is saved in the App after it is closed.\n\n\nYou should read the petition carefully before closing this window. Not only to make sure it is accurate, but to insure that all of your answers were completely transcribed into the petition.  In particular some of the blanks on the state form may  not be large enough to accept all of your answer. If your complete answer is not in the form you can rephrase or shorten your answer. You can complete it using an addendum, which can be a simple typed or handwritten sheet.\n\n\nAfter the petition is downloaded you should be able to open it and make correction. And of course, you may correct or add to it by hand after it is printed.",
+      "body": "**The End-- Your Non-Conviction  Expungement Petition**\n\n\nClick below for your completed Non-Conviction petition. It will download.   No copy is saved in the App after it is closed.\n\n\nYou should read the petition carefully before closing this window. Not only to make sure it is accurate, but to insure that all of your answers were completely transcribed into the petition.  In particular some of the blanks on the state form may  not be large enough to accept all of your answer. If your complete answer is not in the form you can rephrase or shorten your answer. You can complete it using an addendum, which can be a simple typed or handwritten sheet.\n\n\nAfter the petition is downloaded you should be able to open it and make correction. And of course, you may correct or add to it by hand after it is printed.",
       "backButton": true,
       "fields": [
         {
@@ -3834,7 +3834,7 @@
       "id": "S59",
       "blockId": "1571034",
       "type": "question",
-      "body": "**In Jefferson County**\n\n\nJefferson County District Court requires a Redocket Form  in addition to a petition(s).  The form lists the case number(s) of the cases to be redocketed.  Fill in the the numbers by hand after it is printed. It should be filed with your Petition(s).  Since only Jefferson District Court requires the form you would not need it for Circuit Court cases in Jefferson County or District Court cases outside Jefferson County. To see a sample Redocket form click [here](https://drive.google.com/file/d/1ED1iK0HQd-OQdKUR3tBRDWr6jpDxIond/view?usp=sharing)[.](https://drive.google.com/file/d/1ED1iK0HQd-OQdKUR3tBRDWr6jpDxIond/view?usp=sharing)",
+      "body": "**In Jefferson County**\n\n\nJefferson County District Court requires a Redocket Form  in addition to a petition(s).  The form lists the case number(s) of the cases to be redocketed.  Fill in the numbers by hand after it is printed. It should be filed with your Petition(s).  Since only Jefferson District Court requires the form you would not need it for Circuit Court cases in Jefferson County or District Court cases outside Jefferson County. To see a sample Redocket form click [here](https://drive.google.com/file/d/1ED1iK0HQd-OQdKUR3tBRDWr6jpDxIond/view?usp=sharing)[.](https://drive.google.com/file/d/1ED1iK0HQd-OQdKUR3tBRDWr6jpDxIond/view?usp=sharing)",
       "backButton": true,
       "fields": [
         {
@@ -3878,7 +3878,7 @@
       "id": "S60",
       "blockId": "1571114",
       "type": "question",
-      "body": "**Want to stop**\n\n\nYou have stated that your charge was dismissed with prejudice after July 14, 2020.\n\n\nAs noted the law changed in 2020 to provide that after that date cases in which 1) all the charges in the case were dismissed with prejudice 2) the dismissal(s) was not in exchange for a guilty plea to another offense and 3) the charges were either a felony or a misdemeanor (and not a lower level traffic offense)  would be expunged automatically.\n\n\nNote:  You can ciick the \"Continue Later\" button in the upper right to receive a link that will allow you to resume this app from this point with your work preserved.\n\n\nYou can also finish this petition and decide later whether to file it.",
+      "body": "**Want to stop**\n\n\nYou have stated that your charge was dismissed with prejudice after July 14, 2020.\n\n\nAs noted the law changed in 2020 to provide that after that date cases in which 1) all the charges in the case were dismissed with prejudice 2) the dismissal(s) was not in exchange for a guilty plea to another offense and 3) the charges were either a felony or a misdemeanor (and not a lower level traffic offense)  would be expunged automatically.\n\n\nNote:  You can click the \"Continue Later\" button in the upper right to receive a link that will allow you to resume this app from this point with your work preserved.\n\n\nYou can also finish this petition and decide later whether to file it.",
       "backButton": true,
       "fields": [
         {
@@ -4048,7 +4048,7 @@
       "id": "S64",
       "blockId": "1571092",
       "type": "question",
-      "body": "**Agencies**\n\n\nList all agencies that that might have a record of your arrest, your court proceeding or your sentence. You want all these agencies to get a copy of your expungement order.\n\nRemember records may be held at multiple agencies.\n\n\nThe form says to list  agencies with their address.  However, the clerk will take abbreviations of well know state agencies and names without addresses of many others locally known agencies. If you're in doubt ask the clerk when you file. If you still do not have enought space use an attached sheet.\n\n\nAll cases should include the Administrative Office of the Courts (AOC), the Kentucky State Police (KSP). Also consider the sheriff for the county in which the charge arose, any Jail in that County (or adjoining county, if used), any municipal police force in the county, Kentucky  Dept of Corrections, any penitentiary or jail in which you served time, Department of Probation and Parole, any agency in any other county that had contact with your case (if for example, you were arrested on a bench warrant in another county). You may consider contacting the Circuit Court Clerk of the appropriate county for assistance. Click [Here](https://kycourts.gov/courts/clerks/pages/default.aspx) for a list of clerks and select the county you want.\n\n\nIf you look at the “rap” sheet portion of your KSP certification it may list police agencies connected with your case.\n\n\nFor example, appropriate Agencies in Jefferson County might include AOC, KSP, LMPD [Louisville metropolitan Police Department], LMDC [Louisville Metropolitan Department of Corrections],  and JCSD [Jefferson County Sheriff’s Department]. Other counties will have different agencies.",
+      "body": "**Agencies**\n\n\nList all agencies that might have a record of your arrest, your court proceeding or your sentence. You want all these agencies to get a copy of your expungement order.\n\nRemember records may be held at multiple agencies.\n\n\nThe form says to list  agencies with their address.  However, the clerk will take abbreviations of well know state agencies and names without addresses of many others locally known agencies. If you're in doubt ask the clerk when you file. If you still do not have enough space use an attached sheet.\n\n\nAll cases should include the Administrative Office of the Courts (AOC), the Kentucky State Police (KSP). Also consider the sheriff for the county in which the charge arose, any Jail in that County (or adjoining county, if used), any municipal police force in the county, Kentucky  Dept of Corrections, any penitentiary or jail in which you served time, Department of Probation and Parole, any agency in any other county that had contact with your case (if for example, you were arrested on a bench warrant in another county). You may consider contacting the Circuit Court Clerk of the appropriate county for assistance. Click [Here](https://kycourts.gov/courts/clerks/pages/default.aspx) for a list of clerks and select the county you want.\n\n\nIf you look at the “rap” sheet portion of your KSP certification it may list police agencies connected with your case.\n\n\nFor example, appropriate Agencies in Jefferson County might include AOC, KSP, LMPD [Louisville metropolitan Police Department], LMDC [Louisville Metropolitan Department of Corrections],  and JCSD [Jefferson County Sheriff’s Department]. Other counties will have different agencies.",
       "backButton": true,
       "fields": [
         {
@@ -4073,7 +4073,7 @@
           "var": "___ivn_319a5cb459b64317b550bf4571869be4",
           "name": null,
           "datatype": "note",
-          "label": "**NOTICE**: The form may not easily handle more than 300 characters. You have entered over 300 charactes. You can, as you prefer, shorten your answer or keep typing. If you keep typing your list of agencies it can have up to 600 characters, and your list will appear in  an addendum which you can attach to your petition.",
+          "label": "**NOTICE**: The form may not easily handle more than 300 characters. You have entered over 300 characters. You can, as you prefer, shorten your answer or keep typing. If you keep typing your list of agencies it can have up to 600 characters, and your list will appear in  an addendum which you can attach to your petition.",
           "collapseBody": "",
           "required": false,
           "order": 2,
@@ -4378,7 +4378,7 @@
       "id": "S68",
       "blockId": "1571038",
       "type": "question",
-      "body": "In Forma Pauperus\n\n\nA Motion to proceed In Forma Pauperus seeks to have the court waive your filing fees because you do not have adequate money. You can file this with your petition. If the court denies your motion to proceed In Forma Pauperus, you will be informed and will then have to pay the normal fees.\n\n\nThe financial information on the form will need to be filled in (your income, assets, etc.). If you have more than one case it will have to be copied and a separate form completed  (case number, etc.) for each case. Therefore it is easier to complete one form without the ase number filled in, copy it as many times as needed, and then write in the case number for each court.\n\n\nYou will find it easier to download and print a blank form and completer it by hand.\n\n\nEven if you request a form now you are not obligated to use it.\n\n\nIf you fail to get a form now, you can get one later using the pulldown menu on the website.",
+      "body": "In Forma Pauperus\n\n\nA Motion to proceed In Forma Pauperus seeks to have the court waive your filing fees because you do not have adequate money. You can file this with your petition. If the court denies your motion to proceed In Forma Pauperus, you will be informed and will then have to pay the normal fees.\n\n\nThe financial information on the form will need to be filled in (your income, assets, etc.). If you have more than one case it will have to be copied and a separate form completed  (case number, etc.) for each case. Therefore it is easier to complete one form without the ase number filled in, copy it as many times as needed, and then write in the case number for each court.\n\n\nYou will find it easier to download and print a blank form and complete it by hand.\n\n\nEven if you request a form now you are not obligated to use it.\n\n\nIf you fail to get a form now, you can get one later using the pulldown menu on the website.",
       "backButton": true,
       "fields": [
         {
@@ -4874,7 +4874,7 @@
       "id": "S75",
       "blockId": "1571097",
       "type": "info",
-      "body": "**The End-- Your Misdemeanor  Expungement Petitiion**\n\n\nClick below for your completed Misdemeanor petition. It will download.   No copy is saved in the App after it is closed.\n\n\nYou should read the petition carefully before closing this window. Not only to make sure it is accurate, but to ensure that all of your answers were completely transcribed into the petition. Some of the blanks on the state form may  not be large enough to accept all of your answer. If your complete answer is not in the form you can rephrase or shorten your answer. You can complete it using an addendum, which can be a simple typed or handwritten sheet.\n\n\n\nAfter the petition is downloaded you should be able to open it and make correction. And of course, you may correct or add to it by hand after it is printed.",
+      "body": "**The End-- Your Misdemeanor  Expungement Petition**\n\n\nClick below for your completed Misdemeanor petition. It will download.   No copy is saved in the App after it is closed.\n\n\nYou should read the petition carefully before closing this window. Not only to make sure it is accurate, but to ensure that all of your answers were completely transcribed into the petition. Some of the blanks on the state form may  not be large enough to accept all of your answer. If your complete answer is not in the form you can rephrase or shorten your answer. You can complete it using an addendum, which can be a simple typed or handwritten sheet.\n\n\n\nAfter the petition is downloaded you should be able to open it and make correction. And of course, you may correct or add to it by hand after it is printed.",
       "backButton": true,
       "fields": [
         {

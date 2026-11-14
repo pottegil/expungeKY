@@ -8,7 +8,8 @@ export function buildLinkMap(approvalsPath: string): { replacements: Record<stri
   for (const row of loadApprovals(approvalsPath)) {
     if (!row.location.startsWith("link:") || !isApproved(row)) continue;
     if (row.location !== "link:all") throw new Error(`owner-approvals row ${row.id}: only "link:all" is supported, got "${row.location}"`);
-    if (!/^https?:\/\//.test(row.current)) throw new Error(`owner-approvals row ${row.id}: current text is not a URL`);
+    // "Current text" is the href exactly as captured; one captured href (eligibility S25) is a bare relative address.
+    if (!/^https?:\/\//.test(row.proposed)) throw new Error(`owner-approvals row ${row.id}: proposed text is not a URL`);
     if (row.current in replacements) throw new Error(`owner-approvals row ${row.id}: duplicate replacement for ${row.current}`);
     replacements[row.current] = row.proposed;
   }

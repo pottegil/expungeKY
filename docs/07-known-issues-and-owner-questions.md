@@ -31,6 +31,7 @@ inline straight away. Proposed wording, typo fixes and replacement links that ne
 | E5 PDF cases never sampled | The builder captures the missing cases from the live app (limits in §E). |
 | E6 In-progress answers | Kept in memory only, with a leave-page warning. Nothing in browser storage. |
 | E7 Logo | A totally new logo, designed to fit the new visual design. The old logo is not reused. |
+| Approvals (2026-11-13) | All rows then in `owner-approvals.md` approved: typo fixes T001–T116, new labels N01–N09, Start Here wording W01–W02, links L01–L18. L12 → DPA "Guide to Expungement in Kentucky" (May 2024); L16 → the official blank AOC-026 on kycourts.gov. |
 
 ## A. Broken links on the live site (verify, then decide: keep, fix, or remove)
 

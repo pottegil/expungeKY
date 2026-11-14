@@ -11,6 +11,9 @@ captured.
 at the listed location. If the current text is not found exactly once at that location, the build fails. The acceptance
 tests compare the site against the captured text with only the approved rows applied, so any other difference still fails.
 
+**Approved by the owner on 2026-11-13:** T001–T116, N01–N09, W01–W02 and L01–L18, with two changes to the proposals: L12 points to
+the DPA "Guide to Expungement in Kentucky" (May 2024) and L16 to the official blank AOC-026 on kycourts.gov.
+
 Status values: `proposed` (waiting for the owner), `approved`, `rejected`.
 
 Location format (read by the script, so keep it exact):
@@ -49,122 +52,122 @@ may end up spelled correctly while the PDF keeps the original.
 
 | ID | Location | Current text | Proposed text | Status |
 |---|---|---|---|---|
-| T001 | eligibility:S01:body | `partiular` | `particular` | proposed |
-| T002 | eligibility:S05:choice:___ivn_149:NC_A:label | `aquittal` | `acquittal` | proposed |
-| T003 | eligibility:S05:choice:___ivn_149:NC_A:label | `quilty` | `guilty` | proposed |
-| T004 | eligibility:S06:field:___ivn_89:label | `eligibe` | `eligible` | proposed |
-| T005 | eligibility:S06:field:___ivn_89:label | `Your are` | `You are` | proposed |
-| T006 | eligibility:S07:field:___ivn_73d77bb072d24983ba19978e190506e4:label | `entitiled` | `entitled` | proposed |
-| T007 | eligibility:S09:field:___ivn_146:label | `eligibe` | `eligible` | proposed |
-| T008 | eligibility:S10:field:___ivn_182:label | `explination` | `explanation` | proposed |
-| T009 | eligibility:S11:field:___ivn_184:label | `your your` | `your` | proposed |
-| T010 | eligibility:S11:field:___ivn_185:label | `quilty` | `guilty` | proposed |
-| T011 | eligibility:S14:body | `progam` | `program` | proposed |
-| T012 | eligibility:S14:body | `successuful` | `successful` | proposed |
-| T013 | eligibility:S14:body | `EXPUNEMENT` | `EXPUNGEMENT` | proposed |
-| T014 | eligibility:S14:body | `NECESSAY` | `NECESSARY` | proposed |
-| T015 | eligibility:S18:body | `aquitted` | `acquitted` | proposed |
-| T016 | eligibility:S20:field:___ivn_54:label | `ths` | `this` | proposed |
-| T017 | eligibility:S20:field:___ivn_54:label | `exhange` | `exchange` | proposed |
-| T018 | eligibility:S20:field:___ivn_55:label | `entitiled` | `entitled` | proposed |
-| T019 | eligibility:S21:body | `futher` | `further` | proposed |
-| T020 | eligibility:S21:field:___ivn_65:label | `EXPUNEMENT` | `EXPUNGEMENT` | proposed |
-| T021 | eligibility:S21:field:___ivn_65:label | `NECESSAY` | `NECESSARY` | proposed |
-| T022 | eligibility:S22:field:___ivn_482a40c585bd422ca4ab9f9c067fb760:label | `EXPUNGMENT` | `EXPUNGEMENT` | proposed |
-| T023 | eligibility:S22:field:___ivn_482a40c585bd422ca4ab9f9c067fb760:label | `NECESSAY` | `NECESSARY` | proposed |
-| T024 | eligibility:S23:field:___ivn_4aee1e93d70a434c9b091af7575ee1e1:label | `hittng` | `hitting` | proposed |
-| T025 | eligibility:S24:body | `Statures` | `Statutes` | proposed |
-| T026 | eligibility:S25:body | `futher` | `further` | proposed |
-| T027 | eligibility:S25:field:___ivn_23:label | `EXPUNEMENT` | `EXPUNGEMENT` | proposed |
-| T028 | eligibility:S25:field:___ivn_23:label | `AQUITTAL` | `ACQUITTAL` | proposed |
-| T029 | eligibility:S25:field:___ivn_23:label | `NECESSAY` | `NECESSARY` | proposed |
-| T030 | eligibility:S26:field:___ivn_48:label | `ths` | `this` | proposed |
-| T031 | eligibility:S26:field:___ivn_48:label | `exhange` | `exchange` | proposed |
-| T032 | eligibility:S26:field:___ivn_49:label | `entitiled` | `entitled` | proposed |
-| T033 | eligibility:S27:body | `futher` | `further` | proposed |
-| T034 | eligibility:S31:body | `Aganist` | `Against` | proposed |
-| T035 | eligibility:S31:field:___ivn_86:label | `eleigible` | `eligible` | proposed |
-| T036 | eligibility:S31:field:___ivn_148:label | `NECESSAY` | `NECESSARY` | proposed |
-| T037 | eligibility:S31:field:___ivn_148:label | `YOUR ARE` | `YOU ARE` | proposed |
-| T038 | eligibility:S31:field:___ivn_227:label | `sholifting` | `shoplifting` | proposed |
-| T039 | eligibility:S32:body | `futher` | `further` | proposed |
-| T040 | eligibility:S32:field:___ivn_43:label | `EXPUNEMENT` | `EXPUNGEMENT` | proposed |
-| T041 | eligibility:S32:field:___ivn_43:label | `NECESSAY` | `NECESSARY` | proposed |
-| T042 | eligibility:S32:field:___ivn_46:label | `entitlle` | `entitled` | proposed |
-| T043 | eligibility:S32:field:___ivn_46:label | `passsed` | `passed` | proposed |
-| T044 | eligibility:S33:body | `futher` | `further` | proposed |
-| T045 | eligibility:S33:field:___ivn_58:label | `EXPUNEMENT` | `EXPUNGEMENT` | proposed |
-| T046 | eligibility:S33:field:___ivn_58:label | `NECESSAY` | `NECESSARY` | proposed |
-| T047 | eligibility:S34:body | `futher` | `further` | proposed |
-| T048 | eligibility:S34:field:___ivn_194:label | `EXPUNEMENT` | `EXPUNGEMENT` | proposed |
-| T049 | eligibility:S34:field:___ivn_194:label | `NECESSAY` | `NECESSARY` | proposed |
-| T050 | eligibility:S36:body | `questionaire` | `questionnaire` | proposed |
-| T051 | eligibility:S37:body | `questionaire` | `questionnaire` | proposed |
-| T052 | eligibility:S38:body | `questionaire` | `questionnaire` | proposed |
-| T053 | eligibility:S39:body | `questionaire` | `questionnaire` | proposed |
-| T054 | petition:S01:body | `infromation` | `information` | proposed |
-| T055 | petition:S03:field:___ivn_599:label | `woulld` | `would` | proposed |
-| T056 | petition:S03:field:___ivn_599:label | `sectin` | `section` | proposed |
-| T057 | petition:S04:body | `Questioons` | `Questions` | proposed |
-| T058 | petition:S05:body | `correcitons` | `corrections` | proposed |
-| T059 | petition:S06:body | `aquittal` | `acquittal` | proposed |
-| T060 | petition:S06:body | `dimissal` | `dismissal` | proposed |
-| T061 | petition:S07:field:___ivn_255:label | `see AOC explination` | `see AOC explanation` | proposed |
-| T062 | petition:S07:field:___ivn_255:label | `See AOC explination` | `See AOC explanation` | proposed |
-| T063 | petition:S07:field:___ivn_3b4c0e0a309d4615948f083f54bea872:label | `baically` | `basically` | proposed |
-| T064 | petition:S07:field:___ivn_3b4c0e0a309d4615948f083f54bea872:label | `limitedd` | `limited` | proposed |
-| T065 | petition:S09:body | `Infomation` | `Information` | proposed |
-| T066 | petition:S10:field:___ivn_485:label | `Ciruit` | `Circuit` | proposed |
-| T067 | petition:S10:field:___ivn_138:label | `blsnk` | `blank` | proposed |
-| T068 | petition:S11:choice:___ivn_645:Yes:label | `petiton` | `petition` | proposed |
-| T069 | petition:S13:field:___ivn_512:label | `addresse` | `addresses` | proposed |
-| T070 | petition:S14:body | `abreviate` | `abbreviate` | proposed |
-| T071 | petition:S16:choice:___ivn_649:Yes:label | `petiton` | `petition` | proposed |
-| T072 | petition:S21:body | `be be` | `be` | proposed |
-| T073 | petition:S23:body | `be be` | `be` | proposed |
-| T074 | petition:S27:choice:___ivn_261:Acquittal:label | `acquital` | `acquittal` | proposed |
-| T075 | petition:S28:body | `addentdum` | `addendum` | proposed |
-| T076 | petition:S29:choice:___ivn_3fa97b591b7b4c78adb46a9279a653b8:yes:label | `petiton` | `petition` | proposed |
-| T077 | petition:S30:body | `soley` | `solely` | proposed |
-| T078 | petition:S30:field:___ivn_0da54d407f154b7b8f11e81688419267:label | `conidtionally` | `conditionally` | proposed |
-| T079 | petition:S32:body | `enought` | `enough` | proposed |
-| T080 | petition:S32:body | `that that` | `that` | proposed |
-| T081 | petition:S33:body | `specificlly` | `specifically` | proposed |
-| T082 | petition:S37:body | `to sucessfully` | `to successfully` | proposed |
-| T083 | petition:S37:body | `sucessfully completing the` | `successfully completing the` | proposed |
-| T084 | petition:S37:body | `expungment` | `expungement` | proposed |
-| T085 | petition:S37:body | `beyound` | `beyond` | proposed |
-| T086 | petition:S41:field:___ivn_245:label | `sucessfully` | `successfully` | proposed |
-| T087 | petition:S41:field:___ivn_248:label | `eligibe` | `eligible` | proposed |
-| T088 | petition:S41:field:___ivn_248:label | `Your are` | `You are` | proposed |
-| T089 | petition:S44:field:___ivn_2f92a10573274b3487f1fb2626ff3dd6:label | `clas` | `class` | proposed |
-| T090 | petition:S44:field:___ivn_811c10b3b4d945b2a73ea4a9e7d16c11:label | `exungement` | `expungement` | proposed |
-| T091 | petition:S44:field:___ivn_811c10b3b4d945b2a73ea4a9e7d16c11:label | `seriuos` | `serious` | proposed |
-| T092 | petition:S46:body | `that that` | `that` | proposed |
-| T093 | petition:S46:field:___ivn_bb57802729de4ec3b6a4571edceb1475:label | `charactes` | `characters` | proposed |
-| T094 | petition:S48:body | `oa` | `or` | proposed |
-| T095 | petition:S50:body | `relevnt` | `relevant` | proposed |
-| T096 | petition:S51:field:___ivn_2f1a61ebbf144312b1fddd48772e8805:label | `you you` | `you` | proposed |
-| T097 | petition:S53:body | `Petitiion` | `Petition` | proposed |
-| T098 | petition:S55:body | `elogible` | `eligible` | proposed |
-| T099 | petition:S55:field:___ivn_9c2571ce23034a7496248a6b421c7687:label | `cconviction` | `conviction` | proposed |
-| T100 | petition:S55:field:___ivn_87f02fc3604045278142c106230f3117:label | `eoigible` | `eligible` | proposed |
-| T101 | petition:S57:body | `Petitiion` | `Petition` | proposed |
-| T102 | petition:S59:body | `the the` | `the` | proposed |
-| T103 | petition:S60:body | `ciick` | `click` | proposed |
-| T104 | petition:S64:body | `enought` | `enough` | proposed |
-| T105 | petition:S64:body | `that that` | `that` | proposed |
-| T106 | petition:S64:field:___ivn_319a5cb459b64317b550bf4571869be4:label | `charactes` | `characters` | proposed |
-| T107 | petition:S68:body | `completer` | `complete` | proposed |
-| T108 | petition:S75:body | `Petitiion` | `Petition` | proposed |
-| T109 | charge-lookup:S01:body | `the the` | `the` | proposed |
-| T110 | page:home | `a a` | `a` | proposed |
-| T111 | page:start-here | `epungement` | `expungement` | proposed |
-| T112 | page:faq | `automaticlly` | `automatically` | proposed |
-| T113 | page:faq | `wold` | `would` | proposed |
-| T114 | page:faq | `Statures` | `Statutes` | proposed |
-| T115 | menu:Felony Convictiions | `Convictiions` | `Convictions` | proposed |
-| T116 | menu:KRS 431.079 – KSP Certificatioin | `Certificatioin` | `Certification` | proposed |
+| T001 | eligibility:S01:body | `partiular` | `particular` | approved |
+| T002 | eligibility:S05:choice:___ivn_149:NC_A:label | `aquittal` | `acquittal` | approved |
+| T003 | eligibility:S05:choice:___ivn_149:NC_A:label | `quilty` | `guilty` | approved |
+| T004 | eligibility:S06:field:___ivn_89:label | `eligibe` | `eligible` | approved |
+| T005 | eligibility:S06:field:___ivn_89:label | `Your are` | `You are` | approved |
+| T006 | eligibility:S07:field:___ivn_73d77bb072d24983ba19978e190506e4:label | `entitiled` | `entitled` | approved |
+| T007 | eligibility:S09:field:___ivn_146:label | `eligibe` | `eligible` | approved |
+| T008 | eligibility:S10:field:___ivn_182:label | `explination` | `explanation` | approved |
+| T009 | eligibility:S11:field:___ivn_184:label | `your your` | `your` | approved |
+| T010 | eligibility:S11:field:___ivn_185:label | `quilty` | `guilty` | approved |
+| T011 | eligibility:S14:body | `progam` | `program` | approved |
+| T012 | eligibility:S14:body | `successuful` | `successful` | approved |
+| T013 | eligibility:S14:body | `EXPUNEMENT` | `EXPUNGEMENT` | approved |
+| T014 | eligibility:S14:body | `NECESSAY` | `NECESSARY` | approved |
+| T015 | eligibility:S18:body | `aquitted` | `acquitted` | approved |
+| T016 | eligibility:S20:field:___ivn_54:label | `ths` | `this` | approved |
+| T017 | eligibility:S20:field:___ivn_54:label | `exhange` | `exchange` | approved |
+| T018 | eligibility:S20:field:___ivn_55:label | `entitiled` | `entitled` | approved |
+| T019 | eligibility:S21:body | `futher` | `further` | approved |
+| T020 | eligibility:S21:field:___ivn_65:label | `EXPUNEMENT` | `EXPUNGEMENT` | approved |
+| T021 | eligibility:S21:field:___ivn_65:label | `NECESSAY` | `NECESSARY` | approved |
+| T022 | eligibility:S22:field:___ivn_482a40c585bd422ca4ab9f9c067fb760:label | `EXPUNGMENT` | `EXPUNGEMENT` | approved |
+| T023 | eligibility:S22:field:___ivn_482a40c585bd422ca4ab9f9c067fb760:label | `NECESSAY` | `NECESSARY` | approved |
+| T024 | eligibility:S23:field:___ivn_4aee1e93d70a434c9b091af7575ee1e1:label | `hittng` | `hitting` | approved |
+| T025 | eligibility:S24:body | `Statures` | `Statutes` | approved |
+| T026 | eligibility:S25:body | `futher` | `further` | approved |
+| T027 | eligibility:S25:field:___ivn_23:label | `EXPUNEMENT` | `EXPUNGEMENT` | approved |
+| T028 | eligibility:S25:field:___ivn_23:label | `AQUITTAL` | `ACQUITTAL` | approved |
+| T029 | eligibility:S25:field:___ivn_23:label | `NECESSAY` | `NECESSARY` | approved |
+| T030 | eligibility:S26:field:___ivn_48:label | `ths` | `this` | approved |
+| T031 | eligibility:S26:field:___ivn_48:label | `exhange` | `exchange` | approved |
+| T032 | eligibility:S26:field:___ivn_49:label | `entitiled` | `entitled` | approved |
+| T033 | eligibility:S27:body | `futher` | `further` | approved |
+| T034 | eligibility:S31:body | `Aganist` | `Against` | approved |
+| T035 | eligibility:S31:field:___ivn_86:label | `eleigible` | `eligible` | approved |
+| T036 | eligibility:S31:field:___ivn_148:label | `NECESSAY` | `NECESSARY` | approved |
+| T037 | eligibility:S31:field:___ivn_148:label | `YOUR ARE` | `YOU ARE` | approved |
+| T038 | eligibility:S31:field:___ivn_227:label | `sholifting` | `shoplifting` | approved |
+| T039 | eligibility:S32:body | `futher` | `further` | approved |
+| T040 | eligibility:S32:field:___ivn_43:label | `EXPUNEMENT` | `EXPUNGEMENT` | approved |
+| T041 | eligibility:S32:field:___ivn_43:label | `NECESSAY` | `NECESSARY` | approved |
+| T042 | eligibility:S32:field:___ivn_46:label | `entitlle` | `entitled` | approved |
+| T043 | eligibility:S32:field:___ivn_46:label | `passsed` | `passed` | approved |
+| T044 | eligibility:S33:body | `futher` | `further` | approved |
+| T045 | eligibility:S33:field:___ivn_58:label | `EXPUNEMENT` | `EXPUNGEMENT` | approved |
+| T046 | eligibility:S33:field:___ivn_58:label | `NECESSAY` | `NECESSARY` | approved |
+| T047 | eligibility:S34:body | `futher` | `further` | approved |
+| T048 | eligibility:S34:field:___ivn_194:label | `EXPUNEMENT` | `EXPUNGEMENT` | approved |
+| T049 | eligibility:S34:field:___ivn_194:label | `NECESSAY` | `NECESSARY` | approved |
+| T050 | eligibility:S36:body | `questionaire` | `questionnaire` | approved |
+| T051 | eligibility:S37:body | `questionaire` | `questionnaire` | approved |
+| T052 | eligibility:S38:body | `questionaire` | `questionnaire` | approved |
+| T053 | eligibility:S39:body | `questionaire` | `questionnaire` | approved |
+| T054 | petition:S01:body | `infromation` | `information` | approved |
+| T055 | petition:S03:field:___ivn_599:label | `woulld` | `would` | approved |
+| T056 | petition:S03:field:___ivn_599:label | `sectin` | `section` | approved |
+| T057 | petition:S04:body | `Questioons` | `Questions` | approved |
+| T058 | petition:S05:body | `correcitons` | `corrections` | approved |
+| T059 | petition:S06:body | `aquittal` | `acquittal` | approved |
+| T060 | petition:S06:body | `dimissal` | `dismissal` | approved |
+| T061 | petition:S07:field:___ivn_255:label | `see AOC explination` | `see AOC explanation` | approved |
+| T062 | petition:S07:field:___ivn_255:label | `See AOC explination` | `See AOC explanation` | approved |
+| T063 | petition:S07:field:___ivn_3b4c0e0a309d4615948f083f54bea872:label | `baically` | `basically` | approved |
+| T064 | petition:S07:field:___ivn_3b4c0e0a309d4615948f083f54bea872:label | `limitedd` | `limited` | approved |
+| T065 | petition:S09:body | `Infomation` | `Information` | approved |
+| T066 | petition:S10:field:___ivn_485:label | `Ciruit` | `Circuit` | approved |
+| T067 | petition:S10:field:___ivn_138:label | `blsnk` | `blank` | approved |
+| T068 | petition:S11:choice:___ivn_645:Yes:label | `petiton` | `petition` | approved |
+| T069 | petition:S13:field:___ivn_512:label | `addresse` | `addresses` | approved |
+| T070 | petition:S14:body | `abreviate` | `abbreviate` | approved |
+| T071 | petition:S16:choice:___ivn_649:Yes:label | `petiton` | `petition` | approved |
+| T072 | petition:S21:body | `be be` | `be` | approved |
+| T073 | petition:S23:body | `be be` | `be` | approved |
+| T074 | petition:S27:choice:___ivn_261:Acquittal:label | `acquital` | `acquittal` | approved |
+| T075 | petition:S28:body | `addentdum` | `addendum` | approved |
+| T076 | petition:S29:choice:___ivn_3fa97b591b7b4c78adb46a9279a653b8:yes:label | `petiton` | `petition` | approved |
+| T077 | petition:S30:body | `soley` | `solely` | approved |
+| T078 | petition:S30:field:___ivn_0da54d407f154b7b8f11e81688419267:label | `conidtionally` | `conditionally` | approved |
+| T079 | petition:S32:body | `enought` | `enough` | approved |
+| T080 | petition:S32:body | `that that` | `that` | approved |
+| T081 | petition:S33:body | `specificlly` | `specifically` | approved |
+| T082 | petition:S37:body | `to sucessfully` | `to successfully` | approved |
+| T083 | petition:S37:body | `sucessfully completing the` | `successfully completing the` | approved |
+| T084 | petition:S37:body | `expungment` | `expungement` | approved |
+| T085 | petition:S37:body | `beyound` | `beyond` | approved |
+| T086 | petition:S41:field:___ivn_245:label | `sucessfully` | `successfully` | approved |
+| T087 | petition:S41:field:___ivn_248:label | `eligibe` | `eligible` | approved |
+| T088 | petition:S41:field:___ivn_248:label | `Your are` | `You are` | approved |
+| T089 | petition:S44:field:___ivn_2f92a10573274b3487f1fb2626ff3dd6:label | `clas` | `class` | approved |
+| T090 | petition:S44:field:___ivn_811c10b3b4d945b2a73ea4a9e7d16c11:label | `exungement` | `expungement` | approved |
+| T091 | petition:S44:field:___ivn_811c10b3b4d945b2a73ea4a9e7d16c11:label | `seriuos` | `serious` | approved |
+| T092 | petition:S46:body | `that that` | `that` | approved |
+| T093 | petition:S46:field:___ivn_bb57802729de4ec3b6a4571edceb1475:label | `charactes` | `characters` | approved |
+| T094 | petition:S48:body | `oa` | `or` | approved |
+| T095 | petition:S50:body | `relevnt` | `relevant` | approved |
+| T096 | petition:S51:field:___ivn_2f1a61ebbf144312b1fddd48772e8805:label | `you you` | `you` | approved |
+| T097 | petition:S53:body | `Petitiion` | `Petition` | approved |
+| T098 | petition:S55:body | `elogible` | `eligible` | approved |
+| T099 | petition:S55:field:___ivn_9c2571ce23034a7496248a6b421c7687:label | `cconviction` | `conviction` | approved |
+| T100 | petition:S55:field:___ivn_87f02fc3604045278142c106230f3117:label | `eoigible` | `eligible` | approved |
+| T101 | petition:S57:body | `Petitiion` | `Petition` | approved |
+| T102 | petition:S59:body | `the the` | `the` | approved |
+| T103 | petition:S60:body | `ciick` | `click` | approved |
+| T104 | petition:S64:body | `enought` | `enough` | approved |
+| T105 | petition:S64:body | `that that` | `that` | approved |
+| T106 | petition:S64:field:___ivn_319a5cb459b64317b550bf4571869be4:label | `charactes` | `characters` | approved |
+| T107 | petition:S68:body | `completer` | `complete` | approved |
+| T108 | petition:S75:body | `Petitiion` | `Petition` | approved |
+| T109 | charge-lookup:S01:body | `the the` | `the` | approved |
+| T110 | page:home | `a a` | `a` | approved |
+| T111 | page:start-here | `epungement` | `expungement` | approved |
+| T112 | page:faq | `automaticlly` | `automatically` | approved |
+| T113 | page:faq | `wold` | `would` | approved |
+| T114 | page:faq | `Statures` | `Statutes` | approved |
+| T115 | menu:Felony Convictiions | `Convictiions` | `Convictions` | approved |
+| T116 | menu:KRS 431.079 – KSP Certificatioin | `Certificatioin` | `Certification` | approved |
 
 ## B. New or changed wording
 
@@ -173,17 +176,17 @@ change because the layout changed (Start Here panel positions, 07 §B4).
 
 | ID | Location | Current text | Proposed text | Status |
 |---|---|---|---|---|
-| W01 | page:start-here | `middle of the lower half of the homepage` | `lower right portion of the homepage` | proposed |
-| W02 | page:start-here | `found in the lower right panel` | `found in the panel across the bottom of the home page` | proposed |
-| N01 | new:skip-link | (none) | `Skip to main content` | proposed |
-| N02 | new:menu-button | (none) | `Menu` | proposed |
-| N03 | new:menu-screen-reader-name | (none) | `Main menu` | proposed |
-| N04 | new:page-not-found | (none) | `Page not found` | proposed |
-| N05 | new:app-needs-javascript | (none) | `This tool needs JavaScript. Please turn it on in your browser and reload this page.` | proposed |
-| N06 | new:document-preparing | (none) | `Preparing your document...` | proposed |
-| N07 | new:document-error | (none) | `Your document could not be prepared. Please try again.` | proposed |
-| N08 | new:label-too-long | (none) | `The label you typed is too long to fit on the printout. Please go back and make it shorter.` | proposed |
-| N09 | new:label-characters-changed | (none) | `These characters in your label cannot be printed, so the printout shows a plain letter or ? instead:` | proposed |
+| W01 | page:start-here | `middle of the lower half of the homepage` | `lower right portion of the homepage` | approved |
+| W02 | page:start-here | `found in the lower right panel` | `found in the panel across the bottom of the home page` | approved |
+| N01 | new:skip-link | (none) | `Skip to main content` | approved |
+| N02 | new:menu-button | (none) | `Menu` | approved |
+| N03 | new:menu-screen-reader-name | (none) | `Main menu` | approved |
+| N04 | new:page-not-found | (none) | `Page not found` | approved |
+| N05 | new:app-needs-javascript | (none) | `This tool needs JavaScript. Please turn it on in your browser and reload this page.` | approved |
+| N06 | new:document-preparing | (none) | `Preparing your document...` | approved |
+| N07 | new:document-error | (none) | `Your document could not be prepared. Please try again.` | approved |
+| N08 | new:label-too-long | (none) | `The label you typed is too long to fit on the printout. Please go back and make it shorter.` | approved |
+| N09 | new:label-characters-changed | (none) | `These characters in your label cannot be printed, so the printout shows a plain letter or ? instead:` | approved |
 
 Notes:
 
@@ -222,15 +225,15 @@ They are already applied. To undo one, change its Status to `rejected`.
 | L07 | link:all | `https://expungeky.com/wp-content/uploads/2021/01/FELONY-CHECKLIST.pdf` | `https://expungeky.com/wp-content/uploads/2023/08/FELONY-CHECKLIST.pdf` | approved |
 | L08 | link:all | `https://expungeky.com/wp-content/uploads/2020/08/NON-CONVICTIONS-CHECKLIST.pdf` | `https://expungeky.com/wp-content/uploads/2021/11/NON-CONVICTIONS-CHECKLIST.pdf` | approved |
 | L09 | link:all | `https://expungeky.com/stage/wp-content/uploads/2020/08/NON-CONVICTIONS-CHECKLIST.pdf` | `https://expungeky.com/wp-content/uploads/2021/11/NON-CONVICTIONS-CHECKLIST.pdf` | approved |
-| L10 | link:all | `https://www.kybar.org/page/LegalaidProg` | `https://kybar.org/For-Public/Legal-Aid` | proposed |
-| L11 | link:all | `https://lablaw.org/diy` | `https://lablaw.org/criminal-record-expungement` | proposed |
-| L12 | link:all | `https://dpa.ky.gov/wp-content/uploads/2022/03/Expungement-Guidebook-10.07.2020.pdf` | `https://dpa.ky.gov/wp-content/uploads/2024/07/Expungement-Guidebook-updated-11.30.2023.pdf` | proposed |
-| L13 | link:all | `https://dpa.ky.gov/wp-content/uploads/2022/02/Lawyers-Guide-to-Expungement-2020-update.pdf` | `https://dpa.ky.gov/wp-content/uploads/2023/07/Lawyers-Guide-to-Expungement-6.16.2023-Update-Final.docx` | proposed |
-| L14 | link:all | `https://kycourts.gov/Expungement/Pages/faqs.aspx` | `https://www.kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx` | proposed |
-| L15 | link:all | `https://kycourts.gov/expungement/Pages/default.aspx` | `https://www.kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx` | proposed |
-| L16 | link:all | `https://expungeky.com/stage/wp-content/uploads/2020/08/AOC-026-Rev-10-18-In_Forma_Pauperis.pdf` | `https://expungeky.com/wp-content/uploads/2021/11/In-Forma-Pauperis_N_RE.pdf` | proposed |
-| L17 | link:all | `https://expungeky.com/wp-content/uploads/2020/06/APP-MISDEMEANOR-CHECK-LIST.pdf` | `https://expungeky.com/wp-content/uploads/2020/08/MISDEMEANOR-CHECKLIST.pdf` | proposed |
-| L18 | link:all | `ExpungeKY.com` | `https://expungeky.com/` | proposed |
+| L10 | link:all | `https://www.kybar.org/page/LegalaidProg` | `https://kybar.org/For-Public/Legal-Aid` | approved |
+| L11 | link:all | `https://lablaw.org/diy` | `https://lablaw.org/criminal-record-expungement` | approved |
+| L12 | link:all | `https://dpa.ky.gov/wp-content/uploads/2022/03/Expungement-Guidebook-10.07.2020.pdf` | `https://dpa.ky.gov/wp-content/uploads/2024/06/Expungement-Guide-May-2024.pdf` | approved |
+| L13 | link:all | `https://dpa.ky.gov/wp-content/uploads/2022/02/Lawyers-Guide-to-Expungement-2020-update.pdf` | `https://dpa.ky.gov/wp-content/uploads/2023/07/Lawyers-Guide-to-Expungement-6.16.2023-Update-Final.docx` | approved |
+| L14 | link:all | `https://kycourts.gov/Expungement/Pages/faqs.aspx` | `https://www.kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx` | approved |
+| L15 | link:all | `https://kycourts.gov/expungement/Pages/default.aspx` | `https://www.kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx` | approved |
+| L16 | link:all | `https://expungeky.com/stage/wp-content/uploads/2020/08/AOC-026-Rev-10-18-In_Forma_Pauperis.pdf` | `https://www.kycourts.gov/Legal-Forms/Legal%20Forms/026.pdf` | approved |
+| L17 | link:all | `https://expungeky.com/wp-content/uploads/2020/06/APP-MISDEMEANOR-CHECK-LIST.pdf` | `https://expungeky.com/wp-content/uploads/2020/08/MISDEMEANOR-CHECKLIST.pdf` | approved |
+| L18 | link:all | `ExpungeKY.com` | `https://expungeky.com/` | approved |
 
 Notes on the proposed rows (each proposed address was checked on 2026-11-13 and loads):
 

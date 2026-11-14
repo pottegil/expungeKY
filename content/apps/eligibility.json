@@ -11,7 +11,7 @@
       "id": "S01",
       "blockId": "894079",
       "type": "info",
-      "body": "## **CAN YOUR CHARGE OR CONVICTION BE EXPUNGED (i.e. ERASED)?**\n##\n## Answer  a few yes/no questions and you'll know whether a partiular conviction or charge may expunged. The \"correct\" answer is not always a \"yes\" or a \"no.\"\n## You don't have to know all the particulars of your case (for example, the case number); just do the best you can. If it appears you have an potentially expungable conviction or charge you can obtain those details later.\n## What types of cases can be expunged--- virtually all dismissed charges can be expunged, charges for which you have received a full pardon, most class D felonies (crimes with a penalty range of 1-5 years),   misdemeanors (maximum punishment 12 months) and lesser offenses.\n## With these types of cases, the issue is more likely to be the timing, i.e. when did you finish your sentence, have you had additional convictions, etc.\n## A particular case will often contain more than one charge. Answer these questions with information for the MOST SERIOUS CHARGE. In most cases lesser charges can also be expunged when the most serious charge is expunged.\n## **Let's get started.**",
+      "body": "## **CAN YOUR CHARGE OR CONVICTION BE EXPUNGED (i.e. ERASED)?**\n##\n## Answer  a few yes/no questions and you'll know whether a particular conviction or charge may expunged. The \"correct\" answer is not always a \"yes\" or a \"no.\"\n## You don't have to know all the particulars of your case (for example, the case number); just do the best you can. If it appears you have an potentially expungable conviction or charge you can obtain those details later.\n## What types of cases can be expunged--- virtually all dismissed charges can be expunged, charges for which you have received a full pardon, most class D felonies (crimes with a penalty range of 1-5 years),   misdemeanors (maximum punishment 12 months) and lesser offenses.\n## With these types of cases, the issue is more likely to be the timing, i.e. when did you finish your sentence, have you had additional convictions, etc.\n## A particular case will often contain more than one charge. Answer these questions with information for the MOST SERIOUS CHARGE. In most cases lesser charges can also be expunged when the most serious charge is expunged.\n## **Let's get started.**",
       "backButton": false,
       "fields": [
         {
@@ -156,7 +156,7 @@
           "choices": [
             {
               "value": "NC_A",
-              "label": "There was an aquittal. That is, after a trial before a jury or judge you were found not quilty.",
+              "label": "There was an acquittal. That is, after a trial before a jury or judge you were found not guilty.",
               "order": 1
             },
             {
@@ -213,7 +213,7 @@
           "var": "___ivn_89",
           "name": null,
           "datatype": "note",
-          "label": "Your are **not** eligibe for an expungement. **You must wait until the 5 years have passed**.",
+          "label": "You are **not** eligible for an expungement. **You must wait until the 5 years have passed**.",
           "collapseBody": "",
           "required": false,
           "order": 2,
@@ -257,7 +257,7 @@
           "var": "___ivn_73d77bb072d24983ba19978e190506e4",
           "name": null,
           "datatype": "note",
-          "label": "You are not entitiled to an expungement.",
+          "label": "You are not entitled to an expungement.",
           "collapseBody": "",
           "required": false,
           "order": 2,
@@ -345,7 +345,7 @@
           "var": "___ivn_146",
           "name": null,
           "datatype": "note",
-          "label": "Your charge is **not** eligibe for expungement. You must wait until the 5 years have passed.",
+          "label": "Your charge is **not** eligible for expungement. You must wait until the 5 years have passed.",
           "collapseBody": "",
           "required": false,
           "order": 2,
@@ -389,7 +389,7 @@
           "var": "___ivn_182",
           "name": null,
           "datatype": "note",
-          "label": "If your acquittal was entered after July 14, 2020 and the charge was either a felony or a misdemeanor (and not, for example, a lesser traffic offense), the court should, on its own and without any petition by you, order the case expunged 30 days after the order was entered. If you case meets these criteria you may wish to check to see if your case has been,or is scheduled to be,  expunged by the court before proceeding with a petition on your own. See AOC explination click [HERE](https://kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx)  and choose \"Auto Expungement.\"\n\n\n**However**, you can finish the app very easily by answering  just a few more questions. You can still contact the court.",
+          "label": "If your acquittal was entered after July 14, 2020 and the charge was either a felony or a misdemeanor (and not, for example, a lesser traffic offense), the court should, on its own and without any petition by you, order the case expunged 30 days after the order was entered. If you case meets these criteria you may wish to check to see if your case has been,or is scheduled to be,  expunged by the court before proceeding with a petition on your own. See AOC explanation click [HERE](https://kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx)  and choose \"Auto Expungement.\"\n\n\n**However**, you can finish the app very easily by answering  just a few more questions. You can still contact the court.",
           "collapseBody": "",
           "required": false,
           "order": 2,
@@ -441,7 +441,7 @@
           "var": "___ivn_184",
           "name": "NC_DWP__After_7_14_1 is true",
           "datatype": "yesnoradio",
-          "label": "Was your your case dismissed with prejudice after July 14, 2020",
+          "label": "Was your case dismissed with prejudice after July 14, 2020",
           "collapseBody": "",
           "required": true,
           "order": 1,
@@ -458,7 +458,7 @@
           "var": "___ivn_185",
           "name": null,
           "datatype": "note",
-          "label": "If your Dismissal with Prejudice was entered after July 14, 2020 and 1) the charge was either a felony or a misdemeanor (and not, for example, a lesser traffic offense), 2) all other charges in the case were also dismissed with prejudice and 3) the dismissal was not in exchange for a quilty plea in another case, then the court should, on its own without any petition by you, order the case expunged 30 days after the order was entered. If your case meets these criteria you may wish to check to see if your case has been, or will be,  expunged by the court before proceeding with a petition on your own. See AOC: [Auto Expungements](https://kycourts.gov/expungement/Pages/default.aspx)\n\n\n**However**, you can finish the app very easily by answering  just a few more questions. You can still contact the court.",
+          "label": "If your Dismissal with Prejudice was entered after July 14, 2020 and 1) the charge was either a felony or a misdemeanor (and not, for example, a lesser traffic offense), 2) all other charges in the case were also dismissed with prejudice and 3) the dismissal was not in exchange for a guilty plea in another case, then the court should, on its own without any petition by you, order the case expunged 30 days after the order was entered. If your case meets these criteria you may wish to check to see if your case has been, or will be,  expunged by the court before proceeding with a petition on your own. See AOC: [Auto Expungements](https://kycourts.gov/expungement/Pages/default.aspx)\n\n\n**However**, you can finish the app very easily by answering  just a few more questions. You can still contact the court.",
           "collapseBody": "",
           "required": false,
           "order": 2,
@@ -590,7 +590,7 @@
       "id": "S14",
       "blockId": "894121",
       "type": "info",
-      "body": "If your case is over, but it didn't end with one of the outcomes described above, you can still get it expunged. For example, if it ended through a successful diversion progam, you are entitled to an expungement.\n\n\nHowever, some judges and prosecutors may not treat a successuful diversion program as a dismissal without further action on your part. Also this may depend on the specific wording of the diversion order. You may legitimately file a dismissal petition so long as you clearly indicate that the case was diverted and you successfully completed the diversion. If the judge requires additional action you will just have to meet  those requirements.\n\n\nTHERE ARE UNLIKELY TO BE  FEES FOR FILING OR OBTAINING THE EXPUNEMENT OF A CHARGE THAT  ENDED WITHOUT A CONVICTION.\n\n\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSAY FORMS YOU CAN RETURN TO ExpungeKY.com.",
+      "body": "If your case is over, but it didn't end with one of the outcomes described above, you can still get it expunged. For example, if it ended through a successful diversion program, you are entitled to an expungement.\n\n\nHowever, some judges and prosecutors may not treat a successful diversion program as a dismissal without further action on your part. Also this may depend on the specific wording of the diversion order. You may legitimately file a dismissal petition so long as you clearly indicate that the case was diverted and you successfully completed the diversion. If the judge requires additional action you will just have to meet  those requirements.\n\n\nTHERE ARE UNLIKELY TO BE  FEES FOR FILING OR OBTAINING THE EXPUNGEMENT OF A CHARGE THAT  ENDED WITHOUT A CONVICTION.\n\n\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSARY FORMS YOU CAN RETURN TO ExpungeKY.com.",
       "backButton": true,
       "fields": [
         {
@@ -725,7 +725,7 @@
       "id": "S18",
       "blockId": "894108",
       "type": "question",
-      "body": "You have answered that you were aquitted.",
+      "body": "You have answered that you were acquitted.",
       "backButton": true,
       "fields": [
         {
@@ -821,7 +821,7 @@
           "var": "___ivn_54",
           "name": "NC_DWOP_Deal is true",
           "datatype": "yesnoradio",
-          "label": "Was that dismissal of ths charge in exhange for you pleading guilty to some other charge?",
+          "label": "Was that dismissal of this charge in exchange for you pleading guilty to some other charge?",
           "collapseBody": "",
           "required": true,
           "order": 1,
@@ -838,7 +838,7 @@
           "var": "___ivn_55",
           "name": null,
           "datatype": "note",
-          "label": "You are not entitiled to any expungement of this charge. The dismissal was part of a plea deal and hence not a true dismissal. However the charge can  most likely be expunged if, and when, the conviction resulting from the plea is expunged.",
+          "label": "You are not entitled to any expungement of this charge. The dismissal was part of a plea deal and hence not a true dismissal. However the charge can  most likely be expunged if, and when, the conviction resulting from the plea is expunged.",
           "collapseBody": "",
           "required": false,
           "order": 2,
@@ -857,7 +857,7 @@
       "id": "S21",
       "blockId": "894120",
       "type": "question",
-      "body": "You have said that your case was  referred to the Grand Jury and that there are no futher proceedings pending.",
+      "body": "You have said that your case was  referred to the Grand Jury and that there are no further proceedings pending.",
       "backButton": true,
       "fields": [
         {
@@ -882,7 +882,7 @@
           "var": "___ivn_65",
           "name": null,
           "datatype": "note",
-          "label": "YOU ARE ENTITLED TO AN EXPUNGEMENT.\n\n\nTHERE ARE NO FEES TO FILE FOR, OR OBTAIN, THE EXPUNEMENT OF A CHARGE THAT WAS REFERRED TO A GRAND JURY THAT DID NOT INDICT.\n\n\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSAY FORMS YOU CAN RETURN TO [ExpungeKY.com](https://expungeky.com/).",
+          "label": "YOU ARE ENTITLED TO AN EXPUNGEMENT.\n\n\nTHERE ARE NO FEES TO FILE FOR, OR OBTAIN, THE EXPUNGEMENT OF A CHARGE THAT WAS REFERRED TO A GRAND JURY THAT DID NOT INDICT.\n\n\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSARY FORMS YOU CAN RETURN TO [ExpungeKY.com](https://expungeky.com/).",
           "collapseBody": "",
           "required": false,
           "order": 2,
@@ -971,7 +971,7 @@
           "var": "___ivn_482a40c585bd422ca4ab9f9c067fb760",
           "name": null,
           "datatype": "note",
-          "label": "YOU ARE ENTITLED TO AN EXPUNGMENT.\n\n\nTO OBTAIN AN EXPUNGEMENT YOU WILL HAVE TO HAVE A CERTIFICATE FROM THE KENTUCKY STATE POLICE. IT COSTS $40.  TO ORDER YOUR CERTIFICATE, CLICK [Here](https://kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx) AND THEN SELECT \"Steps to Obtain an Expungement Certification.\"\n\nTHE CERTIFICATE COULD TAKE UP TO 90 DAYS TO ARRIVE.\n\n\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSAY FORMS YOU CAN RETURN TO [ExpungeKY.com](https://expungeky.com/) AND SELECT \"CREATE A PETITION.\"",
+          "label": "YOU ARE ENTITLED TO AN EXPUNGEMENT.\n\n\nTO OBTAIN AN EXPUNGEMENT YOU WILL HAVE TO HAVE A CERTIFICATE FROM THE KENTUCKY STATE POLICE. IT COSTS $40.  TO ORDER YOUR CERTIFICATE, CLICK [Here](https://kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx) AND THEN SELECT \"Steps to Obtain an Expungement Certification.\"\n\nTHE CERTIFICATE COULD TAKE UP TO 90 DAYS TO ARRIVE.\n\n\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSARY FORMS YOU CAN RETURN TO [ExpungeKY.com](https://expungeky.com/) AND SELECT \"CREATE A PETITION.\"",
           "collapseBody": "",
           "required": false,
           "order": 3,
@@ -1099,7 +1099,7 @@
           "var": "___ivn_4aee1e93d70a434c9b091af7575ee1e1",
           "name": null,
           "datatype": "note",
-          "label": "You must continue by hittng the \"continue\" button to send your email.",
+          "label": "You must continue by hitting the \"continue\" button to send your email.",
           "collapseBody": "",
           "required": false,
           "order": 4,
@@ -1118,7 +1118,7 @@
       "id": "S24",
       "blockId": "894099",
       "type": "question",
-      "body": "Convictions in certain cases can be used to increase the punishments for later repeat offenses. Examples of these charges are: Drunk Driving (KRS 189A.010 (5) - 10 years); ; Assault Fourth Degree Domestic Violence (KRS 508.032 - 5 years); Trafficking in Marijuana under Eight Ounces (KRS 218A.1421(2) - no limit). To view the Kentucky Revised Statures click [Here](https://legislature.ky.gov/Law/Statutes/Pages/default.aspx).",
+      "body": "Convictions in certain cases can be used to increase the punishments for later repeat offenses. Examples of these charges are: Drunk Driving (KRS 189A.010 (5) - 10 years); ; Assault Fourth Degree Domestic Violence (KRS 508.032 - 5 years); Trafficking in Marijuana under Eight Ounces (KRS 218A.1421(2) - no limit). To view the Kentucky Revised Statutes click [Here](https://legislature.ky.gov/Law/Statutes/Pages/default.aspx).",
       "backButton": true,
       "fields": [
         {
@@ -1145,7 +1145,7 @@
       "id": "S25",
       "blockId": "894109",
       "type": "question",
-      "body": "You have said that you were acquitted and that there are no futher proceedings pending.",
+      "body": "You have said that you were acquitted and that there are no further proceedings pending.",
       "backButton": true,
       "fields": [
         {
@@ -1170,7 +1170,7 @@
           "var": "___ivn_23",
           "name": null,
           "datatype": "note",
-          "label": "YOU ARE ENTITLED TO AN EXPUNGEMENT.\n\n\nTHERE ARE NO FEES TO FILE FOR, OR OBTAIN, THE EXPUNEMENT OF AN AQUITTAL.\n\n\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSAY FORMS YOU CAN RETURN TO [ExpungeKY.com](https://expungeky.com/)[.](ExpungeKY.com)",
+          "label": "YOU ARE ENTITLED TO AN EXPUNGEMENT.\n\n\nTHERE ARE NO FEES TO FILE FOR, OR OBTAIN, THE EXPUNGEMENT OF AN ACQUITTAL.\n\n\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSARY FORMS YOU CAN RETURN TO [ExpungeKY.com](https://expungeky.com/)[.](ExpungeKY.com)",
           "collapseBody": "",
           "required": false,
           "order": 2,
@@ -1214,7 +1214,7 @@
           "var": "___ivn_48",
           "name": "NC_DWP_Deal is true",
           "datatype": "yesnoradio",
-          "label": "Was the dismissal of ths charge in exhange for you pleading guilty to some other charge?",
+          "label": "Was the dismissal of this charge in exchange for you pleading guilty to some other charge?",
           "collapseBody": "",
           "required": true,
           "order": 1,
@@ -1231,7 +1231,7 @@
           "var": "___ivn_49",
           "name": null,
           "datatype": "note",
-          "label": "You are not entitiled to any expungement of this charge. The dismissal was part of a plea deal and hence not a true dismissal. However this charge can  most likely be expunged when the conviction resulting from the plea is expunged.",
+          "label": "You are not entitled to any expungement of this charge. The dismissal was part of a plea deal and hence not a true dismissal. However this charge can  most likely be expunged when the conviction resulting from the plea is expunged.",
           "collapseBody": "",
           "required": false,
           "order": 2,
@@ -1250,7 +1250,7 @@
       "id": "S27",
       "blockId": "894116",
       "type": "question",
-      "body": "You have said that your case was  dismissed without prejudice and that there are no futher proceedings pending.",
+      "body": "You have said that your case was  dismissed without prejudice and that there are no further proceedings pending.",
       "backButton": true,
       "fields": [
         {
@@ -1446,7 +1446,7 @@
       "id": "S31",
       "blockId": "894101",
       "type": "question",
-      "body": "Any conviction for a misdemeanor, a violation or a traffic infraction can be expunged **EXCEPT** those that are:\n\n\nA Sex Offense\n\nor\n\nA Crime Aganist A Child",
+      "body": "Any conviction for a misdemeanor, a violation or a traffic infraction can be expunged **EXCEPT** those that are:\n\n\nA Sex Offense\n\nor\n\nA Crime Against A Child",
       "backButton": true,
       "fields": [
         {
@@ -1488,7 +1488,7 @@
           "var": "___ivn_86",
           "name": null,
           "datatype": "note",
-          "label": "You are **not** eligible. Your conviction is  not eleigible to be expunged.",
+          "label": "You are **not** eligible. Your conviction is  not eligible to be expunged.",
           "collapseBody": "",
           "required": false,
           "order": 3,
@@ -1505,7 +1505,7 @@
           "var": "___ivn_148",
           "name": null,
           "datatype": "note",
-          "label": "YOUR ARE ELIGIBLE FOR AN EXPUNGEMENT.\n\n\nTO OBTAIN AN EXPUNGEMENT YOU WILL HAVE TO HAVE A CERTIFICATE FROM THE KENTUCKY STATE POLICE. IT COSTS $40. TO LEARN HOW TO ORDER THAT CERTIFICATE CLICK [\\*\\*HERE](https://kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx)\\*\\* AND GO TO THE \"STEPS TO OBTAIN AN EXPUNGEMENT CERTIFICATION.\" THE CERTIFICATE COULD TAKE UP TO 90 DAYS OR MORE TO ARRIVE. YOU CAN COPY ONE CERTIFICATE AND USE IT IN MULTIPLE CASES.\n\n\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSAY FORMS YOU CAN RETURN TO [ExpungeKY.com](https://expungeky.com) AND CLICK ON \"CREATE A PETITION.\"",
+          "label": "YOU ARE ELIGIBLE FOR AN EXPUNGEMENT.\n\n\nTO OBTAIN AN EXPUNGEMENT YOU WILL HAVE TO HAVE A CERTIFICATE FROM THE KENTUCKY STATE POLICE. IT COSTS $40. TO LEARN HOW TO ORDER THAT CERTIFICATE CLICK [\\*\\*HERE](https://kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx)\\*\\* AND GO TO THE \"STEPS TO OBTAIN AN EXPUNGEMENT CERTIFICATION.\" THE CERTIFICATE COULD TAKE UP TO 90 DAYS OR MORE TO ARRIVE. YOU CAN COPY ONE CERTIFICATE AND USE IT IN MULTIPLE CASES.\n\n\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSARY FORMS YOU CAN RETURN TO [ExpungeKY.com](https://expungeky.com) AND CLICK ON \"CREATE A PETITION.\"",
           "collapseBody": "",
           "required": false,
           "order": 4,
@@ -1547,7 +1547,7 @@
           "var": "___ivn_227",
           "name": "M_Printout_Case_Id",
           "datatype": "text",
-          "label": "Would you like to identify this case on your answer sheet. If so type the information below. It can be as general as \"sholifting case.\" Otherwise leave this blank",
+          "label": "Would you like to identify this case on your answer sheet. If so type the information below. It can be as general as \"shoplifting case.\" Otherwise leave this blank",
           "collapseBody": "",
           "required": false,
           "order": 6,
@@ -1566,7 +1566,7 @@
       "id": "S32",
       "blockId": "894113",
       "type": "question",
-      "body": "You have said that your case was  dismissed with prejudice, that there are no futher proceedings pending and it was not part of a plea deal.",
+      "body": "You have said that your case was  dismissed with prejudice, that there are no further proceedings pending and it was not part of a plea deal.",
       "backButton": true,
       "fields": [
         {
@@ -1591,7 +1591,7 @@
           "var": "___ivn_43",
           "name": null,
           "datatype": "note",
-          "label": "YOU ARE ENTITLED TO AN EXPUNGEMENT.\n\n\nTHERE ARE NO FEES TO FILE FOR, OR OBTAIN, THE EXPUNEMENT OF A CHARGE THAT WAS DISMISSED  WITH PREJUDICE.\n\n\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSAY FORMS YOU CAN RETURN TO [ExpungeKY.com](https://expungeky.com)",
+          "label": "YOU ARE ENTITLED TO AN EXPUNGEMENT.\n\n\nTHERE ARE NO FEES TO FILE FOR, OR OBTAIN, THE EXPUNGEMENT OF A CHARGE THAT WAS DISMISSED  WITH PREJUDICE.\n\n\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSARY FORMS YOU CAN RETURN TO [ExpungeKY.com](https://expungeky.com)",
           "collapseBody": "",
           "required": false,
           "order": 2,
@@ -1608,7 +1608,7 @@
           "var": "___ivn_46",
           "name": null,
           "datatype": "note",
-          "label": "You are  not entitlle to an expungement. You must wait until the 60 days have passsed.",
+          "label": "You are  not entitled to an expungement. You must wait until the 60 days have passed.",
           "collapseBody": "",
           "required": false,
           "order": 3,
@@ -1627,7 +1627,7 @@
       "id": "S33",
       "blockId": "894117",
       "type": "question",
-      "body": "You have said that your case was  a felony, was dismissed without prejudice, and that there are no futher proceedings pending.",
+      "body": "You have said that your case was  a felony, was dismissed without prejudice, and that there are no further proceedings pending.",
       "backButton": true,
       "fields": [
         {
@@ -1652,7 +1652,7 @@
           "var": "___ivn_58",
           "name": null,
           "datatype": "note",
-          "label": "YOU ARE ENTITLED TO AN EXPUNGEMENT.\n\n\nTHERE ARE NO FEES TO FILE FOR, OR OBTAIN, THE EXPUNEMENT OF A CHARGE THAT WAS DISMISSED WITHOUT PREJUDICE.\n\n\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSAY FORMS RETURN TO [ExpungeKY.com.](https://expungeky.com)",
+          "label": "YOU ARE ENTITLED TO AN EXPUNGEMENT.\n\n\nTHERE ARE NO FEES TO FILE FOR, OR OBTAIN, THE EXPUNGEMENT OF A CHARGE THAT WAS DISMISSED WITHOUT PREJUDICE.\n\n\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSARY FORMS RETURN TO [ExpungeKY.com.](https://expungeky.com)",
           "collapseBody": "",
           "required": false,
           "order": 2,
@@ -1688,7 +1688,7 @@
       "id": "S34",
       "blockId": "894118",
       "type": "question",
-      "body": "You have said that your case was  a misdemeanor or lesser charge, was dismissed without prejudice, and that there are no futher proceedings pending.",
+      "body": "You have said that your case was  a misdemeanor or lesser charge, was dismissed without prejudice, and that there are no further proceedings pending.",
       "backButton": true,
       "fields": [
         {
@@ -1713,7 +1713,7 @@
           "var": "___ivn_194",
           "name": null,
           "datatype": "note",
-          "label": "YOU ARE ENTITLED TO AN EXPUNGEMENT.\n\n\nTHERE ARE NO FEES TO FILE FOR, OR OBTAIN, THE EXPUNEMENT OF A CHARGE THAT WAS DISMISSED WITHOUT PREJUDICE.\n\n\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSAY FORMS RETURN TO [ExpungeKY.com](https://expungeky.com/).",
+          "label": "YOU ARE ENTITLED TO AN EXPUNGEMENT.\n\n\nTHERE ARE NO FEES TO FILE FOR, OR OBTAIN, THE EXPUNGEMENT OF A CHARGE THAT WAS DISMISSED WITHOUT PREJUDICE.\n\n\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSARY FORMS RETURN TO [ExpungeKY.com](https://expungeky.com/).",
           "collapseBody": "",
           "required": false,
           "order": 2,
@@ -1758,7 +1758,7 @@
       "id": "S36",
       "blockId": "894104",
       "type": "info",
-      "body": "Here is your questionaire/answers printout.  Be sure to download or print it before closing the browser window.  No copy is saved in the App. You may of course use this app again. Click to get your printout.",
+      "body": "Here is your questionnaire/answers printout.  Be sure to download or print it before closing the browser window.  No copy is saved in the App. You may of course use this app again. Click to get your printout.",
       "backButton": true,
       "fields": [
         {
@@ -1807,7 +1807,7 @@
       "id": "S37",
       "blockId": "894103",
       "type": "info",
-      "body": "Here is your questionaire/answers printout. Be sure to download or print it before closing the browser window.  No copy is saved in the App. You may of course use this app again. Click to get your printout.",
+      "body": "Here is your questionnaire/answers printout. Be sure to download or print it before closing the browser window.  No copy is saved in the App. You may of course use this app again. Click to get your printout.",
       "backButton": true,
       "fields": [
         {
@@ -1856,7 +1856,7 @@
       "id": "S38",
       "blockId": "894105",
       "type": "info",
-      "body": "Here is your questionaire/answers printout. Be sure to download or print it before closing the browser window.  No copy is saved in the App. You may of course use this app again. Click to get your printout.",
+      "body": "Here is your questionnaire/answers printout. Be sure to download or print it before closing the browser window.  No copy is saved in the App. You may of course use this app again. Click to get your printout.",
       "backButton": true,
       "fields": [
         {
@@ -1905,7 +1905,7 @@
       "id": "S39",
       "blockId": "894102",
       "type": "info",
-      "body": "Here is your questionaire/answers printout.  Be sure to download or print it before closing the browser window.  No copy is saved in the App. You may of course use this app again. Click to get your printout.",
+      "body": "Here is your questionnaire/answers printout.  Be sure to download or print it before closing the browser window.  No copy is saved in the App. You may of course use this app again. Click to get your printout.",
       "backButton": true,
       "fields": [
         {
