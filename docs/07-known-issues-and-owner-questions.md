@@ -230,3 +230,19 @@ raw responses: [08-live-checks/](08-live-checks/README.md).
     details, so it does not matter how many petitions were made.
   - *Date of birth and SSN left blank:* the two boxes are simply empty.
 
+## F. Oddities in the generated court forms, reproduced as they are (for the owner, found 2026-11-13)
+
+The rebuild reproduces the captured documents exactly, so these are carried over unchanged. Each may be intended; none is
+changed without the owner's decision. Full list of mapping decisions no capture proves: `src/pdf/petition/UNSAMPLED.md`.
+
+1. **Misdemeanor petition:** one box that looks meant for the agencies list prints a number instead (the character count of
+   the agencies text, for example "6").
+2. **Misdemeanor "related court proceedings" addendum:** the street address is printed twice and the city/state/zip not at all.
+3. **Attorney label:** the fillable final documents print the label as `?ATTORNEY?:`, the preview documents as `ATTORNEY:`.
+4. **Order pages:** the check boxes on the order pages are never ticked, even when the matching box on the petition page is.
+5. **Felony petition:** "listed felonies, more than one, separate incidents" ticks the same boxes as "Class D, more than one".
+6. **Overflow notice wording:** the notice says "300 characters" while the switch to the agencies addendum happens at 250.
+7. **Names in other alphabets:** letters such as "Ł" or "ễ" are now printed correctly on the court forms. Chinese, Japanese,
+   Korean, Arabic and Hebrew characters and emoji cannot be printed by the built-in font; the user is told, and the form
+   field keeps what they typed so they can fix it in a PDF program. The old platform's behaviour here was not checked.
+
