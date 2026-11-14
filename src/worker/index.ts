@@ -1,6 +1,7 @@
 import { headersFor } from "../shared/headers.ts";
+import { handleApi, type ApiEnv } from "./api.ts";
 
-export interface Env {
+export interface Env extends ApiEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
   SITE_ENV?: string;
 }
@@ -11,7 +12,7 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     const response = url.pathname.startsWith("/api/")
-      ? Response.json({ error: "Not found" }, { status: 404 })
+      ? await handleApi(request, env)
       : await env.ASSETS.fetch(request);
     return withSiteHeaders(response, env.SITE_ENV);
   },

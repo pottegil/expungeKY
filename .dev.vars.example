@@ -1,0 +1,6 @@
+# Copy to .dev.vars (git-ignored) for `wrangler dev`. Never commit real values.
+# Cloudflare's always-pass Turnstile test secret (pairs with the test site key in wrangler.jsonc):
+# https://developers.cloudflare.com/turnstile/troubleshooting/testing/
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+# Where contact/feedback email goes. Use an address that is not the real ExpungeKY inbox.
+CONTACT_TO=someone@example.invalid
