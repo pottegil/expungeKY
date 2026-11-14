@@ -32,6 +32,7 @@ inline straight away. Proposed wording, typo fixes and replacement links that ne
 | E6 In-progress answers | Kept in memory only, with a leave-page warning. Nothing in browser storage. |
 | E7 Logo | A totally new logo, designed to fit the new visual design. The old logo is not reused. |
 | Approvals (2026-11-13) | All rows then in `owner-approvals.md` approved: typo fixes T001–T116, new labels N01–N09, Start Here wording W01–W02, links L01–L18. L12 → DPA "Guide to Expungement in Kentucky" (May 2024); L16 → the official blank AOC-026 on kycourts.gov. |
+| M5 setup (2026-11-13) | N10 approved. The test site's contact and feedback email goes to a test address supplied by the project owner (stored as the Worker secret `CONTACT_TO`, not in the repository). Turnstile keys for the test hostname supplied; the secret key is stored as the Worker secret `TURNSTILE_SECRET`. |
 
 ## A. Broken links on the live site (verify, then decide: keep, fix, or remove)
 
