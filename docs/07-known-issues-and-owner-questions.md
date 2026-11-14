@@ -34,6 +34,7 @@ inline straight away. Proposed wording, typo fixes and replacement links that ne
 | Approvals (2026-11-13) | All rows then in `owner-approvals.md` approved: typo fixes T001–T116, new labels N01–N09, Start Here wording W01–W02, links L01–L18. L12 → DPA "Guide to Expungement in Kentucky" (May 2024); L16 → the official blank AOC-026 on kycourts.gov. |
 | M5 setup (2026-11-13) | N10 approved. The test site's contact and feedback email goes to a test address supplied by the project owner (stored as the Worker secret `CONTACT_TO`, not in the repository). Turnstile keys for the test hostname supplied; the secret key is stored as the Worker secret `TURNSTILE_SECRET`. |
 | M5 review (2026-11-13) | Contact form and the copied Continue later link confirmed working on the test site by the project owner. N11–N18 approved. Email links ("Send link" and the petition app's feedback links) showed the leave-page warning and a blank window; fixed, see §G. |
+| **Open:** email links (2026-11-13) | "Send link" in Continue later and the petition app's feedback links both rely on `mailto:` links, which do nothing useful on a computer with no mail program set up. The project owner decided to go on to M6 as built and to **reconsider both for a different solution later**. See §H. Until then decision E1 stands. |
 
 ## A. Broken links on the live site (verify, then decide: keep, fix, or remove)
 
@@ -271,3 +272,35 @@ changed without the owner's decision. Full list of mapping decisions no capture 
    new tabs, the link opens in the app's tab without the warning. **Limit:** a `mailto:` link only works on a computer that
    has a mail program or a web mail handler set up. Where none is set up the browser shows a blank window or does nothing;
    the site cannot detect this. "Copy the link" in the Continue later box does not depend on it.
+
+## H. Open: email links need a different solution (raised 2026-11-13)
+
+**Status: open. Not a blocker for M6; decide before or after cutover.**
+
+Two features depend on `mailto:` links, which hand the message to whatever mail program the user's computer has registered:
+
+1. **"Send link" in the Continue later box** (decision E1). It opens a draft addressed to the user containing the resume link.
+2. **The feedback links inside the petition app** (17 links to `expungeky@gmail.com` with subjects such as
+   `Feedback_Felony_Agencies`). These are captured content and behave the same way on the live site today.
+
+**The problem.** In the M5 review both produced a blank window on the project owner's computer instead of an email draft.
+A `mailto:` link only works where a mail program, or a web mail service such as Gmail, is registered to handle email links.
+Many people use web mail without registering it, and the site cannot detect that. For those users "Send link" appears to do
+nothing, and the feedback links never reach the owner. (The leave-page warning that also appeared was a separate fault and
+is fixed: §G item 5.)
+
+**What still works for everyone.** "Copy the link" in the Continue later box, the feedback screen at the end of each app,
+and the contact form. None of them depends on a mail program.
+
+**Options to weigh when this is taken up** (none chosen):
+
+| Option | For | Against |
+|---|---|---|
+| The site sends the resume link by email | Works for every user; matches what the old platform did | The link, which contains the decryption key, passes through the server and the email provider, weakening decision C3. Needs sending to arbitrary addresses (check Cloudflare Email Sending limits and abuse controls). Reverses E1. |
+| Drop "Send link"; keep "Copy the link" only | Simplest; nothing passes through the server | Changes captured wording in the Continue later box (needs approval rows) |
+| Keep `mailto:` and add a short hint to use "Copy the link" if no draft opens | Small change | New user-facing text (needs an approval row); does not fix the feedback links |
+| Feedback links: open a small on-site feedback form that sends through the Worker, with the link's subject carried along | Works for every user; feedback reaches the owner | Changes what a captured link does (owner approval needed, rule 3: same links); slightly more Worker email volume |
+| Feedback links: leave as they are | Identical to the live site | Feedback from users without a mail program is lost, as it is today |
+
+Any of these changes user-facing text, a link's behaviour or what passes through the server, so each needs the owner's
+explicit approval before it is built.
