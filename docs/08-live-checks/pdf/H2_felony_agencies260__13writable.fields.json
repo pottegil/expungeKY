@@ -1,0 +1,92 @@
+[
+ {
+  "name": "F_Lower_Ct_Label",
+  "type": "TextField",
+  "value": "",
+  "page": "1"
+ },
+ {
+  "name": "F_Lower_Ct_Case_No",
+  "type": "TextField",
+  "value": "",
+  "page": "1"
+ },
+ {
+  "name": "F_Case_Number",
+  "type": "TextField",
+  "value": "[V22]",
+  "page": "1"
+ },
+ {
+  "name": "F_Court",
+  "type": "TextField",
+  "value": "CIRCUIT",
+  "page": "1"
+ },
+ {
+  "name": "F_County",
+  "type": "TextField",
+  "value": "[V33]",
+  "page": "1"
+ },
+ {
+  "name": "F_Division",
+  "type": "TextField",
+  "value": "[V34]",
+  "page": "1"
+ },
+ {
+  "name": "Personal_Information",
+  "type": "TextField",
+  "value": "[V12]",
+  "page": "1"
+ },
+ {
+  "name": "Full_Name",
+  "type": "TextField",
+  "value": "[V4]",
+  "page": "1"
+ },
+ {
+  "name": "Street_Address",
+  "type": "TextField",
+  "value": "[V5]",
+  "page": "1"
+ },
+ {
+  "name": "City__State__Zip_Code",
+  "type": "TextField",
+  "value": "[V6]",
+  "page": "1"
+ },
+ {
+  "name": "Phone_Number",
+  "type": "TextField",
+  "value": "[V7]",
+  "page": "1"
+ },
+ {
+  "name": "DOB",
+  "type": "TextField",
+  "value": "[V8]",
+  "page": "1"
+ },
+ {
+  "name": "SSN",
+  "type": "TextField",
+  "value": "[V9]",
+  "page": "1"
+ },
+ {
+  "name": "F_Agencies*t*182679",
+  "type": "TextField",
+  "value": "[V187]XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+  "page": "1"
+ },
+ {
+  "name": "F_Addl_Info_case",
+  "type": "TextField",
+  "value": "[V78]",
+  "page": "1"
+ }
+]

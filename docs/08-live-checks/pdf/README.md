@@ -64,3 +64,44 @@ empty blanks, nothing else changes. These fields are still fillable text widgets
 8 sessions of 9; 171 requests counted by my script (new, submissions, GET polls, 12 S3 PDF downloads); no browser-pane loads. No 429, no 5xx, no failed submission,
 no retries. Documents were `completed` at the first poll in every case. Not captured: nothing from the list is missing; not probed are the
 exact overflow threshold and whether the browser adds anything to the file name. Raw request/response logs are in the scratchpad only.
+
+## Agencies addendum (follow-up, same day)
+
+Capture H: `variant_Felony_no_lower_court` (lawyer Yes) with S32 `___ivn_187` = `[V187]` + X to 260 characters, S41 `___ivn_638` Yes ticked
+(preview box). Served: S52 preview (block 1571072), acknowledgement `___ivn_644` true, then S53 (1571076). Files:
+`H1_felony_preview__18` / `__13` (non-writable preview petition and addendum, `H1_felony_preview.path.json` logic) and
+`H2_felony_agencies260__18writable` / `__13writable` (final). Session 9 of the run, 23 more requests (194 requests in total, 9 sessions, no errors).
+
+**Felony petition widgets vs `variant_Felony_no_lower_court` (10 differing of 62):** `F_Agencies*t*182709` (page 7) and
+`F_Agencies*t*182710` (page 2) `[V187]` -> (empty); `See_Addendum*t*182713`, `*182714` (page 2), `*182717`, `*182718` (page 7) (empty) -> `SEE ADDENDUM`;
+`Left_Blank*t*182711`, `*182712` (page 2), `*182715`, `*182716` (page 7) (empty) -> `INTENTIONALLY LEFT BLANK`. Same mechanism as E1/E2.
+
+**The three attachment entries** (full blocks in `block_S53_overflow.json`, `block_S57_overflow.json`, `block_S75_overflow.json`, each with the attachment-condition
+variable definition; the preview block is `block_S52_preview_overflow.json`):
+
+| Screen | templateName | templateId | globalTemplateId | condition variable | filename pattern | writable |
+|---|---|---|---|---|---|---|
+| S53 | `Addendum-Agencies-Felony-Conviction` | 30928 | `13*writable` (preview `13`) | `___ivn_4b31c9195fd84cb8919ad38d0c7768a1` | `[V4] -[V22] adendum-Agencies` (sic) | yes (preview: no, filename `Addendum-Agencies`) |
+| S57 | `Addendum-Agencies-Non-Conviction` | 30932 | `16*writable` | `___ivn_aa66626cbe8940e4bb24be3dc15133be` | `[V4] - [V121] -Addendum-Agencies` | yes |
+| S75 | `Addendum- Agencies-Misdemeaor-Conviction` (sic) | 30936 | `17*writable` | `___ivn_b939362f13f54e159d1bc6e04f98afcb` | `[V4] - [V87]  - Addendum - Agencies` | yes |
+
+All three: `attachConditionally: true`, `scope: "14"`, `kind: "pdf"`; order/runtimeOrder null or "" (see the block files for the exact values). The main petition entry has no condition.
+
+**Preview behaviour.** The felony preview screen S52 also attaches the agencies addendum when the text is long, as a non-writable (flattened,
+0 widgets) template: `18` (petition) and `13` (addendum) with plain filenames `Felony Conviction petition (6-23)` and `Addendum-Agencies`. The preview
+addendum shows the full 260-character text and the same caption. Preview petition: flattened, same as the existing sample (0 widgets). S41's
+preview box does exist and was ticked. The preview of NC and misdemeanor was not captured.
+
+**Threshold.** In each state's `variables.definitions` the condition variable is two expressions: `string_length(<agencies variable>)` linked with
+`number_greater_or_equal` to the constant `250` (agencies variables `___ivn_187` felony, `___ivn_170` non-conviction, `___ivn_168` misdemeanor). So the addendum is attached when the
+character length is >= 250. This is the definition as served, not a boundary test (249/250 not tried).
+
+**Addendum widgets** (from the `.fields.json` files; the layout is one page; the text is static except for these fields):
+- Felony `13writable`: `F_Case_Number` [V22], `F_Court` CIRCUIT (S09 choice), `F_County` [V33], `F_Division` [V34], `F_Addl_Info_case` [V78], `F_Agencies*t*182679` (the full agencies text),
+  `Personal_Information` [V12], `Full_Name` [V4], `Street_Address` [V5], `City__State__Zip_Code` [V6], `Phone_Number` [V7], `DOB` [V8], `SSN` [V9];
+  `F_Lower_Ct_Label` and `F_Lower_Ct_Case_No` empty here (no lower-court case in this path).
+- Non-conviction `16writable`: `NC_Case_No` [V121], `NC_Court` DISTRICT, `NC_County` [V123], `NC_Division` [V124], `NC_Agencies*t*182706` (full text), `Personal_Information` [V12], `Full_Name` [V4], `Street_Address` [V5],
+  `City__State__Zip_Code` [V6], `Phone_Number` [V7], `DOB` [V8], `SSN` [V9]; `NC_Related_Case_Label`, `NC_other_Ct_Case_No` empty.
+- Misdemeanor `17writable`: `M_Case_Number` [V87], `M_Court` CIRCUIT, `M_County` [V89], `M_Division` [V90], `M_Agencies*t*182696` (full text), `Full_Name` [V4], `Street_Address` [V5], `City__State__Zip_Code` [V6],
+  `Phone_Number` [V7], `DOB` [V8], `SSN` [V9]; `M_Related_Case _Label`, `M_Other_Ct_No*t*182737` empty. No lawyer widget in any of the three.
+Titles: felony "ADDENDUM TO FELONY APPLICATION - LISTING AGENCIES" (AOC-496.3 addendum, Doc. Code AFEX), non-conviction and misdemeanor "ADDENDUM LISTING AGENCIES TO BE NOTIFIED" (AOC-497.2 PEXA / AOC-496.2 PEXC).

@@ -217,4 +217,16 @@ raw responses: [08-live-checks/](08-live-checks/README.md).
   - *Edit* fills in the stored answers, and answers on screens that are no longer on the user's path are cleared.
   - *Text that is too long:* the original has no typing limit; on Continue it shows "Value must be at most N characters
     long." The rebuild does the same, so pasted text is never cut off silently.
+- **Documents the samples never covered (captured live 2026-11-13).** Evidence, PDFs and field-by-field comparisons:
+  [08-live-checks/pdf/](08-live-checks/pdf/README.md).
+  - *A document missing from the original documentation:* when the "agencies" text is 250 characters or longer, the final
+    screen attaches a second PDF, **"Addendum listing agencies to be notified"** (one template each for felony,
+    misdemeanor and non-conviction; the felony preview screen attaches a non-fillable version too). On the petition itself
+    the agencies box is then left empty and the form shows "SEE ADDENDUM" / "INTENTIONALLY LEFT BLANK". The rebuild
+    reproduces this from the captured files. The misdemeanor and non-conviction *preview* versions were not captured.
+  - *No lawyer:* only the attorney label and the attorney name/address box change (both empty).
+  - *Second petition in one session:* it carries its own case details and the shared personal information.
+  - *Re-docket form and In Forma Pauperis motion:* they contain personal information and the attorney only, no case
+    details, so it does not matter how many petitions were made.
+  - *Date of birth and SSN left blank:* the two boxes are simply empty.
 
