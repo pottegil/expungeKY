@@ -1,0 +1,9 @@
+{
+  "decision": "E3 (docs/07): the recorded edges show these notes visible for 6-character placeholder answers; the live app hides them below 250 characters. The engine implements the real condition.",
+  "threshold": 250,
+  "notes": [
+    { "screen": "S32", "note": "___ivn_5570f269dc4f484597840af7c870e19e", "textField": "___ivn_187" },
+    { "screen": "S46", "note": "___ivn_bb57802729de4ec3b6a4571edceb1475", "textField": "___ivn_170" },
+    { "screen": "S64", "note": "___ivn_319a5cb459b64317b550bf4571869be4", "textField": "___ivn_168" }
+  ]
+}

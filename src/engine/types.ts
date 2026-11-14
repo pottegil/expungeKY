@@ -115,6 +115,11 @@ export interface Route {
   rules: Rule[];
   /** Used when no rule matches. */
   otherwise: string;
+  /**
+   * Set where `otherwise` is only a PROVISIONAL guess for an unanswered optional question that has not been observed on the
+   * live app. `vars` lists the optional variables the guess is about; `why` says what was assumed.
+   */
+  provisional?: { vars: string[]; why: string };
 }
 
 export interface LoopConfig {

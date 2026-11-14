@@ -1,0 +1,6 @@
+{
+  "decision": "NOT an owner decision yet. The capture lists these notes as visible although their show-if is NOT(variable) and the variable is unset (never shown, never answered). The live platform rule (nullDisposition strong, verified on eligibility S06) hides such notes, and showing 'not eligible, wait for the enhancement period' for an offence that is not enhanceable (the route then goes to the eligible petition S75) would be wrong. Needs a live check on petition S70 with M_Enhanc = No.",
+  "notes": [
+    { "screen": "S70", "note": "___ivn_377", "unsetVariable": "___ivn_376", "variableName": "M_Enhanc_Pass" }
+  ]
+}

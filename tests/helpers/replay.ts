@@ -6,6 +6,7 @@ import { expect } from "vitest";
 import { back, loopContinue, makeApp, start, submit } from "../../src/engine/index.ts";
 import type { AppContent, AppDefinition, Answers, App, State } from "../../src/engine/index.ts";
 import { eligibilityDef } from "../../src/engine/apps/eligibility.ts";
+import { petitionDef } from "../../src/engine/apps/petition.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -34,6 +35,10 @@ export function loadApp(key: "eligibility" | "petition", def: AppDefinition): Ap
 
 export function loadEligibilityApp(): App {
   return loadApp("eligibility", eligibilityDef);
+}
+
+export function loadPetitionApp(): App {
+  return loadApp("petition", petitionDef);
 }
 
 export function loadEdges(folder: string): Edge[] {
