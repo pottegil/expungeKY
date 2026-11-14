@@ -36,6 +36,7 @@ inline straight away. Proposed wording, typo fixes and replacement links that ne
 | M5 review (2026-11-13) | Contact form and the copied Continue later link confirmed working on the test site by the project owner. N11–N18 approved. Email links ("Send link" and the petition app's feedback links) showed the leave-page warning and a blank window; fixed, see §G. |
 | **Open:** email links (2026-11-13) | "Send link" in Continue later and the petition app's feedback links both rely on `mailto:` links, which do nothing useful on a computer with no mail program set up. The project owner decided to go on to M6 as built and to **reconsider both for a different solution later**. See §H. Until then decision E1 stands. |
 | **Open:** accessibility wording (2026-11-13) | The accessibility pass (WCAG 2.2 AA) found no serious problems, but four improvements need new or changed words, so they wait for the owner. See §I. |
+| M6 review (2026-11-13) | M6 approved by the project owner as the end of the build. Production is not deployed; cutover follows [09-cutover-checklist.md](09-cutover-checklist.md) on the owner's go-ahead. |
 
 ## A. Broken links on the live site (verify, then decide: keep, fix, or remove)
 
