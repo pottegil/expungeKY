@@ -38,6 +38,8 @@ npm install
 | `npm run dev` | Astro dev server for page work (no Worker). |
 | `npm run preview` | Build as the test site and run it in the real Workers runtime with `wrangler dev`. |
 | `npm run deploy:test` | Build and deploy to the test site. |
+| `node scripts/build-templates.ts` / `node scripts/build-petition-templates.ts` | Rebuild the PDF templates in `templates/` from the captured documents (values cleared). |
+| `node scripts/make-review.ts` | Build `review/index.html`: every generated PDF beside its original, page by page, with differences highlighted. Not committed. |
 
 ## Environments
 
