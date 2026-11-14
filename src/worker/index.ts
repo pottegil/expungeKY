@@ -1,4 +1,4 @@
-import { headersFor, withNoTransform } from "../shared/headers.ts";
+import { API_CSP, headersFor, withNoTransform } from "../shared/headers.ts";
 import { handleApi, type ApiEnv } from "./api.ts";
 
 export interface Env extends ApiEnv {
@@ -14,13 +14,13 @@ export default {
     const response = url.pathname.startsWith("/api/")
       ? await handleApi(request, env)
       : await env.ASSETS.fetch(request);
-    return withSiteHeaders(response, env.SITE_ENV);
+    return withSiteHeaders(response, env.SITE_ENV, url.pathname.startsWith("/api/"));
   },
 };
 
-export function withSiteHeaders(response: Response, siteEnv: string | undefined): Response {
+export function withSiteHeaders(response: Response, siteEnv: string | undefined, api = false): Response {
   const out = new Response(response.body, response);
-  for (const [name, value] of Object.entries(headersFor(siteEnv))) {
+  for (const [name, value] of Object.entries(api ? headersFor(siteEnv, API_CSP) : headersFor(siteEnv))) {
     out.headers.set(name, value);
   }
   out.headers.set("Cache-Control", withNoTransform(out.headers.get("Cache-Control")));

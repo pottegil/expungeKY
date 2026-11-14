@@ -35,6 +35,7 @@ inline straight away. Proposed wording, typo fixes and replacement links that ne
 | M5 setup (2026-11-13) | N10 approved. The test site's contact and feedback email goes to a test address supplied by the project owner (stored as the Worker secret `CONTACT_TO`, not in the repository). Turnstile keys for the test hostname supplied; the secret key is stored as the Worker secret `TURNSTILE_SECRET`. |
 | M5 review (2026-11-13) | Contact form and the copied Continue later link confirmed working on the test site by the project owner. N11–N18 approved. Email links ("Send link" and the petition app's feedback links) showed the leave-page warning and a blank window; fixed, see §G. |
 | **Open:** email links (2026-11-13) | "Send link" in Continue later and the petition app's feedback links both rely on `mailto:` links, which do nothing useful on a computer with no mail program set up. The project owner decided to go on to M6 as built and to **reconsider both for a different solution later**. See §H. Until then decision E1 stands. |
+| **Open:** accessibility wording (2026-11-13) | The accessibility pass (WCAG 2.2 AA) found no serious problems, but four improvements need new or changed words, so they wait for the owner. See §I. |
 
 ## A. Broken links on the live site (verify, then decide: keep, fix, or remove)
 
@@ -304,3 +305,24 @@ and the contact form. None of them depends on a mail program.
 
 Any of these changes user-facing text, a link's behaviour or what passes through the server, so each needs the owner's
 explicit approval before it is built.
+
+
+## I. Open: accessibility items that need the owner's words (raised 2026-11-13)
+
+**Status: open. None blocks cutover.** The audit (`npm run a11y`) has no serious or critical findings. These remain
+because fixing them means adding or changing text, which only the owner can approve.
+
+1. **App screens have no heading after the first screen.** Screen-reader users move around by headings, and most app
+   screens have none in the captured content. Proposed fix: a heading that is not shown on screen and is only read aloud,
+   on every app screen. It needs wording, for example "Eligibility questions" and "Create a petition". **Owner: approve
+   wording, or leave as is.**
+2. **The contact page has no heading.** Same kind of fix: a heading such as "Contact", visible or read-aloud only.
+3. **Links that read "here" or "click here".** 107 of the 164 links in the pages and apps (58 places: FAQ 43 links,
+   petition app 48, Start Here 9, eligibility app 7). Out of context a screen reader announces only "here". The words are
+   captured content and were not changed. A fix would give each link a read-aloud name taken from its sentence, which is
+   new text for 58 places. `A11Y_LINKS=1 npm run a11y` lists them. **Owner: decide whether to take this on later.**
+4. **Date of birth and browser autofill.** The guideline suggests letting the browser offer a saved date of birth. It is
+   switched off on purpose, because these forms are often filled in on shared or borrowed computers. **Builder's
+   recommendation: leave it off.**
+5. **Required tick-box groups** cannot be marked "required" for screen readers in a valid way; the user learns it from the
+   error message after pressing Continue. No fix proposed.

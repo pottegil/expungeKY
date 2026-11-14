@@ -69,12 +69,31 @@ npm run deploy:test
 node scripts/check-deploy.ts https://expungeky.gill-potter.com
 ```
 
-The last command checks that pages, 404s, API responses and `robots.txt` all carry the noindex header.
+The last command checks that pages, 404s, API responses and `robots.txt` all carry the noindex header. It also checks the
+redirects, a mirrored PDF, the security headers and content security policy, and that no analytics script is injected.
+With `--production` it expects the site to be indexable instead.
+
+Two browser checks are run by hand, not by `npm test` (both need `npm run build:test` first and, once,
+`npx playwright install chromium`):
+
+```bash
+npm run a11y
+```
+
+```bash
+npm run csp
+```
+
+`a11y` runs axe-core over every page and 84 app states (WCAG 2.2 AA). `csp` drives the site under `wrangler dev` and fails
+on any content security policy violation. The policy lives in `src/shared/headers.ts`; the build writes the hashes of
+Astro's inline scripts to `src/shared/csp-hashes.ts`, which must be committed whenever it changes.
 
 ### Production
 
 **Do not deploy to production or change DNS for `expungeky.com` without the owner's explicit go-ahead.** The production
-environment has no route on purpose. The cutover checklist arrives in milestone 6.
+environment has no route on purpose, and its KV id and Turnstile site key are `REPLACE_AT_CUTOVER` placeholders, so it
+cannot be deployed by accident. Every step, in order and with who does it, is in
+[docs/09-cutover-checklist.md](docs/09-cutover-checklist.md).
 
 ## Storage
 
@@ -141,10 +160,20 @@ https://developers.cloudflare.com/turnstile/get-started/server-side-validation/ 
 
 ## Free-tier limits
 
-Static pages and files are served as Workers static assets, which are free and unmetered. In production only `/api/*`
-reaches the Worker, so the free plan's 100,000 Worker requests a day apply only to form submissions and resume links. On
-the test site every request goes through the Worker, so that every response carries the noindex header; test traffic is
-far below the limit. What happens at each limit will be documented here as each feature lands.
+Checked against Cloudflare's limits pages on 2026-11-13. The site is designed to stay on the free plan.
+
+| Product | Free limit | What uses it | If the limit is reached |
+|---|---|---|---|
+| Static assets | 20,000 files, 25 MiB each; requests are not counted | Every page, script, style, mirrored document and PDF template (under 100 files, none over 5 MiB) | Not reachable with this site's size |
+| Worker requests | 100,000 a day, reset at midnight UTC; 10 ms CPU each | Production: only `/api/*` (forms, Continue later). Test: every request, so that every response carries noindex | Cloudflare answers `/api/*` with error 1027 until midnight UTC. Pages, both apps and all PDFs keep working, because they never touch the Worker. The contact form shows its "could not be sent" message, feedback shows its retry message, and Continue later shows "The link could not be made" |
+| KV writes | 1,000 a day | One write per Continue later link | `POST /api/resume` answers 503; the user sees "The link could not be made. Please try again." Existing links still open |
+| KV reads | 100,000 a day | One read each time a resume link is opened | The link shows the "no longer valid" message until the next day |
+| KV storage | 1 GB | Encrypted answers, a few KB each, deleted automatically after 30 days | Not reachable at this size |
+| Email sending | Mail to a verified destination address is not counted; other sending has a daily quota that starts low | Contact form and feedback, always to the one verified inbox | The form shows its "could not be sent" message |
+| Turnstile | Free, unlimited | Contact, feedback, Continue later | If Turnstile is down the three forms cannot be submitted; the rest of the site works |
+
+PDFs are made in the visitor's browser, so documents cost nothing on the server and answers never leave the device.
+Nothing here needs D1 or R2. If traffic ever outgrows a limit, Workers Paid raises them all; that is the owner's decision.
 
 ## Privacy
 

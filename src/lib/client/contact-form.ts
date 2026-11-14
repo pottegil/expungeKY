@@ -61,7 +61,7 @@ export function initContactForm(form: HTMLFormElement): void {
       return;
     }
     busy = true;
-    button.disabled = true;
+    button.setAttribute("aria-disabled", "true"); // not `disabled`: that would drop keyboard focus
     button.textContent = sendingLabel;
     form.setAttribute("aria-busy", "true");
     let handle: TurnstileHandle | undefined;
@@ -96,7 +96,7 @@ export function initContactForm(form: HTMLFormElement): void {
       return;
     }
     handle?.reset(); // the token was used up
-    button.disabled = false;
+    button.removeAttribute("aria-disabled");
     button.textContent = submitLabel;
     if (invalid.length > 0) {
       for (const r of invalid) setFieldError(r, CONTACT_INVALID);

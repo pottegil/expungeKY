@@ -103,14 +103,19 @@ describe("sending", () => {
     await submit();
     expect(JSON.parse(api.posts("/api/contact")[0]!.body).website).toBe("http://spam.example");
   });
-  it("while sending, the button shows the captured sending label and is disabled; a second press does nothing", async () => {
+  it("while sending, the button shows the captured sending label and is aria-disabled (not disabled, so focus stays); a second press does nothing", async () => {
     let release!: (r: Response) => void;
     api.reply.contact = () => new Promise<Response>((r) => (release = r));
     fill();
     await submit();
     const btn = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
     expect(btn.textContent).toBe("Sending...");
-    expect(btn.disabled).toBe(true);
+    expect(btn.getAttribute("aria-disabled")).toBe("true");
+    expect(btn.disabled).toBe(false);
+    btn.focus();
+    btn.click();
+    await settle();
+    expect(document.activeElement).toBe(btn);
     expect(form.getAttribute("aria-busy")).toBe("true");
     form.dispatchEvent(new Event("submit", { cancelable: true }));
     await settle();
@@ -147,6 +152,7 @@ describe("sending", () => {
       expect(f("message").value).toBe("A long message");
       const btn = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
       expect(btn.disabled).toBe(false);
+      expect(btn.hasAttribute("aria-disabled")).toBe(false);
       expect(btn.textContent).toBe("Submit");
       expect(api.turnstile.resets).toBe(1);
       api.reply.contact = () => json({ ok: true });

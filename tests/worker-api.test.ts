@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { SECURITY_HEADERS } from "../src/shared/headers.ts";
+import { API_CSP, SECURITY_HEADERS } from "../src/shared/headers.ts";
 import { call, guardConsole, makeEnv, post, stubTurnstile, SECRET_TO } from "./helpers/worker-fakes.ts";
 
 guardConsole();
@@ -27,6 +27,7 @@ describe("common response rules", () => {
       expect(r.headers.get("Cache-Control")).toBe("no-store, no-transform");
       expect(r.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
       for (const [k, v] of Object.entries(SECURITY_HEADERS)) expect(r.headers.get(k)).toBe(v);
+      expect(r.headers.get("Content-Security-Policy")).toBe(API_CSP);
       expect(r.headers.get("Access-Control-Allow-Origin")).toBeNull();
     }
   });

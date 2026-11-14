@@ -15,7 +15,8 @@
     "deploy:test": "npm run build:test && wrangler deploy --env test",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "a11y": "node scripts/a11y-audit.ts"
+    "a11y": "node scripts/a11y-audit.ts",
+    "csp": "node scripts/csp-check.ts"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261113.1",

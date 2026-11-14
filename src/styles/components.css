@@ -12,7 +12,7 @@
 .btn-cta:hover { background: #ffd666; color: var(--ink); }
 .page-home .btn-cta { font-size: 1.6rem; padding: 1rem 2.6rem; min-height: 4.25rem; }
 .button-row { margin: 1.25rem 0 0; }
-.btn[disabled] { background: #e6e2d6; color: var(--muted); cursor: not-allowed; box-shadow: none; border-style: dashed; transform: none; }
+.btn[disabled], .btn[aria-disabled="true"] { background: #e6e2d6; color: var(--muted); cursor: not-allowed; box-shadow: none; border-style: dashed; transform: none; }
 
 /* Law-change banner: red border + icon + tint, so it is not colour alone */
 .banner {

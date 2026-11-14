@@ -25,17 +25,6 @@ const { title, placeholder = false, paper = true, wrapperClass = "" } = Astro.pr
     <main id="main" tabindex="-1" class={wrapperClass}>
       {paper ? <div class="paper"><slot /></div> : <slot />}
     </main>
-    <script is:inline>
-      // Opens the <details> element (FAQ item) named by the URL hash.
-      (function () {
-        function openHash() {
-          var id = decodeURIComponent(location.hash.slice(1));
-          var el = id && document.getElementById(id);
-          if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView(); }
-        }
-        openHash();
-        window.addEventListener("hashchange", openHash);
-      })();
-    </script>
+    <script is:inline src="/open-hash.js"></script>
   </body>
 </html>
