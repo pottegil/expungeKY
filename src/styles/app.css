@@ -1,0 +1,134 @@
+/* Interview apps (src/apps). Flat sticker style from tokens.css. No text-transform and no generated words anywhere. */
+main.page-app { max-width: 52rem; }
+.app-noscript { margin: 0 0 1rem; padding: 1rem 1.25rem; border: 3px solid var(--red-border); border-radius: var(--radius); background: var(--red-tint); color: var(--red); font-weight: 800; }
+
+.app { background: var(--white); border: var(--line); border-radius: var(--radius); box-shadow: var(--sticker); padding: 1.25rem 1rem 1.75rem; }
+@media (min-width: 700px) { .app { padding: 1.75rem 2.5rem 2.5rem; } }
+.app .screen { outline: none; }
+.app .screen:focus, .app .screen h1:focus { outline: none; box-shadow: none; }
+.app-top { margin: 0 0 1rem; }
+.app h1 { font-size: clamp(1.5rem, 4.5vw, 2.1rem); margin: 0 0 1rem; }
+.app p { max-width: var(--measure); }
+.app .app-emph { font-size: 1.2rem; font-weight: 800; line-height: 1.4; }
+.app .screen-body > :last-child, .app .note > :last-child { margin-bottom: 0; }
+.app .screen-body { margin: 0 0 1.25rem; }
+.app .screen-body:empty { display: none; }
+
+/* Back: quiet secondary, top left */
+.btn-back {
+  display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; padding: 0.4rem 1rem 0.4rem 0.7rem;
+  font: inherit; font-weight: 800; color: var(--ink); background: var(--white); border: 2px solid var(--ink); border-radius: 999px; cursor: pointer;
+}
+.btn-back:hover { background: var(--blue-pale); }
+
+/* Buttons used by the app (the base .btn comes from components.css) */
+.btn-primary { background: var(--yellow); color: var(--ink); }
+.btn-primary:hover { background: #ffd666; }
+.btn-secondary { background: var(--white); color: var(--ink); min-height: 2.75rem; padding: 0.4rem 1.2rem; font-size: 1rem; }
+.btn-secondary:hover { background: var(--blue-pale); }
+.screen-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0 0; }
+.screen-actions .btn-primary { min-width: min(100%, 14rem); font-size: 1.25rem; min-height: 3.5rem; }
+.screen-actions .btn-primary:only-child { flex: 1 1 auto; }
+
+/* Fields */
+.q-field { margin: 0 0 1.5rem; padding: 0; border: 0; min-width: 0; }
+.q-field legend, .q-field .field-label { display: block; padding: 0; margin: 0 0 0.6rem; font-weight: 800; font-size: 1.15rem; line-height: 1.4; }
+.q-field legend p, .q-field .field-label p { margin: 0; }
+.q-field input[type="text"], .q-field textarea {
+  display: block; width: 100%; max-width: 40rem; min-height: 3rem; padding: 0.65rem 0.9rem; font: inherit; color: var(--ink);
+  background: var(--white); border: 2px solid var(--ink); border-radius: var(--radius-sm);
+}
+.q-field textarea { min-height: 9rem; resize: vertical; }
+.q-field [aria-invalid="true"] { border-color: var(--red-border); }
+.field-error { margin: 0.5rem 0 0; padding-left: 0.6rem; border-left: 5px solid var(--red-border); color: var(--red); font-weight: 800; }
+.error-summary { margin: 0 0 1.25rem; padding: 0.8rem 1rem; border: 3px solid var(--red-border); border-radius: var(--radius-sm); background: var(--red-tint); color: var(--red); font-weight: 800; }
+
+/* Choice cards: big targets; selected = thick border + filled mark (not colour alone) */
+.choices { display: grid; gap: 0.6rem; max-width: 40rem; }
+.choice {
+  position: relative; display: flex; align-items: center; gap: 0.8rem; min-height: 3.5rem; padding: 0.7rem 1rem; cursor: pointer;
+  background: var(--white); border: 2px solid var(--ink); border-radius: var(--radius-sm);
+}
+.choice:hover { background: var(--blue-pale); }
+.choice input { position: absolute; opacity: 0; width: 100%; height: 100%; inset: 0; margin: 0; cursor: pointer; }
+.choice-mark { flex: none; width: 1.6rem; height: 1.6rem; border: 3px solid var(--ink); border-radius: 50%; background: var(--white); display: grid; place-items: center; }
+.choice-check .choice-mark { border-radius: 6px; }
+.choice input:checked ~ .choice-mark { background: var(--ink); }
+.choice input:checked ~ .choice-mark::after { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--yellow); }
+.choice-check input:checked ~ .choice-mark::after { width: 0.8rem; height: 0.45rem; border-radius: 0; background: none; border-left: 3px solid var(--yellow); border-bottom: 3px solid var(--yellow); transform: translateY(-1px) rotate(-45deg); }
+.choice:has(input:checked) { background: var(--yellow-pale); box-shadow: inset 0 0 0 2px var(--ink), var(--sticker-sm); }
+.choice:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 6px var(--yellow); }
+.choice-text { min-width: 0; overflow-wrap: anywhere; font-weight: 700; }
+.choice-text p { margin: 0; }
+.link-btn { display: inline-block; margin: 0.4rem 0 0; padding: 0.6rem 0.2rem; min-height: 2.75rem; font: inherit; font-weight: 700; color: var(--blue); background: none; border: 0; text-decoration: underline; text-decoration-thickness: 2px; cursor: pointer; }
+.link-btn:hover { color: var(--blue-dark); }
+
+/* Verdicts and other notes */
+.notes { margin: 0; }
+.note { margin: 0 0 1.5rem; padding: 1rem 1.25rem; background: var(--blue-pale); border: 2px solid var(--ink); border-left-width: 10px; border-radius: var(--radius-sm); }
+.note p { margin: 0 0 0.9em; }
+.note > :last-child { margin-bottom: 0; }
+
+/* Loop review */
+.loop-list { list-style: none; margin: 0 0 1rem; padding: 0; max-width: 32rem; display: grid; gap: 0.6rem; }
+.loop-item { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin: 0; padding: 0.6rem 0.9rem; border: 2px solid var(--ink); border-radius: var(--radius-sm); background: var(--cream); }
+.loop-num { flex: 1 1 3rem; font-weight: 900; font-size: 1.3rem; }
+
+/* Documents */
+.docs { list-style: none; margin: 0 0 1rem; padding: 0; }
+.doc { margin: 0 0 1rem; }
+.doc-button {
+  display: inline-flex; align-items: center; gap: 0.9rem; max-width: 100%; min-height: 4rem; padding: 0.7rem 1.2rem; font: inherit; font-weight: 800; color: var(--ink); text-align: left;
+  background: var(--mint); border: var(--line); border-radius: var(--radius-sm); box-shadow: var(--sticker); cursor: pointer;
+}
+.doc-button:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
+.doc-button[aria-disabled="true"] { cursor: progress; border-style: dashed; box-shadow: none; }
+.doc-static .doc-button { cursor: default; border-style: dashed; box-shadow: none; opacity: 0.85; }
+.doc-static .doc-button:hover { transform: none; box-shadow: none; }
+.doc-static .doc-name { text-decoration: none; }
+.doc-icon { flex: none; color: var(--ink); }
+.doc-name { min-width: 0; overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 2px; }
+.doc-status { margin: 0.5rem 0 0; font-weight: 700; }
+.doc-status:empty { display: none; }
+.doc-error { color: var(--red); border-left: 5px solid var(--red-border); padding-left: 0.6rem; }
+
+/* Confirm dialog */
+dialog.confirm { max-width: min(30rem, calc(100vw - 2rem)); padding: 1.5rem; color: var(--ink); background: var(--white); border: var(--line); border-radius: var(--radius); box-shadow: var(--sticker); }
+dialog.confirm::backdrop { background: rgba(27, 35, 64, 0.55); }
+dialog.confirm p { margin: 0; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .doc-button:hover { transform: none; } }
+@media (forced-colors: active) {
+  .app, .choice, .note, .doc-button, dialog.confirm { border: 2px solid CanvasText; }
+  .choice:has(input:checked) { border-width: 5px; }
+}
+
+/* Top row: Back on the left, Continue later on the right */
+.app-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+.btn-later {
+  display: inline-flex; align-items: center; min-height: 2.75rem; margin-left: auto; padding: 0.4rem 1rem; font: inherit; font-weight: 800;
+  color: var(--ink); background: var(--cream); border: 2px solid var(--ink); border-radius: 999px; cursor: pointer;
+}
+.btn-later:hover { background: var(--sky); }
+.resume-notice { max-width: 52rem; margin: 0 0 1rem; }
+.turnstile-box { margin: 0 0 1rem; }
+.turnstile-box:empty { display: none; }
+
+/* Continue later dialog: a rounded sticker card */
+dialog.later { width: min(32rem, calc(100vw - 1.5rem)); max-height: calc(100vh - 1.5rem); overflow: auto; padding: 1.25rem; color: var(--ink); background: var(--white); border: var(--line); border-radius: var(--radius); box-shadow: var(--sticker); }
+@media (min-width: 700px) { dialog.later { padding: 1.75rem 2rem; } }
+dialog.later::backdrop { background: rgba(27, 35, 64, 0.55); }
+dialog.later h2 { margin: 0 0 0.75rem; font-size: 1.5rem; }
+dialog.later p { margin: 0 0 1rem; max-width: var(--measure); }
+dialog.later .later-warning { padding: 0.7rem 0.9rem; background: var(--yellow-pale); border: 2px solid var(--ink); border-radius: var(--radius-sm); font-weight: 700; }
+dialog.later .later-form { margin: 0 0 1rem; }
+dialog.later .q-field { margin: 0 0 0.9rem; }
+dialog.later input[type="email"], dialog.later .later-manual {
+  display: block; width: 100%; min-height: 3rem; padding: 0.65rem 0.9rem; font: inherit; color: var(--ink); background: var(--white); border: 2px solid var(--ink); border-radius: var(--radius-sm);
+}
+dialog.later .later-manual { margin: 0 0 1rem; }
+dialog.later .later-copy { margin: 0; }
+dialog.later .later-copy .link-btn { margin: 0; }
+dialog.later .later-status { min-height: 1.5rem; margin: 0 0 0.5rem; font-weight: 800; }
+dialog.later .screen-actions { margin-top: 0.5rem; }
+dialog.later button[aria-disabled="true"], .screen-actions button[aria-disabled="true"] { cursor: progress; opacity: 0.7; }
+@media (forced-colors: active) { dialog.later, .btn-later { border: 2px solid CanvasText; } }

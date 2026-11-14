@@ -1,0 +1,116 @@
+{
+  "misdemeanor-no-voided-no-enhanceable": {
+    "key": "misdemeanor-no-voided-no-enhanceable",
+    "globalTemplateId": "4",
+    "templateName": "List_of_Answers_Misdemeanors(No_Voided_No_Enhace Charges)",
+    "file": "misdemeanor-no-voided-no-enhanceable.pdf",
+    "sha256": "4a299e08a87df4d7a9290ee4e08a38a24ef81e944ef5f3fdb32cee1de6b9dacd",
+    "pages": 2,
+    "slots": {
+      "xobject": "Xi0",
+      "datePlaceholder": "@@PRINTOUT_DATE@@",
+      "label": {
+        "placeholder": "@@PRINTOUT_LABEL@@",
+        "x": 375.3333,
+        "y": 681.7173,
+        "fontSize": 12
+      },
+      "pageWidth": 612
+    }
+  },
+  "misdemeanor-no-voided-enhanceable": {
+    "key": "misdemeanor-no-voided-enhanceable",
+    "globalTemplateId": "5",
+    "templateName": "List_of_Answers_Misdemeanors(No_Voided _Enhanceable_Charges)",
+    "file": "misdemeanor-no-voided-enhanceable.pdf",
+    "sha256": "2c074159d44a894fd4bf60142407336ea610079dadfda503e8d7cf35c9bfde1d",
+    "pages": 1,
+    "slots": {
+      "xobject": "Xi0",
+      "datePlaceholder": "@@PRINTOUT_DATE@@",
+      "label": {
+        "placeholder": "@@PRINTOUT_LABEL@@",
+        "x": 359.3333,
+        "y": 679.7173,
+        "fontSize": 12
+      },
+      "pageWidth": 612
+    }
+  },
+  "misdemeanor-voided-no-enhanceable": {
+    "key": "misdemeanor-voided-no-enhanceable",
+    "globalTemplateId": "6",
+    "templateName": "List_of_Answers_Misdemeanors(Voided_No_Enhanceable_Charges)",
+    "file": "misdemeanor-voided-no-enhanceable.pdf",
+    "sha256": "c1926ecaae4490c226b3af51626ea587c09d0b2cc9228e689c817cc6ef9c5b65",
+    "pages": 2,
+    "slots": {
+      "xobject": "Xi0",
+      "datePlaceholder": "@@PRINTOUT_DATE@@",
+      "label": {
+        "placeholder": "@@PRINTOUT_LABEL@@",
+        "x": 375.3333,
+        "y": 676.384,
+        "fontSize": 12
+      },
+      "pageWidth": 612
+    }
+  },
+  "misdemeanor-voided-enhanceable": {
+    "key": "misdemeanor-voided-enhanceable",
+    "globalTemplateId": "7",
+    "templateName": "List_of_Answers_Misdemeanors(Voided_Enhanceable_Charges)",
+    "file": "misdemeanor-voided-enhanceable.pdf",
+    "sha256": "9f6c4a17282ff041e6ef6fe4b2e1e235db9f8b5335221f2386fbee94e04a2d80",
+    "pages": 1,
+    "slots": {
+      "xobject": "Xi0",
+      "datePlaceholder": "@@PRINTOUT_DATE@@",
+      "label": {
+        "placeholder": "@@PRINTOUT_LABEL@@",
+        "x": 406.6667,
+        "y": 681.0507,
+        "fontSize": 12
+      },
+      "pageWidth": 612
+    }
+  },
+  "felony-no-pardon": {
+    "key": "felony-no-pardon",
+    "globalTemplateId": "11",
+    "templateName": "List_of_Answers_Felony_No_Pardon(6-23)",
+    "file": "felony-no-pardon.pdf",
+    "sha256": "c1d7f755615790d38dd4c349d4a7c57e844d9d1ed17396a5c64ec75d38858531",
+    "pages": 1,
+    "slots": {
+      "xobject": "Xi0",
+      "datePlaceholder": "@@PRINTOUT_DATE@@",
+      "label": {
+        "placeholder": "@@PRINTOUT_LABEL@@",
+        "x": 336,
+        "y": 715.0507,
+        "fontSize": 12
+      },
+      "pageWidth": 612
+    }
+  },
+  "felony-pardon": {
+    "key": "felony-pardon",
+    "globalTemplateId": "12",
+    "templateName": "List_of_Answers_Felony_Pardon(6-23)",
+    "file": "felony-pardon.pdf",
+    "sha256": "73ba1cd7aae980cfff2e6fc189ba52a34b87849ca26e0407b924d84e86ecf9fd",
+    "pages": 1,
+    "slots": {
+      "xobject": "Xi0",
+      "datePlaceholder": "@@PRINTOUT_DATE@@",
+      "label": {
+        "placeholder": "@@PRINTOUT_LABEL@@",
+        "x": 336,
+        "y": 713.7173,
+        "fontSize": 12
+      },
+      "pageWidth": 612
+    }
+  }
+}

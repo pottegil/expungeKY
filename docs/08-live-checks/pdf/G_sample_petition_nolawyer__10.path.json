@@ -1,0 +1,31 @@
+{
+ "description": "manifest block1571030 Sample_Petition path with S03 ___ivn_82=false, ___ivn_196 omitted, ___ivn_599 Yes=true",
+ "target": "1571030",
+ "path": [
+  [
+   "1571027",
+   {}
+  ],
+  [
+   "1571028",
+   {
+    "___ivn_4": "[V4]",
+    "___ivn_5": "[V5]",
+    "___ivn_6": "[V6]",
+    "___ivn_7": "[V7]",
+    "___ivn_8": "[V8]",
+    "___ivn_9": "[V9]",
+    "___ivn_12": "[V12]"
+   }
+  ],
+  [
+   "1571029",
+   {
+    "___ivn_82": false,
+    "___ivn_599": {
+     "Yes": true
+    }
+   }
+  ]
+ ]
+}

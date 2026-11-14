@@ -1,0 +1,231 @@
+{
+  "siteTitle": "ExpungeKY",
+  "homeHref": "https://expungeky.com/",
+  "tagline": "Your Home for Free Expungement Help in Kentucky",
+  "contactButton": {
+    "label": "CONTACT",
+    "href": "http://expungeky.com/stage/contact"
+  },
+  "logo": {
+    "src": "https://expungeky.com/wp-content/uploads/2021/04/Logo_2.jpg",
+    "alt": "Logo",
+    "displaySrc": "https://expungeky.com/wp-content/uploads/2021/04/Logo_2-103x95.jpg",
+    "width": 103,
+    "height": 95
+  },
+  "menu": [
+    {
+      "label": "Expungement Forms",
+      "href": null,
+      "children": [
+        {
+          "label": "Felony Convictions",
+          "href": null,
+          "children": [
+            {
+              "label": "Application for Felony (AOC-496.3)(From AOC website)",
+              "href": "https://kycourts.gov/Legal-Forms/Legal%20Forms/496.3.pdf",
+              "children": []
+            },
+            {
+              "label": "Order for Felony (AOC-496.4)(From AOC website)",
+              "href": "https://kycourts.gov/Legal-Forms/Legal%20Forms/496.4.pdf",
+              "children": []
+            },
+            {
+              "label": "Set of coordinated forms (Felony)",
+              "href": "https://expungeky.com/wp-content/uploads/2023/07/1-Felony-1-Set_6-23.pdf",
+              "children": []
+            }
+          ]
+        },
+        {
+          "label": "Misdemeanor Convictions",
+          "href": null,
+          "children": [
+            {
+              "label": "Petition Misdemeanor (AOC 496.2)(From AOC website)",
+              "href": "https://www.kycourts.gov/Legal-Forms/Legal%20Forms/496.2.pdf",
+              "children": []
+            },
+            {
+              "label": "Order Misdemeanor (AOC-496) (From AOC website)",
+              "href": "https://www.kycourts.gov/Legal-Forms/Legal%20Forms/496.pdf",
+              "children": []
+            },
+            {
+              "label": "Set of coordinated forms (Misdemeanor)",
+              "href": "https://expungeky.com/wp-content/uploads/2021/11/Misdemeanor_1_Set_N_RE.pdf",
+              "children": []
+            }
+          ]
+        },
+        {
+          "label": "Non Convictions",
+          "href": null,
+          "children": [
+            {
+              "label": "Petition for Non-Conviction (AOC-497.2) (From AOC website)",
+              "href": "https://www.kycourts.gov/Legal-Forms/Legal%20Forms/497.2.pdf",
+              "children": []
+            },
+            {
+              "label": "Order Non-Conviction (AOC-497) (From AOC website)",
+              "href": "https://www.kycourts.gov/Legal-Forms/Legal%20Forms/497.pdf",
+              "children": []
+            },
+            {
+              "label": "Set of coordinated forms (Non Conviction)",
+              "href": "https://expungeky.com/wp-content/uploads/2021/11/Non-Conviction-1-Set__N_RE.pdf",
+              "children": []
+            }
+          ]
+        },
+        {
+          "label": "Jefferson Co Re-Docket Form",
+          "href": "https://expungeky.com/wp-content/uploads/2021/11/2019-Re-Docket-Form_N_RE.pdf",
+          "children": []
+        },
+        {
+          "label": "Motion Informa Pauperis (AOC-026)",
+          "href": "https://expungeky.com/wp-content/uploads/2021/11/In-Forma-Pauperis_N_RE.pdf",
+          "children": []
+        },
+        {
+          "label": "All of the above forms in one coordinated set (click to download as a zip file)",
+          "href": "https://expungeky.com/wp-content/uploads/2023/07/Short-Form-Set-071223-4.zip",
+          "children": []
+        },
+        {
+          "label": "Order for Automatic Expunge (AOC 497.3)",
+          "href": "https://expungeky.com/wp-content/uploads/2021/11/AOC-497.3-Rev-7-20-Order-Auto-Expunge_N_RE.pdf",
+          "children": []
+        }
+      ]
+    },
+    {
+      "label": "Expungement Statutes",
+      "href": null,
+      "children": [
+        {
+          "label": "KRS 431.073 – Felony",
+          "href": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53904",
+          "children": []
+        },
+        {
+          "label": "KRS 431.076 – Non-Convictions",
+          "href": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=50191",
+          "children": []
+        },
+        {
+          "label": "KRS 431.078 – Misdemeanor",
+          "href": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=45221",
+          "children": []
+        },
+        {
+          "label": "KRS 431.079 – KSP Certification",
+          "href": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=49360",
+          "children": []
+        }
+      ]
+    },
+    {
+      "label": "FAQ",
+      "href": "https://expungeky.com/faq/",
+      "children": []
+    },
+    {
+      "label": "Checklists",
+      "href": null,
+      "children": [
+        {
+          "label": "Felony Checklist",
+          "href": "https://expungeky.com/wp-content/uploads/2023/08/FELONY-CHECKLIST.pdf",
+          "children": []
+        },
+        {
+          "label": "Misdemeanor Checklist",
+          "href": "https://expungeky.com/wp-content/uploads/2020/08/MISDEMEANOR-CHECKLIST.pdf",
+          "children": []
+        },
+        {
+          "label": "Non-Conviction Checklist",
+          "href": "https://expungeky.com/wp-content/uploads/2021/11/NON-CONVICTIONS-CHECKLIST.pdf",
+          "children": []
+        },
+        {
+          "label": "An Alternative-Checklist Prepared by Ky Department of Public Advocacy",
+          "href": "https://dpa.ky.gov/wp-content/uploads/2024/07/Expungement-Guidebook-updated-11.30.2023.pdf",
+          "children": []
+        }
+      ]
+    },
+    {
+      "label": "Sample Documents",
+      "href": null,
+      "children": [
+        {
+          "label": "Replica of KSP Certification",
+          "href": "https://expungeky.com/wp-content/uploads/2022/01/Replica_KSP_Certification1-03-22.pdf",
+          "children": []
+        },
+        {
+          "label": "Using Replica – Sample Completed Felony Petition",
+          "href": "https://expungeky.com/wp-content/uploads/2023/08/Jonathan-Doe-08-CR-001666-Felony_Petition-6-23.pdf",
+          "children": []
+        },
+        {
+          "label": "Using Replica – Sample Completed Misdemeanor Petition",
+          "href": "https://expungeky.com/wp-content/uploads/2023/08/Jonathan-Doe-_98-M-001234-_Misdemeanor-Petition.pdf",
+          "children": []
+        },
+        {
+          "label": "Using Replica – Sample Completed Non-Conviction Petition",
+          "href": "https://expungeky.com/wp-content/uploads/2023/08/Jonathan-Doe-_01-M-271333-_Non_Conviction_Petition.pdf",
+          "children": []
+        }
+      ]
+    },
+    {
+      "label": "Miscellaneous",
+      "href": null,
+      "children": [
+        {
+          "label": "Pardon Application",
+          "href": "https://expungeky.com/wp-content/uploads/2022/02/PardonApplication-Fillable_2.pdf",
+          "children": []
+        },
+        {
+          "label": "Dept Public Advocacy – Guidebook",
+          "href": "https://dpa.ky.gov/wp-content/uploads/2024/06/Expungement-Guide-May-2024.pdf",
+          "children": []
+        },
+        {
+          "label": "Expungement Schematic",
+          "href": "https://expungeky.com/wp-content/uploads/2023/07/Expungement-Schematic-7-23-23.pdf",
+          "children": []
+        },
+        {
+          "label": "Void and Seal Schematic",
+          "href": "https://expungeky.com/wp-content/uploads/2021/10/VOID-AND-SEAL-CHART10-4-21.pdf",
+          "children": []
+        },
+        {
+          "label": "UOR codes",
+          "href": "https://www.kycourts.gov/AOC/Information-and-Technology/Analytics/Documents/Drug_SupplementalReport.pdf",
+          "children": []
+        },
+        {
+          "label": "Download Searchable UOR codes",
+          "href": "https://expungeky.com/wp-content/uploads/2021/11/Searchable_UOR_Codes-1.pdf.zip",
+          "children": []
+        }
+      ]
+    },
+    {
+      "label": "About",
+      "href": "https://expungeky.com/about/",
+      "children": []
+    }
+  ]
+}

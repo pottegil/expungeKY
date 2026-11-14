@@ -1,0 +1,7 @@
+{
+  "evidence": "docs/08-live-checks/petition-checks.md question 2 (raw/pet3_B_s70_note_visibility.json): in the real client ___ivn_377 is NOT visible before answering, NOT with M_Enhanc = No, NOT with M_Enhanc = Yes and 376 unanswered or Yes; visible only with 376 = No. The capture records are an artifact; the engine follows the live app.",
+  "decision": "Resolved by the live check. The capture lists these notes as visible although their show-if is NOT(variable) and the variable is unset (never shown, never answered). The live platform rule (nullDisposition strong, verified on eligibility S06) hides such notes, and showing 'not eligible, wait for the enhancement period' for an offence that is not enhanceable (the route then goes to the eligible petition S75) would be wrong. ",
+  "notes": [
+    { "screen": "S70", "note": "___ivn_377", "unsetVariable": "___ivn_376", "variableName": "M_Enhanc_Pass" }
+  ]
+}

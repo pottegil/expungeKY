@@ -1,0 +1,85 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Top level = local development only. Deploy with `--env test` or `--env production`.
+  "name": "expungeky-dev",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  // Local development uses Cloudflare's documented always-pass Turnstile TEST site key
+  // (https://developers.cloudflare.com/turnstile/troubleshooting/testing/). The matching test secret
+  // and the other secrets go in .dev.vars (see .dev.vars.example).
+  "vars": {
+    "SITE_ENV": "dev",
+    "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
+    "MAIL_FROM": "ExpungeKY dev <noreply@example.invalid>"
+  },
+  // Miniflare simulates both bindings locally (no id needed; email is written to a local file).
+  "kv_namespaces": [{ "binding": "RESUME" }],
+  "send_email": [{ "name": "EMAIL" }],
+
+  // Bindings and vars are not inherited: each environment declares its own.
+  "env": {
+    "test": {
+      "name": "expungeky-test",
+      "workers_dev": false,
+      "preview_urls": false,
+      "routes": [{ "pattern": "expungeky.gill-potter.com", "custom_domain": true }],
+      // Every request goes through the Worker so that every response, including
+      // redirects and 404s, carries X-Robots-Tag: noindex.
+      "assets": {
+        "directory": "./dist",
+        "binding": "ASSETS",
+        "html_handling": "force-trailing-slash",
+        "not_found_handling": "404-page",
+        "run_worker_first": true
+      },
+      "vars": {
+        "SITE_ENV": "test",
+        "TURNSTILE_SITE_KEY": "0x4AAAAAAGAIDMj09TtpoMdG",
+        "MAIL_FROM": "ExpungeKY test site <noreply@gill-potter.com>"
+      },
+      // Encrypted resume data. Created with `wrangler kv namespace create` for the test site.
+      "kv_namespaces": [{ "binding": "RESUME", "id": "eb0097362de54292981c60f0cb8004d1" }],
+      // Email Service binding (https://developers.cloudflare.com/email-service/configuration/send-bindings/).
+      // Deliberately NOT restricted with allowed_destination_addresses: that would put the test address
+      // in this file. The Worker sends only to the CONTACT_TO secret and refuses the real inbox here.
+      "send_email": [{ "name": "EMAIL" }]
+    },
+    "production": {
+      // No routes on purpose: production is not deployed and DNS is not touched
+      // until the owner gives the go-ahead (see the cutover checklist, M6).
+      "name": "expungeky-production",
+      "workers_dev": false,
+      "preview_urls": false,
+      // Static pages are served without invoking the Worker, so they do not count
+      // against the free plan's 100,000 requests/day.
+      "assets": {
+        "directory": "./dist",
+        "binding": "ASSETS",
+        "html_handling": "force-trailing-slash",
+        "not_found_handling": "404-page",
+        "run_worker_first": ["/api/*"]
+      },
+      "vars": {
+        "SITE_ENV": "production",
+        // PLACEHOLDER: production is not deployed yet. At cutover, put the production Turnstile
+        // site key (public) here and set the TURNSTILE_SECRET and CONTACT_TO secrets.
+        "TURNSTILE_SITE_KEY": "REPLACE_AT_CUTOVER",
+        // PLACEHOLDER: a sender on an onboarded expungeky.com domain, decided at cutover.
+        "MAIL_FROM": "ExpungeKY <noreply@expungeky.com>"
+      },
+      // PLACEHOLDER: create with `wrangler kv namespace create RESUME --env production` at cutover
+      // and paste the id. Not deployable until then, on purpose.
+      "kv_namespaces": [{ "binding": "RESUME", "id": "REPLACE_AT_CUTOVER" }],
+      "send_email": [{ "name": "EMAIL" }]
+    }
+  }
+}

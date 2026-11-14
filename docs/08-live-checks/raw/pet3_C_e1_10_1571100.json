@@ -1,0 +1,48 @@
+{
+ "request": {
+  "method": "PATCH",
+  "path": "/sessions",
+  "body": {
+   "session_key": "[session key]",
+   "app_session_id": "34177974",
+   "update_type": "submission",
+   "variables": {
+    "___ivn_521": "[V521]",
+    "___ivn_522": "[V522]",
+    "___ivn_523": "[V523]",
+    "___ivn_524": "[V524]",
+    "___ivn_525": "[V525]",
+    "___ivn_526": "[V526]",
+    "___ivn_666": {
+     "Yes": false
+    }
+   },
+   "visited_block_id": "1571100",
+   "loop_index": null
+  }
+ },
+ "status": 200,
+ "response": {
+  "success": true,
+  "session_id": "34177974",
+  "block_id": "1571102",
+  "screen": "S21",
+  "type": "question",
+  "back_button": true,
+  "fields": [
+   {
+    "var": "___ivn_e99c07d2e8c44e16ba8128c1f0299462",
+    "datatype": "checkboxes",
+    "required": true,
+    "max": null,
+    "default": {
+     "yes": false
+    },
+    "showIf": false
+   }
+  ],
+  "errors": [],
+  "loop_variable_in_progress": "___ivn_14",
+  "values": {}
+ }
+}

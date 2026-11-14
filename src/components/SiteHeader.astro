@@ -1,0 +1,22 @@
+---
+import { siteData } from "../lib/content.ts";
+import { link } from "../lib/links.ts";
+import { NAV_LABEL, MENU_TOGGLE } from "../ui-strings.ts";
+import MenuList from "./MenuList.astro";
+---
+<header id="site-header" class="site-header">
+  <div class="header-top">
+    <div class="brand">
+      <a class="brand-link" href={link(siteData.homeHref)}>
+        <img class="brand-logo" src="/logo.svg" alt="" width="56" height="56" />
+        <span class="brand-title">{siteData.siteTitle}</span>
+      </a>
+      <p class="tagline">{siteData.tagline}</p>
+    </div>
+    <a class="btn btn-contact" href={link(siteData.contactButton.href)}>{siteData.contactButton.label}</a>
+  </div>
+  <nav id="site-nav" class="site-nav" aria-label={NAV_LABEL} data-toggle-label={MENU_TOGGLE}>
+    <MenuList items={siteData.menu} />
+  </nav>
+</header>
+<script is:inline src="/site-menu.js"></script>

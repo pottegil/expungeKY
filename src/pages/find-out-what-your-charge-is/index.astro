@@ -1,0 +1,10 @@
+---
+import Base from "../../layouts/Base.astro";
+import { chargeLookupData } from "../../lib/content.ts";
+import { renderMarkdown } from "../../lib/markdown.ts";
+import { rewriteHrefs } from "../../lib/links.ts";
+const html = rewriteHrefs(renderMarkdown(chargeLookupData.screens[0].body));
+---
+<Base title={chargeLookupData.app.title} wrapperClass="page-charge">
+  <div class="prose" set:html={html} />
+</Base>

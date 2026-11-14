@@ -1,0 +1,46 @@
+{
+  "name": "expungeky",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "generate": "node scripts/generate-content.ts && node scripts/generate-pages.ts && node scripts/generate-links.ts",
+    "dev": "astro dev",
+    "build": "astro build && node scripts/postbuild.ts && node scripts/copy-files.ts && node scripts/copy-templates.ts",
+    "build:test": "SITE_ENV=test npm run build",
+    "build:production": "SITE_ENV=production npm run build",
+    "preview": "npm run build:test && wrangler dev --env test",
+    "deploy:test": "npm run build:test && wrangler deploy --env test",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "a11y": "node scripts/a11y-audit.ts",
+    "csp": "node scripts/csp-check.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261113.1",
+    "@types/node": "^26.6.6",
+    "astro": "^7.4.12",
+    "axe-core": "^4.14.0",
+    "cheerio": "^1.2.0",
+    "happy-dom": "^21.0.4",
+    "playwright": "^1.65.1",
+    "preact-render-to-string": "^6.8.3",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0",
+    "wrangler": "^4.162.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261113.1": true
+  },
+  "dependencies": {
+    "@astrojs/preact": "^6.1.6",
+    "@fontsource-variable/nunito": "^5.3.0",
+    "@pdf-lib/fontkit": "^1.1.1",
+    "marked": "^18.2.0",
+    "pdf-lib": "^1.17.1",
+    "preact": "^11.2.0"
+  }
+}

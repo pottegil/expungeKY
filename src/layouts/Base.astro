@@ -1,0 +1,30 @@
+---
+import "../styles/tokens.css";
+import "../styles/base.css";
+import "../styles/layout.css";
+import "../styles/components.css";
+import SiteHeader from "../components/SiteHeader.astro";
+import { SKIP_LINK } from "../ui-strings.ts";
+interface Props { title: string; placeholder?: boolean; paper?: boolean; wrapperClass?: string }
+const { title, placeholder = false, paper = true, wrapperClass = "" } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    {placeholder && <meta name="x-placeholder" content="true" />}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{SKIP_LINK}</a>
+    <SiteHeader />
+    <main id="main" tabindex="-1" class={wrapperClass}>
+      {paper ? <div class="paper"><slot /></div> : <slot />}
+    </main>
+    <script is:inline src="/open-hash.js"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+---
+// Recursive menu list. Parents with href null are <details>/<summary> disclosures (work without JS).
+import { link, } from "../lib/links.ts";
+import type { MenuItem } from "../lib/content.ts";
+import MenuList from "./MenuList.astro";
+interface Props { items: MenuItem[]; depth?: number }
+const { items, depth = 0 } = Astro.props;
+---
+<ul class={depth === 0 ? "menu-root" : "menu-sub"}>
+  {items.map((item) => (
+    <li>
+      {item.href === null || item.children.length > 0 ? (
+        <details class="menu-group" data-depth={depth}>
+          <summary>{item.label}</summary>
+          <MenuList items={item.children} depth={depth + 1} />
+        </details>
+      ) : (
+        <a class="menu-link" href={link(item.href)}>{item.label}</a>
+      )}
+    </li>
+  ))}
+</ul>

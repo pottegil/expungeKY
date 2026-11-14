@@ -1,0 +1,9 @@
+---
+import Base from "../layouts/Base.astro";
+import Sections from "../components/Sections.astro";
+import { pages } from "../lib/content.ts";
+const p = pages.home;
+---
+<Base title={p.documentTitle} paper={false} wrapperClass="page-home">
+  <Sections sections={p.sections} hero />
+</Base>

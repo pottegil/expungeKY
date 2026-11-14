@@ -1,0 +1,2705 @@
+{
+  "app": {
+    "key": "eligibility",
+    "afterpatternId": 586980,
+    "title": "Kentucky Expungement Eligibility App*",
+    "nullDisposition": "strong",
+    "loopVariable": "___ivn_1"
+  },
+  "screens": [
+    {
+      "id": "S01",
+      "blockId": "894079",
+      "type": "info",
+      "body": "## **CAN YOUR CHARGE OR CONVICTION BE EXPUNGED (i.e. ERASED)?**\n##\n## Answer  a few yes/no questions and you'll know whether a particular conviction or charge may expunged. The \"correct\" answer is not always a \"yes\" or a \"no.\"\n## You don't have to know all the particulars of your case (for example, the case number); just do the best you can. If it appears you have an potentially expungable conviction or charge you can obtain those details later.\n## What types of cases can be expunged--- virtually all dismissed charges can be expunged, charges for which you have received a full pardon, most class D felonies (crimes with a penalty range of 1-5 years),   misdemeanors (maximum punishment 12 months) and lesser offenses.\n## With these types of cases, the issue is more likely to be the timing, i.e. when did you finish your sentence, have you had additional convictions, etc.\n## A particular case will often contain more than one charge. Answer these questions with information for the MOST SERIOUS CHARGE. In most cases lesser charges can also be expunged when the most serious charge is expunged.\n## **Let's get started.**",
+      "backButton": false,
+      "fields": [
+        {
+          "id": "1154985",
+          "var": "___ivn_68",
+          "name": "Intro is true",
+          "datatype": "acknowledgement",
+          "label": "",
+          "collapseBody": "",
+          "required": true,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": true,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S02",
+      "blockId": "894083",
+      "type": "question",
+      "body": "##",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154989",
+          "var": "___ivn_122",
+          "name": "F_M_NC",
+          "datatype": "radio",
+          "label": "What kind of record do you want to expunge?",
+          "collapseBody": "",
+          "required": false,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": [
+            {
+              "value": "F_Guilty",
+              "label": "I want to expunge a **FELONY conviction**.",
+              "order": 1
+            },
+            {
+              "value": "M_Guilty",
+              "label": "I want to expunge **a** **MISDEMEANOR, a VIOLATION OR a TRAFFIC INFRACTION conviction.**",
+              "order": 2
+            },
+            {
+              "value": "NC",
+              "label": "I want to expunge a case that ended **WITHOUT any conviction**.",
+              "order": 3
+            }
+          ]
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S03",
+      "blockId": "894088",
+      "type": "question",
+      "body": "",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154974",
+          "var": "___ivn_110",
+          "name": "F_PARDON is true",
+          "datatype": "yesnoradio",
+          "label": "Have you received a full Pardon from the governor?",
+          "collapseBody": "",
+          "required": false,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S04",
+      "blockId": "894095",
+      "type": "question",
+      "body": "There is a process for certain drug charges, called void and seal. It is like expungement except it is not as thorough.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154952",
+          "var": "___ivn_147",
+          "name": "M_VOID is true",
+          "datatype": "yesnoradio",
+          "label": "Has your conviction been voided and Sealed?",
+          "collapseBody": "",
+          "required": false,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S05",
+      "blockId": "894106",
+      "type": "question",
+      "body": "After a specified length of time virtually all charges that ended without a conviction may be expunged. The waiting periods vary depending upon the way in which the charge ended.\n\n\nAlso petitions seeking to expunge a charge where there was no conviction can be filed without a report from the Kentucky State Police, without a filing fee, and with no additional fee due when the charge is expunged. In short, unlike cases ending with a conviction, there are no fees.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154963",
+          "var": "___ivn_149",
+          "name": "NC_Type",
+          "datatype": "radio",
+          "label": "How did your charge finally end (select one)?",
+          "collapseBody": "",
+          "required": true,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": [
+            {
+              "value": "NC_A",
+              "label": "There was an acquittal. That is, after a trial before a jury or judge you were found not guilty.",
+              "order": 1
+            },
+            {
+              "value": "NC_DWP",
+              "label": "The charge was dismissed with prejudice, meaning the prosecution cannot refile the case.",
+              "order": 2
+            },
+            {
+              "value": "NC_DWOP",
+              "label": "The charge was dismissed without prejudice, meaning the prosecution could reactivate the case in the future.",
+              "order": 3
+            },
+            {
+              "value": "NC_GJ",
+              "label": "The case was in district court, was sent to a grand jury to determine whether you should be indicted and nothing has happened.",
+              "order": 4
+            },
+            {
+              "value": "NC_Other",
+              "label": "The case was disposed of by some other means.",
+              "order": 5
+            }
+          ]
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S06",
+      "blockId": "894085",
+      "type": "question",
+      "body": "Only three more questions.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154975",
+          "var": "___ivn_88",
+          "name": "F_FIN_SENT_5Yrs is true",
+          "datatype": "yesnoradio",
+          "label": "Did you finish your sentence or probation more than 5 years ago?",
+          "collapseBody": "",
+          "required": false,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155017",
+          "var": "___ivn_89",
+          "name": null,
+          "datatype": "note",
+          "label": "You are **not** eligible for an expungement. **You must wait until the 5 years have passed**.",
+          "collapseBody": "",
+          "required": false,
+          "order": 2,
+          "showIf": "___shortcut_88_false",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S07",
+      "blockId": "894090",
+      "type": "question",
+      "body": "You may expunge  any class D felony  (including a crime committed before Jan 1, 1975 that carried a maximum sentence of 5 years) EXCEPT the following:\n\n\n1. Driving under the influence, 4th Offense (KRS 189A.010)\n2. Assault on family member (KRS 508.032 )\n3. Impersonating a peace officer (KRS 519.055)\n4. Abuse of public office\n5. A sex offense\n6. An offense committed against a child\n7. An offense that resulted in serious bodily injury or death",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154971",
+          "var": "___ivn_118",
+          "name": "F_EXCLUDED is true",
+          "datatype": "yesnoradio",
+          "label": "Is your offense one of the seven excluded offenses listed above?",
+          "collapseBody": "",
+          "required": false,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1660528",
+          "var": "___ivn_73d77bb072d24983ba19978e190506e4",
+          "name": null,
+          "datatype": "note",
+          "label": "You are not entitled to an expungement.",
+          "collapseBody": "",
+          "required": false,
+          "order": 2,
+          "showIf": "___ivn_118",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S08",
+      "blockId": "894097",
+      "type": "question",
+      "body": "To expunge a  misdemeanor conviction you must have a pretty clean slate for the last 5 years\n\n(NOTE: \"pretty clean\" means violations and traffic infractions do not count)?",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154977",
+          "var": "___ivn_136",
+          "name": "M_FIVE_YR is true",
+          "datatype": "yesnoradio",
+          "label": "Have you been convicted of a felony or misdemeanor in the past five years?",
+          "collapseBody": "",
+          "required": false,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1154993",
+          "var": "___ivn_137",
+          "name": null,
+          "datatype": "note",
+          "label": "You are **not** eligible to expunge a felony or a misdemeanor conviction at this time. However you may be eligible to expunge charges that did not end with a conviction, and of course, you may be eligible after you have gone 5 years without a felony or misdemeanor conviction.",
+          "collapseBody": "",
+          "required": false,
+          "order": 2,
+          "showIf": "___ivn_136",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S09",
+      "blockId": "894096",
+      "type": "question",
+      "body": "",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154961",
+          "var": "___ivn_145",
+          "name": "M_FIN_SENT_5Yrs is true",
+          "datatype": "yesnoradio",
+          "label": "Did you finish your sentence or probation more than 5 years ago",
+          "collapseBody": "",
+          "required": false,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155005",
+          "var": "___ivn_146",
+          "name": null,
+          "datatype": "note",
+          "label": "Your charge is **not** eligible for expungement. You must wait until the 5 years have passed.",
+          "collapseBody": "",
+          "required": false,
+          "order": 2,
+          "showIf": "___shortcut_145_false",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S10",
+      "blockId": "894107",
+      "type": "question",
+      "body": "An amendment to the expungement statute which took effect July 15, 2020 requires courts to automatically expunge certain acquittals after that date.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154970",
+          "var": "___ivn_181",
+          "name": "NC_A__After_7_14 is true",
+          "datatype": "yesnoradio",
+          "label": "Was your acquittal entered after July 14, 2020",
+          "collapseBody": "",
+          "required": true,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1154997",
+          "var": "___ivn_182",
+          "name": null,
+          "datatype": "note",
+          "label": "If your acquittal was entered after July 14, 2020 and the charge was either a felony or a misdemeanor (and not, for example, a lesser traffic offense), the court should, on its own and without any petition by you, order the case expunged 30 days after the order was entered. If you case meets these criteria you may wish to check to see if your case has been,or is scheduled to be,  expunged by the court before proceeding with a petition on your own. See AOC explanation click [HERE](https://kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx)  and choose \"Auto Expungement.\"\n\n\n**However**, you can finish the app very easily by answering  just a few more questions. You can still contact the court.",
+          "collapseBody": "",
+          "required": false,
+          "order": 2,
+          "showIf": "___ivn_181",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155019",
+          "var": "___ivn_220",
+          "name": "NC_A_Stop_APP",
+          "datatype": "checkboxes",
+          "label": "Do you want to stop this app and check on your acquittal?   Please remember you can finish this app and  also check to see if the court has, dismissed, or will dismiss, your case.",
+          "collapseBody": "",
+          "required": false,
+          "order": 3,
+          "showIf": "___ivn_181",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": {
+            "Yes": false
+          },
+          "choices": [
+            {
+              "value": "Yes",
+              "label": "Yes, I'll stop this app on this charge",
+              "order": 1
+            }
+          ]
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S11",
+      "blockId": "894110",
+      "type": "question",
+      "body": "An amendment to the expungement statute which took effect July 15, 2020 requires courts to automatically expunge certain cases that were dismissed with prejudice after that date.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154969",
+          "var": "___ivn_184",
+          "name": "NC_DWP__After_7_14_1 is true",
+          "datatype": "yesnoradio",
+          "label": "Was your case dismissed with prejudice after July 14, 2020",
+          "collapseBody": "",
+          "required": true,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155018",
+          "var": "___ivn_185",
+          "name": null,
+          "datatype": "note",
+          "label": "If your Dismissal with Prejudice was entered after July 14, 2020 and 1) the charge was either a felony or a misdemeanor (and not, for example, a lesser traffic offense), 2) all other charges in the case were also dismissed with prejudice and 3) the dismissal was not in exchange for a guilty plea in another case, then the court should, on its own without any petition by you, order the case expunged 30 days after the order was entered. If your case meets these criteria you may wish to check to see if your case has been, or will be,  expunged by the court before proceeding with a petition on your own. See AOC: [Auto Expungements](https://kycourts.gov/expungement/Pages/default.aspx)\n\n\n**However**, you can finish the app very easily by answering  just a few more questions. You can still contact the court.",
+          "collapseBody": "",
+          "required": false,
+          "order": 2,
+          "showIf": "___ivn_184",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155023",
+          "var": "___ivn_222",
+          "name": "NC_DWP_After_Stop",
+          "datatype": "checkboxes",
+          "label": "Do you want to stop this app and check on your acquittal?   But remember you can finish this app and  also check to see if the court has dismissed, or will dismiss, your case.",
+          "collapseBody": "",
+          "required": false,
+          "order": 3,
+          "showIf": "___ivn_184",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": {
+            "Yes_Stop_App": false
+          },
+          "choices": [
+            {
+              "value": "Yes_Stop_App",
+              "label": "Yes, I would like to stop and check this charge.",
+              "order": 1
+            }
+          ]
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S12",
+      "blockId": "894114",
+      "type": "question",
+      "body": "You have answered that your case  was dismissed without prejudice.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154984",
+          "var": "___ivn_61",
+          "name": "NC_DWOP_FURTHER is true",
+          "datatype": "yesnoradio",
+          "label": "Are there any further proceedings pending?",
+          "collapseBody": "",
+          "required": true,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155014",
+          "var": "___ivn_62",
+          "name": null,
+          "datatype": "note",
+          "label": "You are not entitled to an expungement you must wait until your case is over.",
+          "collapseBody": "",
+          "required": false,
+          "order": 2,
+          "showIf": "___ivn_61",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S13",
+      "blockId": "894119",
+      "type": "question",
+      "body": "You have answered that your case was referred to the Grand Jury.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154982",
+          "var": "___ivn_51",
+          "name": "NC_GJ_FURTHER is true",
+          "datatype": "yesnoradio",
+          "label": "Are there any further proceedings pending?",
+          "collapseBody": "",
+          "required": true,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1154992",
+          "var": "___ivn_52",
+          "name": null,
+          "datatype": "note",
+          "label": "You are not entitled to an expungement you must wait until your case is over.",
+          "collapseBody": "",
+          "required": false,
+          "order": 2,
+          "showIf": "___ivn_51",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S14",
+      "blockId": "894121",
+      "type": "info",
+      "body": "If your case is over, but it didn't end with one of the outcomes described above, you can still get it expunged. For example, if it ended through a successful diversion program, you are entitled to an expungement.\n\n\nHowever, some judges and prosecutors may not treat a successful diversion program as a dismissal without further action on your part. Also this may depend on the specific wording of the diversion order. You may legitimately file a dismissal petition so long as you clearly indicate that the case was diverted and you successfully completed the diversion. If the judge requires additional action you will just have to meet  those requirements.\n\n\nTHERE ARE UNLIKELY TO BE  FEES FOR FILING OR OBTAINING THE EXPUNGEMENT OF A CHARGE THAT  ENDED WITHOUT A CONVICTION.\n\n\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSARY FORMS YOU CAN RETURN TO ExpungeKY.com.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154986",
+          "var": "___ivn_70",
+          "name": "NC_OTHER is true",
+          "datatype": "acknowledgement",
+          "label": "",
+          "collapseBody": "",
+          "required": true,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": true,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S15",
+      "blockId": "894086",
+      "type": "question",
+      "body": "To expunge a  conviction you must have a pretty clean slate for the last 5 years\n\n(NOTE: \"pretty clean\" means violations and traffic infractions do not count)?\n\n\nOnly two more questions.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154951",
+          "var": "___ivn_72",
+          "name": "F_CLEAN_FIVE_YR is true",
+          "datatype": "yesnoradio",
+          "label": "Have you been convicted of a felony or misdemeanor in the past five years?",
+          "collapseBody": "",
+          "required": false,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1154995",
+          "var": "___ivn_73",
+          "name": null,
+          "datatype": "note",
+          "label": "You are **not** eligible to expunge a felony or a misdemeanor conviction. However you may be eligible to expunge charges that did not end with a conviction, and of course, you may be eligible after you have gone 5 years without a felony or misdemeanor conviction.",
+          "collapseBody": "",
+          "required": false,
+          "order": 2,
+          "showIf": "___ivn_72",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S16",
+      "blockId": "loop-review",
+      "type": "loop_review",
+      "body": "Do you want to check another charge or conviction?\n\n\nIf so click \"Add.\" Otherwise, hit \"Continue.\"\n\n\nRemember, even though you might not be eligible to expunge one charge, you may be able to expunge a different one.",
+      "backButton": false,
+      "fields": [],
+      "attachments": []
+    },
+    {
+      "id": "S17",
+      "blockId": "894098",
+      "type": "question",
+      "body": "If you would like to check to see if you have any pending case click [HERE](https://kcoj.kycourts.net/kyecourts/Login/UserRegistration) and register as a guest (last choice at bottom of list) or click [HERE](https://kcoj.kycourts.net/kyecourts/login/guestlogin).",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154988",
+          "var": "___ivn_158",
+          "name": "M_PENDING",
+          "datatype": "radio",
+          "label": "Do you have any pending misdemeanor or felony charges?",
+          "collapseBody": "",
+          "required": true,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": [
+            {
+              "value": "Yes",
+              "label": "Yes, I have a pending misdemeanor or felony charge.",
+              "order": 1
+            },
+            {
+              "value": "No",
+              "label": "No, I have no pending misdemeanor or felony charges.",
+              "order": 2
+            }
+          ]
+        },
+        {
+          "id": "1155006",
+          "var": "___ivn_161",
+          "name": null,
+          "datatype": "note",
+          "label": "You are **not** eligible for an expungement. You must wait until your charges are resolved.",
+          "collapseBody": "",
+          "required": false,
+          "order": 2,
+          "showIf": "___shortcut_159_choice",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S18",
+      "blockId": "894108",
+      "type": "question",
+      "body": "You have answered that you were acquitted.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154958",
+          "var": "___ivn_20",
+          "name": "NC_A_OVER is true",
+          "datatype": "yesnoradio",
+          "label": "Are there any further proceedings pending?",
+          "collapseBody": "",
+          "required": true,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155000",
+          "var": "___ivn_32",
+          "name": null,
+          "datatype": "note",
+          "label": "You are not entitled to an expungement at this time.  You must wait until your case is completely finished.",
+          "collapseBody": "",
+          "required": false,
+          "order": 2,
+          "showIf": "___ivn_20",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S19",
+      "blockId": "894111",
+      "type": "question",
+      "body": "You have answered that your charge was dismissed with prejudice.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154978",
+          "var": "___ivn_39",
+          "name": "NC_DWP_FURTHER is true",
+          "datatype": "yesnoradio",
+          "label": "Are there any further proceedings pending?",
+          "collapseBody": "",
+          "required": true,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1154998",
+          "var": "___ivn_40",
+          "name": null,
+          "datatype": "note",
+          "label": "You are not entitled to an expungement. You must wait until your case is over.",
+          "collapseBody": "",
+          "required": false,
+          "order": 2,
+          "showIf": "___ivn_39",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S20",
+      "blockId": "894115",
+      "type": "question",
+      "body": "You have answered that your charge was dismissed without prejudice.and that there are no further proceedings.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154991",
+          "var": "___ivn_54",
+          "name": "NC_DWOP_Deal is true",
+          "datatype": "yesnoradio",
+          "label": "Was that dismissal of this charge in exchange for you pleading guilty to some other charge?",
+          "collapseBody": "",
+          "required": true,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155011",
+          "var": "___ivn_55",
+          "name": null,
+          "datatype": "note",
+          "label": "You are not entitled to any expungement of this charge. The dismissal was part of a plea deal and hence not a true dismissal. However the charge can  most likely be expunged if, and when, the conviction resulting from the plea is expunged.",
+          "collapseBody": "",
+          "required": false,
+          "order": 2,
+          "showIf": "___ivn_54",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S21",
+      "blockId": "894120",
+      "type": "question",
+      "body": "You have said that your case was  referred to the Grand Jury and that there are no further proceedings pending.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154983",
+          "var": "___ivn_64",
+          "name": "NC_GJ_6MO is true",
+          "datatype": "yesnoradio",
+          "label": "Has it been more than 6 months since your case was referred to the Grand Jury?",
+          "collapseBody": "",
+          "required": true,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155015",
+          "var": "___ivn_65",
+          "name": null,
+          "datatype": "note",
+          "label": "YOU ARE ENTITLED TO AN EXPUNGEMENT.\n\n\nTHERE ARE NO FEES TO FILE FOR, OR OBTAIN, THE EXPUNGEMENT OF A CHARGE THAT WAS REFERRED TO A GRAND JURY THAT DID NOT INDICT.\n\n\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSARY FORMS YOU CAN RETURN TO [ExpungeKY.com](https://expungeky.com/).",
+          "collapseBody": "",
+          "required": false,
+          "order": 2,
+          "showIf": "___ivn_64",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155022",
+          "var": "___ivn_66",
+          "name": null,
+          "datatype": "note",
+          "label": "You are not entitled to an expungement. You must wait until the 6 months have passed",
+          "collapseBody": "",
+          "required": false,
+          "order": 3,
+          "showIf": "___shortcut_64_false",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S22",
+      "blockId": "894087",
+      "type": "question",
+      "body": "Only one more question.\n\n\nIf you would like to check to see if you have any pending case click [HERE](https://kcoj.kycourts.net/kyecourts/Login/UserRegistration) and register as a guest (last choice at bottom of list) or click [HERE.](https://kcoj.kycourts.net/kyecourts/login/guestlogin)",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154987",
+          "var": "___ivn_155",
+          "name": "F_PENDING",
+          "datatype": "radio",
+          "label": "Do you have any pending misdemeanor or felony charges?",
+          "collapseBody": "",
+          "required": true,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": [
+            {
+              "value": "Yes",
+              "label": "Yes, I have a pending misdemeanor or felony charge",
+              "order": 1
+            },
+            {
+              "value": "No",
+              "label": "No, I have no pending misdemeanor or felony charges",
+              "order": 2
+            }
+          ]
+        },
+        {
+          "id": "1155004",
+          "var": "___ivn_162",
+          "name": null,
+          "datatype": "note",
+          "label": "You are  **not** eligible for an expungement. You must wait until your charges are resolved.",
+          "collapseBody": "",
+          "required": false,
+          "order": 2,
+          "showIf": "___shortcut_156_choice",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1646989",
+          "var": "___ivn_482a40c585bd422ca4ab9f9c067fb760",
+          "name": null,
+          "datatype": "note",
+          "label": "YOU ARE ENTITLED TO AN EXPUNGEMENT.\n\n\nTO OBTAIN AN EXPUNGEMENT YOU WILL HAVE TO HAVE A CERTIFICATE FROM THE KENTUCKY STATE POLICE. IT COSTS $40.  TO ORDER YOUR CERTIFICATE, CLICK [Here](https://kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx) AND THEN SELECT \"Steps to Obtain an Expungement Certification.\"\n\nTHE CERTIFICATE COULD TAKE UP TO 90 DAYS TO ARRIVE.\n\n\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSARY FORMS YOU CAN RETURN TO [ExpungeKY.com](https://expungeky.com/) AND SELECT \"CREATE A PETITION.\"",
+          "collapseBody": "",
+          "required": false,
+          "order": 3,
+          "showIf": "___shortcut_157_choice",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1646990",
+          "var": "___ivn_ce1402f53a4446068c75d0c17833bffe",
+          "name": "F_Printout",
+          "datatype": "checkboxes",
+          "label": "",
+          "collapseBody": "",
+          "required": true,
+          "order": 4,
+          "showIf": "___shortcut_157_choice",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": {
+            "f_Wants": false
+          },
+          "choices": [
+            {
+              "value": "f_Wants",
+              "label": "Would like a printout of your answers?",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "1650028",
+          "var": "___ivn_37ccfd9fb7e449c4a3d9f9590e5f7ca7",
+          "name": "F_Printou_Identifyier",
+          "datatype": "text",
+          "label": "Would you like to add a label, case name or other material to identify the printout?",
+          "collapseBody": "",
+          "required": false,
+          "order": 5,
+          "showIf": "___shortcut_d1d63f333de04449a2ccbb0908108eda_true_checkbox_choice",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S23",
+      "blockId": "894081",
+      "type": "question",
+      "body": "We would appreciate your feedback. Particularly if you have found an error or have a suggestion (small or large) to improve this app.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154968",
+          "var": "___ivn_127",
+          "name": "NC_FEEDBACK",
+          "datatype": "checkboxes",
+          "label": "",
+          "collapseBody": "",
+          "required": false,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": {
+            "YES": false
+          },
+          "choices": [
+            {
+              "value": "YES",
+              "label": "YES, I'll leave feedback.",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "1155001",
+          "var": "___ivn_130",
+          "name": "USER_FEEDBACK",
+          "datatype": "area",
+          "label": "Type your feedback here.",
+          "collapseBody": "",
+          "required": false,
+          "order": 2,
+          "showIf": "___shortcut_128_true_checkbox_choice",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155027",
+          "var": "___ivn_131",
+          "name": "USER_EMAIL",
+          "datatype": "text",
+          "label": "Your email. (Optional)",
+          "collapseBody": "",
+          "required": false,
+          "order": 3,
+          "showIf": "___shortcut_128_true_checkbox_choice",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1360201",
+          "var": "___ivn_4aee1e93d70a434c9b091af7575ee1e1",
+          "name": null,
+          "datatype": "note",
+          "label": "You must continue by hitting the \"continue\" button to send your email.",
+          "collapseBody": "",
+          "required": false,
+          "order": 4,
+          "showIf": "___shortcut_128_true_checkbox_choice",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S24",
+      "blockId": "894099",
+      "type": "question",
+      "body": "Convictions in certain cases can be used to increase the punishments for later repeat offenses. Examples of these charges are: Drunk Driving (KRS 189A.010 (5) - 10 years); ; Assault Fourth Degree Domestic Violence (KRS 508.032 - 5 years); Trafficking in Marijuana under Eight Ounces (KRS 218A.1421(2) - no limit). To view the Kentucky Revised Statutes click [Here](https://legislature.ky.gov/Law/Statutes/Pages/default.aspx).",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154953",
+          "var": "___ivn_101",
+          "name": "M_IS_ENHANC is true",
+          "datatype": "yesnoradio",
+          "label": "Is your conviction one that could be used to increase the penalty for a later repeat offense?",
+          "collapseBody": "",
+          "required": false,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S25",
+      "blockId": "894109",
+      "type": "question",
+      "body": "You have said that you were acquitted and that there are no further proceedings pending.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154980",
+          "var": "___ivn_22",
+          "name": "NC_A_60_Days is true",
+          "datatype": "yesnoradio",
+          "label": "Did  your case end more than 60 days ago?",
+          "collapseBody": "",
+          "required": false,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155009",
+          "var": "___ivn_23",
+          "name": null,
+          "datatype": "note",
+          "label": "YOU ARE ENTITLED TO AN EXPUNGEMENT.\n\n\nTHERE ARE NO FEES TO FILE FOR, OR OBTAIN, THE EXPUNGEMENT OF AN ACQUITTAL.\n\n\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSARY FORMS YOU CAN RETURN TO [ExpungeKY.com](https://expungeky.com/)[.](ExpungeKY.com)",
+          "collapseBody": "",
+          "required": false,
+          "order": 2,
+          "showIf": "___ivn_22",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155021",
+          "var": "___ivn_35",
+          "name": null,
+          "datatype": "note",
+          "label": "You are  not entitled to an expungement at this time. You must wait until the 60 days have passed.",
+          "collapseBody": "",
+          "required": false,
+          "order": 3,
+          "showIf": "___shortcut_22_false",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S26",
+      "blockId": "894112",
+      "type": "question",
+      "body": "You have answered that your charge was dismissed with prejudice.and that there are no further proceedings.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154954",
+          "var": "___ivn_48",
+          "name": "NC_DWP_Deal is true",
+          "datatype": "yesnoradio",
+          "label": "Was the dismissal of this charge in exchange for you pleading guilty to some other charge?",
+          "collapseBody": "",
+          "required": true,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155002",
+          "var": "___ivn_49",
+          "name": null,
+          "datatype": "note",
+          "label": "You are not entitled to any expungement of this charge. The dismissal was part of a plea deal and hence not a true dismissal. However this charge can  most likely be expunged when the conviction resulting from the plea is expunged.",
+          "collapseBody": "",
+          "required": false,
+          "order": 2,
+          "showIf": "___ivn_48",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S27",
+      "blockId": "894116",
+      "type": "question",
+      "body": "You have said that your case was  dismissed without prejudice and that there are no further proceedings pending.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154965",
+          "var": "___ivn_201",
+          "name": "NC_DWOP_F_M",
+          "datatype": "radio",
+          "label": "Was your charge a Felony, a Misdemeanor or less serious charge?",
+          "collapseBody": "",
+          "required": true,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": [
+            {
+              "value": "NC_DWOP_F",
+              "label": "My Case was a felony",
+              "order": 1
+            },
+            {
+              "value": "NC_DWOP_M",
+              "label": "My Case was a misdemeanor or a lesser Charge.",
+              "order": 2
+            }
+          ]
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S28",
+      "blockId": "894092",
+      "type": "info",
+      "body": "Click the icon below for your completed felony questionnaire/answers printout.  Be sure to download or print it before closing the browser window.  No copy is saved in the App. You may of course use this app again. Here is your printout.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154950",
+          "var": "___ivn_233",
+          "name": "F_Get_Printout_Pardon is true",
+          "datatype": "acknowledgement",
+          "label": "",
+          "collapseBody": "",
+          "required": true,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": true,
+          "choices": []
+        }
+      ],
+      "attachments": [
+        {
+          "templateName": "List_of_Answers_Felony_Pardon(6-23)",
+          "templateId": "28368",
+          "globalTemplateId": "12",
+          "writable": false,
+          "scope": "1",
+          "condition": "___ivn_110",
+          "filenameRaw": "TEST LABEL - Answers_Felony_Pardon",
+          "filenameParts": [
+            {
+              "var": "___ivn_37ccfd9fb7e449c4a3d9f9590e5f7ca7"
+            },
+            {
+              "text": " - Answers_Felony_Pardon"
+            }
+          ],
+          "order": null,
+          "attachConditionally": true,
+          "runtimeOrder": null,
+          "source": "both"
+        },
+        {
+          "templateName": "List_of_Answers_Felony_No_Pardon(6-23)",
+          "templateId": "28367",
+          "globalTemplateId": "11",
+          "writable": false,
+          "scope": "1",
+          "condition": "___shortcut_118_false",
+          "filenameRaw": "TEST LABEL - Answers_Felony_No_Pardon",
+          "filenameParts": [
+            {
+              "var": "___ivn_37ccfd9fb7e449c4a3d9f9590e5f7ca7"
+            },
+            {
+              "text": " - Answers_Felony_No_Pardon"
+            }
+          ],
+          "order": null,
+          "attachConditionally": true,
+          "runtimeOrder": null,
+          "source": "edges"
+        }
+      ]
+    },
+    {
+      "id": "S29",
+      "blockId": "894082",
+      "type": "final",
+      "body": "Hope you have found this program useful.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154990",
+          "var": "___ivn_a69e4300f39f4f44baf25f339b847f2e",
+          "name": null,
+          "datatype": "note",
+          "label": "And thanks for your feedback. It is appreciated",
+          "collapseBody": "",
+          "required": false,
+          "order": 1,
+          "showIf": "___shortcut_128_true_checkbox_choice",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155016",
+          "var": "___ivn_af99710c388143dcbf65616777f5901c",
+          "name": null,
+          "datatype": "note",
+          "label": "To exit this program close this window.",
+          "collapseBody": "",
+          "required": false,
+          "order": 2,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S30",
+      "blockId": "894100",
+      "type": "question",
+      "body": "",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154964",
+          "var": "___ivn_97",
+          "name": "M_ENHANC_EXPIRED is true",
+          "datatype": "yesnoradio",
+          "label": "Has the time expired in which this conviction could be used to enhance a future crime?",
+          "collapseBody": "",
+          "required": false,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155003",
+          "var": "___ivn_99",
+          "name": null,
+          "datatype": "note",
+          "label": "You are **not** eligible. You must wait until the conviction can no longer be used to enhance the penalty for a future crime.",
+          "collapseBody": "",
+          "required": false,
+          "order": 2,
+          "showIf": "___shortcut_97_false",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S31",
+      "blockId": "894101",
+      "type": "question",
+      "body": "Any conviction for a misdemeanor, a violation or a traffic infraction can be expunged **EXCEPT** those that are:\n\n\nA Sex Offense\n\nor\n\nA Crime Against A Child",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154976",
+          "var": "___ivn_84",
+          "name": "M_SEX_OFF is true",
+          "datatype": "yesnoradio",
+          "label": "Is your conviction for a crime a sex offense?",
+          "collapseBody": "",
+          "required": true,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155007",
+          "var": "___ivn_85",
+          "name": "M_CHILD is true",
+          "datatype": "yesnoradio",
+          "label": "Is your conviction a crime against a child?",
+          "collapseBody": "",
+          "required": true,
+          "order": 2,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155025",
+          "var": "___ivn_86",
+          "name": null,
+          "datatype": "note",
+          "label": "You are **not** eligible. Your conviction is  not eligible to be expunged.",
+          "collapseBody": "",
+          "required": false,
+          "order": 3,
+          "showIf": "___ivn_84",
+          "showIfOperator": "boolean_or",
+          "showIfRight": "___ivn_85",
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155031",
+          "var": "___ivn_148",
+          "name": null,
+          "datatype": "note",
+          "label": "YOU ARE ELIGIBLE FOR AN EXPUNGEMENT.\n\n\nTO OBTAIN AN EXPUNGEMENT YOU WILL HAVE TO HAVE A CERTIFICATE FROM THE KENTUCKY STATE POLICE. IT COSTS $40. TO LEARN HOW TO ORDER THAT CERTIFICATE CLICK [\\*\\*HERE](https://kycourts.gov/AOC/Information-and-Technology/Pages/Expungement.aspx)\\*\\* AND GO TO THE \"STEPS TO OBTAIN AN EXPUNGEMENT CERTIFICATION.\" THE CERTIFICATE COULD TAKE UP TO 90 DAYS OR MORE TO ARRIVE. YOU CAN COPY ONE CERTIFICATE AND USE IT IN MULTIPLE CASES.\n\n\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSARY FORMS YOU CAN RETURN TO [ExpungeKY.com](https://expungeky.com) AND CLICK ON \"CREATE A PETITION.\"",
+          "collapseBody": "",
+          "required": false,
+          "order": 4,
+          "showIf": "___shortcut_84_false",
+          "showIfOperator": "boolean_and",
+          "showIfRight": "___shortcut_85_false",
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155034",
+          "var": "___ivn_225",
+          "name": "M_Want_Printout",
+          "datatype": "checkboxes",
+          "label": "Would you like a printout of your answers?",
+          "collapseBody": "",
+          "required": false,
+          "order": 5,
+          "showIf": "___shortcut_84_false",
+          "showIfOperator": "boolean_and",
+          "showIfRight": "___shortcut_85_false",
+          "min": null,
+          "max": null,
+          "default": {
+            "Yes": false
+          },
+          "choices": [
+            {
+              "value": "Yes",
+              "label": "Yes",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "1155036",
+          "var": "___ivn_227",
+          "name": "M_Printout_Case_Id",
+          "datatype": "text",
+          "label": "Would you like to identify this case on your answer sheet. If so type the information below. It can be as general as \"shoplifting case.\" Otherwise leave this blank",
+          "collapseBody": "",
+          "required": false,
+          "order": 6,
+          "showIf": "___shortcut_226_true_checkbox_choice",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S32",
+      "blockId": "894113",
+      "type": "question",
+      "body": "You have said that your case was  dismissed with prejudice, that there are no further proceedings pending and it was not part of a plea deal.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154979",
+          "var": "___ivn_42",
+          "name": "NC_DWP_60_Days is true",
+          "datatype": "yesnoradio",
+          "label": "Did  your case end more than 60 days ago?",
+          "collapseBody": "",
+          "required": true,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155010",
+          "var": "___ivn_43",
+          "name": null,
+          "datatype": "note",
+          "label": "YOU ARE ENTITLED TO AN EXPUNGEMENT.\n\n\nTHERE ARE NO FEES TO FILE FOR, OR OBTAIN, THE EXPUNGEMENT OF A CHARGE THAT WAS DISMISSED  WITH PREJUDICE.\n\n\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSARY FORMS YOU CAN RETURN TO [ExpungeKY.com](https://expungeky.com)",
+          "collapseBody": "",
+          "required": false,
+          "order": 2,
+          "showIf": "___ivn_42",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155024",
+          "var": "___ivn_46",
+          "name": null,
+          "datatype": "note",
+          "label": "You are  not entitled to an expungement. You must wait until the 60 days have passed.",
+          "collapseBody": "",
+          "required": false,
+          "order": 3,
+          "showIf": "___shortcut_42_false",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S33",
+      "blockId": "894117",
+      "type": "question",
+      "body": "You have said that your case was  a felony, was dismissed without prejudice, and that there are no further proceedings pending.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154967",
+          "var": "___ivn_57",
+          "name": "NC_DWOP_3YEARS is true",
+          "datatype": "yesnoradio",
+          "label": "Did  your case end more than 3 years ago?",
+          "collapseBody": "",
+          "required": true,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155012",
+          "var": "___ivn_58",
+          "name": null,
+          "datatype": "note",
+          "label": "YOU ARE ENTITLED TO AN EXPUNGEMENT.\n\n\nTHERE ARE NO FEES TO FILE FOR, OR OBTAIN, THE EXPUNGEMENT OF A CHARGE THAT WAS DISMISSED WITHOUT PREJUDICE.\n\n\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSARY FORMS RETURN TO [ExpungeKY.com.](https://expungeky.com)",
+          "collapseBody": "",
+          "required": false,
+          "order": 2,
+          "showIf": "___ivn_57",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155028",
+          "var": "___ivn_59",
+          "name": null,
+          "datatype": "note",
+          "label": "You are not entitled to an expungement. You must wait until the 3 years have passed.",
+          "collapseBody": "",
+          "required": false,
+          "order": 3,
+          "showIf": "___shortcut_57_false",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S34",
+      "blockId": "894118",
+      "type": "question",
+      "body": "You have said that your case was  a misdemeanor or lesser charge, was dismissed without prejudice, and that there are no further proceedings pending.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154966",
+          "var": "___ivn_193",
+          "name": "NC_DWOP_M_1YR is true",
+          "datatype": "yesnoradio",
+          "label": "Did  your case end more than 1 year ago?",
+          "collapseBody": "",
+          "required": true,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155013",
+          "var": "___ivn_194",
+          "name": null,
+          "datatype": "note",
+          "label": "YOU ARE ENTITLED TO AN EXPUNGEMENT.\n\n\nTHERE ARE NO FEES TO FILE FOR, OR OBTAIN, THE EXPUNGEMENT OF A CHARGE THAT WAS DISMISSED WITHOUT PREJUDICE.\n\n\nTO VIEW AN APP THAT WILL HELP YOU COMPLETE THE NECESSARY FORMS RETURN TO [ExpungeKY.com](https://expungeky.com/).",
+          "collapseBody": "",
+          "required": false,
+          "order": 2,
+          "showIf": "___ivn_193",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "1155020",
+          "var": "___ivn_195",
+          "name": null,
+          "datatype": "note",
+          "label": "You are not entitled to an expungement. You must wait until a year has passed.",
+          "collapseBody": "",
+          "required": false,
+          "order": 3,
+          "showIf": "___shortcut_193_false",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "S35",
+      "blockId": "session-end",
+      "type": "final",
+      "body": "Thank you for using this app. Your session is complete.",
+      "backButton": true,
+      "fields": [],
+      "attachments": []
+    },
+    {
+      "id": "S36",
+      "blockId": "894104",
+      "type": "info",
+      "body": "Here is your questionnaire/answers printout.  Be sure to download or print it before closing the browser window.  No copy is saved in the App. You may of course use this app again. Click to get your printout.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154955",
+          "var": "___ivn_239",
+          "name": "M_Here_Prt_V__E is true",
+          "datatype": "acknowledgement",
+          "label": "",
+          "collapseBody": "",
+          "required": true,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": true,
+          "choices": []
+        }
+      ],
+      "attachments": [
+        {
+          "templateName": "List_of_Answers_Misdemeanors(Voided_Enhanceable_Charges)",
+          "templateId": "20567",
+          "globalTemplateId": "7",
+          "writable": false,
+          "scope": "1",
+          "condition": null,
+          "filenameRaw": "TEST LABEL ---List_of_Answers_Misdemeanors",
+          "filenameParts": [
+            {
+              "var": "___ivn_227"
+            },
+            {
+              "text": " ---List_of_Answers_Misdemeanors"
+            }
+          ],
+          "order": "1",
+          "attachConditionally": false,
+          "runtimeOrder": 1,
+          "source": "both"
+        }
+      ]
+    },
+    {
+      "id": "S37",
+      "blockId": "894103",
+      "type": "info",
+      "body": "Here is your questionnaire/answers printout. Be sure to download or print it before closing the browser window.  No copy is saved in the App. You may of course use this app again. Click to get your printout.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154957",
+          "var": "___ivn_241",
+          "name": "M_ is true",
+          "datatype": "acknowledgement",
+          "label": "",
+          "collapseBody": "",
+          "required": true,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": true,
+          "choices": []
+        }
+      ],
+      "attachments": [
+        {
+          "templateName": "List_of_Answers_Misdemeanors(Voided_No_Enhanceable_Charges)",
+          "templateId": "20569",
+          "globalTemplateId": "6",
+          "writable": false,
+          "scope": "1",
+          "condition": null,
+          "filenameRaw": "TEST LABEL --List_of_Answers_Misdemeanors",
+          "filenameParts": [
+            {
+              "var": "___ivn_227"
+            },
+            {
+              "text": " --List_of_Answers_Misdemeanors"
+            }
+          ],
+          "order": "1",
+          "attachConditionally": false,
+          "runtimeOrder": 1,
+          "source": "both"
+        }
+      ]
+    },
+    {
+      "id": "S38",
+      "blockId": "894105",
+      "type": "info",
+      "body": "Here is your questionnaire/answers printout. Be sure to download or print it before closing the browser window.  No copy is saved in the App. You may of course use this app again. Click to get your printout.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154956",
+          "var": "___ivn_237",
+          "name": "variable_35_1 is true",
+          "datatype": "acknowledgement",
+          "label": "",
+          "collapseBody": "",
+          "required": true,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": true,
+          "choices": []
+        }
+      ],
+      "attachments": [
+        {
+          "templateName": "List_of_Answers_Misdemeanors(No_Voided _Enhanceable_Charges)",
+          "templateId": "20565",
+          "globalTemplateId": "5",
+          "writable": false,
+          "scope": "1",
+          "condition": null,
+          "filenameRaw": "TEST LABEL --List_of_Answers_Misdemeanors",
+          "filenameParts": [
+            {
+              "var": "___ivn_227"
+            },
+            {
+              "text": " --List_of_Answers_Misdemeanors"
+            }
+          ],
+          "order": "1",
+          "attachConditionally": false,
+          "runtimeOrder": 1,
+          "source": "both"
+        }
+      ]
+    },
+    {
+      "id": "S39",
+      "blockId": "894102",
+      "type": "info",
+      "body": "Here is your questionnaire/answers printout.  Be sure to download or print it before closing the browser window.  No copy is saved in the App. You may of course use this app again. Click to get your printout.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "1154960",
+          "var": "___ivn_229",
+          "name": "M_HERE_PRT_NV_NE is true",
+          "datatype": "acknowledgement",
+          "label": "",
+          "collapseBody": "",
+          "required": true,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": true,
+          "choices": []
+        }
+      ],
+      "attachments": [
+        {
+          "templateName": "List_of_Answers_Misdemeanors(No_Voided_No_Enhace Charges)",
+          "templateId": "20566",
+          "globalTemplateId": "4",
+          "writable": false,
+          "scope": "1",
+          "condition": null,
+          "filenameRaw": "TEST LABEL --List_of_Answers_Misdemeanors",
+          "filenameParts": [
+            {
+              "var": "___ivn_227"
+            },
+            {
+              "text": " --List_of_Answers_Misdemeanors"
+            }
+          ],
+          "order": "1",
+          "attachConditionally": false,
+          "runtimeOrder": 1,
+          "source": "both"
+        }
+      ]
+    }
+  ],
+  "shortcuts": {
+    "___shortcut_68_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_68",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_123_choice": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_122",
+          "rightHandValue": "\"F_Guilty\"",
+          "operatorIdentifier": "string_equal",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_124_choice": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_122",
+          "rightHandValue": "\"M_Guilty\"",
+          "operatorIdentifier": "string_equal",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_134_choice": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_122",
+          "rightHandValue": "\"NC\"",
+          "operatorIdentifier": "string_equal",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_110_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_110",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_88_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_88",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_72_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_72",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_128_true_checkbox_choice": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_127",
+          "rightHandValue": "\"YES\"",
+          "operatorIdentifier": "has_truthy_value_at_key",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_128_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_127",
+          "rightHandValue": "\"YES\"",
+          "operatorIdentifier": "has_falsy_value_at_key",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_157_choice": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_155",
+          "rightHandValue": "\"No\"",
+          "operatorIdentifier": "string_equal",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_156_choice": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_155",
+          "rightHandValue": "\"Yes\"",
+          "operatorIdentifier": "string_equal",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_d1d63f333de04449a2ccbb0908108eda_true_checkbox_choice": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_ce1402f53a4446068c75d0c17833bffe",
+          "rightHandValue": "\"f_Wants\"",
+          "operatorIdentifier": "has_truthy_value_at_key",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_d1d63f333de04449a2ccbb0908108eda_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_ce1402f53a4446068c75d0c17833bffe",
+          "rightHandValue": "\"f_Wants\"",
+          "operatorIdentifier": "has_falsy_value_at_key",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_233_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_233",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_118_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_118",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_147_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_147",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_136_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_136",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_160_choice": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_158",
+          "rightHandValue": "\"No\"",
+          "operatorIdentifier": "string_equal",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_159_choice": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_158",
+          "rightHandValue": "\"Yes\"",
+          "operatorIdentifier": "string_equal",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_101_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_101",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_97_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_97",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_84_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_84",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_85_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_85",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_226_true_checkbox_choice": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_225",
+          "rightHandValue": "\"Yes\"",
+          "operatorIdentifier": "has_truthy_value_at_key",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_226_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_225",
+          "rightHandValue": "\"Yes\"",
+          "operatorIdentifier": "has_falsy_value_at_key",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_239_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_239",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_241_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_241",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_145_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_145",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_237_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_237",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_229_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_229",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_150_choice": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_149",
+          "rightHandValue": "\"NC_A\"",
+          "operatorIdentifier": "string_equal",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_152_choice": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_149",
+          "rightHandValue": "\"NC_DWOP\"",
+          "operatorIdentifier": "string_equal",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_151_choice": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_149",
+          "rightHandValue": "\"NC_DWP\"",
+          "operatorIdentifier": "string_equal",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_153_choice": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_149",
+          "rightHandValue": "\"NC_GJ\"",
+          "operatorIdentifier": "string_equal",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_154_choice": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_149",
+          "rightHandValue": "\"NC_Other\"",
+          "operatorIdentifier": "string_equal",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_181_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_181",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_221_true_checkbox_choice": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_220",
+          "rightHandValue": "\"Yes\"",
+          "operatorIdentifier": "has_truthy_value_at_key",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_221_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_220",
+          "rightHandValue": "\"Yes\"",
+          "operatorIdentifier": "has_falsy_value_at_key",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_20_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_20",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_22_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_22",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_184_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_184",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_223_true_checkbox_choice": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_222",
+          "rightHandValue": "\"Yes_Stop_App\"",
+          "operatorIdentifier": "has_truthy_value_at_key",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_223_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_222",
+          "rightHandValue": "\"Yes_Stop_App\"",
+          "operatorIdentifier": "has_falsy_value_at_key",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_39_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_39",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_48_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_48",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_42_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_42",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_61_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_61",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_54_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_54",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_202_choice": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_201",
+          "rightHandValue": "\"NC_DWOP_F\"",
+          "operatorIdentifier": "string_equal",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_203_choice": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_201",
+          "rightHandValue": "\"NC_DWOP_M\"",
+          "operatorIdentifier": "string_equal",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_57_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_57",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_193_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_193",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_51_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_51",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_64_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_64",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "___shortcut_70_false": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "___ivn_70",
+          "rightHandValue": "",
+          "operatorIdentifier": "boolean_not",
+          "linkingOperatorIdentifier": null
+        }
+      ]
+    }
+  },
+  "strings": {
+    "exit": "Exit",
+    "continue": "Continue",
+    "clear": "Clear",
+    "back": "Back",
+    "yes": "Yes",
+    "no": "No",
+    "session-end-block": "Thank you for using this app. Your session is complete.",
+    "upload-image": "Upload image",
+    "upload-file": "Upload file",
+    "redirecting": "Redirecting you...",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "select-one": "Select one...",
+    "select-one-or-create": "Select or type a value...",
+    "hidden-content": "Hidden content",
+    "async-placeholder": "Begin typing to see options",
+    "unauthorized": "Unauthorized",
+    "not-found": "Not found",
+    "session-not-found": "Session not found",
+    "welcome": "Welcome",
+    "remove": "Remove",
+    "choices": "Choices",
+    "test-mode": "Test mode",
+    "app-not-activated": "This app is not active",
+    "sandbox-mode": "Sandbox mode",
+    "app-is-sandbox": "Emails and 'send data' functions suppressed",
+    "generic-error": "This app has encountered an error. The owner has been notified.",
+    "save-and-continue.continue-later": "Continue later",
+    "save-and-continue.description": "Create a link that allows you to resume this session with your progress saved.",
+    "save-and-continue.email-address": "Email address",
+    "save-and-continue.send-link": "Send link",
+    "save-and-continue.copy-link-beginning": "You can also",
+    "save-and-continue.copy-link-link-portion": "copy the link now",
+    "save-and-continue.link-copied": "Copied to clipboard",
+    "save-and-continue.warning": "Anyone with this link can view the information you've entered so far. Be careful who you share this link with.",
+    "save-and-continue.email-sent": "Email has successfully been sent to",
+    "save-and-continue.email.click-link": "Click on the following link to continue the '%{interview_name}' app where you left off: %{interview_url}.",
+    "save-and-continue.email.automatically-generated": "This email was generated automatically; replies to it are not monitored.",
+    "validations.required": "Required",
+    "validations.required-warning": "Please complete all required fields.",
+    "validations.number-too-small": "Value must be at least %{min}.",
+    "validations.number-too-large": "Value must be at most %{max}.",
+    "validations.number-range": "Value must be between %{min} and %{max}.",
+    "validations.number-exact": "Value must be exactly %{min}.",
+    "validations.string-too-small": "Value must be at least %{min} characters long.",
+    "validations.string-too-large": "Value must be at most %{max} characters long.",
+    "validations.string-range": "Value must be between %{min} and %{max} characters long.",
+    "validations.string-exact": "Value must be exactly %{min} characters long.",
+    "validations.email": "Value must be a valid email address.",
+    "validations.upload-failed": "Your upload of '%{filename}' failed. Please try again – if it keeps failing, you may need to go back a page and then click Continue again.",
+    "validations.upload-failed-network-error": "There was a problem uploading your file – this often means there was an issue with your network connection. Please check your connection and try again.",
+    "validations.upload-too-large": "The file '%{filename}' is too large – the file size limit for uploaded files is 100 MB. Please select a smaller file and try again.",
+    "validations.there-was-an-error": "There was an error",
+    "validations.there-was-an-error-refresh": "There was an error – please refresh the page and try again. If this persists, please contact the app author.",
+    "validations.there-was-an-error-go-back": "An error was encountered – you may need to go back a page and try again.",
+    "validations.table-not-found": "Table not found",
+    "validations.lawpay-out-of-date": "This app's Lawpay configuration is out of date. Please notify the app author.",
+    "validations.problem-assembling": "There was a problem assembling",
+    "validations.invalid-email": "Invalid email address",
+    "validations.invalid-date": "Invalid date",
+    "validations.year-too-big": "Year can't be more than 4 digits long",
+    "payments.cardholder-name": "Cardholder name",
+    "payments.cardholder-name-placeholder": "Name",
+    "payments.card-number": "Card number",
+    "payments.address-1": "Address 1",
+    "payments.address-2": "Address 2",
+    "payments.city": "City",
+    "payments.state": "State",
+    "payments.zip": "Zip code",
+    "payments.expiration-date": "Expiration date",
+    "payments.security-code": "Security code (CVV)",
+    "payments.security-code-placeholder": "Security code",
+    "payments.pay": "Pay",
+    "payments.billing-address": "Billing Address",
+    "payments.billing-information": "Billing Information",
+    "payments.processing-payment": "Processing your payment... please do not refresh or quit the page.",
+    "payments.completed": "You have already completed this payment.",
+    "loops.add": "Add",
+    "loops.delete": "Delete",
+    "loops.edit": "Edit",
+    "loops.continue": "Continue",
+    "loops.back-warning": "Going back will undo the entire loop. Are you sure you want to proceed?",
+    "hellosign.retrieving": "Retrieving your signed document...",
+    "hellosign.preparing": "Preparing your document for signature...",
+    "hellosign.already-signed": "You have already signed this document.",
+    "hellosign.error": "Got this error while preparing your document",
+    "hellosign.continue": "Continue"
+  }
+}

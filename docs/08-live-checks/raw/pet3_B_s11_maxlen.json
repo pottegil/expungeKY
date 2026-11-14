@@ -1,0 +1,25 @@
+{
+ "note": "S11 (block 1571077) in the real client, session 34177982. Typed 20 'X' into the Case Number field (schema max 15), chose CIRCUIT, pressed Continue.",
+ "client": {
+  "maxlength_attribute": "none on any text input (maxLength -1)",
+  "character_counter": "none",
+  "typing_beyond_max": "accepted, 20 characters stayed in the field"
+ },
+ "request": {
+  "method": "PATCH",
+  "path": "/sessions",
+  "update_type": "submission",
+  "visited_block_id": "1571077",
+  "variables": "{___ivn_479: CIRCUIT, ___ivn_87: XXXXXXXXXXXXXXXXXXXX (20), other text fields empty}"
+ },
+ "response": {
+  "status": 200,
+  "body": {
+   "success": false,
+   "errors": {
+    "1732192": "Value must be at most 15 characters long."
+   }
+  }
+ },
+ "ui": "Text 'Value must be at most 15 characters long.' shown at the field, plus a banner 'Please complete all required fields.' above the Continue button. Screen stays on S11."
+}

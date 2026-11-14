@@ -1,0 +1,107 @@
+{
+ "request": {
+  "method": "PATCH",
+  "path": "/sessions",
+  "body": {
+   "session_key": "[session key]",
+   "app_session_id": "34177966",
+   "update_type": "submission",
+   "variables": {
+    "___ivn_187": "[V187]",
+    "___ivn_634": {
+     "Yes.": false
+    }
+   },
+   "visited_block_id": "1571066",
+   "loop_index": null
+  }
+ },
+ "status": 200,
+ "response": {
+  "success": true,
+  "session_id": "34177966",
+  "block_id": "1571071",
+  "screen": "S41",
+  "type": "question",
+  "back_button": true,
+  "fields": [
+   {
+    "var": "___ivn_359",
+    "datatype": "yesnoradio",
+    "required": false,
+    "max": null,
+    "default": null,
+    "showIf": false
+   },
+   {
+    "var": "___ivn_243",
+    "datatype": "yesnoradio",
+    "required": false,
+    "max": null,
+    "default": null,
+    "showIf": false
+   },
+   {
+    "var": "___ivn_246",
+    "datatype": "note",
+    "required": false,
+    "max": null,
+    "default": null,
+    "showIf": true
+   },
+   {
+    "var": "___ivn_244",
+    "datatype": "yesnoradio",
+    "required": false,
+    "max": null,
+    "default": null,
+    "showIf": false
+   },
+   {
+    "var": "___ivn_247",
+    "datatype": "note",
+    "required": false,
+    "max": null,
+    "default": null,
+    "showIf": true
+   },
+   {
+    "var": "___ivn_245",
+    "datatype": "yesnoradio",
+    "required": false,
+    "max": null,
+    "default": null,
+    "showIf": false
+   },
+   {
+    "var": "___ivn_248",
+    "datatype": "note",
+    "required": false,
+    "max": null,
+    "default": null,
+    "showIf": true
+   },
+   {
+    "var": "___ivn_427",
+    "datatype": "note",
+    "required": false,
+    "max": null,
+    "default": null,
+    "showIf": false
+   },
+   {
+    "var": "___ivn_638",
+    "datatype": "checkboxes",
+    "required": false,
+    "max": null,
+    "default": {
+     "Yes": false
+    },
+    "showIf": false
+   }
+  ],
+  "errors": [],
+  "loop_variable_in_progress": "___ivn_14",
+  "values": {}
+ }
+}

@@ -1,0 +1,29 @@
+---
+// Decorative spot illustration for a home-page panel, chosen by the button's icon class. No text.
+interface Props { icon?: string }
+const { icon = "" } = Astro.props;
+const kind = icon.includes("check") ? "check" : icon.includes("edit") ? "edit" : "folder";
+---
+<svg class="panel-art" viewBox="0 0 160 110" aria-hidden="true" focusable="false" fill="none" stroke="#1B2340" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  {kind === "check" && (<>
+    <circle cx="80" cy="56" r="46" fill="#CFE0FF" stroke="none"/>
+    <rect x="46" y="14" width="68" height="86" rx="10" fill="#fff"/>
+    <rect x="64" y="8" width="32" height="16" rx="6" fill="#FFC93C"/>
+    <path d="M58 40l5 5 9-10M58 62l5 5 9-10M58 84l5 5 9-10" stroke="#1F8A5B" stroke-width="4"/>
+    <path d="M80 42h24M80 64h24M80 86h24"/>
+  </>)}
+  {kind === "edit" && (<>
+    <circle cx="80" cy="56" r="46" fill="#D5F0E1" stroke="none"/>
+    <rect x="38" y="12" width="64" height="86" rx="8" fill="#fff"/>
+    <path d="M50 34h38M50 50h38M50 66h22"/>
+    <path d="M122 30l12 12-38 38-16 4 4-16z" fill="#FFC93C"/>
+    <path d="M112 40l12 12"/>
+  </>)}
+  {kind === "folder" && (<>
+    <circle cx="80" cy="58" r="46" fill="#FFF0C2" stroke="none"/>
+    <rect x="48" y="26" width="56" height="40" rx="6" fill="#fff" transform="rotate(-6 76 46)"/>
+    <rect x="54" y="22" width="56" height="40" rx="6" fill="#fff" transform="rotate(5 82 42)"/>
+    <path d="M26 44a8 8 0 0 1 8-8h26l8 10h58a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H34a8 8 0 0 1-8-8z" fill="#1D4ED8"/>
+    <path d="M26 58h108" stroke="#fff"/>
+  </>)}
+</svg>

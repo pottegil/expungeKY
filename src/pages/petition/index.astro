@@ -1,0 +1,18 @@
+---
+import "../../styles/app.css";
+import Base from "../../layouts/Base.astro";
+import PetitionApp from "../../apps/PetitionApp.tsx";
+import { engineContent, prepareApp } from "../../apps/prepare.ts";
+import petition from "../../../content/apps/petition.json";
+import type { AppContent } from "../../engine/index.ts";
+import { APP_NEEDS_JS } from "../../ui-strings.ts";
+
+const content = petition as unknown as AppContent & { app: { title: string }; screens: Array<AppContent["screens"][number] & { body: string }> };
+const prepared = prepareApp(content);
+const slim = engineContent(content);
+---
+<Base title={content.app.title} paper={false} wrapperClass="page-app">
+  <meta slot="head" name="referrer" content="no-referrer" />
+  <noscript><p class="app-noscript">{APP_NEEDS_JS}</p></noscript>
+  <PetitionApp client:load content={slim} prepared={prepared} filesBase="/app-files/petition/" />
+</Base>

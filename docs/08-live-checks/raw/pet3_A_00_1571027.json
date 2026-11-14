@@ -1,0 +1,92 @@
+{
+ "request": {
+  "method": "PATCH",
+  "path": "/sessions",
+  "body": {
+   "session_key": "[session key]",
+   "app_session_id": "34177966",
+   "update_type": "submission",
+   "variables": {},
+   "visited_block_id": "1571027",
+   "loop_index": null
+  }
+ },
+ "status": 200,
+ "response": {
+  "success": true,
+  "session_id": "34177966",
+  "block_id": "1571028",
+  "screen": "S02",
+  "type": "question",
+  "back_button": true,
+  "fields": [
+   {
+    "var": "___ivn_4",
+    "datatype": "text",
+    "required": false,
+    "max": 30.0,
+    "default": null,
+    "showIf": false
+   },
+   {
+    "var": "___ivn_5",
+    "datatype": "text",
+    "required": false,
+    "max": 35.0,
+    "default": null,
+    "showIf": false
+   },
+   {
+    "var": "___ivn_6",
+    "datatype": "text",
+    "required": false,
+    "max": 35.0,
+    "default": null,
+    "showIf": false
+   },
+   {
+    "var": "___ivn_7",
+    "datatype": "text",
+    "required": false,
+    "max": 15.0,
+    "default": null,
+    "showIf": false
+   },
+   {
+    "var": "___ivn_8",
+    "datatype": "text",
+    "required": false,
+    "max": 12.0,
+    "default": null,
+    "showIf": false
+   },
+   {
+    "var": "___ivn_9",
+    "datatype": "text",
+    "required": false,
+    "max": 15.0,
+    "default": null,
+    "showIf": false
+   },
+   {
+    "var": "___ivn_12",
+    "datatype": "text",
+    "required": false,
+    "max": 40.0,
+    "default": null,
+    "showIf": false
+   },
+   {
+    "var": "___ivn_13",
+    "datatype": "note",
+    "required": false,
+    "max": null,
+    "default": null,
+    "showIf": false
+   }
+  ],
+  "errors": [],
+  "loop_variable_in_progress": null,
+  "values": {}
+ }
+}

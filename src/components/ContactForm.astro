@@ -1,0 +1,33 @@
+---
+import type { FormField } from "../lib/content.ts";
+import { pages } from "../lib/content.ts";
+interface Props { fields: FormField[]; submitLabel: string; noJsMessage: string; sendingLabel?: string }
+const { fields, submitLabel, noJsMessage } = Astro.props;
+const formSection = pages.contact.sections.find((s) => s.kind === "form");
+const sendingLabel = Astro.props.sendingLabel ?? (formSection && formSection.kind === "form" ? formSection.sendingLabel : submitLabel);
+const autocomplete = (f: FormField) => (f.type === "email" ? "email" : f.type === "text" ? "name" : undefined);
+// Which API field each captured field feeds.
+const role = (f: FormField) => (f.type === "email" ? "email" : f.type === "textarea" ? "message" : "name");
+---
+<form class="contact-form" novalidate data-sending-label={sendingLabel} data-submit-label={submitLabel}>
+  <noscript class="no-js">{noJsMessage}</noscript>
+  {fields.map((f, i) => (
+    <div class="field">
+      <label for={`field-${i}`}>{f.requiredMarker ? `${f.label} ${f.requiredMarker}` : f.label}</label>
+      {f.type === "textarea" ? (
+        <textarea id={`field-${i}`} name={f.name} data-field={role(f)} data-required={f.required ? "true" : undefined} aria-required={f.required ? "true" : undefined} rows="7"></textarea>
+      ) : (
+        <input id={`field-${i}`} name={f.name} data-field={role(f)} data-required={f.required ? "true" : undefined} aria-required={f.required ? "true" : undefined} type={f.type} autocomplete={autocomplete(f)} />
+      )}
+      <p class="field-error" id={`field-${i}-err`} data-error-for={role(f)} hidden></p>
+    </div>
+  ))}
+  <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" /></div>
+  <div class="turnstile-box" data-turnstile></div>
+  <p class="form-error" role="alert" data-form-error></p>
+  <button class="btn btn-cta" type="submit">{submitLabel}</button>
+</form>
+<script>
+  import { initContactForm } from "../lib/client/contact-form.ts";
+  document.querySelectorAll<HTMLFormElement>("form.contact-form").forEach((f) => initContactForm(f));
+</script>

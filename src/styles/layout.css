@@ -1,0 +1,104 @@
+/* Page-level layout: header, nav, main containers. */
+.site-header { background: var(--white); border-bottom: var(--line); position: relative; z-index: 20; }
+.header-top {
+  max-width: 76rem; margin: 0 auto; padding: 0.9rem 1rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem;
+}
+.brand { display: flex; flex-direction: column; min-width: 0; }
+.brand-link { display: inline-flex; align-items: center; gap: 0.75rem; color: var(--ink); text-decoration: none; }
+.brand-link:visited { color: var(--ink); }
+.brand-link:hover { color: var(--ink); }
+.brand-logo { width: 3.1rem; height: 3.1rem; flex: none; }
+.brand-title { font-size: 2rem; font-weight: 900; line-height: 1.1; overflow-wrap: anywhere; }
+.tagline { margin: 0.2rem 0 0; color: var(--muted); font-weight: 700; font-size: 1rem; line-height: 1.35; }
+
+.site-nav { background: var(--blue-pale); border-top: var(--line); }
+.site-nav > .menu-toggle, .site-nav > .menu-root { max-width: 76rem; margin-left: auto; margin-right: auto; }
+
+main { display: block; max-width: 76rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+main > .paper { max-width: 52rem; margin-left: auto; margin-right: auto; }
+
+/* ---- menu: narrow screens ---- */
+.menu-toggle { display: none; }
+.menu-root, .menu-sub { list-style: none; margin: 0; padding: 0; }
+.menu-root > li, .menu-sub > li { margin: 0; }
+.menu-group > summary, .menu-link {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  min-height: 2.75rem; padding: 0.55rem 1rem; line-height: 1.35;
+  color: var(--ink); font-weight: 700; text-decoration: none; cursor: pointer;
+}
+.menu-link:visited { color: var(--ink); }
+.menu-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.menu-link:hover, .menu-group > summary:hover { background: var(--yellow-pale); color: var(--ink); }
+.menu-group > summary { list-style: none; }
+.menu-group > summary::-webkit-details-marker { display: none; }
+.menu-group > summary::after {
+  content: ""; flex: none; width: 0.6rem; height: 0.6rem;
+  border-right: 3px solid currentColor; border-bottom: 3px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.menu-group[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.menu-group[open] > summary { background: var(--white); }
+.menu-sub { background: var(--white); border-left: 6px solid var(--yellow); margin-left: 0.75rem; }
+.menu-sub .menu-sub { border-left-color: var(--sky); }
+.menu-root > li + li { border-top: 1px solid var(--sky); }
+
+.js .menu-toggle {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  min-height: 3rem; padding: 0.5rem 1rem; font: inherit; font-weight: 800; color: var(--ink);
+  background: var(--yellow); border: 0; border-bottom: var(--line); cursor: pointer;
+}
+.js .menu-toggle::after {
+  content: ""; width: 0.7rem; height: 0.7rem; border-right: 3px solid currentColor; border-bottom: 3px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.js .menu-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+.js .menu-root { display: none; }
+.js.menu-open .menu-root { display: block; }
+.js .menu-toggle:focus-visible { outline-offset: -6px; box-shadow: none; }
+
+/* ---- menu: desktop ---- */
+@media (min-width: 900px) {
+  .js .menu-toggle { display: none; }
+  .js .menu-root { display: flex; }
+  .menu-root { display: flex; flex-wrap: wrap; justify-content: center; padding: 0.35rem 1rem; gap: 0.25rem; }
+  .menu-root > li { position: relative; border: 0 !important; }
+  .menu-root > li > .menu-group > summary, .menu-root > li > .menu-link { border-radius: 999px; padding: 0.5rem 1rem; justify-content: center; }
+  .menu-root > li > .menu-group[open] > summary { background: var(--white); outline: 2px solid var(--ink); }
+  .menu-root > li > .menu-group > .menu-sub {
+    position: absolute; top: calc(100% + 0.35rem); left: 0; z-index: 30;
+    width: 24rem; max-width: 90vw; margin: 0; padding: 0.4rem;
+    background: var(--white); border: var(--line); border-radius: var(--radius-sm); box-shadow: var(--sticker);
+  }
+  .menu-root > li:nth-last-child(-n+3) > .menu-group > .menu-sub { left: auto; right: 0; }
+  .menu-sub .menu-sub { margin-left: 0.5rem; }
+  .menu-sub .menu-group > summary, .menu-sub .menu-link { border-radius: 8px; }
+}
+@media (max-width: 899.98px) {
+  .brand-title { font-size: 1.7rem; }
+  .btn-contact { width: 100%; }
+}
+
+/* ---- home ---- */
+.page-home { padding-top: 1rem; }
+.hero { display: grid; gap: 1.5rem; align-items: center; margin: 1.25rem 0 2.5rem; }
+.hero-text { text-align: center; }
+.hero-scene { width: 100%; max-width: 30rem; margin: 0 auto; display: block; }
+@media (min-width: 900px) {
+  .hero { grid-template-columns: 1.1fr 1fr; gap: 3rem; margin: 2rem 0 3.5rem; }
+  .hero-text { text-align: left; }
+}
+.panels { display: grid; gap: 1.75rem; grid-template-columns: 1fr; align-items: stretch; }
+/* Same arrangement as the captured home page (content/pages/home.json "position"): the two main apps side by
+   side, lower left and lower right, and the forms panel across the bottom. The Start Here text refers to them so. */
+@media (min-width: 900px) {
+  .panels { grid-template-columns: repeat(2, 1fr); gap: 1.75rem; }
+  .panel--wide { grid-column: 1 / -1; }
+}
+
+@media print {
+  .site-nav, .skip-link, .btn-contact, .hero-scene, .panel-art { display: none !important; }
+  body { background: #fff; font-size: 12pt; }
+  .paper, .panel { border: 1px solid #000; box-shadow: none; }
+  a { color: #000; }
+}

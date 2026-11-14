@@ -1,0 +1,21 @@
+{
+ "request": {
+  "method": "PATCH",
+  "path": "/sessions",
+  "body": {
+   "session_key": "pre9A9pNrqO6yMLu7Imutt3H",
+   "app_session_id": "34177766",
+   "update_type": "submission",
+   "variables": {},
+   "visited_block_id": "894079",
+   "loop_index": null
+  }
+ },
+ "status": 200,
+ "response": {
+  "success": false,
+  "errors": {
+   "1154985": "Required"
+  }
+ }
+}

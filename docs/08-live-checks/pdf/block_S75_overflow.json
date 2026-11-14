@@ -1,0 +1,171 @@
+{
+ "block": {
+  "id": "1571097",
+  "subquestion": "**The End-- Your Misdemeanor  Expungement Petitiion**\n\n\nClick below for your completed Misdemeanor petition. It will download.   No copy is saved in the App after it is closed.\n\n\nYou should read the petition carefully before closing this window. Not only to make sure it is accurate, but to ensure that all of your answers were completely transcribed into the petition. Some of the blanks on the state form may  not be large enough to accept all of your answer. If your complete answer is not in the form you can rephrase or shorten your answer. You can complete it using an addendum, which can be a simple typed or handwritten sheet.\n\n\n\nAfter the petition is downloaded you should be able to open it and make correction. And of course, you may correct or add to it by hand after it is printed.",
+  "type": "info",
+  "fields": [
+   {
+    "id": "1732141",
+    "label": "",
+    "immutableVariableName": "___ivn_28",
+    "datatype": "acknowledgement",
+    "required": true,
+    "order": 1,
+    "showIf": false,
+    "choices": [],
+    "default": true,
+    "showIfExpressions": null,
+    "listOptions": null,
+    "tableOptions": null,
+    "max": null,
+    "min": null,
+    "step": null,
+    "url": null,
+    "collapseBody": "",
+    "image": null,
+    "imageFilename": "",
+    "width": null,
+    "tableType": "table",
+    "tableVariableName": null,
+    "inline": false,
+    "workbaseSelectorDisplayColumnId": "",
+    "inlinePlaceholder": null
+   }
+  ],
+  "back_button": true,
+  "markdownAttachments": [],
+  "wordAttachments": [],
+  "pdfAttachments": [
+   {
+    "id": "32152",
+    "order": "1",
+    "scope": "14",
+    "blockId": "1571097",
+    "writable": true,
+    "templateId": "30938",
+    "templateName": " Misdemeanor  Conviction",
+    "globalTemplateId": "2*writable",
+    "attachmentFilename": "[V4] -[V87] -Misdemeanor-Conviction-Petition",
+    "attachConditionally": false,
+    "attachmentCondition": "",
+    "runtimeOrder": 1.0,
+    "kind": "pdf"
+   },
+   {
+    "id": "32151",
+    "order": null,
+    "scope": "14",
+    "blockId": "1571097",
+    "writable": true,
+    "templateId": "30936",
+    "templateName": "Addendum- Agencies-Misdemeaor-Conviction",
+    "globalTemplateId": "17*writable",
+    "attachmentFilename": "[V4] - [V87]  - Addendum - Agencies",
+    "attachConditionally": true,
+    "attachmentCondition": "___ivn_b939362f13f54e159d1bc6e04f98afcb",
+    "runtimeOrder": null,
+    "kind": "pdf"
+   }
+  ],
+  "fileAttachments": [],
+  "stripe_secret": null,
+  "completed_payment": false,
+  "redirect_url": null,
+  "payment_amount": null,
+  "payment_currency": "USD",
+  "hellosign_mode": null,
+  "displayEmbeddedVariables": false,
+  "unembeddedVariableNames": null,
+  "currentProgress": null,
+  "errors": []
+ },
+ "attachment_condition_definitions": {
+  "___ivn_b939362f13f54e159d1bc6e04f98afcb": {
+   "mode": "expressions",
+   "expressions": [
+    {
+     "id": "3669062",
+     "key": "variableAssignmentExpressions",
+     "name": null,
+     "empty": false,
+     "order": 1,
+     "scope": "14",
+     "blockId": "1571093",
+     "context": "variableAssignment",
+     "fieldId": "",
+     "operator": {
+      "arity": 1,
+      "label": "character length",
+      "value": "string_length",
+      "whitelist": [],
+      "returnType": "number",
+      "leftHandOperandType": "string",
+      "rightHandOperandType": "n/a",
+      "additionalPermittedLeftHandOperandTypes": [],
+      "additionalPermittedRightHandOperandTypes": []
+     },
+     "askIfBlockId": "",
+     "leftHandValue": "___ivn_168",
+     "showIfFieldId": "",
+     "rightHandValue": "",
+     "linkingOperator": "",
+     "linkingReturnType": "number",
+     "operatorIdentifier": "string_length",
+     "leftHandSyntacticType": "variable",
+     "inlineTransformationId": null,
+     "rightHandSyntacticType": null,
+     "linkingOperatorIdentifier": "",
+     "variableAssignmentBlockId": "1571093",
+     "variableInlineTransformationId": null
+    },
+    {
+     "id": "3669109",
+     "key": "variableAssignmentExpressions",
+     "name": "Expression 2",
+     "empty": false,
+     "order": 2,
+     "scope": "14",
+     "blockId": "1571093",
+     "context": "variableAssignment",
+     "fieldId": "",
+     "operator": "",
+     "askIfBlockId": "",
+     "leftHandValue": "250",
+     "showIfFieldId": "",
+     "rightHandValue": "",
+     "linkingOperator": {
+      "arity": 2,
+      "label": "\u2265",
+      "value": "number_greater_or_equal",
+      "whitelist": [],
+      "returnType": "boolean",
+      "leftHandOperandType": "number",
+      "rightHandOperandType": "number",
+      "additionalPermittedLeftHandOperandTypes": [],
+      "additionalPermittedRightHandOperandTypes": []
+     },
+     "linkingReturnType": "boolean",
+     "operatorIdentifier": "",
+     "leftHandSyntacticType": "constant",
+     "inlineTransformationId": null,
+     "rightHandSyntacticType": null,
+     "linkingOperatorIdentifier": "number_greater_or_equal",
+     "variableAssignmentBlockId": "1571093",
+     "variableInlineTransformationId": null
+    }
+   ]
+  },
+  "___shortcut_b939362f13f54e159d1bc6e04f98afcb_false": {
+   "mode": "expressions",
+   "expressions": [
+    {
+     "order": 1,
+     "leftHandValue": "___ivn_b939362f13f54e159d1bc6e04f98afcb",
+     "rightHandValue": "",
+     "operatorIdentifier": "boolean_not",
+     "linkingOperatorIdentifier": null
+    }
+   ]
+  }
+ }
+}

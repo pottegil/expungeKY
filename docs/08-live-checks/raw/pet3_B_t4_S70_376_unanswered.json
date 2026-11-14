@@ -1,0 +1,34 @@
+{
+ "note": "Same session, S70 submitted via fetch from the page (same cookie), M_Enhanc = Yes, ___ivn_376 omitted.",
+ "request": {
+  "method": "PATCH",
+  "path": "/sessions",
+  "body": {
+   "session_key": "[session key]",
+   "app_session_id": "34177982",
+   "update_type": "submission",
+   "variables": {
+    "___ivn_368": false,
+    "___ivn_369": false,
+    "___ivn_370": true,
+    "___ivn_372": false
+   },
+   "visited_block_id": "1571095",
+   "loop_index": null
+  }
+ },
+ "response": {
+  "status": 200,
+  "success": true,
+  "block": "loop-review",
+  "screen": "S47",
+  "type": "loop_review",
+  "back_button": false,
+  "loop_variable_in_progress": "___ivn_14",
+  "values": {
+   "___ivn_14": [
+    null
+   ]
+  }
+ }
+}

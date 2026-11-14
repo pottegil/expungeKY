@@ -1,0 +1,15 @@
+---
+import { rewriteHrefs } from "../lib/links.ts";
+import { markEmptyHeadings } from "../lib/headings.ts";
+import type { FaqItem } from "../lib/content.ts";
+interface Props { items: FaqItem[] }
+const { items } = Astro.props;
+---
+<div class="faq">
+  {items.map((it) => (
+    <details class="faq-item" id={it.anchor ?? undefined}>
+      <summary><span class="faq-q" set:html={rewriteHrefs(it.questionHtml)} /></summary>
+      <div class="faq-a prose" set:html={markEmptyHeadings(rewriteHrefs(it.answerHtml))} />
+    </details>
+  ))}
+</div>

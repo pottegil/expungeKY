@@ -1,0 +1,138 @@
+{
+ "description": "variant_NC_Acquittal with ___ivn_170 = [V170] followed by X to 260 characters",
+ "target": "1571126",
+ "path": [
+  [
+   "1571027",
+   {}
+  ],
+  [
+   "1571028",
+   {
+    "___ivn_4": "[V4]",
+    "___ivn_5": "[V5]",
+    "___ivn_6": "[V6]",
+    "___ivn_7": "[V7]",
+    "___ivn_8": "[V8]",
+    "___ivn_9": "[V9]",
+    "___ivn_12": "[V12]"
+   }
+  ],
+  [
+   "1571029",
+   {
+    "___ivn_82": true,
+    "___ivn_196": "[V196]",
+    "___ivn_599": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571043",
+   {
+    "___ivn_620": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571044",
+   {}
+  ],
+  [
+   "1571045",
+   {
+    "___ivn_588": true
+   }
+  ],
+  [
+   "1571046",
+   {
+    "___ivn_590": true
+   }
+  ],
+  [
+   "1571047",
+   {
+    "___ivn_594": true
+   }
+  ],
+  [
+   "1571048",
+   {
+    "___ivn_16": "Non Conviction"
+   }
+  ],
+  [
+   "1571098",
+   {
+    "___ivn_485": "DISTRICT",
+    "___ivn_121": "[V121]",
+    "___ivn_123": "[V123]",
+    "___ivn_124": "[V124]",
+    "___ivn_139": "[V139]",
+    "___ivn_138": "[V138]",
+    "___ivn_131": "[V131]",
+    "___ivn_662": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571100",
+   {
+    "___ivn_521": "[V521]",
+    "___ivn_522": "[V522]",
+    "___ivn_523": "[V523]",
+    "___ivn_524": "[V524]",
+    "___ivn_525": "[V525]",
+    "___ivn_526": "[V526]",
+    "___ivn_666": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571102",
+   {
+    "___ivn_e99c07d2e8c44e16ba8128c1f0299462": {
+     "yes": false
+    }
+   }
+  ],
+  [
+   "1571107",
+   {
+    "___ivn_261": "Acquittal"
+   }
+  ],
+  [
+   "1571108",
+   {
+    "___ivn_550": "Yes"
+   }
+  ],
+  [
+   "1571109",
+   {
+    "___ivn_540": "No"
+   }
+  ],
+  [
+   "1571110",
+   {
+    "___ivn_274": true
+   }
+  ],
+  [
+   "1571122",
+   {
+    "___ivn_170": "[V170]XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "___ivn_670": {
+     "Yes": false
+    }
+   }
+  ]
+ ]
+}

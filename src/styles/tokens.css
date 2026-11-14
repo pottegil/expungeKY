@@ -1,0 +1,39 @@
+/*
+  Design tokens. Contrast ratios (WCAG 2.x, computed; AA needs 4.5:1 for text, 3:1 for UI shapes):
+    ink   #1B2340 on cream #FFFBF2 ........ 14.9   ink on white #FFFFFF ........ 15.4
+    ink   #1B2340 on yellow #FFC93C ....... 10.1   ink on mint #D5F0E1 ......... 12.8
+    ink   #1B2340 on sky #CFE0FF .......... 11.6   ink on pale blue #EEF3FF .... 13.9
+    blue  #1D4ED8 on white ................. 6.7   blue on cream ................ 6.5   blue on pale blue ... 6.0
+    white #FFFFFF on blue #1D4ED8 .......... 6.7   (CONTACT button)
+    white #FFFFFF on green #1A7A50 ......... 5.3   (green panel button icon, 3:1 needed)
+    red   #9B1C1C on pale red #FDECEC ...... 7.1   (law-change banner text)
+    muted #4A5273 on white ................. 7.7   muted on cream ............... 7.4
+    focus ring ink #1B2340 on cream/white .. 14.9+
+*/
+:root {
+  --ink: #1b2340;
+  --muted: #4a5273;
+  --cream: #fffbf2;
+  --white: #ffffff;
+  --blue: #1d4ed8;
+  --blue-dark: #1e40af;
+  --blue-pale: #eef3ff;
+  --sky: #cfe0ff;
+  --yellow: #ffc93c;
+  --yellow-pale: #fff0c2;
+  --green: #1a7a50;
+  --mint: #d5f0e1;
+  --red: #9b1c1c;
+  --red-border: #c62828;
+  --red-tint: #fdecec;
+  --visited: #5b21b6;
+
+  --font: "Nunito Variable", ui-rounded, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --line: 2px solid var(--ink);
+  --sticker: 4px 4px 0 var(--ink);
+  --sticker-sm: 3px 3px 0 var(--ink);
+  --measure: 70ch;
+  --header-nav-bp: 900px;
+}
