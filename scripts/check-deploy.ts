@@ -35,6 +35,16 @@ for (const path of ["/start-here/", "/faq/", "/about/", "/contact/", "/find-out-
   check(res.status === 200 && sha.startsWith(want.sha256Prefix), `mirrored PDF is served byte-identical (${res.status})`);
   check((res.headers.get("x-robots-tag") ?? "").includes("noindex"), "mirrored PDF has X-Robots-Tag: noindex");
 }
+// No third-party tracking: Cloudflare must not inject its analytics beacon into our pages, and every response must
+// carry no-transform so that it cannot.
+for (const path of ["/", "/faq/", "/contact/", "/eligibility/", "/petition/"]) {
+  const res = await fetch(new URL(path, base), { headers: { "user-agent": "Mozilla/5.0 (deploy check)" } });
+  const html = await res.text();
+  check(!/cloudflareinsights|beacon\.min\.js/i.test(html), `${path} has no injected analytics script`);
+  check(/no-transform/i.test(res.headers.get("cache-control") ?? ""), `${path} sends Cache-Control: no-transform`);
+  const external = [...html.matchAll(/<(?:script|link|img|iframe)[^>]+(?:src|href)="(https?:\/\/[^"]+)"/g)].map((m) => m[1]);
+  check(external.length === 0, `${path} loads nothing from other sites at page load (${external.slice(0, 2).join(", ")})`);
+}
 const http = await fetch(base.replace(/^https:/, "http:"), { redirect: "manual" });
 check(http.status >= 300 && http.status < 400 && (http.headers.get("location") ?? "").startsWith("https://"), `http redirects to https (${http.status})`);
 

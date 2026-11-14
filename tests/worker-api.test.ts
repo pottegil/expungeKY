@@ -24,7 +24,7 @@ describe("common response rules", () => {
     ];
     for (const r of responses) {
       expect(r.headers.get("Content-Type")).toContain("application/json");
-      expect(r.headers.get("Cache-Control")).toBe("no-store");
+      expect(r.headers.get("Cache-Control")).toBe("no-store, no-transform");
       expect(r.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
       for (const [k, v] of Object.entries(SECURITY_HEADERS)) expect(r.headers.get(k)).toBe(v);
       expect(r.headers.get("Access-Control-Allow-Origin")).toBeNull();
@@ -54,7 +54,7 @@ describe("common response rules", () => {
     const { env } = makeEnv();
     const r = await call(env, "/api/config");
     expect(r.status).toBe(200);
-    expect(r.headers.get("Cache-Control")).toBe("public, max-age=300");
+    expect(r.headers.get("Cache-Control")).toBe("public, max-age=300, no-transform");
     expect(await r.json()).toEqual({ turnstileSiteKey: "site-key-abc" });
   });
 });

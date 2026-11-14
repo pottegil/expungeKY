@@ -1,4 +1,4 @@
-import { headersFor } from "../shared/headers.ts";
+import { headersFor, withNoTransform } from "../shared/headers.ts";
 import { handleApi, type ApiEnv } from "./api.ts";
 
 export interface Env extends ApiEnv {
@@ -23,5 +23,6 @@ export function withSiteHeaders(response: Response, siteEnv: string | undefined)
   for (const [name, value] of Object.entries(headersFor(siteEnv))) {
     out.headers.set(name, value);
   }
+  out.headers.set("Cache-Control", withNoTransform(out.headers.get("Cache-Control")));
   return out;
 }

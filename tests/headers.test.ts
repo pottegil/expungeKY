@@ -37,3 +37,14 @@ describe("security headers", () => {
     expect(res.status).toBe(404);
   });
 });
+
+describe("no-transform (keeps Cloudflare from injecting its analytics script)", () => {
+  it("is added to every Worker response, keeping existing directives", async () => {
+    const res = await call("/", { SITE_ENV: "test" });
+    expect(res.headers.get("Cache-Control")).toContain("no-transform");
+    const { withNoTransform } = await import("../src/shared/headers.ts");
+    expect(withNoTransform("no-store")).toBe("no-store, no-transform");
+    expect(withNoTransform("public, no-transform")).toBe("public, no-transform");
+    expect(withNoTransform(null)).toContain("no-transform");
+  });
+});
