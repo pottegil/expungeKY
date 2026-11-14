@@ -1,0 +1,38 @@
+{
+ "request": {
+  "method": "PATCH",
+  "path": "/sessions",
+  "body": {
+   "session_key": "[session key]",
+   "app_session_id": "34177966",
+   "update_type": "submission",
+   "variables": {
+    "___ivn_590": true
+   },
+   "visited_block_id": "1571046",
+   "loop_index": null
+  }
+ },
+ "status": 200,
+ "response": {
+  "success": true,
+  "session_id": "34177966",
+  "block_id": "1571047",
+  "screen": "S18",
+  "type": "info",
+  "back_button": true,
+  "fields": [
+   {
+    "var": "___ivn_594",
+    "datatype": "acknowledgement",
+    "required": true,
+    "max": null,
+    "default": true,
+    "showIf": false
+   }
+  ],
+  "errors": [],
+  "loop_variable_in_progress": "___ivn_14",
+  "values": {}
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "request": {
+  "method": "PATCH",
+  "path": "/sessions/back",
+  "body": {
+   "session_key": "[session key]",
+   "app_session_id": "34177966"
+  }
+ },
+ "status": 200,
+ "response": {
+  "success": true,
+  "session_id": "34177966",
+  "block_id": "1571029",
+  "screen": "S03",
+  "type": "question",
+  "back_button": true,
+  "fields": [
+   {
+    "var": "___ivn_82",
+    "datatype": "yesnoradio",
+    "required": true,
+    "max": null,
+    "default": true,
+    "showIf": false
+   },
+   {
+    "var": "___ivn_196",
+    "datatype": "text",
+    "required": false,
+    "max": 120.0,
+    "default": "[V196]",
+    "showIf": true
+   },
+   {
+    "var": "___ivn_599",
+    "datatype": "checkboxes",
+    "required": true,
+    "max": null,
+    "default": {
+     "Yes": false
+    },
+    "showIf": false
+   }
+  ],
+  "errors": [],
+  "loop_variable_in_progress": null,
+  "values": {}
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "note": "Real client (browser pane), session 34177982, S70 (block 1571095). Notes identified by variable. Visible = in the rendered DOM text. Radios clicked in the UI; no network requests were sent by the clicks.",
+ "S70_visibility": {
+  "a_before_answering": {
+   "visible_notes": [
+    "___ivn_434 (feedback/suggestion link)"
+   ],
+   "hidden": [
+    "___ivn_374",
+    "___ivn_375",
+    "___ivn_377",
+    "___ivn_378"
+   ],
+   "question_376_shown": false
+  },
+  "b_M_Enhanc_No_others_eligible (368 No, 369 No, 370 No, 372 No)": {
+   "visible_notes": [
+    "___ivn_434"
+   ],
+   "hidden": [
+    "___ivn_374",
+    "___ivn_375",
+    "___ivn_377",
+    "___ivn_378"
+   ],
+   "question_376_shown": false
+  },
+  "c_M_Enhanc_Yes_376_unanswered": {
+   "visible_notes": [
+    "___ivn_434"
+   ],
+   "hidden": [
+    "___ivn_374",
+    "___ivn_375",
+    "___ivn_377",
+    "___ivn_378"
+   ],
+   "question_376_shown": true
+  },
+  "d_M_Enhanc_Yes_376_Yes": {
+   "visible_notes": [
+    "___ivn_434"
+   ],
+   "hidden": [
+    "___ivn_374",
+    "___ivn_375",
+    "___ivn_377",
+    "___ivn_378"
+   ],
+   "question_376_shown": true
+  },
+  "e_M_Enhanc_Yes_376_No": {
+   "visible_notes": [
+    "___ivn_377 (not eligible, wait until enhancement period has passed)",
+    "___ivn_434"
+   ],
+   "hidden": [
+    "___ivn_374",
+    "___ivn_375",
+    "___ivn_378"
+   ],
+   "question_376_shown": true
+  }
+ }
+}
