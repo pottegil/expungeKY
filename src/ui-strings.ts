@@ -33,3 +33,6 @@ export const DOC_LABEL_TOO_LONG = "The label you typed is too long to fit on the
 
 /** Notice shown after a document is built when the label has characters that cannot be printed; the characters follow it (src/apps/Documents.tsx). */
 export const DOC_LABEL_CHANGED = "These characters in your label cannot be printed, so the printout shows a plain letter or ? instead:";
+
+/** Notice shown after a court form is built when some typed characters cannot be printed (petition app); the characters follow it (src/apps/Documents.tsx). */
+export const DOC_FORM_CHANGED = "These characters cannot be printed on the form, so it shows a plain letter or ? instead:";

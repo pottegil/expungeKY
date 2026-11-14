@@ -15,12 +15,23 @@ export class DocumentError extends Error {
 
 export interface BuiltDocument {
   bytes: Uint8Array;
-  /** Characters of the label that could not be printed as typed (deduplicated). */
+  /** Characters that could not be printed as typed (deduplicated): of the label (eligibility) or of the answers (petition). */
   substituted: string[];
+  /** Which notice to show when `substituted` is not empty. Default "label". */
+  substitutedIn?: "label" | "form";
+}
+
+/** What a builder is given for one download: the engine app and state, the offered attachment, and the user's label. */
+export interface DocumentRequest {
+  app: App;
+  state: State;
+  offered: OfferedAttachment;
+  /** The variable part of the filename (eligibility printouts); "" when the filename has none. */
+  label: string;
 }
 
 /** Builds one document in the browser. Supplied by the app wrapper (it lazy-loads the PDF code). */
-export type DocumentBuilder = (globalTemplateId: string, label: string) => Promise<BuiltDocument>;
+export type DocumentBuilder = (request: DocumentRequest) => Promise<BuiltDocument>;
 
 /**
  * The user's label for an offered attachment: the `{var}` parts of its filename, read from the answers. The engine's

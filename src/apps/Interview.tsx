@@ -110,7 +110,7 @@ export function Interview({ app, prepared, buildDocument, initial }: InterviewVi
   const offered = attachments(app, state);
   const documents =
     offered.length > 0 ? (
-      <Documents items={offered.map((o) => ({ offered: o, label: labelOf(app, state, o) }))} build={buildDocument} />
+      <Documents items={offered.map((o) => ({ offered: o, label: labelOf(app, state, o) }))} build={buildDocument} app={app} state={state} />
     ) : undefined;
 
   return (

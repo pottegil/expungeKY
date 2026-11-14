@@ -294,7 +294,7 @@ describe("documents", () => {
     const doc = q(".doc-button");
     expect(textOf(doc)).toBe("My label - Answers_Felony_Pardon");
     await click(doc);
-    expect(build).toHaveBeenCalledWith("12", "My label");
+    expect(build).toHaveBeenCalledWith(expect.objectContaining({ label: "My label", offered: expect.objectContaining({ globalTemplateId: "12" }) }));
     expect(created.length).toBe(1);
     expect(created[0]!.type).toBe("application/pdf");
   });

@@ -2,6 +2,7 @@
 import { h, render } from "preact";
 import { act } from "preact/test-utils";
 import { Interview } from "../../src/apps/Interview.tsx";
+import type { DocumentBuilder } from "../../src/apps/documents.ts";
 import { prepareApp } from "../../src/apps/prepare.ts";
 import type { App, State } from "../../src/engine/index.ts";
 
@@ -17,12 +18,12 @@ export interface Mounted {
   unmount(): void;
 }
 
-export async function mountInterview(app: App, initial?: State): Promise<Mounted> {
+export async function mountInterview(app: App, initial?: State, buildDocument?: DocumentBuilder): Promise<Mounted> {
   const prepared = prepareApp(app.content as never);
   const host = document.createElement("div");
   document.body.appendChild(host);
   await act(() => {
-    render(h(Interview, { app, prepared, initial }), host);
+    render(h(Interview, { app, prepared, initial, buildDocument }), host);
   });
   const q = <T extends Element = HTMLElement>(sel: string): T => host.querySelector<T>(sel)!;
   const qa = (sel: string): HTMLElement[] => [...host.querySelectorAll<HTMLElement>(sel)];

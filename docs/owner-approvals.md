@@ -187,6 +187,7 @@ change because the layout changed (Start Here panel positions, 07 §B4).
 | N07 | new:document-error | (none) | `Your document could not be prepared. Please try again.` | approved |
 | N08 | new:label-too-long | (none) | `The label you typed is too long to fit on the printout. Please go back and make it shorter.` | approved |
 | N09 | new:label-characters-changed | (none) | `These characters in your label cannot be printed, so the printout shows a plain letter or ? instead:` | approved |
+| N10 | new:form-characters-changed | (none) | `These characters cannot be printed on the form, so it shows a plain letter or ? instead:` | proposed |
 
 Notes:
 
@@ -200,6 +201,9 @@ Notes:
   on the test site: N05 is shown if the browser has JavaScript switched off; N06 while a printout is being made; N07 if
   making it fails; N08 if the optional label is too long to fit on the printout; N09 if the label has characters the
   printout cannot show (for example "Ł" prints as "L").
+- **N10.** Shown in the petition app after a court form is made, only if the user typed characters the form's fonts
+  cannot print (Chinese, Japanese, Korean, Arabic, Hebrew, emoji), followed by those characters. Already in use on the
+  test site. Not yet approved.
 - **N01–N04.** Small navigation labels the old site did not have, needed for phones and for screen-reader and keyboard
   users. Unlike the other rows they are already in use on the test site, because the pages cannot work accessibly without
   them. N01 is a link shown only to keyboard users; N02 is the button that opens the menu on a phone; N03 is read aloud by

@@ -150,25 +150,20 @@ describe("links", () => {
   });
 });
 
-describe("documents (not generated yet)", () => {
-  it("S57 shows each offered document as a non-interactive item with the engine's filename", async () => {
+describe("documents", () => {
+  it("S57 offers each document as a download control with the engine's filename (generation: tests/app-documents-petition.test.ts)", async () => {
     const state = stateAt("S57", (e) => (e.to_attachments ?? []).length > 0);
     const offered = attachments(app, state);
     expect(offered.length).toBeGreaterThan(0);
-    m = await mountInterview(app, state);
+    m = await mountInterview(app, state, async () => ({ bytes: new Uint8Array([37, 80, 68, 70]), substituted: [] }));
     expect(m.screenId()).toBe("S57");
     const rows = m.qa(".docs li");
     expect(rows.map((r) => r.querySelector("[data-part=filename]")!.textContent)).toEqual(offered.map((o) => o.filename));
     for (const r of rows) {
-      expect(r.getAttribute("aria-disabled")).toBe("true");
+      expect(r.getAttribute("aria-disabled")).toBeNull();
       expect(r.querySelector("svg.doc-icon")).not.toBeNull();
-      expect(r.querySelector("button, a, input, [tabindex]")).toBeNull();
+      expect(r.querySelectorAll("button.doc-button")).toHaveLength(1);
     }
-    // clicking does nothing: no download is started
-    const create = vi.fn();
-    vi.stubGlobal("URL", Object.assign(URL, { createObjectURL: create }));
-    await m.click(rows[0]!);
-    expect(create).not.toHaveBeenCalled();
   });
 });
 

@@ -1,7 +1,7 @@
 // Download controls for the documents offered on a screen. The PDF code is only loaded after a click.
 import { useState } from "preact/hooks";
-import type { OfferedAttachment } from "../engine/index.ts";
-import { DOC_ERROR, DOC_LABEL_CHANGED, DOC_LABEL_TOO_LONG, DOC_PREPARING } from "../ui-strings.ts";
+import type { App, OfferedAttachment, State } from "../engine/index.ts";
+import { DOC_ERROR, DOC_FORM_CHANGED, DOC_LABEL_CHANGED, DOC_LABEL_TOO_LONG, DOC_PREPARING } from "../ui-strings.ts";
 import { DocumentError, downloadName, saveBytes, type DocumentBuilder } from "./documents.ts";
 
 export interface DocumentItem {
@@ -22,16 +22,16 @@ function FileIcon() {
   );
 }
 
-function DocumentRow({ item, build }: { item: DocumentItem; build: DocumentBuilder }) {
+function DocumentRow({ item, build, app, state }: { item: DocumentItem; build: DocumentBuilder; app: App; state: State }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const busy = status.kind === "busy";
   async function run(): Promise<void> {
     if (busy) return;
     setStatus({ kind: "busy" });
     try {
-      const doc = await build(item.offered.globalTemplateId, item.label);
+      const doc = await build({ app, state, offered: item.offered, label: item.label });
       saveBytes(doc.bytes, downloadName(item.offered.filename));
-      setStatus(doc.substituted.length > 0 ? { kind: "notice", message: `${DOC_LABEL_CHANGED} ${doc.substituted.join(" ")}` } : { kind: "idle" });
+      setStatus(doc.substituted.length > 0 ? { kind: "notice", message: `${doc.substitutedIn === "form" ? DOC_FORM_CHANGED : DOC_LABEL_CHANGED} ${doc.substituted.join(" ")}` } : { kind: "idle" });
     } catch (e) {
       setStatus({ kind: "error", message: e instanceof DocumentError && e.kind === "label-too-long" ? DOC_LABEL_TOO_LONG : DOC_ERROR });
     }
@@ -66,13 +66,13 @@ function StaticDocumentRow({ item }: { item: DocumentItem }) {
 }
 
 /** With no `build` the items are shown as non-interactive entries (an app whose generator is not plugged in yet). */
-export function Documents({ items, build }: { items: DocumentItem[]; build?: DocumentBuilder }) {
+export function Documents({ items, build, app, state }: { items: DocumentItem[]; build?: DocumentBuilder; app: App; state: State }) {
   if (items.length === 0) return null;
   return (
     <ul class="docs">
       {items.map((it) => {
         const key = `${it.offered.globalTemplateId}-${it.offered.writable}`;
-        return build ? <DocumentRow key={key} item={it} build={build} /> : <StaticDocumentRow key={key} item={it} />;
+        return build ? <DocumentRow key={key} item={it} build={build} app={app} state={state} /> : <StaticDocumentRow key={key} item={it} />;
       })}
     </ul>
   );

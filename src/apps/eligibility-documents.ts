@@ -18,7 +18,8 @@ export function eligibilityDocumentBuilder(filesBase: string): DocumentBuilder {
     });
     return index;
   };
-  return async (globalTemplateId, label): Promise<BuiltDocument> => {
+  return async ({ offered, label }): Promise<BuiltDocument> => {
+    const globalTemplateId = offered.globalTemplateId;
     try {
       const [pdf, entries] = await Promise.all([import("../pdf/eligibility-printout.ts"), loadIndex()]);
       const entry = Object.values(entries).find((e) => e.globalTemplateId === globalTemplateId);

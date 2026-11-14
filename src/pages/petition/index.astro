@@ -13,5 +13,5 @@ const slim = engineContent(content);
 ---
 <Base title={content.app.title} paper={false} wrapperClass="page-app">
   <noscript><p class="app-noscript">{APP_NEEDS_JS}</p></noscript>
-  <PetitionApp client:load content={slim} prepared={prepared} />
+  <PetitionApp client:load content={slim} prepared={prepared} filesBase="/app-files/petition/" />
 </Base>
