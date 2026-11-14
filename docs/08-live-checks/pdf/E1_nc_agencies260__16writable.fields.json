@@ -1,0 +1,86 @@
+[
+ {
+  "name": "NC_Related_Case_Label",
+  "type": "TextField",
+  "value": "",
+  "page": "1"
+ },
+ {
+  "name": "NC_Court",
+  "type": "TextField",
+  "value": "DISTRICT",
+  "page": "1"
+ },
+ {
+  "name": "NC_County",
+  "type": "TextField",
+  "value": "[V123]",
+  "page": "1"
+ },
+ {
+  "name": "NC_Division",
+  "type": "TextField",
+  "value": "[V124]",
+  "page": "1"
+ },
+ {
+  "name": "NC_other_Ct_Case_No",
+  "type": "TextField",
+  "value": "",
+  "page": "1"
+ },
+ {
+  "name": "Personal_Information",
+  "type": "TextField",
+  "value": "[V12]",
+  "page": "1"
+ },
+ {
+  "name": "Full_Name",
+  "type": "TextField",
+  "value": "[V4]",
+  "page": "1"
+ },
+ {
+  "name": "Street_Address",
+  "type": "TextField",
+  "value": "[V5]",
+  "page": "1"
+ },
+ {
+  "name": "City__State__Zip_Code",
+  "type": "TextField",
+  "value": "[V6]",
+  "page": "1"
+ },
+ {
+  "name": "Phone_Number",
+  "type": "TextField",
+  "value": "[V7]",
+  "page": "1"
+ },
+ {
+  "name": "DOB",
+  "type": "TextField",
+  "value": "[V8]",
+  "page": "1"
+ },
+ {
+  "name": "SSN",
+  "type": "TextField",
+  "value": "[V9]",
+  "page": "1"
+ },
+ {
+  "name": "NC_Agencies*t*182706",
+  "type": "TextField",
+  "value": "[V170]XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+  "page": "1"
+ },
+ {
+  "name": "NC_Case_No",
+  "type": "TextField",
+  "value": "[V121]",
+  "page": "1"
+ }
+]

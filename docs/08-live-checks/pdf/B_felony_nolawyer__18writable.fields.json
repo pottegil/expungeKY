@@ -1,0 +1,1004 @@
+[
+ {
+  "name": "F_Multiple_(1)(d) is true*t*186652",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "4"
+ },
+ {
+  "name": "F_Case_Number",
+  "type": "TextField",
+  "value": "[V22]",
+  "page": "2"
+ },
+ {
+  "name": "F_Multiple_(1)(d) is true*t*182977",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "1"
+ },
+ {
+  "name": "F_Multiple_List_Felonies is false*t*182739",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "1"
+ },
+ {
+  "name": "F_Pardon is true",
+  "type": "CheckBox",
+  "value": "on",
+  "page": "1"
+ },
+ {
+  "name": "F_Pardon is true*t*182745",
+  "type": "CheckBox",
+  "value": "on",
+  "page": "4"
+ },
+ {
+  "name": "See_Addendum*t*182717",
+  "type": "TextField",
+  "value": "",
+  "page": "7"
+ },
+ {
+  "name": "Left_Blank*t*182716",
+  "type": "TextField",
+  "value": "",
+  "page": "7"
+ },
+ {
+  "name": "F_Case_Number",
+  "type": "TextField",
+  "value": "[V22]",
+  "page": "7"
+ },
+ {
+  "name": "F_Addl_Info_case",
+  "type": "TextField",
+  "value": "[V78]",
+  "page": "4"
+ },
+ {
+  "name": "Personal_Information",
+  "type": "TextField",
+  "value": "[V12]",
+  "page": "4"
+ },
+ {
+  "name": "F_Lower_Ct_Label",
+  "type": "TextField",
+  "value": "",
+  "page": "4"
+ },
+ {
+  "name": "F_Lower_Ct_Case_No",
+  "type": "TextField",
+  "value": "",
+  "page": "4"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "4"
+ },
+ {
+  "name": "Full_Name",
+  "type": "TextField",
+  "value": "[V4]",
+  "page": "3"
+ },
+ {
+  "name": "Attorney_Name_Address_Phone",
+  "type": "TextField",
+  "value": "",
+  "page": "3"
+ },
+ {
+  "name": "AttorneyB",
+  "type": "TextField",
+  "value": "",
+  "page": "3"
+ },
+ {
+  "name": "F_Case_Number",
+  "type": "TextField",
+  "value": "[V22]",
+  "page": "3"
+ },
+ {
+  "name": "See_Addendum*t*182713",
+  "type": "TextField",
+  "value": "",
+  "page": "2"
+ },
+ {
+  "name": "See_Addendum*t*182714",
+  "type": "TextField",
+  "value": "",
+  "page": "2"
+ },
+ {
+  "name": "Left_Blank*t*182712",
+  "type": "TextField",
+  "value": "",
+  "page": "2"
+ },
+ {
+  "name": "Left_Blank*t*182711",
+  "type": "TextField",
+  "value": "",
+  "page": "2"
+ },
+ {
+  "name": "F_Impact",
+  "type": "TextField",
+  "value": "",
+  "page": "2"
+ },
+ {
+  "name": "F_Addl_Info_case",
+  "type": "TextField",
+  "value": "[V78]",
+  "page": "1"
+ },
+ {
+  "name": "Personal_Information",
+  "type": "TextField",
+  "value": "[V12]",
+  "page": "1"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "1"
+ },
+ {
+  "name": "F_Lower_Ct_Label",
+  "type": "TextField",
+  "value": "",
+  "page": "1"
+ },
+ {
+  "name": "F_Lower_Ct_Case_No",
+  "type": "TextField",
+  "value": "",
+  "page": "1"
+ },
+ {
+  "name": "",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "7"
+ },
+ {
+  "name": "",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "7"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "7"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "7"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "7"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "7"
+ },
+ {
+  "name": "F_Agencies*t*182709",
+  "type": "TextField",
+  "value": "[V187]",
+  "page": "7"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "7"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "7"
+ },
+ {
+  "name": "",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "6"
+ },
+ {
+  "name": "F_Case_Number",
+  "type": "TextField",
+  "value": "[V22]",
+  "page": "6"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "5"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "5"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "5"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "5"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "5"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "5"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "5"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "5"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "5"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "5"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "5"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "5"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "5"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "5"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "5"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "5"
+ },
+ {
+  "name": "F_Case_Number",
+  "type": "TextField",
+  "value": "[V22]",
+  "page": "5"
+ },
+ {
+  "name": "",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "4"
+ },
+ {
+  "name": "",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "4"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "4"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "4"
+ },
+ {
+  "name": "F_Lower_CT_Charge_6",
+  "type": "TextField",
+  "value": "",
+  "page": "4"
+ },
+ {
+  "name": "F_Lower_CT_Charge_5",
+  "type": "TextField",
+  "value": "",
+  "page": "4"
+ },
+ {
+  "name": "F_Lower_CT_Charge_4",
+  "type": "TextField",
+  "value": "",
+  "page": "4"
+ },
+ {
+  "name": "F_Lower_CT_Charge_3",
+  "type": "TextField",
+  "value": "",
+  "page": "4"
+ },
+ {
+  "name": "F_Lower_CT_Charge_2",
+  "type": "TextField",
+  "value": "",
+  "page": "4"
+ },
+ {
+  "name": "F_Lower_CT_Charge_1",
+  "type": "TextField",
+  "value": "",
+  "page": "4"
+ },
+ {
+  "name": "F_Lower_Ct_Case_No",
+  "type": "TextField",
+  "value": "",
+  "page": "4"
+ },
+ {
+  "name": "F_Charge_6",
+  "type": "TextField",
+  "value": "[V511]",
+  "page": "4"
+ },
+ {
+  "name": "F_Charge_5",
+  "type": "TextField",
+  "value": "[V510]",
+  "page": "4"
+ },
+ {
+  "name": "F_Charge_4",
+  "type": "TextField",
+  "value": "[V509]",
+  "page": "4"
+ },
+ {
+  "name": "F_Charge_3",
+  "type": "TextField",
+  "value": "[V508]",
+  "page": "4"
+ },
+ {
+  "name": "F_Charge_2",
+  "type": "TextField",
+  "value": "[V507]",
+  "page": "4"
+ },
+ {
+  "name": "F_Charge_1",
+  "type": "TextField",
+  "value": "[V506]",
+  "page": "4"
+ },
+ {
+  "name": "F_Arrest_Date",
+  "type": "TextField",
+  "value": "[V36]",
+  "page": "4"
+ },
+ {
+  "name": "SSN",
+  "type": "TextField",
+  "value": "[V9]",
+  "page": "4"
+ },
+ {
+  "name": "DOB",
+  "type": "TextField",
+  "value": "[V8]",
+  "page": "4"
+ },
+ {
+  "name": "F_Jail_ID",
+  "type": "TextField",
+  "value": "[V35]",
+  "page": "4"
+ },
+ {
+  "name": "Phone_Number",
+  "type": "TextField",
+  "value": "[V7]",
+  "page": "4"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "4"
+ },
+ {
+  "name": "City__State__Zip_Code",
+  "type": "TextField",
+  "value": "[V6]",
+  "page": "4"
+ },
+ {
+  "name": "Street_Address",
+  "type": "TextField",
+  "value": "[V5]",
+  "page": "4"
+ },
+ {
+  "name": "Full_Name",
+  "type": "TextField",
+  "value": "[V4]",
+  "page": "4"
+ },
+ {
+  "name": "F_Division",
+  "type": "TextField",
+  "value": "[V34]",
+  "page": "4"
+ },
+ {
+  "name": "F_County",
+  "type": "TextField",
+  "value": "[V33]",
+  "page": "4"
+ },
+ {
+  "name": "F_Court",
+  "type": "TextField",
+  "value": "CIRCUIT",
+  "page": "4"
+ },
+ {
+  "name": "F_Case_Number",
+  "type": "TextField",
+  "value": "[V22]",
+  "page": "4"
+ },
+ {
+  "name": "",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "3"
+ },
+ {
+  "name": "",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "3"
+ },
+ {
+  "name": "",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "3"
+ },
+ {
+  "name": "",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "3"
+ },
+ {
+  "name": "",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "3"
+ },
+ {
+  "name": "",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "3"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "3"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "3"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "3"
+ },
+ {
+  "name": "F_Single_(1)(d) is true*t*182722",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "4"
+ },
+ {
+  "name": "F_On_List is true*t*182720",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "4"
+ },
+ {
+  "name": "F_On_List is true*t*182719",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "4"
+ },
+ {
+  "name": "See_Addendum*t*182718",
+  "type": "TextField",
+  "value": "",
+  "page": "7"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "3"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "3"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "3"
+ },
+ {
+  "name": "F_Add_Info_for_Judge",
+  "type": "TextField",
+  "value": "",
+  "page": "2"
+ },
+ {
+  "name": "F_difference",
+  "type": "TextField",
+  "value": "",
+  "page": "2"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "2"
+ },
+ {
+  "name": "F_Law_Abiding",
+  "type": "TextField",
+  "value": "",
+  "page": "2"
+ },
+ {
+  "name": "F_You_Have_Changed",
+  "type": "TextField",
+  "value": "",
+  "page": "2"
+ },
+ {
+  "name": "F_Rehab_Out",
+  "type": "TextField",
+  "value": "",
+  "page": "2"
+ },
+ {
+  "name": "F_Rehab_in_Prison",
+  "type": "TextField",
+  "value": "",
+  "page": "2"
+ },
+ {
+  "name": "F_Victims",
+  "type": "TextField",
+  "value": "[V512]",
+  "page": "2"
+ },
+ {
+  "name": "F_Single_(1)(d) is true*t*182741",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "1"
+ },
+ {
+  "name": "F_Single_Incident is true*t*182740",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "1"
+ },
+ {
+  "name": "F_Lower_CT_Charge_6",
+  "type": "TextField",
+  "value": "",
+  "page": "1"
+ },
+ {
+  "name": "F_Lower_CT_Charge_5",
+  "type": "TextField",
+  "value": "",
+  "page": "1"
+ },
+ {
+  "name": "F_Lower_CT_Charge_4",
+  "type": "TextField",
+  "value": "",
+  "page": "1"
+ },
+ {
+  "name": "F_Lower_CT_Charge_3",
+  "type": "TextField",
+  "value": "",
+  "page": "1"
+ },
+ {
+  "name": "F_Lower_CT_Charge_2",
+  "type": "TextField",
+  "value": "",
+  "page": "1"
+ },
+ {
+  "name": "F_Lower_CT_Charge_1",
+  "type": "TextField",
+  "value": "",
+  "page": "1"
+ },
+ {
+  "name": "F_Lower_Ct_Case_No",
+  "type": "TextField",
+  "value": "",
+  "page": "1"
+ },
+ {
+  "name": "F_Charge_6",
+  "type": "TextField",
+  "value": "[V511]",
+  "page": "1"
+ },
+ {
+  "name": "F_Charge_5",
+  "type": "TextField",
+  "value": "[V510]",
+  "page": "1"
+ },
+ {
+  "name": "F_Charge_4",
+  "type": "TextField",
+  "value": "[V509]",
+  "page": "1"
+ },
+ {
+  "name": "F_Charge_3",
+  "type": "TextField",
+  "value": "[V508]",
+  "page": "1"
+ },
+ {
+  "name": "F_Charge_2",
+  "type": "TextField",
+  "value": "[V507]",
+  "page": "1"
+ },
+ {
+  "name": "F_Charge_1",
+  "type": "TextField",
+  "value": "[V506]",
+  "page": "1"
+ },
+ {
+  "name": "F_Arrest_Date",
+  "type": "TextField",
+  "value": "[V36]",
+  "page": "1"
+ },
+ {
+  "name": "SSN",
+  "type": "TextField",
+  "value": "[V9]",
+  "page": "1"
+ },
+ {
+  "name": "DOB",
+  "type": "TextField",
+  "value": "[V8]",
+  "page": "1"
+ },
+ {
+  "name": "F_Jail_ID",
+  "type": "TextField",
+  "value": "[V35]",
+  "page": "1"
+ },
+ {
+  "name": "Phone_Number",
+  "type": "TextField",
+  "value": "[V7]",
+  "page": "1"
+ },
+ {
+  "name": "City__State__Zip_Code",
+  "type": "TextField",
+  "value": "[V6]",
+  "page": "1"
+ },
+ {
+  "name": "Street_Address",
+  "type": "TextField",
+  "value": "[V5]",
+  "page": "1"
+ },
+ {
+  "name": "Full_Name*t*182738",
+  "type": "TextField",
+  "value": "[V4]",
+  "page": "1"
+ },
+ {
+  "name": "F_Division",
+  "type": "TextField",
+  "value": "[V34]",
+  "page": "1"
+ },
+ {
+  "name": "F_County",
+  "type": "TextField",
+  "value": "[V33]",
+  "page": "1"
+ },
+ {
+  "name": "F_Court",
+  "type": "TextField",
+  "value": "CIRCUIT",
+  "page": "1"
+ },
+ {
+  "name": "F_Case_Number",
+  "type": "TextField",
+  "value": "[V22]",
+  "page": "1"
+ },
+ {
+  "name": "Left_Blank*t*182715",
+  "type": "TextField",
+  "value": "",
+  "page": "7"
+ },
+ {
+  "name": "F_Agencies*t*182710",
+  "type": "TextField",
+  "value": "[V187]",
+  "page": "2"
+ },
+ {
+  "name": "F_Cond_Discharge*t*182708",
+  "type": "TextField",
+  "value": "Or the successful discharge  of a Conditionally Discharged Sentence",
+  "page": "5"
+ },
+ {
+  "name": "F_Cond_Discharge",
+  "type": "TextField",
+  "value": "Or the successful discharge  of a Conditionally Discharged Sentence",
+  "page": "1"
+ }
+]

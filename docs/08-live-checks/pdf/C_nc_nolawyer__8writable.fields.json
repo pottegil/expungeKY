@@ -1,0 +1,560 @@
+[
+ {
+  "name": "NC_DWP_60D_T is true",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "1"
+ },
+ {
+  "name": "NC_A_60D_T is true*t*182748",
+  "type": "CheckBox",
+  "value": "on",
+  "page": "1"
+ },
+ {
+  "name": "NC_A_60D_T is true*t*182690",
+  "type": "CheckBox",
+  "value": "on",
+  "page": "1"
+ },
+ {
+  "name": "NC_DWOP_M_1 is true",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "1"
+ },
+ {
+  "name": "NC_GJ_6_Mo_Ago? is true",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "1"
+ },
+ {
+  "name": "NC_Agencies*t*182701",
+  "type": "TextField",
+  "value": "[V170]",
+  "page": "1"
+ },
+ {
+  "name": "City__State__Zip_Code",
+  "type": "TextField",
+  "value": "[V6]",
+  "page": "1"
+ },
+ {
+  "name": "Street_Address",
+  "type": "TextField",
+  "value": "[V5]",
+  "page": "1"
+ },
+ {
+  "name": "Full_Name",
+  "type": "TextField",
+  "value": "[V4]",
+  "page": "1"
+ },
+ {
+  "name": "Attorney_Name_Address_Phone",
+  "type": "TextField",
+  "value": "",
+  "page": "4"
+ },
+ {
+  "name": "AttorneyB",
+  "type": "TextField",
+  "value": "",
+  "page": "4"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "4"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "4"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "4"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "4"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "4"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "4"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "4"
+ },
+ {
+  "name": "",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "3"
+ },
+ {
+  "name": "NC_DWOP_M_1 is true*t*182731",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "3"
+ },
+ {
+  "name": "NC_DWOP_F_3_Yr? is true*t*182730",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "3"
+ },
+ {
+  "name": "NC_Court",
+  "type": "TextField",
+  "value": "DISTRICT",
+  "page": "3"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "3"
+ },
+ {
+  "name": "NC_Charge_6",
+  "type": "TextField",
+  "value": "[V526]",
+  "page": "3"
+ },
+ {
+  "name": "NC_Charge_5",
+  "type": "TextField",
+  "value": "[V525]",
+  "page": "3"
+ },
+ {
+  "name": "NC_Charge_3",
+  "type": "TextField",
+  "value": "[V523]",
+  "page": "3"
+ },
+ {
+  "name": "NC_Charge_2",
+  "type": "TextField",
+  "value": "[V522]",
+  "page": "3"
+ },
+ {
+  "name": "NC_Charge_1",
+  "type": "TextField",
+  "value": "[V521]",
+  "page": "3"
+ },
+ {
+  "name": "NC_Arrest_Date",
+  "type": "TextField",
+  "value": "[V139]",
+  "page": "3"
+ },
+ {
+  "name": "SSN",
+  "type": "TextField",
+  "value": "[V9]",
+  "page": "3"
+ },
+ {
+  "name": "DOB",
+  "type": "TextField",
+  "value": "[V8]",
+  "page": "3"
+ },
+ {
+  "name": "NC_jail_ID",
+  "type": "TextField",
+  "value": "[V138]",
+  "page": "3"
+ },
+ {
+  "name": "City__State__Zip_Code",
+  "type": "TextField",
+  "value": "[V6]",
+  "page": "3"
+ },
+ {
+  "name": "Street_Address",
+  "type": "TextField",
+  "value": "[V5]",
+  "page": "3"
+ },
+ {
+  "name": "NC_Addition_Info",
+  "type": "TextField",
+  "value": "[V131]",
+  "page": "3"
+ },
+ {
+  "name": "Personal_Information",
+  "type": "TextField",
+  "value": "[V12]",
+  "page": "3"
+ },
+ {
+  "name": "Full_Name",
+  "type": "TextField",
+  "value": "[V4]",
+  "page": "3"
+ },
+ {
+  "name": "NC_Division",
+  "type": "TextField",
+  "value": "[V124]",
+  "page": "3"
+ },
+ {
+  "name": "NC_Case_No",
+  "type": "TextField",
+  "value": "[V121]",
+  "page": "3"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "3"
+ },
+ {
+  "name": "Phone_Number",
+  "type": "TextField",
+  "value": "[V7]",
+  "page": "3"
+ },
+ {
+  "name": "Attorney_Name_Address_Phone",
+  "type": "TextField",
+  "value": "",
+  "page": "2"
+ },
+ {
+  "name": "AttorneyB",
+  "type": "TextField",
+  "value": "",
+  "page": "2"
+ },
+ {
+  "name": "NC_GJ_6_Mo_Ago? is true*t*182732",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "3"
+ },
+ {
+  "name": "NC_other_Ct_Case_No",
+  "type": "TextField",
+  "value": "",
+  "page": "1"
+ },
+ {
+  "name": "NC_Related_Case_Label",
+  "type": "TextField",
+  "value": "",
+  "page": "3"
+ },
+ {
+  "name": "NC_Related_Case_Label",
+  "type": "TextField",
+  "value": "",
+  "page": "1"
+ },
+ {
+  "name": "NC_DWOP_F_3_Yr? is true",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "1"
+ },
+ {
+  "name": "NC_Charge_4",
+  "type": "TextField",
+  "value": "[V524]",
+  "page": "3"
+ },
+ {
+  "name": "NC_Court",
+  "type": "TextField",
+  "value": "DISTRICT",
+  "page": "1"
+ },
+ {
+  "name": "NC_DWP_60D_T is true*t*182729",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "3"
+ },
+ {
+  "name": "NC_Charge_1",
+  "type": "TextField",
+  "value": "[V521]",
+  "page": "1"
+ },
+ {
+  "name": "NC_County",
+  "type": "TextField",
+  "value": "[V123]",
+  "page": "3"
+ },
+ {
+  "name": "NC_Case_No",
+  "type": "TextField",
+  "value": "[V121]",
+  "page": "4"
+ },
+ {
+  "name": "Full_Name",
+  "type": "TextField",
+  "value": "[V4]",
+  "page": "2"
+ },
+ {
+  "name": "Personal_Information",
+  "type": "TextField",
+  "value": "[V12]",
+  "page": "1"
+ },
+ {
+  "name": "NC_Charge_2",
+  "type": "TextField",
+  "value": "[V522]",
+  "page": "1"
+ },
+ {
+  "name": "DOB",
+  "type": "TextField",
+  "value": "[V8]",
+  "page": "1"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "2"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "2"
+ },
+ {
+  "name": "NC_Case_No",
+  "type": "TextField",
+  "value": "[V121]",
+  "page": "2"
+ },
+ {
+  "name": "NC_GJ_6_Mo_Ago? is true",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "1"
+ },
+ {
+  "name": "NC_Charge_6",
+  "type": "TextField",
+  "value": "[V526]",
+  "page": "1"
+ },
+ {
+  "name": "NC_Charge_3",
+  "type": "TextField",
+  "value": "[V523]",
+  "page": "1"
+ },
+ {
+  "name": "NC_Charge_5",
+  "type": "TextField",
+  "value": "[V525]",
+  "page": "1"
+ },
+ {
+  "name": "NC_Charge_4",
+  "type": "TextField",
+  "value": "[V524]",
+  "page": "1"
+ },
+ {
+  "name": "NC_Arrest_Date",
+  "type": "TextField",
+  "value": "[V139]",
+  "page": "1"
+ },
+ {
+  "name": "SSN",
+  "type": "TextField",
+  "value": "[V9]",
+  "page": "1"
+ },
+ {
+  "name": "NC_jail_ID",
+  "type": "TextField",
+  "value": "[V138]",
+  "page": "1"
+ },
+ {
+  "name": "Phone_Number",
+  "type": "TextField",
+  "value": "[V7]",
+  "page": "1"
+ },
+ {
+  "name": "NC_Addition_Info",
+  "type": "TextField",
+  "value": "[V131]",
+  "page": "1"
+ },
+ {
+  "name": "NC_Division",
+  "type": "TextField",
+  "value": "[V124]",
+  "page": "1"
+ },
+ {
+  "name": "NC_County",
+  "type": "TextField",
+  "value": "[V123]",
+  "page": "1"
+ },
+ {
+  "name": "NC_Case_No",
+  "type": "TextField",
+  "value": "[V121]",
+  "page": "1"
+ },
+ {
+  "name": "",
+  "type": "TextField",
+  "value": "",
+  "page": "1"
+ },
+ {
+  "name": "NC_other_Ct_Case_No",
+  "type": "TextField",
+  "value": "",
+  "page": "3"
+ },
+ {
+  "name": "Left_Blank*t*182705",
+  "type": "TextField",
+  "value": "",
+  "page": "1"
+ },
+ {
+  "name": "Left_Blank*t*182704",
+  "type": "TextField",
+  "value": "",
+  "page": "1"
+ },
+ {
+  "name": "See_Addendum*t*182703",
+  "type": "TextField",
+  "value": "",
+  "page": "1"
+ },
+ {
+  "name": "See_Addendum*t*182702",
+  "type": "TextField",
+  "value": "",
+  "page": "1"
+ },
+ {
+  "name": "See_Addendum*t*182699",
+  "type": "TextField",
+  "value": "",
+  "page": "4"
+ },
+ {
+  "name": "See_Addendum*t*182698",
+  "type": "TextField",
+  "value": "",
+  "page": "4"
+ },
+ {
+  "name": "NC_Agencies*t*182700",
+  "type": "TextField",
+  "value": "[V170]",
+  "page": "4"
+ },
+ {
+  "name": "Left_Blank*t*182697",
+  "type": "TextField",
+  "value": "",
+  "page": "4"
+ },
+ {
+  "name": "NC_DWOP_F_3_Yr? is true",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "1"
+ },
+ {
+  "name": "NC_DWOP_M_1 is true",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "1"
+ },
+ {
+  "name": "NC_A_60D_T is true*t*182695",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "3"
+ },
+ {
+  "name": "NC_DWP_60D_T is true*t*182694",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "3"
+ },
+ {
+  "name": "NC_DWOP_F_3_Yr? is true*t*182693",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "3"
+ },
+ {
+  "name": "NC_DWOP_M_1 is true*t*182692",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "3"
+ },
+ {
+  "name": "NC_GJ_6_Mo_Ago? is true*t*182691",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "3"
+ },
+ {
+  "name": "NC_DWP_60D_T is true*t*182747",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "1"
+ },
+ {
+  "name": "NC_A_60D_T is true*t*182728",
+  "type": "CheckBox",
+  "value": "off",
+  "page": "3"
+ }
+]
