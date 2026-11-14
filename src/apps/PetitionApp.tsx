@@ -2,12 +2,12 @@
 // (src/apps/petition-documents.ts, which lazy-loads the PDF code).
 import { useMemo } from "preact/hooks";
 import { makeApp, petitionDef } from "../engine/index.ts";
-import { Interview } from "./Interview.tsx";
 import { petitionDocumentBuilder } from "./petition-documents.ts";
+import { ResumableInterview } from "./ResumableInterview.tsx";
 import type { InterviewProps } from "./types.ts";
 
 export default function PetitionApp({ content, prepared, filesBase }: InterviewProps) {
   const app = useMemo(() => makeApp(content, petitionDef), [content]);
   const build = useMemo(() => petitionDocumentBuilder(filesBase), [filesBase]);
-  return <Interview app={app} prepared={prepared} buildDocument={build} />;
+  return <ResumableInterview app={app} prepared={prepared} buildDocument={build} />;
 }

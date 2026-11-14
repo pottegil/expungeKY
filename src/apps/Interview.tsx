@@ -1,12 +1,19 @@
 // The interview: one screen at a time, driven only by the engine (src/engine) and the generated content.
-// Answers live in component state (memory) only: no storage, no cookies, no URL, no network.
+// Answers live in component state (memory) only: no storage, no cookies, no URL. The only network use: the feedback screen's
+// message (when the visitor opts in), and a Continue later link (only when the visitor asks for one; the session is encrypted
+// in the browser first, see src/lib/client/resume.ts).
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import {
   attachments, back, backWouldUndoLoop, canBack, currentScreen, initialDraft, isEnded, loopAdd, loopContinue, loopDelete, loopEdit,
   start, submit, visibleFields,
 } from "../engine/index.ts";
 import type { Answers, AnswerValue, App, Field, State } from "../engine/index.ts";
+import { postFeedback } from "../lib/client/api.ts";
+import { createResumeLink, type MakeLink } from "../lib/client/resume.ts";
+import { FEEDBACK_ERROR, FEEDBACK_RETRY } from "../ui-strings.ts";
 import { ConfirmDialog } from "./ConfirmDialog.tsx";
+import { ContinueLater } from "./ContinueLater.tsx";
+import { newSlot, slotReset, slotToken, TurnstileBox } from "./TurnstileBox.tsx";
 import { Documents } from "./Documents.tsx";
 import { labelOf, type DocumentBuilder } from "./documents.ts";
 import { ScreenView } from "./ScreenView.tsx";
@@ -33,7 +40,13 @@ export function Interview({ app, prepared, buildDocument, initial }: InterviewVi
   const [touched, setTouched] = useState(false);
   const [moveSeq, setMoveSeq] = useState(0); // bumps on every screen change (focus + scroll)
   const [errorSeq, setErrorSeq] = useState(0); // bumps on every failed Continue (focus the first error)
+  const [later, setLater] = useState(false); // the Continue later dialog is open
+  const [fbBusy, setFbBusy] = useState(false); // the feedback is being sent
+  const [fbFailed, setFbFailed] = useState(false); // sending the feedback failed: offer Try again / Continue
   const root = useRef<HTMLDivElement>(null);
+  const laterBtn = useRef<HTMLButtonElement>(null);
+  const linkCache = useRef<{ state: State; link: Promise<MakeLink> } | null>(null);
+  const tsSlot = useRef(newSlot()).current;
   const backBtn = useRef<HTMLButtonElement>(null);
 
   const screen = currentScreen(app, state);
@@ -44,6 +57,7 @@ export function Interview({ app, prepared, buildDocument, initial }: InterviewVi
     setDraft(initialDraft(app, next));
     setErrors({});
     setSummary(null);
+    setFbFailed(false);
     setMoveSeq((n) => n + 1);
   }
 
@@ -90,12 +104,62 @@ export function Interview({ app, prepared, buildDocument, initial }: InterviewVi
     });
   }
 
-  function onContinue(): void {
+  /** What to send from the feedback screen, or null when nothing is to be sent (not that screen, not opted in, or no message). */
+  function feedbackToSend(d: Answers): { message: string; email: string } | null {
+    const fb = app.def.feedback;
+    if (!fb || screen.id !== fb.screen) return null;
+    if (fb.optIn) {
+      const v = d[fb.optIn.var];
+      const on = fb.optIn.key ? typeof v === "object" && v !== null && v[fb.optIn.key] === true : v === true;
+      if (!on) return null;
+    }
+    const m = d[fb.message];
+    const message = typeof m === "string" ? m.trim() : "";
+    if (message === "") return null;
+    const e = d[fb.email];
+    return { message, email: typeof e === "string" ? e.trim() : "" };
+  }
+
+  async function sendFeedback(f: { message: string; email: string }): Promise<boolean> {
+    try {
+      const turnstileToken = await slotToken(tsSlot);
+      const r = await postFeedback({ app: app.def.key as "eligibility" | "petition", message: f.message, email: f.email, turnstileToken });
+      slotReset(tsSlot);
+      return r.ok;
+    } catch {
+      slotReset(tsSlot);
+      return false;
+    }
+  }
+
+  /** One link per unchanged session: asking twice (Send link and copy) writes to the server's store once. */
+  function ensureLink(getToken: () => Promise<string>): Promise<MakeLink> {
+    const c = linkCache.current;
+    if (c && c.state === state) return c.link;
+    const link: Promise<MakeLink> = createResumeLink(app, state, getToken).then((r) => {
+      if (!r.ok && linkCache.current?.link === link) linkCache.current = null;
+      return r;
+    });
+    linkCache.current = { state, link };
+    return link;
+  }
+
+  async function onContinue(skipFeedback = false): Promise<void> {
+    if (fbBusy) return;
     // An acknowledgement has no input: pressing Continue is the acknowledgement.
     const d: Answers = { ...draft };
     for (const f of visibleFields(app, state, draft)) if (f.datatype === "acknowledgement") d[f.var] = true;
     const result = submit(app, state, d);
-    if (result.ok) return go(result.state);
+    if (result.ok) {
+      const fb = skipFeedback ? null : feedbackToSend(d);
+      if (fb) {
+        setFbBusy(true);
+        const sent = await sendFeedback(fb);
+        setFbBusy(false);
+        if (!sent) return setFbFailed(true);
+      }
+      return go(result.state);
+    }
     setErrors(result.errors);
     setSummary(result.summary);
     setErrorSeq((n) => n + 1);
@@ -106,6 +170,18 @@ export function Interview({ app, prepared, buildDocument, initial }: InterviewVi
     else go(back(app, state));
   }
 
+  const onFeedbackScreen = app.def.feedback?.screen === screen.id;
+  const feedbackExtra = onFeedbackScreen ? (
+    <>
+      {feedbackToSend(draft) && <TurnstileBox slot={tsSlot} />}
+      {fbFailed && (
+        <p class="error-summary" role="alert">
+          {FEEDBACK_ERROR}
+        </p>
+      )}
+    </>
+  ) : undefined;
+  const title = (app.content.app as { title?: string }).title ?? app.def.key;
   const itemCount = state.items.length;
   const offered = attachments(app, state);
   const documents =
@@ -115,16 +191,19 @@ export function Interview({ app, prepared, buildDocument, initial }: InterviewVi
 
   return (
     <div class="app" ref={root}>
-      {canBack(app, state) && (
-        <div class="app-top">
+      <div class="app-top">
+        {canBack(app, state) && (
           <button type="button" class="btn-back" ref={backBtn} onClick={onBack}>
             <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
               <path d="M12 3 5 10l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
             <span>{strings["back"]}</span>
           </button>
-        </div>
-      )}
+        )}
+        <button type="button" class="btn-later" ref={laterBtn} aria-haspopup="dialog" onClick={() => setLater(true)}>
+          {strings["save-and-continue.continue-later"]}
+        </button>
+      </div>
       <ScreenView
         key={`${screen.id}-${state.draftItem?.index ?? "x"}-${moveSeq}`}
         app={app}
@@ -136,8 +215,11 @@ export function Interview({ app, prepared, buildDocument, initial }: InterviewVi
         summary={summary}
         itemCount={itemCount}
         documents={documents}
+        extra={feedbackExtra}
+        busy={fbBusy}
+        retry={fbFailed ? { label: FEEDBACK_RETRY, onClick: () => void onContinue(false) } : undefined}
         onChange={onChange}
-        onContinue={() => (screen.type === "loop_review" ? go(loopContinue(app, state)) : onContinue())}
+        onContinue={() => (screen.type === "loop_review" ? go(loopContinue(app, state)) : void onContinue(fbFailed))}
         onAdd={() => go(loopAdd(app, state))}
         onEdit={(i) => go(loopEdit(app, state, i))}
         onDelete={(i) => {
@@ -146,6 +228,17 @@ export function Interview({ app, prepared, buildDocument, initial }: InterviewVi
           queueMicrotask(() => root.current?.querySelector<HTMLElement>('[data-action="add"]')?.focus());
         }}
       />
+      {later && (
+        <ContinueLater
+          strings={strings}
+          title={title}
+          ensureLink={ensureLink}
+          onClose={() => {
+            setLater(false);
+            queueMicrotask(() => laterBtn.current?.focus());
+          }}
+        />
+      )}
       {confirmBack && (
         <ConfirmDialog
           message={strings["loops.back-warning"] ?? ""}

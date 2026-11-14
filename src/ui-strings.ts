@@ -36,3 +36,29 @@ export const DOC_LABEL_CHANGED = "These characters in your label cannot be print
 
 /** Notice shown after a court form is built when some typed characters cannot be printed (petition app); the characters follow it (src/apps/Documents.tsx). */
 export const DOC_FORM_CHANGED = "These characters cannot be printed on the form, so it shows a plain letter or ? instead:";
+
+// ---- Contact form, feedback, Continue later and resume links (drafts for the owner's sign-off) ----
+
+/** Inline error under a required contact-form field that was left empty (src/lib/client/contact-form.ts). */
+export const CONTACT_REQUIRED = "This field is required.";
+
+/** Inline error under a contact-form field the server did not accept (src/lib/client/contact-form.ts). */
+export const CONTACT_INVALID = "Please check this field.";
+
+/** Confirmation that replaces the contact form after a message was sent; in a role="status" region (src/lib/client/contact-form.ts). */
+export const CONTACT_SENT = "Thank you. Your message was sent. We can only reply if you gave an email address.";
+
+/** Error (role="alert") above the contact form's button when sending failed; what was typed is kept (src/lib/client/contact-form.ts). */
+export const CONTACT_ERROR = "Your message could not be sent. Please try again.";
+
+/** Error (role="alert") on the feedback screen when the feedback could not be sent (src/apps/Interview.tsx). */
+export const FEEDBACK_ERROR = "Your feedback could not be sent. You can try again, or continue without sending it.";
+
+/** Button beside Continue on the feedback screen after a failed send; sends the feedback again (src/apps/Interview.tsx). */
+export const FEEDBACK_RETRY = "Try again";
+
+/** Error (role="alert") in the Continue later dialog when the link could not be made (src/apps/ContinueLater.tsx). */
+export const LINK_ERROR = "The link could not be made. Please try again.";
+
+/** Notice (role="alert") above the first screen when a saved-session link cannot be opened (src/apps/ResumableInterview.tsx). */
+export const RESUME_INVALID = "This link is no longer valid or has expired. You can start again below.";

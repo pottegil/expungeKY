@@ -127,6 +127,8 @@ export const petitionDef: AppDefinition = {
   start: "S01",
   end: "S78",
   names,
+  // S76: yes/no WILL_LEAVE_FEEDBACK, then the text area ___ivn_240 (Feedback, max 400) and the optional email ___ivn_241 (User_Email).
+  feedback: { screen: "S76", message: "___ivn_240", email: "___ivn_241", optIn: { var: V.WILL_LEAVE_FEEDBACK } },
   loop: {
     variable: "___ivn_14",
     first: "S04",

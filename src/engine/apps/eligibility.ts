@@ -98,6 +98,8 @@ export const eligibilityDef: AppDefinition = {
   start: "S01",
   end: "S35",
   names,
+  // S23: tick "YES" (NC_FEEDBACK), then a text area (USER_FEEDBACK) and an optional email (USER_EMAIL).
+  feedback: { screen: "S23", message: V.USER_FEEDBACK, email: V.USER_EMAIL, optIn: { var: V.NC_FEEDBACK, key: "YES" } },
   loop: {
     variable: "___ivn_1",
     first: "S02",

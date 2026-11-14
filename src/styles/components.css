@@ -91,3 +91,13 @@
 .field input:focus-visible, .field textarea:focus-visible { outline-offset: 2px; }
 .contact-form .btn { justify-self: start; }
 .no-js { display: block; background: var(--yellow-pale); border: var(--line); border-radius: var(--radius-sm); padding: 0.75rem 1rem; margin: 0; }
+
+/* Contact form: inline errors, honeypot, result messages */
+.contact-form .field-error, .contact-form .form-error { margin: 0.5rem 0 0; padding-left: 0.6rem; border-left: 5px solid var(--red-border); color: var(--red); font-weight: 800; }
+.contact-form .form-error { margin: 0; }
+.contact-form .form-error:empty { display: none; }
+.contact-form [aria-invalid="true"] { border-color: var(--red-border); }
+.contact-form button[disabled] { cursor: progress; opacity: 0.8; }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.contact-done { max-width: 40rem; margin: 0 0 1rem; padding: 1.1rem 1.4rem; font-weight: 800; background: var(--mint); border: var(--line); border-radius: var(--radius-sm); box-shadow: var(--sticker); }
+.contact-done:focus { outline: 3px solid var(--ink); outline-offset: 3px; }

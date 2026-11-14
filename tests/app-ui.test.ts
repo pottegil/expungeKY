@@ -215,7 +215,7 @@ describe("a whole short session", () => {
     await cont();
     expect(screenId()).toBe("S35");
     expect(textOf(q(".screen"))).toBe(S["session-end-block"]);
-    expect(qa("form, button").length).toBe(0);
+    expect(qa("form, button:not(.btn-later)").length).toBe(0); // only the Continue later button remains
   });
 });
 
@@ -239,9 +239,7 @@ describe("privacy", () => {
     await toS02();
     await felonyToReview();
     await click(q("[data-action=continue]"));
-    await click(qa("input[type=checkbox]")[0]!); // feedback box: reveals the free-text fields
-    await type("textarea", "some feedback");
-    await type("input[type=text]", "me@example.com");
+    // The feedback box is left unticked: ticking it and typing a message now sends it to /api/feedback (tests/app-feedback.test.ts).
     await cont();
     await cont();
     expect(screenId()).toBe("S35");

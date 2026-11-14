@@ -143,6 +143,24 @@ export interface AppDefinition {
   routing: Record<string, Route>;
   /** variable id -> author's readable name, for printing rules and reports. */
   names: Record<string, string>;
+  /** Declarative description of the app's optional feedback screen (data only; the engine itself never reads it). */
+  feedback?: FeedbackScreen;
+}
+
+/** Which screen asks for feedback and which variables hold what the user typed there. */
+export interface FeedbackScreen {
+  /** Screen id of the feedback screen. */
+  screen: string;
+  /** Variable holding the feedback text. */
+  message: string;
+  /** Variable holding the optional email address. */
+  email: string;
+  /** The control that says the user wants to leave feedback; omit when the screen has none. */
+  optIn?: {
+    var: string;
+    /** For a checkbox group: the choice key that must be ticked. Omit for a yes/no question that must be answered Yes. */
+    key?: string;
+  };
 }
 
 export interface App {

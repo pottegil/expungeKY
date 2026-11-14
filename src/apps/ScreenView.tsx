@@ -18,6 +18,12 @@ export interface ScreenViewProps {
   itemCount?: number;
   /** Documents offered on this screen (rendered between the fields and the buttons). */
   documents?: ComponentChildren;
+  /** Extra content between the fields and the buttons (the feedback screen's widget and error). */
+  extra?: ComponentChildren;
+  /** A second button before Continue (shown after the feedback could not be sent). */
+  retry?: { label: string; onClick: () => void };
+  /** A request is under way: the buttons are disabled. */
+  busy?: boolean;
   onChange?: (field: Field, value: AnswerValue | undefined) => void;
   onContinue?: () => void;
   onAdd?: () => void;
@@ -127,8 +133,14 @@ export function ScreenView(p: ScreenViewProps) {
           )}
           {parts}
           {p.documents}
+          {p.extra}
           <div class="screen-actions">
-            <button type="submit" class="btn btn-primary" data-action="continue">
+            {p.retry && (
+              <button type="button" class="btn btn-secondary" data-action="retry" disabled={p.busy} onClick={p.retry.onClick}>
+                {p.retry.label}
+              </button>
+            )}
+            <button type="submit" class="btn btn-primary" data-action="continue" disabled={p.busy}>
               {strings["continue"]}
             </button>
           </div>
