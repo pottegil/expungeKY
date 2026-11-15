@@ -125,3 +125,50 @@ Answer:
 **IFP-6.** **Lawyer.** The official form has no place for the lawyer entered at "Do you have a lawyer? / What is your lawyer's name, Address and phone number?". Assumed: dropped on this form. OK?
 
 Answer:
+
+## Fee waiver: notes added after the build
+
+- **IFP-2 (update).** The plaintiff line now prints the same words the old document printed there, taken by script from the
+  captured old fee waiver. The question (is that the right caption?) is still open.
+- **IFP-4 (update).** The built form shows the four totals boxes empty, not "0". Nothing to decide unless you want the "0" back.
+- **IFP-7.** **Form revision.** kycourts.gov now publishes AOC-026 Rev. 10-22; the old site generated Rev. 10-18. Assumed: use
+  Rev. 10-22, the one the court publishes today. OK?
+
+Answer:
+
+## Other documents (no kycourts.gov source)
+
+These keep their existing templates: the Jefferson District Court re-docket form, the author-made addenda and the watermarked
+sample petition. None of them has checkboxes. Fields that were struck through, clipped or printed over other text are being
+moved without asking; the questions below change wording or content, so they wait for you.
+
+**X-1.** **Re-docket form and fee waiver label: question marks.** With a lawyer, the re-docket form prints `?ATTORNEY?:` and
+`?SEE BELOW?` with literal question marks (the old platform did the same). Assumed: left as is. Remove the question marks?
+
+Answer:
+
+**X-2.** **Re-docket form: lawyer details.** With a lawyer, "SEE BELOW" fills the Printed-name-of-Attorney, Attorney Address and
+Phone lines, and the lawyer's name, address and phone print as one line above "Deputy Clerk". Assumed: left as is. Should the
+single lawyer answer go on the Printed-name line instead, with the address and phone lines left for hand completion?
+
+Answer:
+
+**X-3.** **Re-docket form: city, state and zip.** The whole "City, State Zip" answer prints on the City line and Zip stays empty.
+Assumed: left as is. Split it as on the misdemeanor petition?
+
+Answer:
+
+**X-4.** **"Personal information" answer on the addenda and sample petition.** The answer to the personal-information question
+(often "None") prints near the name with no label. Assumed: left as is. Remove it from these documents?
+
+Answer:
+
+**X-5.** **Felony agencies addendum: additional case information.** That answer prints beside "ADDRESS" with no label. Assumed:
+left as is. Remove it from this addendum?
+
+Answer:
+
+**X-6.** **Sample petition.** It is still the old watermarked layout, not the official AOC-496.2. Assumed: left as is. Rebuild
+it from the official form with the SAMPLE watermark?
+
+Answer:
