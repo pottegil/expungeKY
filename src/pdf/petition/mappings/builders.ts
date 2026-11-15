@@ -1,6 +1,7 @@
 // Rule builders shared by the per-flow official mappings (see types.ts for the model, non-conviction.ts for the pattern).
 import type { Expr } from "../../../engine/types.ts";
 import constants from "../constants.json" with { type: "json" };
+import officialConstants from "../official-constants.json" with { type: "json" };
 import type { BlankWhy, OfficialRule, PartKind, Scope } from "./types.ts";
 
 type R<K extends OfficialRule["kind"]> = Extract<OfficialRule, { kind: K }>;
@@ -24,4 +25,11 @@ export function capturedConstant(field: string, name: string, when: Expr, extra:
   const text = (constants.final as Record<string, string>)[name];
   if (text === undefined) throw new Error(`constants.json has no ${name}`);
   return { field, kind: "constant", text, source: `constants.json final["${name}"]`, when, ...extra };
+}
+
+/** Wording the old template printed as static page text, read from the captured sample by scripts/extract-official-constants.ts. */
+export function extractedConstant(template: keyof Omit<typeof officialConstants, "note">, field: string, when: Expr, extra: Extra = {}): OfficialRule {
+  const c = (officialConstants[template] as Record<string, { text: string; source: string }>)[field];
+  if (!c) throw new Error(`official-constants.json has no ${template} ${field}`);
+  return { field, kind: "constant", text: c.text, source: `official-constants.json ${template} ${field} (${c.source})`, when, ...extra };
 }

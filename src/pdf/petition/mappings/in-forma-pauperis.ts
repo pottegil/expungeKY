@@ -6,7 +6,7 @@
 //   IFP-5 Affiant's name filled with the full name; IFP-6 lawyer has no place on the form (no rule).
 // The Print/Reset buttons (#110, #111) are not in the built template, so they have no rule.
 import { P } from "./vars.ts";
-import { blank, blanks, global, part } from "./builders.ts";
+import { blank, blanks, extractedConstant, global, part } from "./builders.ts";
 import type { OfficialRule } from "./types.ts";
 
 const f = (...n: string[]) => n.map((x) => `F.${x}`);
@@ -41,9 +41,8 @@ export const inFormaPauperis: OfficialRule[] = [
 
   // ---- caption, pages 1 and 3 (#112-#123); each name is one rule covering both widgets ----
   ...blanks(f("Case Number", "Court", "Division", "County Dropdown"), "notAsked", { ownerQuestion: "IFP-1" }),
-  // #120 IFP-2: the plaintiff line is "COMMONWEALTH OF KENTUCKY" in the table, but that wording is not in constants.json
-  // (searched every key and value, case-insensitive: no "COMMONWEALTH"), so it is left blank rather than typed by hand.
-  blank("F.Plaintiff", "notAsked", { ownerQuestion: "IFP-2", note: 'Table wants the wording "COMMONWEALTH OF KENTUCKY"; not available from constants.json, left blank pending a captured source' }),
+  // #120 IFP-2: the plaintiff line, always; the wording is read from the captured old sample (extractedConstant).
+  extractedConstant("in-forma-pauperis", "F.Plaintiff", { op: "all", of: [] }, { ownerQuestion: "IFP-2" }),
   global("F.Defendant", P.FULL_NAME, { ownerQuestion: "IFP-2" }),
 
   // ---- page 3: the order, for the court (#124-#128) ----
