@@ -43,6 +43,15 @@ export function loadPathSamples(): PathSample[] {
   return out;
 }
 
+/** The realistic synthetic answer sets (tests/fixtures/petition-official/realistic-*.json): recorded paths with real-looking, fictitious values. */
+export function loadRealisticSamples(): PathSample[] {
+  const dir = join(root, "tests/fixtures/petition-official");
+  return readdirSync(dir)
+    .filter((f) => /^realistic-.*\.json$/.test(f))
+    .sort()
+    .map((f) => ({ name: f.replace(/\.json$/, ""), path: (JSON.parse(readFileSync(join(dir, f), "utf8")) as { path: Path }).path }));
+}
+
 /** Replay a recorded path. Live paths mark loop actions "REPEAT_LOOP ..." (Add) and "TERMINATE_LOOP ..." (Continue). */
 export function replayPath(app: App, path: Path): State {
   let state = start(app);

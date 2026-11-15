@@ -1,0 +1,137 @@
+{
+ "description": "Non-conviction flow (recorded path block1571126) with realistic values. Synthetic test data; every value is fictitious.",
+ "path": [
+  [
+   "1571027",
+   {}
+  ],
+  [
+   "1571028",
+   {
+    "___ivn_4": "Jordan A. Sample",
+    "___ivn_5": "123 Example Street Apt 4",
+    "___ivn_6": "Louisville, KY 40202",
+    "___ivn_7": "(502) 555-0142",
+    "___ivn_8": "01/15/1980",
+    "___ivn_9": "000-00-0000",
+    "___ivn_12": "Fictitious test data"
+   }
+  ],
+  [
+   "1571029",
+   {
+    "___ivn_82": true,
+    "___ivn_196": "Pat Q. Lawyer, 456 Sample Ave, Louisville KY 40202, (502) 555-0199",
+    "___ivn_599": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571043",
+   {
+    "___ivn_620": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571044",
+   {}
+  ],
+  [
+   "1571045",
+   {
+    "___ivn_588": true
+   }
+  ],
+  [
+   "1571046",
+   {
+    "___ivn_590": true
+   }
+  ],
+  [
+   "1571047",
+   {
+    "___ivn_594": true
+   }
+  ],
+  [
+   "1571048",
+   {
+    "___ivn_16": "Non Conviction"
+   }
+  ],
+  [
+   "1571098",
+   {
+    "___ivn_485": "DISTRICT",
+    "___ivn_121": "20-CR-001234",
+    "___ivn_123": "Jefferson",
+    "___ivn_124": "Division 4",
+    "___ivn_139": "03/14/2019",
+    "___ivn_138": "JID-004217",
+    "___ivn_131": "Fictitious test data only",
+    "___ivn_662": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571100",
+   {
+    "___ivn_521": "Theft by unlawful taking, $500+ (KRS 514.030)",
+    "___ivn_522": "Receiving stolen property (KRS 514.110)",
+    "___ivn_523": "Criminal mischief, second degree",
+    "___ivn_524": "Possession of a controlled substance",
+    "___ivn_525": "Fleeing or evading police, second degree",
+    "___ivn_526": "Terroristic threatening, third degree",
+    "___ivn_666": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571102",
+   {
+    "___ivn_e99c07d2e8c44e16ba8128c1f0299462": {
+     "yes": false
+    }
+   }
+  ],
+  [
+   "1571107",
+   {
+    "___ivn_261": "Acquittal"
+   }
+  ],
+  [
+   "1571108",
+   {
+    "___ivn_550": "Yes"
+   }
+  ],
+  [
+   "1571109",
+   {
+    "___ivn_540": "No"
+   }
+  ],
+  [
+   "1571110",
+   {
+    "___ivn_274": true
+   }
+  ],
+  [
+   "1571122",
+   {
+    "___ivn_170": "Louisville Metro Police Dept., 633 W Jefferson St, Louisville KY 40202; Jefferson County Sheriff, 531 Court Pl, Louisville",
+    "___ivn_670": {
+     "Yes": false
+    }
+   }
+  ]
+ ]
+}

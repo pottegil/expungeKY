@@ -1,0 +1,156 @@
+{
+ "description": "Misdemeanor flow with a lower-court case (recorded path variant_Misd_other_court) with realistic values. Synthetic test data; every value is fictitious.",
+ "path": [
+  [
+   "1571027",
+   {}
+  ],
+  [
+   "1571028",
+   {
+    "___ivn_4": "Jordan A. Sample",
+    "___ivn_5": "123 Example Street Apt 4",
+    "___ivn_6": "Louisville, KY 40202",
+    "___ivn_7": "(502) 555-0142",
+    "___ivn_8": "01/15/1980",
+    "___ivn_9": "000-00-0000",
+    "___ivn_12": "Fictitious test data"
+   }
+  ],
+  [
+   "1571029",
+   {
+    "___ivn_82": true,
+    "___ivn_196": "Pat Q. Lawyer, 456 Sample Ave, Louisville KY 40202, (502) 555-0199",
+    "___ivn_599": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571043",
+   {
+    "___ivn_620": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571044",
+   {}
+  ],
+  [
+   "1571045",
+   {
+    "___ivn_588": true
+   }
+  ],
+  [
+   "1571046",
+   {
+    "___ivn_590": true
+   }
+  ],
+  [
+   "1571047",
+   {
+    "___ivn_594": true
+   }
+  ],
+  [
+   "1571048",
+   {
+    "___ivn_16": "Misdemeanor"
+   }
+  ],
+  [
+   "1571077",
+   {
+    "___ivn_479": "CIRCUIT",
+    "___ivn_87": "20-M-001234",
+    "___ivn_89": "Jefferson",
+    "___ivn_90": "Division 4",
+    "___ivn_92": "03/14/2019",
+    "___ivn_91": "JID-004217",
+    "___ivn_404": "Fictitious test data only",
+    "___ivn_645": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571079",
+   {
+    "___ivn_514": "Theft by unlawful taking, $500+ (KRS 514.030)",
+    "___ivn_515": "Receiving stolen property (KRS 514.110)",
+    "___ivn_516": "Criminal mischief, second degree",
+    "___ivn_517": "Possession of a controlled substance",
+    "___ivn_518": "Fleeing or evading police, second degree",
+    "___ivn_519": "Terroristic threatening, third degree",
+    "___ivn_649": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571081",
+   {
+    "___ivn_03fc832455924db4934045bd6360546c": true
+   }
+  ],
+  [
+   "1571082",
+   {
+    "___ivn_006448ae648a46bdbc5f773d7cdaea7f": "19-M-004321",
+    "___ivn_c911ee02232d47759a98590e30994495": "Theft by unlawful taking under $500",
+    "___ivn_3272eae1d952489caf2eabf8c9008992": "Disorderly conduct, second degree",
+    "___ivn_83782672a3354be78ffa464078640b24": "Public intoxication",
+    "___ivn_f01d63376f934432993741d460d1926f": "Criminal trespass, third degree",
+    "___ivn_10096f8cd4a04163a6ae9026e79a895f": "Menacing",
+    "___ivn_3cff06ec0ef54b43a1fc8675055f96de": "Harassment",
+    "___ivn_3fa97b591b7b4c78adb46a9279a653b8": {
+     "yes": false
+    }
+   }
+  ],
+  [
+   "1571086",
+   {
+    "___ivn_0da54d407f154b7b8f11e81688419267": true
+   }
+  ],
+  [
+   "1571089",
+   {
+    "___ivn_84e8094d2a09472282cfddb78b704341": true,
+    "___ivn_1254603fb4094071bf8bba6f3cb1d710": "275"
+   }
+  ],
+  [
+   "1571091",
+   {
+    "___ivn_158": "Example Store LLC, 100 Sample Rd, Louisville KY 40202; J. Doe, 7 Test Lane, Louisville KY 40203",
+    "___ivn_159": "Completed all conditions of the sentence; see attached certification."
+   }
+  ],
+  [
+   "1571092",
+   {
+    "___ivn_168": "Louisville Metro Police Dept., 633 W Jefferson St, Louisville KY 40202; Jefferson County Sheriff, 531 Court Pl, Louisville",
+    "___ivn_653": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571095",
+   {
+    "___ivn_368": false,
+    "___ivn_369": false,
+    "___ivn_370": true,
+    "___ivn_376": true,
+    "___ivn_372": false
+   }
+  ]
+ ]
+}
