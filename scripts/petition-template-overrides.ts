@@ -29,6 +29,17 @@ export interface WidgetOverride {
 /** [x1, T+0.5, x2, T+17.7] for an underline whose top edge is at T (17.2 pt high: poppler's baseline is 14.9 pt below the top, so its descenders are not clipped). */
 const onRule = (x1: number, T: number, x2: number): [number, number, number, number] => [x1, T + 0.5, x2, T + 17.7];
 
+// Shared by the two non-conviction addenda (identical header geometry). Rules (top edges): name 573.5, street 555.5,
+// city 537.5, phone 519.5, birthdate/SSN 496.0. The printed "( )" of the phone line ends at x 72.7; "Birthdate:" ends at 139.1.
+const ncHeader = (idx: { name: number; street: number; city: number; phone: number; dob: number; ssn: number }, w: { name: [number, number]; street: [number, number]; city: [number, number]; phone: number; dob: number; ssn: [number, number] }, dobEnd: number, phoneEnd: number): WidgetOverride[] => [
+  { index: idx.name, was: "Full_Name", rect: onRule(w.name[0], 573.5, w.name[1]), why: "name text sat on the underline (poppler baseline 574.4 against the rule top 573.5)" },
+  { index: idx.street, was: "Street_Address", rect: onRule(w.street[0], 555.5, w.street[1]), why: "street text cut by the underline" },
+  { index: idx.city, was: "City__State__Zip_Code", rect: onRule(w.city[0], 537.5, w.city[1]), why: "city text cut by the underline" },
+  { index: idx.phone, was: "Phone_Number", rect: onRule(w.phone, 519.5, phoneEnd), why: "phone text cut by the underline and printed over the form's own \"( )\" (which ends at x 72.7)" },
+  { index: idx.dob, was: "DOB", rect: onRule(w.dob, 496.0, dobEnd), why: "birthdate cut by the underline and printed over the label \"Birthdate:\" (which ends at x 139.1)" },
+  { index: idx.ssn, was: "SSN", rect: onRule(w.ssn[0], 496.0, w.ssn[1]), why: "SSN text cut by the underline" },
+];
+
 export const OVERRIDES: Record<string, WidgetOverride[]> = {
   // Header rules (top edges): case no 697.0, court 679.0, county 661.0, division 643.0; phone line 493.75, birthdate line 472.75.
   "misdemeanor-addendum": [
@@ -47,5 +58,17 @@ export const OVERRIDES: Record<string, WidgetOverride[]> = {
     { index: 9, was: "M_Division", rect: onRule(460.7, 643.0, 571.3), why: "division text struck through by the rule" },
     { index: 4, was: "DOB", rect: onRule(140, 472.75, 219.3), why: "birthdate on the rule and touching the label \"Birthdate:\"" },
     { index: 5, was: "Phone_Number", rect: onRule(40, 493.75, 222.7), why: "phone text on the rule (the \"( )\" that pdftotext finds at x 40 to 64 on the misdemeanor forms is not visible)" },
+  ],
+  // The related-case label and number are moved right of the title ("PROCEEDINGS" ends at x 490), label above number.
+  "non-conviction-addendum": [
+    { index: 1, was: "NC_Related_Case_Label", rect: [497, 752, 607, 770], why: "label overprinted the title word PROCEEDINGS (x 386 to 490)" },
+    { index: 0, was: "NC_other_Ct_Case_No", rect: [497, 733, 611, 751], why: "case number sat under the label's old position; kept under the label" },
+    ...ncHeader({ name: 7, street: 8, city: 9, phone: 10, dob: 11, ssn: 12 }, { name: [38.7, 305.3], street: [40.7, 307.3], city: [40, 300.7], phone: 76, dob: 141, ssn: [318, 414.7] }, 221.3, 224.7),
+  ],
+  // The label and the number go on the caption row (y 605 to 623) between "KENTUCKY" (ends x 207.5) and "PLAINTIFF" (from x 423).
+  "non-conviction-agencies-addendum": [
+    { index: 0, was: "NC_Related_Case_Label", rect: [214, 605, 316, 623], why: "label and number are moved left so the number no longer prints over the printed word PLAINTIFF (x 423 to 476)" },
+    { index: 4, was: "NC_other_Ct_Case_No", rect: [316, 605, 420, 623], why: "case number printed over the printed word PLAINTIFF" },
+    ...ncHeader({ name: 6, street: 7, city: 8, phone: 9, dob: 10, ssn: 11 }, { name: [38.7, 305.3], street: [40.7, 307.3], city: [40, 300.7], phone: 76, dob: 141, ssn: [318, 414.7] }, 229.3, 224.7),
   ],
 };
