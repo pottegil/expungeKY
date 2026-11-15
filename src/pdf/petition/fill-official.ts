@@ -471,3 +471,8 @@ export async function flattenOfficialPreview(
   dropUnreachable(doc);
   return { bytes: await doc.save(SAVE), report };
 }
+
+/** True when a value's text has characters outside WinAnsi, so the Unicode font is worth fetching. */
+export function needsUnicodeFontOfficial(values: OfficialValues): boolean {
+  return Object.values(values).some((v) => (v.kind === "text" || v.kind === "freeChoice" ? hasNonWinAnsi(v.text) : v.kind === "choice" ? hasNonWinAnsi(v.display) : false));
+}

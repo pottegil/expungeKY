@@ -2,13 +2,12 @@
 // Used by tests/official-mapping.test.ts and scripts/render-petition-review.ts. Node only (reads docs/).
 import { readFileSync, readdirSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { attachments, loopAdd, loopContinue, makeApp, start, submit } from "../../src/engine/index.ts";
 import type { Answers, App, AppContent, State } from "../../src/engine/index.ts";
 import { petitionDef } from "../../src/engine/apps/petition.ts";
 import { templateKeyFor } from "../../src/pdf/petition/templates.ts";
 
-const root = resolve(fileURLToPath(new URL("../..", import.meta.url)));
+const root = resolve(import.meta.dirname, "../..");
 
 export type Path = [string, Answers | null][];
 export interface PathSample {

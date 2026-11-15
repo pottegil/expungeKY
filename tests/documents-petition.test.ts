@@ -36,6 +36,7 @@ import { MAPPINGS } from "../src/pdf/petition/mapping.ts";
 import type { PetitionTemplateEntry, PetitionTemplateIndex } from "../src/pdf/petition/templates.ts";
 import { pageGeometry, pdftotext, requirePdftotext, widgets, wordDiff, objectTexts } from "./helpers/pdf.ts";
 import { applyStep, loadPetitionApp } from "./helpers/replay.ts";
+import { templateKeyFor } from "../src/pdf/petition/templates.ts";
 
 const root = resolve(import.meta.dirname, "..");
 const samplesDir = join(root, "docs/04-petition-app/generated-samples");
@@ -134,6 +135,12 @@ const LIVE = readdirSync(liveDir).filter((f) => f.endsWith(".pdf")).sort();
   }
 }
 const samples = [...sampleMap.values()].sort((a, b) => (a.file < b.file ? -1 : 1));
+// felony, misdemeanor, non-conviction and in-forma-pauperis are produced from the OFFICIAL kycourts.gov blanks now (the app
+// no longer reproduces the old platform's widget-for-widget output for them: tests/official-*.test.ts, fill-official.test.ts and
+// app-documents-petition.test.ts cover those). The capture-reproduction describes below run only for the other templates; the
+// old fill.ts/mapping.ts code that remains is still exercised by "templates", "mapping" and "unsampled branches".
+const OFFICIAL_KEYS = new Set(["felony", "misdemeanor", "non-conviction", "in-forma-pauperis"]);
+const oldPath = (s: Sample) => !OFFICIAL_KEYS.has(templateKeyFor(s.gid));
 
 // ---- helpers ----------------------------------------------------------------------------------------------------------
 
@@ -203,7 +210,7 @@ describe("sample inventory", () => {
 
 // ---- finals -------------------------------------------------------------------------------------------------------------
 
-describe.each(samples.filter((s) => s.writable).map((s) => [s.file, s] as const))("final %s", (_f, s) => {
+describe.each(samples.filter((s) => s.writable && oldPath(s)).map((s) => [s.file, s] as const))("final %s", (_f, s) => {
   it("engine offers it; every widget's value and state, every appearance, pages and pdftotext equal the capture", async () => {
     const { bytes } = await build(s, s.paths[0]!);
     const want = await widgets(sampleBytes(s.file));
@@ -231,7 +238,7 @@ describe.each(samples.filter((s) => s.writable).map((s) => [s.file, s] as const)
 
 // ---- previews and Sample_Petition -----------------------------------------------------------------------------------------
 
-describe.each(samples.filter((s) => !s.writable).map((s) => [s.file, s] as const))("flattened %s", (_f, s) => {
+describe.each(samples.filter((s) => !s.writable && oldPath(s)).map((s) => [s.file, s] as const))("flattened %s", (_f, s) => {
   it("engine offers it; same pages; same words as the capture except the listed differences", async () => {
     const expected = previewDiffs[s.file] ?? { missing: [], extra: [], reason: "" };
     for (const path of s.paths) {

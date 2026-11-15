@@ -23,4 +23,5 @@ function copyDir(name: string, accept: (f: string) => boolean): void {
 const forms = (f: string): boolean => f.endsWith(".pdf") || f === "index.json";
 copyDir("eligibility", forms);
 copyDir("petition", forms);
+copyDir("petition/official", forms);
 copyDir("fonts", (f) => f === "NotoSans-Regular.ttf" || f === "OFL.txt");
