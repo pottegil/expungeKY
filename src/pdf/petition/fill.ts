@@ -220,7 +220,7 @@ function displayLines(value: string): { lines: string[]; substituted: string[] }
 }
 
 /** How an appearance stream shows text: the font's resource name, its width measure, and its string encoding. */
-interface TextRenderer {
+export interface TextRenderer {
   fontName: string;
   measure: (text: string, size: number) => number;
   encode: (line: string) => string;
@@ -264,7 +264,7 @@ export interface FillOptions {
 /** Resource name of the embedded Unicode font in the AcroForm /DR and in appearance streams. */
 export const UNICODE_FONT_NAME = "NotoSansU";
 
-function hasNonWinAnsi(text: string): boolean {
+export function hasNonWinAnsi(text: string): boolean {
   for (const ch of text.normalize("NFC")) {
     const cp = ch.codePointAt(0)!;
     if (winAnsiByte(cp) === undefined && !(cp < 0x20 || cp === 0x7f || (cp >= 0x80 && cp < 0xa0))) return true;
@@ -277,7 +277,7 @@ export function needsUnicodeFont(values: FieldValues): boolean {
   return Object.values(values).some((v) => typeof v === "string" && hasNonWinAnsi(v));
 }
 
-async function embedUnicodeFont(doc: PDFDocument, bytes: Uint8Array): Promise<PDFFont> {
+export async function embedUnicodeFont(doc: PDFDocument, bytes: Uint8Array): Promise<PDFFont> {
   const fontkit = (await import("@pdf-lib/fontkit")).default;
   doc.registerFontkit(fontkit);
   return doc.embedFont(bytes, { subset: true });
@@ -313,7 +313,7 @@ function unicodeDisplayLines(font: PDFFont): (value: string) => { lines: string[
   };
 }
 
-function unicodeRenderer(font: PDFFont): TextRenderer {
+export function unicodeRenderer(font: PDFFont): TextRenderer {
   return {
     fontName: UNICODE_FONT_NAME,
     measure: (t, size) => font.widthOfTextAtSize(t, size),

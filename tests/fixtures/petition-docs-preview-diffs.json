@@ -1,1 +1,21 @@
-{}
+{
+  "block1571094__Addendum-Lower_court-Misdemeaor-Conviction.pdf": {
+    "missing": [
+      "[V5]"
+    ],
+    "extra": [
+      "[V6]"
+    ],
+    "reason": "layout correction (scripts/petition-template-overrides.ts): the capture printed the street ([V5]) a second time on the City/State/Zip line; the line now shows the city ([V6])"
+  },
+  "block1571106__Addendum_-Lower_CT-Non_Conviction.pdf": {
+    "missing": [
+      ")[V7]"
+    ],
+    "extra": [
+      ")",
+      "[V7]"
+    ],
+    "reason": "layout correction (scripts/petition-template-overrides.ts): the capture printed the phone ([V7]) over the form's own \")\", which poppler reads as one word; the phone now starts after it"
+  }
+}

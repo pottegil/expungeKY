@@ -41,9 +41,24 @@ shows "Łukasz Nguyễn" intact in finals (rebuilt from /V with that font) and p
 
 - Misdemeanor petition page 2: `M_Agencies*t*182678` prints the character count of the agencies list (empty when the list
   goes to the addendum); the list itself is only on the order page.
-- Misdemeanor addendum (lower court): two `Street_Address` widgets, the second on the City/State/Zip line, no city.
+- Misdemeanor addendum (lower court): the capture has two `Street_Address` widgets, the second on the City/State/Zip line,
+  no city. CORRECTED: the second widget is renamed `City__State__Zip_Code` and gets the city.
 - Felony: "listed felonies, more than one, not a single incident" ticks the same (1)(d) "multiple" boxes as "Class D, more
   than one".
 - The lawyer label is `?ATTORNEY?:` in every fillable final, `ATTORNEY:` in every preview and Sample_Petition.
 - Order-page boxes are never ticked. NC page-1 `Left_Blank*t*182704/182705` stay empty even on overflow.
 - File name of the felony agencies addendum: `[V4] -[V22] adendum-Agencies` (sic), reproduced.
+
+### Captured layout defects of the addenda, corrected (owner decision: output correctness over the old platform's layout)
+
+`scripts/petition-template-overrides.ts` (applied by the template build; each entry says why) moves widget rectangles only, never
+text or which answer goes where, apart from the city above. Corrected: answers struck through or cut by their printed underlines
+(misdemeanor court, county, division, case number; non-conviction and felony name, street, city, phone, birthdate, SSN and the
+header block), phone and birthdate printed over the form's own ")" and "Birthdate:" (non-conviction), the related-case label
+over the title word PROCEEDINGS and its number under it (non-conviction addendum; label and number now right of the title),
+the related-case number over the printed word PLAINTIFF (non-conviction agencies addendum), the felony agencies addendum's
+lower-court label over the title (it was too narrow, "NO." was clipped) and its case number over the page's top rule, the SSN
+under the word NUMBER (felony). The tests apply the table to the capture comparison (same names, same values) and check the drawn
+word boxes against the measured rules (`tests/petition-addenda-layout-*.test.ts`).
+Still as captured (owner decisions): the `?ATTORNEY?:` and `?SEE BELOW?` question marks, the re-docket attorney block and zip, the
+floating `Personal_Information` and `F_Addl_Info_case` texts, Sample_Petition.

@@ -1,0 +1,181 @@
+{
+ "description": "Felony flow (recorded path variant_Felony_classD_multiple: eligible under KRS 431.073(1)(d), so section 7 is asked) with realistic values; the seven section 7 answers are at the maximum length the interview allows. Synthetic test data; every value is fictitious.",
+ "path": [
+  [
+   "1571027",
+   {}
+  ],
+  [
+   "1571028",
+   {
+    "___ivn_4": "Jordan A. Sample",
+    "___ivn_5": "123 Example Street Apt 4",
+    "___ivn_6": "Louisville, KY 40202",
+    "___ivn_7": "(502) 555-0142",
+    "___ivn_8": "01/15/1980",
+    "___ivn_9": "000-00-0000",
+    "___ivn_12": "Fictitious test data"
+   }
+  ],
+  [
+   "1571029",
+   {
+    "___ivn_82": true,
+    "___ivn_196": "Pat Q. Lawyer, 456 Sample Ave, Louisville KY 40202, (502) 555-0199",
+    "___ivn_599": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571043",
+   {
+    "___ivn_620": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571044",
+   {}
+  ],
+  [
+   "1571045",
+   {
+    "___ivn_588": true
+   }
+  ],
+  [
+   "1571046",
+   {
+    "___ivn_590": true
+   }
+  ],
+  [
+   "1571047",
+   {
+    "___ivn_594": true
+   }
+  ],
+  [
+   "1571048",
+   {
+    "___ivn_16": "Felony"
+   }
+  ],
+  [
+   "1571050",
+   {
+    "___ivn_476": "CIRCUIT",
+    "___ivn_22": "20-CR-001234",
+    "___ivn_33": "Jefferson",
+    "___ivn_34": "Division 4",
+    "___ivn_35": "JID-004217",
+    "___ivn_36": "03/14/2019",
+    "___ivn_78": "Fictitious test data only"
+   }
+  ],
+  [
+   "1571051",
+   {
+    "___ivn_506": "Theft by unlawful taking, $500+ (KRS 514.030)",
+    "___ivn_507": "Receiving stolen property (KRS 514.110)",
+    "___ivn_508": "Criminal mischief, second degree",
+    "___ivn_509": "Possession of a controlled substance",
+    "___ivn_510": "Fleeing or evading police, second degree",
+    "___ivn_511": "Terroristic threatening, third degree",
+    "___ivn_512": "Example Store LLC, 100 Sample Rd, Louisville KY 40202; J. Doe, 7 Test Lane, Louisville KY 40203",
+    "___ivn_622": {
+     "Yes.": false
+    }
+   }
+  ],
+  [
+   "1571053",
+   {
+    "___ivn_44": "F Lower Court Yes"
+   }
+  ],
+  [
+   "1571056",
+   {
+    "___ivn_48": "19-M-004321",
+    "___ivn_49": "Theft by unlawful taking under $500",
+    "___ivn_50": "Disorderly conduct, second degree",
+    "___ivn_51": "Public intoxication",
+    "___ivn_52": "Criminal trespass, third degree",
+    "___ivn_53": "Menacing",
+    "___ivn_54": "Harassment",
+    "___ivn_626": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571058",
+   {
+    "___ivn_6b93e2174bce45228f9318483dc47f7d": false
+   }
+  ],
+  [
+   "1571059",
+   {
+    "___ivn_915b42cf0a2c450d966b936d8beb6028": false
+   }
+  ],
+  [
+   "1571062",
+   {
+    "___ivn_2f92a10573274b3487f1fb2626ff3dd6": true
+   }
+  ],
+  [
+   "1571063",
+   {
+    "___ivn_9c2571ce23034a7496248a6b421c7687": false
+   }
+  ],
+  [
+   "1613571",
+   {
+    "___ivn_213d4131ff86483991249b62e878f217": true
+   }
+  ],
+  [
+   "1571064",
+   {
+    "___ivn_68": "In prison I finished GED classes and a substance abuse program. I completed the program on time and kept steady work, paid what I owed, and stayed out of troub.",
+    "___ivn_69": "Since release I attend counseling weekly. I completed the program on time and kept steady work, paid what I owed, and stayed out of trouble. My family and my employer can vouch for the changes I have made since then, and I volunteer each month. I co.",
+    "___ivn_70": "I have changed how I handle stress and money. I completed the program on time and kept steady work, paid what I owed, and stayed out of trouble. My family and my employer can vouch for the changes I have made since then, and I volunteer each month. I completed the program on time and kept steady wo.",
+    "___ivn_71": "I have held one job for four years. I completed the program on time and kept steady work, paid what I owed, and stayed out of trouble. My family and my employer can vouch for the changes I have made since then, and I volunteer each month. I completed the program on time and kept steady work, paid w.",
+    "___ivn_72": "The conviction has kept me from better jobs and housing. I completed the program on time and kept steady work, paid what I owed, and stayed out of trouble. My family and my employer can vouch for the changes I have made since then, and I volunteer each month. I completed the program on time and kep.",
+    "___ivn_73": "Expungement would let me apply for better work. I completed the program on time and kept steady work, paid what I owed, and stayed out of trouble. My family and my employer can vouch for the changes I have made since then, and I volunteer each month. I completed the program on time and kept steady .",
+    "___ivn_74": "Thank you for considering this application. I completed the program on time and kept steady work, paid what I owed, and stayed out of trouble. My family and my employer can vouch for the changes I have made since then, and I volunteer each month. I completed the program on time and kept steady work.",
+    "___ivn_630": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571066",
+   {
+    "___ivn_187": "Louisville Metro Police Dept., 633 W Jefferson St, Louisville KY 40202; Jefferson County Sheriff, 531 Court Pl, Louisville",
+    "___ivn_634": {
+     "Yes.": false
+    }
+   }
+  ],
+  [
+   "1571071",
+   {
+    "___ivn_359": true,
+    "___ivn_243": false,
+    "___ivn_244": false,
+    "___ivn_245": true,
+    "___ivn_638": {
+     "Yes": false
+    }
+   }
+  ]
+ ]
+}

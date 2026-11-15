@@ -34,6 +34,7 @@ import {
 } from "pdf-lib";
 import type { PetitionTemplateEntry, PetitionTemplateIndex, SampleSlot, TemplateField } from "../src/pdf/petition/templates.ts";
 import { TEMPLATE_KEYS } from "../src/pdf/petition/templates.ts";
+import { OVERRIDES } from "./petition-template-overrides.ts";
 import { decodeWinAnsi } from "../src/pdf/petition/winansi.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -302,6 +303,22 @@ function emptyOverlays(doc: PDFDocument): void {
   }
 }
 
+/**
+ * Layout corrections for the templates without an official source (scripts/petition-template-overrides.ts): a new /Rect and/or
+ * /T for named widgets. Each entry must name the widget it expects at that /Fields index, so a changed source fails the build.
+ */
+function applyOverrides(doc: PDFDocument, key: string): void {
+  const ws = widgetsOf(doc);
+  for (const o of OVERRIDES[key] ?? []) {
+    const w = ws[o.index];
+    const name = w ? text(w.dict.get(N("T"))) : null;
+    if (!w || name !== o.was) throw new Error(`${key}: override expects widget ${o.index} to be ${JSON.stringify(o.was)}, found ${JSON.stringify(name)}`);
+    if (o.rect) w.dict.set(N("Rect"), doc.context.obj(o.rect));
+    if (o.rename) w.dict.set(N("T"), w.dict.get(N("T")) instanceof PDFHexString ? PDFHexString.fromText(o.rename) : PDFString.of(o.rename));
+  }
+  for (const k of Object.keys(OVERRIDES)) if (!(k in Object.fromEntries(Object.values(TEMPLATE_KEYS).map((v) => [v, 1])))) throw new Error(`overrides for unknown template ${k}`);
+}
+
 // ---- checks on the finished templates -----------------------------------------------------------------------------
 
 const CAPTURE_DATE = [/2026-11-(09|1\d)/, /D:202611/, /November (9|1\d), 2026/, /11\/(09|1\d)\/2026/];
@@ -487,6 +504,7 @@ for (const key of Object.values(TEMPLATE_KEYS)) {
       }
     }
   }
+  if (!flat) applyOverrides(doc, key);
   const dropped = collectGarbage(doc);
   assertClean(doc, key, [...Object.values(constants.final), ...Object.values(constants.preview)].map((c) => c.trim()).filter((c) => c.length > 3));
   const bytes = await doc.save({ useObjectStreams: false, addDefaultPage: false, updateFieldAppearances: false });
