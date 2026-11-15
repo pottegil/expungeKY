@@ -19,6 +19,16 @@ import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, '..');
 const srcDir = join(repoRoot, 'docs/assets/official-forms/kycourts-2026-11-15');
+interface Widget {
+  name: string;
+  type: string;
+  page?: number;
+  rect: number[];
+  maxLen?: number | null;
+  onStates?: string[] | string | null;
+  options?: unknown;
+}
+
 const names = ['026', '496', '496.2', '496.3', '496.4', '497', '497.2'];
 
 const outDir = process.argv[2];
@@ -29,30 +39,30 @@ if (!outDir) {
 mkdirSync(outDir, { recursive: true });
 
 // Table cells must not break on pipes or newlines.
-function cell(value) {
+function cell(value: unknown): string {
   if (value === null || value === undefined) return '';
   if (typeof value === 'object') value = JSON.stringify(value);
   return String(value).replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
 }
 
-function fmtRect(rect) {
+function fmtRect(rect: unknown): string {
   if (!Array.isArray(rect)) return '';
   return '[' + rect.map((n) => Number(n).toFixed(2)).join(', ') + ']';
 }
 
-function fmtOptions(options) {
+function fmtOptions(options: unknown): string {
   if (!Array.isArray(options) || options.length === 0) return '';
-  const label = (o) => (o && typeof o === 'object' ? (o.export ?? o.display ?? JSON.stringify(o)) : o);
+  const label = (o: unknown): unknown => (o && typeof o === 'object' ? ((o as { export?: unknown; display?: unknown }).export ?? (o as { display?: unknown }).display ?? JSON.stringify(o)) : o);
   const firstTwo = options.slice(0, 2).map((o) => JSON.stringify(label(o))).join(', ');
   return `${options.length} (${firstTwo})`;
 }
 
-function legendFor(widgets) {
+function legendFor(widgets: Widget[]): string[] {
   const header = [
     '# | field name | type | page (1-based) | rect | onStates | maxLen | options',
     '--- | --- | --- | --- | --- | --- | --- | ---',
   ];
-  const rows = widgets.map((w, i) =>
+  const rows = widgets.map((w: Widget, i: number) =>
     [
       i + 1,
       cell(w.name),
@@ -64,16 +74,16 @@ function legendFor(widgets) {
       cell(fmtOptions(w.options)),
     ].join(' | ')
   );
-  return [...header, ...rows.map((r) => `| ${r} |`)];
+  return [...header, ...rows.map((r: string) => `| ${r} |`)];
 }
 
-async function buildOverlay(name, widgets) {
+async function buildOverlay(name: string, widgets: Widget[]): Promise<string> {
   const pdfBytes = readFileSync(join(srcDir, `${name}.pdf`));
   const pdf = await PDFDocument.load(pdfBytes, { updateMetadata: false });
   const font = await pdf.embedFont(StandardFonts.HelveticaBold);
   const pages = pdf.getPages();
 
-  widgets.forEach((w, i) => {
+  widgets.forEach((w: Widget, i: number) => {
     if (w.type === 'button') return;
     const page = pages[w.page ?? 0];
     if (!page) throw new Error(`${name}: widget ${i + 1} points at missing page ${w.page}`);
@@ -107,10 +117,10 @@ async function buildOverlay(name, widgets) {
 }
 
 for (const name of names) {
-  const widgets = JSON.parse(readFileSync(join(srcDir, `${name}.fields.json`), 'utf8'));
+  const widgets: unknown = JSON.parse(readFileSync(join(srcDir, `${name}.fields.json`), 'utf8'));
   if (!Array.isArray(widgets)) throw new Error(`${name}.fields.json is not an array`);
 
-  const overlayPath = await buildOverlay(name, widgets);
+  const overlayPath = await buildOverlay(name, widgets as Widget[]);
 
   execFileSync('pdftoppm', ['-r', '110', '-png', overlayPath, join(outDir, `${name}.overlay`)]);
 
