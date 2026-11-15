@@ -142,7 +142,7 @@ These keep their existing templates: the Jefferson District Court re-docket form
 sample petition. None of them has checkboxes. Fields that were struck through, clipped or printed over other text are being
 moved without asking; the questions below change wording or content, so they wait for you.
 
-**X-1.** **Re-docket form and fee waiver label: question marks.** With a lawyer, the re-docket form prints `?ATTORNEY?:` and
+**X-1.** **Re-docket form: question marks.** With a lawyer, the re-docket form prints `?ATTORNEY?:` and
 `?SEE BELOW?` with literal question marks (the old platform did the same). Assumed: left as is. Remove the question marks?
 
 Answer:
