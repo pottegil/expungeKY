@@ -71,4 +71,22 @@ export const OVERRIDES: Record<string, WidgetOverride[]> = {
     { index: 4, was: "NC_other_Ct_Case_No", rect: [316, 605, 420, 623], why: "case number printed over the printed word PLAINTIFF" },
     ...ncHeader({ name: 6, street: 7, city: 8, phone: 9, dob: 10, ssn: 11 }, { name: [38.7, 305.3], street: [40.7, 307.3], city: [40, 300.7], phone: 76, dob: 141, ssn: [318, 414.7] }, 229.3, 224.7),
   ],
+  // Rules (top edges): case no 734.5, court 714.5, county 694.5, division 674.5, name 612.25, street 594.0, city 576.0,
+  // phone 558.0, birthdate/SSN 542.25. The lower-court label (10 pt, 103.4 pt wide) and number go on the caption row and the
+  // row below it, between "KENTUCKY" (ends x 229.7) and "PLAINTIFF" (from x 423).
+  "felony-agencies-addendum": [
+    { index: 0, was: "F_Lower_Ct_Label", rect: [248, 647, 358, 660], appearance: "skip", why: "label (rect y 771 to 786) overprinted the title line (y 769 to 788) at the top of the page, and was 86 pt wide for 103 pt of text, so it wrapped and \"NO.\" was clipped" },
+    { index: 1, was: "F_Lower_Ct_Case_No", rect: [248, 631, 358, 646.5], why: "case number (rect y 753 to 768) was printed over the page's top rule (y 755.5) and the title" },
+    { index: 2, was: "F_Case_Number", rect: onRule(464, 734.5, 574.7), why: "case number below the rule" },
+    { index: 3, was: "F_Court", rect: onRule(442, 714.5, 575.3), why: "court text on the rule" },
+    { index: 4, was: "F_County", rect: onRule(451.3, 694.5, 565.3), why: "county text on the rule" },
+    { index: 5, was: "F_Division", rect: onRule(453.3, 674.5, 575.3), why: "division text struck through by the rule" },
+    { index: 7, was: "Full_Name", rect: onRule(41.3, 612.25, 308), why: "name text on the rule" },
+    { index: 8, was: "Street_Address", rect: onRule(40, 594.0, 306.7), why: "street text cut by the rule" },
+    { index: 9, was: "City__State__Zip_Code", rect: onRule(40, 576.0, 295.3), why: "city text on the rule" },
+    { index: 10, was: "Phone_Number", rect: [40.7, 558.75, 223.3, 576.0], why: "phone text cut by the rule" },
+    // The birthdate row has only 15.75 pt between its rule (542.25) and the phone rule (558.0): the top is 558.0, not T+17.7 (digits only, so nothing hangs below the baseline).
+    { index: 12, was: "SSN", rect: [308, 540.7, 384.2, 560.7], why: "SSN started at x 304, under the end of the printed word NUMBER (x 263 to 306.6; the phone label sits on the same height)" },
+    { index: 11, was: "DOB", rect: [143.5, 543.25, 218.7, 558.0], why: "birthdate cut by the rule" },
+  ],
 };
