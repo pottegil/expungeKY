@@ -20,7 +20,9 @@
 // Appearances: every text and combo widget we fill gets our own appearance stream: Helvetica (WinAnsi, standard-14, also for
 // fields whose /DA says ArialMT; Helvetica-Bold for HeBo), text aligned by /Q, the widget's background and border (/MK, /BS)
 // redrawn. Text wider than the box shrinks from the field's size (auto = 10pt) down to 6pt; multiline fields wrap first, then
-// shrink. Text that still does not fit at 6pt is drawn as far as it fits and reported in `report.overflow` (field name and
+// shrink. A multi-line field over printed rules (widget `rules` in index.json) puts each line on its own rule when the wrapped
+// text has no more lines than rules; otherwise it keeps the tight layout so that nothing is lost. A text value may carry `size`,
+// a cap on the drawn size (the resolver uses it to print one long answer over several fields at one size). Text that still does not fit at 6pt is drawn as far as it fits and reported in `report.overflow` (field name and
 // number of characters not shown; NEVER the text). /MaxLen: /V keeps at most maxLen characters and the cut is reported the
 // same way. Characters outside WinAnsi: /V is exact; the appearance folds them (see winansi.ts) and `report.fallbacks` lists
 // them per field, unless `unicodeFont` (templates/fonts/NotoSans-Regular.ttf bytes) is given, in which case the affected widgets
@@ -38,7 +40,8 @@ import type { OfficialTemplateEntry, OfficialWidget } from "./official-templates
 import { displayable, pdfLiteral } from "./winansi.ts";
 
 export type OfficialValue =
-  | { kind: "text"; text: string }
+  /** `size`: draw no larger than this (used by the resolver to print one long answer over several lines at one size). */
+  | { kind: "text"; text: string; size?: number }
   | { kind: "check"; on: boolean }
   | { kind: "state"; state: string | null }
   | { kind: "choice"; export: string; display: string }
@@ -108,7 +111,7 @@ function helvRenderer(bold: boolean): TextRenderer {
 export function wrapAcrossFields(
   text: string,
   widgets: { name: string; width: number; fontSize: number }[],
-  options: { padding?: number } = {},
+  options: { padding?: number; maxSize?: number } = {},
 ): { perField: Record<string, string>; overflowText: string } {
   const padding = options.padding ?? 4;
   const perField: Record<string, string> = {};
@@ -118,7 +121,8 @@ export function wrapAcrossFields(
   let pending: string | null = null;
   for (const w of widgets) {
     if (w.name in perField) throw new Error(`wrapAcrossFields: field ${w.name} listed twice`);
-    const size = w.fontSize > 0 ? w.fontSize : AUTO_FONT_SIZE;
+    const natural = w.fontSize > 0 ? w.fontSize : AUTO_FONT_SIZE;
+    const size = options.maxSize !== undefined ? Math.min(natural, options.maxSize) : natural;
     const cap = w.width - padding;
     let line = "";
     for (;;) {
@@ -159,9 +163,12 @@ interface Layout {
   substituted: string[];
 }
 
+/** Height of a ruled line's baseline above its printed rule (descenders just reach the rule). */
+const RULE_GAP = 2.5;
+
 const cpCount = (s: string) => [...s].length;
 
-function layoutText(text: string, info: OfficialWidget, dict: PDFDict, renderer: TextRenderer): Layout {
+function layoutText(text: string, info: OfficialWidget, dict: PDFDict, renderer: TextRenderer, maxSize?: number): Layout {
   const [x1, y1, x2, y2] = info.rect;
   const w = x2 - x1;
   const h = y2 - y1;
@@ -173,6 +180,8 @@ function layoutText(text: string, info: OfficialWidget, dict: PDFDict, renderer:
   const shown = renderer.lines(text);
   let start = info.fontSize > 0 ? info.fontSize : AUTO_FONT_SIZE;
   if (info.fontSize <= 0) start = Math.min(start, Math.max(MIN_FONT_SIZE, Math.floor((availH / LINE_FACTOR) * 10) / 10));
+  const startSize = start;
+  if (maxSize !== undefined) start = Math.max(MIN_FONT_SIZE, Math.min(start, maxSize));
   const floor = Math.min(start, MIN_FONT_SIZE);
   let size = start;
   let lines: string[];
@@ -203,26 +212,41 @@ function layoutText(text: string, info: OfficialWidget, dict: PDFDict, renderer:
     }
   }
 
+  // Multi-line field over printed rules: when the wrapped text has no more lines than there are rules, each line sits on its own rule.
+  let onRules: number[] | null = null;
+  if (info.multiline && info.rules && info.rules.length > 0) {
+    const ruled = wrapLines(shown.lines.join("\n"), start, availW, renderer.measure);
+    if (ruled.length <= info.rules.length) {
+      onRules = info.rules.map((r) => r - y1 + RULE_GAP);
+      lines = ruled;
+      size = start;
+      lost = 0;
+    }
+  }
+
   let body = "";
   lines.forEach((raw, i) => {
     const line = raw.replace(/ +$/, "");
     const tw = renderer.measure(line, size);
     const x = info.align === 1 ? padX + (availW - tw) / 2 : info.align === 2 ? padX + availW - tw : padX;
-    const y = info.multiline
+    const y = onRules
+      ? onRules[i]!
+      : info.multiline
       ? h - padY - (BBOX_TOP / 1000) * size - i * LINE_FACTOR * size
       : (h - LINE_FACTOR * size) / 2 - (BBOX_BOTTOM / 1000) * size;
     if (line === "") return;
     body += `1 0 0 1 ${fmt(x)} ${fmt(y)} Tm ${i === 0 ? `/${renderer.fontName} ${fmt(size)} Tf ` : ""}0 g ${renderer.encode(line)} Tj `;
   });
   const content = `${decorationOps(w, h, dict)}/Tx BMC q ${fmt(padY)} ${fmt(padY)} ${fmt(w - 2 * padY)} ${fmt(h - 2 * padY)} re W n BT ${body}ET Q EMC `;
-  return { content, size, startSize: start, lost, substituted: shown.substituted };
+  return { content, size, startSize, lost, substituted: shown.substituted };
 }
 
 // ---- filling -----------------------------------------------------------------------------------------------------------
 
 /** PDF text string: plain for printable ASCII, UTF-16 otherwise. */
 function pdfText(s: string): PDFString | PDFHexString {
-  return /^[\x20-\x7e]*$/.test(s) ? PDFString.of(s) : PDFHexString.fromText(s);
+  // PDFString.of takes the text already escaped as a PDF literal: unbalanced parentheses and backslashes in an answer must be escaped.
+  return /^[\x20-\x7e]*$/.test(s) ? PDFString.of(s.replace(/[\\()]/g, "\\$&")) : PDFHexString.fromText(s);
 }
 
 interface Group {
@@ -271,7 +295,7 @@ async function applyValues(
     if (n > 0) overflow.set(field, Math.max(overflow.get(field) ?? 0, n));
   };
 
-  const drawText = async (name: string, g: Group, shownText: string, storedText: string, extraLost = 0): Promise<void> => {
+  const drawText = async (name: string, g: Group, shownText: string, storedText: string, extraLost = 0, maxSize?: number): Promise<void> => {
     for (const f of g.fields) {
       f.dict.set(N("V"), pdfText(storedText));
     }
@@ -292,7 +316,7 @@ async function applyValues(
         renderer = helvRenderer(bold);
         fontRef = (await face(bold)).ref;
       }
-      const lay = layoutText(shownText, info, w.dict, renderer);
+      const lay = layoutText(shownText, info, w.dict, renderer, maxSize);
       fieldLost = Math.max(fieldLost, lay.lost);
       if (lay.size < lay.startSize - 1e-9) shrunk.set(name, Math.min(shrunk.get(name) ?? Infinity, lay.size));
       if (lay.substituted.length && !fallbacks.some((f) => f.field === name)) fallbacks.push({ field: name, characters: lay.substituted });
@@ -334,7 +358,7 @@ async function applyValues(
         lose(name, cutLost);
         continue;
       }
-      await drawText(name, g, text, text, cutLost);
+      await drawText(name, g, text, text, cutLost, v.kind === "text" ? v.size : undefined);
     } else if (v.kind === "choice") {
       const options0 = g.widgets[0]!.info.options!;
       if (!options0.some(([e, d]) => e === v.export && d === v.display)) throw new Error(`${entry.key}: the choice for ${name} is not one of its options`);

@@ -26,6 +26,27 @@ function contentBytes(doc: PDFDocument, pageIndex: number): string[] {
   return items.map((i) => Buffer.from((doc.context.lookup(i as PDFRef) as PDFRawStream).contents).toString("base64"));
 }
 
+describe("rules of multi-line fields", () => {
+  it("are recorded only for multi-line text fields, lie inside the widget, run top to bottom, and the misdemeanor ones are found", () => {
+    for (const e of Object.values(index)) {
+      for (const w of e.widgets) {
+        if (w.rules === undefined) continue;
+        expect(w.multiline && w.type === "text", `${e.key} ${w.name}`).toBe(true);
+        expect(w.rules.length).toBeGreaterThan(0);
+        w.rules.forEach((y, i) => {
+          expect(y).toBeGreaterThan(w.rect[1]);
+          expect(y).toBeLessThan(w.rect[3]);
+          if (i > 0) expect(y).toBeLessThan(w.rules![i - 1]!);
+        });
+      }
+    }
+    const byName = (k: string, n: string) => index[k]!.widgets.find((w) => w.name === n)!;
+    expect(byName("misdemeanor", "P.Agencies").rules).toEqual([653, 635, 617]);
+    // AOC-497.2 page 1 holds underscore text under the agencies prompt that does not show: no rules
+    expect(byName("non-conviction", "P.multiple agencies").rules).toBeUndefined();
+  });
+});
+
 describe("official templates", () => {
   it("has the four templates", () => {
     expect(Object.keys(index)).toEqual(["felony", "misdemeanor", "non-conviction", "in-forma-pauperis"]);

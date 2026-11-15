@@ -273,13 +273,13 @@
       {"name":"P.Charge4","type":"text","page":0,"rect":[374.436,391.259,575.398,407.236],"fontSize":0,"fontName":"Helv","multiline":false,"maxLen":null,"align":0,"onState":null,"options":null},
       {"name":"P.Charge5","type":"text","page":0,"rect":[91.3656,372.947,292.328,388.925],"fontSize":0,"fontName":"Helv","multiline":false,"maxLen":null,"align":0,"onState":null,"options":null},
       {"name":"P.Charge6","type":"text","page":0,"rect":[374.436,372.947,575.398,388.925],"fontSize":0,"fontName":"Helv","multiline":false,"maxLen":null,"align":0,"onState":null,"options":null},
-      {"name":"P.Victims.List","type":"text","page":0,"rect":[115.082,89.8914,572.055,125.358],"fontSize":0,"fontName":"Helv","multiline":true,"maxLen":null,"align":0,"onState":null,"options":null},
+      {"name":"P.Victims.List","type":"text","page":0,"rect":[115.082,89.8914,572.055,125.358],"fontSize":0,"fontName":"Helv","multiline":true,"maxLen":null,"align":0,"onState":null,"options":null,"rules":[109.7,91.7]},
       {"name":"P.Text11","type":"text","page":0,"rect":[70.6908,83.2272,115.362,101.973],"fontSize":12,"fontName":"Helv","multiline":false,"maxLen":null,"align":0,"onState":null,"options":null},
       {"name":"P.Text11","type":"text","page":0,"rect":[70.6908,33.9182,115.362,60.082],"fontSize":12,"fontName":"Helv","multiline":false,"maxLen":null,"align":0,"onState":null,"options":null},
       {"name":"P.Text11","type":"text","page":0,"rect":[241.882,68.7379,571.935,76.5745],"fontSize":12,"fontName":"Helv","multiline":false,"maxLen":null,"align":0,"onState":null,"options":null},
-      {"name":"P.PWRI.List","type":"text","page":0,"rect":[115.082,34.037,572.055,71.6852],"fontSize":0,"fontName":"Helv","multiline":true,"maxLen":null,"align":0,"onState":null,"options":null},
+      {"name":"P.PWRI.List","type":"text","page":0,"rect":[115.082,34.037,572.055,71.6852],"fontSize":0,"fontName":"Helv","multiline":true,"maxLen":null,"align":0,"onState":null,"options":null,"rules":[53.7,37.7]},
       {"name":"P.Text12","type":"text","page":1,"rect":[394.254,745.432,429.822,767.432],"fontSize":9,"fontName":"Helv","multiline":false,"maxLen":null,"align":0,"onState":null,"options":null},
-      {"name":"P.Agencies","type":"text","page":1,"rect":[37.3922,614.132,571.697,669.514],"fontSize":0,"fontName":"Helv","multiline":true,"maxLen":null,"align":0,"onState":null,"options":null},
+      {"name":"P.Agencies","type":"text","page":1,"rect":[37.3922,614.132,571.697,669.514],"fontSize":0,"fontName":"Helv","multiline":true,"maxLen":null,"align":0,"onState":null,"options":null,"rules":[653,635,617]},
       {"name":"P.Check Box19","type":"checkbox","page":0,"rect":[110.836,212.249,124.254,225.994],"fontSize":0,"fontName":"ZaDb","multiline":false,"maxLen":null,"align":0,"onState":"Yes","options":null},
       {"name":"P.Check Box20","type":"checkbox","page":0,"rect":[387.446,196.017,400.864,209.762],"fontSize":0,"fontName":"ZaDb","multiline":false,"maxLen":null,"align":0,"onState":"Yes","options":null},
       {"name":"P.Check Box21","type":"checkbox","page":0,"rect":[384.74,178.868,398.159,192.613],"fontSize":0,"fontName":"ZaDb","multiline":false,"maxLen":null,"align":0,"onState":"Yes","options":null},
@@ -313,11 +313,11 @@
       {"name":"O.Check Box6","type":"checkbox","page":2,"rect":[110.228,203.498,122.282,215.444],"fontSize":0,"fontName":"Helv","multiline":false,"maxLen":null,"align":0,"onState":"Yes","options":null},
       {"name":"O.Check Box7","type":"checkbox","page":2,"rect":[389.118,187.462,401.173,199.408],"fontSize":0,"fontName":"Helv","multiline":false,"maxLen":null,"align":0,"onState":"Yes","options":null},
       {"name":"O.Check Box8","type":"checkbox","page":2,"rect":[387.264,171.262,399.318,183.208],"fontSize":0,"fontName":"Helv","multiline":false,"maxLen":null,"align":0,"onState":"Yes","options":null},
-      {"name":"O.Other","type":"text","page":2,"rect":[58.8271,52.9043,572.004,125.115],"fontSize":0,"fontName":"Helv","multiline":true,"maxLen":null,"align":0,"onState":null,"options":null},
+      {"name":"O.Other","type":"text","page":2,"rect":[58.8271,52.9043,572.004,125.115],"fontSize":0,"fontName":"Helv","multiline":true,"maxLen":null,"align":0,"onState":null,"options":null,"rules":[108.32,90.32,72.32,54.32]},
       {"name":"O.Text12","type":"text","page":3,"rect":[394.551,745.72,430.119,767.72],"fontSize":9,"fontName":"Helv","multiline":false,"maxLen":null,"align":0,"onState":null,"options":null},
       {"name":"O.Check Box9","type":"checkbox","page":3,"rect":[54.1873,656.286,66.2419,668.231],"fontSize":0,"fontName":"Helv","multiline":false,"maxLen":null,"align":0,"onState":"OEXD","options":null},
       {"name":"O.Check Box9","type":"checkbox","page":3,"rect":[54.1873,628.973,66.2419,640.918],"fontSize":0,"fontName":"Helv","multiline":false,"maxLen":null,"align":0,"onState":"OEXG","options":null},
-      {"name":"O.Agencies","type":"text","page":3,"rect":[69.2425,443.632,573.255,515.843],"fontSize":0,"fontName":"Helv","multiline":true,"maxLen":null,"align":0,"onState":null,"options":null}
+      {"name":"O.Agencies","type":"text","page":3,"rect":[69.2425,443.632,573.255,515.843],"fontSize":0,"fontName":"Helv","multiline":true,"maxLen":null,"align":0,"onState":null,"options":null,"rules":[498.96,480.96,462.96,444.96]}
     ]
   },
   "non-conviction": {

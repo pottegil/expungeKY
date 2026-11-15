@@ -12,7 +12,7 @@ import { evalExpr } from "../../engine/index.ts";
 import type { Answers, App, State } from "../../engine/index.ts";
 import type { Expr, Shortcuts } from "../../engine/types.ts";
 import { documentScope } from "./fill.ts";
-import { wrapAcrossFields } from "./fill-official.ts";
+import { MIN_FONT_SIZE, wrapAcrossFields } from "./fill-official.ts";
 import type { OfficialValue, OfficialValues } from "./fill-official.ts";
 import { OFFICIAL_MAPPINGS } from "./mappings/index.ts";
 import { matchOption, partOf } from "./mappings/parse.ts";
@@ -106,9 +106,17 @@ export function resolveOfficialFromAnswers(
           if (!w) throw new Error(`${entry.key}: no field named ${JSON.stringify(name)}`);
           return { name, width: w.rect[2] - w.rect[0], fontSize: w.fontSize };
         });
-        const { perField, overflowText } = wrapAcrossFields(t, boxes);
-        for (const [name, line] of Object.entries(perField)) if (line !== "") put(name, { kind: "text", text: line });
-        if (overflowText !== "") note(rule.field, "lines-overflow");
+        // The whole answer is always printed: when it does not fit at the normal size, all lines are set smaller (down to the
+        // filler's minimum, 0.5 pt steps) until it fits (mapping table F-3).
+        const natural = Math.max(...boxes.map((b) => (b.fontSize > 0 ? b.fontSize : 10)));
+        let size = natural;
+        let laid = wrapAcrossFields(t, boxes, { maxSize: size });
+        while (laid.overflowText !== "" && size > MIN_FONT_SIZE) {
+          size = Math.max(MIN_FONT_SIZE, size - 0.5);
+          laid = wrapAcrossFields(t, boxes, { maxSize: size });
+        }
+        for (const [name, line] of Object.entries(laid.perField)) if (line !== "") put(name, size < natural ? { kind: "text", text: line, size } : { kind: "text", text: line });
+        if (laid.overflowText !== "") note(rule.field, "lines-overflow");
         break;
       }
       case "constant":

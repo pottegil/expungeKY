@@ -18,8 +18,10 @@
 // (a name used by both forms with different content is an error). Page /Thumb, /PieceInfo, /StructParents, /LastModified and the
 // tagged-PDF structure tree, outlines and XMP metadata are not carried over. The output has no dates or ids and is identical
 // on every run.
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -333,6 +335,55 @@ function widgetEntries(dst: PDFDocument, acroDa: string | undefined): OfficialWi
   return out;
 }
 
+/**
+ * Multi-line fields sit over printed rules (underscore runs): the y of each rule (PDF user space, top first) lets the filler put
+ * one line of text on each rule. Found with poppler's `pdftotext -bbox` (needed at build time only): the underscore-only words
+ * that lie across the widget's width inside its height. The drawn line is 0.139 text-box heights above the box's bottom (measured
+ * at 288 dpi on the AOC-496.2 blank). Widgets with no such words get no `rules`.
+ */
+function addRules(bytes: Uint8Array, widgets: OfficialWidget[], pageHeights: number[]): void {
+  const dir = mkdtempSync(join(tmpdir(), "official-rules-"));
+  try {
+    const file = join(dir, "t.pdf");
+    writeFileSync(file, bytes);
+    const words = new Map<number, { x1: number; x2: number; y: number }[]>();
+    const SCALE = 4;
+    const pixels = new Map<number, { w: number; h: number; data: Uint8Array }>();
+    for (const page of new Set(widgets.filter((w) => w.multiline).map((w) => w.page))) {
+      const out = execFileSync("pdftotext", ["-bbox", "-f", String(page + 1), "-l", String(page + 1), file, "-"], { encoding: "utf8", maxBuffer: 1 << 26 });
+      const list: { x1: number; x2: number; y: number }[] = [];
+      for (const m of out.matchAll(/<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">([^<]*)<\/word>/g)) {
+        if (!/^_+$/.test(m[5]!)) continue;
+        const [x1, yMin, x2, yMax] = [Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4])];
+        list.push({ x1, x2, y: Math.round((pageHeights[page]! - (yMax - 0.139 * (yMax - yMin))) * 100) / 100 });
+      }
+      words.set(page, list);
+      // Keep only rules that are really drawn: some blanks hold underscore text that does not show (AOC-497.2 page 1, agencies).
+      const pgm = execFileSync("pdftoppm", ["-gray", "-r", String(72 * SCALE), "-f", String(page + 1), "-l", String(page + 1), file], { maxBuffer: 1 << 28 });
+      const head = /^P5\s+(\d+)\s+(\d+)\s+255\s/.exec(pgm.subarray(0, 40).toString("latin1"))!;
+      pixels.set(page, { w: Number(head[1]), h: Number(head[2]), data: pgm.subarray(head[0].length) });
+    }
+    const drawn = (page: number, y: number, x1: number, x2: number): boolean => {
+      const img = pixels.get(page)!;
+      const row = Math.round((pageHeights[page]! - y) * SCALE);
+      for (let r = row - 1; r <= row + 1; r++) {
+        let dark = 0;
+        for (let x = Math.max(0, Math.floor(x1 * SCALE)); x < Math.min(img.w, Math.ceil(x2 * SCALE)); x++) if (img.data[r * img.w + x]! < 128) dark++;
+        if (dark > 0.4 * (x2 - x1) * SCALE) return true;
+      }
+      return false;
+    };
+    for (const w of widgets) {
+      if (!w.multiline) continue;
+      const [x1, y1, x2, y2] = w.rect;
+      const ys = (words.get(w.page) ?? []).filter((u) => u.x1 < x2 - (x2 - x1) / 2 && u.x2 > x1 + (x2 - x1) / 2 && u.y > y1 && u.y < y2 && drawn(w.page, u.y, x1, x2)).map((u) => u.y);
+      if (ys.length > 0) w.rules = [...new Set(ys)].sort((a, b) => b - a);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 async function buildTemplate(key: string, sources: { form: string; prefix: string }[]): Promise<{ bytes: Uint8Array; entry: OfficialTemplateEntry }> {
   const dst = await PDFDocument.create({ updateMetadata: false });
   const ctx = dst.context;
@@ -364,6 +415,7 @@ async function buildTemplate(key: string, sources: { form: string; prefix: strin
   dropUnreachable(dst);
   const widgets = widgetEntries(dst, merged.da); // also sets every widget's /P
   const bytes = await dst.save({ useObjectStreams: false, addDefaultPage: false, updateFieldAppearances: false });
+  addRules(bytes, widgets, dst.getPages().map((p) => p.getHeight()));
   const entry: OfficialTemplateEntry = {
     key,
     kind: "official",

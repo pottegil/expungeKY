@@ -16,6 +16,8 @@ export interface OfficialWidget {
   /** Font resource name from the /DA ("Helv", "ArialMT", ...); "" when none. */
   fontName: string;
   multiline: boolean;
+  /** Multi-line fields over printed rules: the y of each rule (PDF user space, top first). The filler puts one line on each. */
+  rules?: number[];
   maxLen: number | null;
   /** /Q: 0 left, 1 centre, 2 right. */
   align: number;

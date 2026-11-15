@@ -232,6 +232,36 @@ describe("fillOfficialDocument", () => {
     for (const x of words(b.bytes, multi!.page)) if (inside({ ...x, x1: x.x1, x2: x.x2 }, [multi!.rect[0] - 1, multi!.rect[1] - 1, multi!.rect[2] + 1, multi!.rect[3] + 1], 0)) expect(inside(x, multi!.rect)).toBe(true);
   });
 
+  it("puts each line of a multi-line field over printed rules on its own rule (AOC-496.2 agencies)", async () => {
+    const e = misdemeanor;
+    const w = widgetsNamed(e, "P.Agencies")[0]!;
+    const long = "Louisville Metro Police Department, 633 West Jefferson Street, Louisville, Kentucky 40202; Jefferson County Sheriff's Office, 531 Court Place, Louisville, Kentucky 40202";
+    const { bytes, report } = await fillOfficialDocument(bytesOf("misdemeanor"), e, { "P.Agencies": { kind: "text", text: long } });
+    expect(report.overflow).toEqual([]);
+    const ws = words(bytes, w.page).filter((x) => inside(x, w.rect) && !/^_+$/.test(x.text));
+    expect(ws.length).toBeGreaterThan(10);
+    const rows = new Set(ws.map((x) => Math.round(x.y1 * 2) / 2));
+    expect(rows.size).toBeGreaterThanOrEqual(2); // two lines, one on each of the first two rules
+    for (const x of ws) expect(Math.min(...w.rules!.map((r) => Math.abs(x.y1 - r))), x.text).toBeLessThan(1.6);
+  });
+
+  it("text values can cap the size; a ruled field with more lines than rules falls back to tight lines and keeps all text", async () => {
+    const small = await fillOfficialDocument(bytesOf("felony"), felony, { "P.1 Case Number": { kind: "text", text: "20-CR-1", size: 7 } });
+    expect(small.report.shrunk).toEqual([{ field: "P.1 Case Number", fontSize: 7 }]);
+    const w = widgetsNamed(misdemeanor, "P.Agencies")[0]!;
+    const many = Array.from({ length: 40 }, (_, i) => `Agency${i}`).join(" ");
+    const { bytes, report } = await fillOfficialDocument(bytesOf("misdemeanor"), misdemeanor, { "P.Agencies": { kind: "text", text: many } });
+    expect(report.overflow).toEqual([]);
+    expect(words(bytes, w.page).filter((x) => inside(x, w.rect) && !/^_+$/.test(x.text)).length).toBe(40);
+  });
+
+  it("an unbalanced parenthesis or a backslash is stored exactly (escaped in the file)", async () => {
+    const odd = "a ( b \\ c )) d";
+    const { bytes } = await fillOfficialDocument(bytesOf("felony"), felony, { "P.1 Case Number": { kind: "text", text: odd } });
+    const c = await load(bytes);
+    expect(textOf(inherited(field(c, "P.1 Case Number")[0]!.dict, "V"))).toBe(odd);
+  });
+
   it("cuts /V at /MaxLen and reports the loss", async () => {
     const name = "P.Def.Address.City";
     const { bytes, report } = await fillOfficialDocument(bytesOf("misdemeanor"), misdemeanor, { [name]: { kind: "text", text: "Springfield-on-the-Hudson" } });
