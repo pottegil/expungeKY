@@ -161,7 +161,13 @@ describe("petition documents in the browser", () => {
     // [0]: official template (the old capture reproduction is retired for it); [1]: addendum, still the old template
     expect([...(await officialValues(await m.bytes(0))).keys()].every((k) => /^[PO]\./.test(k))).toBe(true); // official P./O. field names
     expect((await officialValues(await m.bytes(0))).size).toBeGreaterThan(0);
-    expect(await dump(await m.bytes(1))).toEqual(await dump(sample("variant_Misd_other_court__Addendum-Lower_court-Misdemeaor-Conviction.pdf")));
+    // Equal to the capture except the one layout correction: the widget on the City/State/Zip line (captured under the street's
+    // name, with the street) is named City__State__Zip_Code and holds the city, which the same path's captured petition shows.
+    const wantAddendum = await dump(sample("variant_Misd_other_court__Addendum-Lower_court-Misdemeaor-Conviction.pdf"));
+    const city = (await dump(sample("variant_Misd_other_court___Misdemeanor__Conviction.pdf"))).find((r) => r[0] === "City__State__Zip_Code")!;
+    expect(wantAddendum[7]![0]).toBe("Street_Address");
+    wantAddendum[7] = [city[0], city[1], wantAddendum[7]![2]];
+    expect(await dump(await m.bytes(1))).toEqual(wantAddendum);
   });
 
   it("a preview screen (S58, non-conviction) downloads the flattened official form", async () => {

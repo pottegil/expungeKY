@@ -37,6 +37,7 @@ import type { PetitionTemplateEntry, PetitionTemplateIndex } from "../src/pdf/pe
 import { pageGeometry, pdftotext, requirePdftotext, widgets, wordDiff, objectTexts } from "./helpers/pdf.ts";
 import { applyStep, loadPetitionApp } from "./helpers/replay.ts";
 import { templateKeyFor } from "../src/pdf/petition/templates.ts";
+import { OVERRIDES } from "../scripts/petition-template-overrides.ts";
 
 const root = resolve(import.meta.dirname, "..");
 const samplesDir = join(root, "docs/04-petition-app/generated-samples");
@@ -210,20 +211,48 @@ describe("sample inventory", () => {
 
 // ---- finals -------------------------------------------------------------------------------------------------------------
 
+/**
+ * An appearance stream with its position taken out: the clip rectangle's size and the baselines. What is drawn (every line's
+ * font, colour and text) stays. Used for widgets whose rectangle the template build moved (scripts/petition-template-overrides.ts).
+ */
+const withoutPosition = (ap: string | null) => ap?.replace(/0 0 [-\d.e]+ [-\d.e]+ re /, "0 0 W H re ").replace(/1 0 0 1 2 [-\d.e]+ Tm/g, "1 0 0 1 2 Y Tm") ?? null;
+
 describe.each(samples.filter((s) => s.writable && oldPath(s)).map((s) => [s.file, s] as const))("final %s", (_f, s) => {
-  it("engine offers it; every widget's value and state, every appearance, pages and pdftotext equal the capture", async () => {
-    const { bytes } = await build(s, s.paths[0]!);
+  it("engine offers it; every widget's value and state, every appearance, pages and pdftotext equal the capture (except the listed layout overrides)", async () => {
+    const { bytes, values, entry } = await build(s, s.paths[0]!);
+    // Layout overrides of the template build: a moved rectangle (appearance equal up to its position) and, once, a renamed widget.
+    const overrides = new Map((OVERRIDES[entry.key] ?? []).map((o) => [o.index, o]));
     const want = await widgets(sampleBytes(s.file));
     const got = await widgets(bytes);
-    expect(got.map((w) => [w.name, w.type, w.page])).toEqual(want.map((w) => [w.name, w.type, w.page]));
+    expect(got.map((w) => [w.name, w.type, w.page])).toEqual(want.map((w, i) => [overrides.get(i)?.rename ?? w.name, w.type, w.page]));
     for (let i = 0; i < want.length; i++) {
       const label = `${s.file} widget ${i} ${want[i]!.name}`;
+      const o = overrides.get(i);
+      if (o?.rename) {
+        // The capture filled the widget with the street (it shares the street line's name); it now gets the answer of its new name.
+        expect(got[i]!.v, label).toBe(values[o.rename] === undefined ? null : String(values[o.rename]));
+        expect(got[i]!.as, label).toBe(want[i]!.as);
+        continue;
+      }
       expect(got[i]!.v, label).toBe(want[i]!.v);
       expect(got[i]!.as, label).toBe(want[i]!.as);
-      expect(got[i]!.ap, label).toBe(want[i]!.ap);
+      if (o?.appearance === "skip") continue;
+      expect(o?.rect ? withoutPosition(got[i]!.ap) : got[i]!.ap, label).toBe(o?.rect ? withoutPosition(want[i]!.ap) : want[i]!.ap);
     }
     expect(await pageGeometry(bytes)).toEqual(await pageGeometry(sampleBytes(s.file)));
-    expect(pdftotext(bytes)).toBe(sampleText(s.file));
+    if (overrides.size === 0) expect(pdftotext(bytes)).toBe(sampleText(s.file));
+    else {
+      // Moved text reads in another order and the layout text differs: the same words, except the city on the misdemeanor
+      // addendum's City/State/Zip line (the capture printed the street there a second time).
+      const renamed = [...overrides.values()].find((o) => o.rename);
+      const expected = renamed ? wordDiff(String(values["Street_Address"]), String(values[renamed.rename!])) : { missing: [] as string[], extra: [] as string[] };
+      // The capture's related-case label overprinted the title: poppler reads "PROCEEDINGSRelated" as one word.
+      if (sampleText(s.file).includes("PROCEEDINGSRelated")) {
+        expected.missing.push("PROCEEDINGSRelated");
+        expected.extra.push("PROCEEDINGS", "Related");
+      }
+      expect(wordDiff(sampleText(s.file), pdftotext(bytes)), s.file).toEqual(expected);
+    }
   });
 
   it("does not depend on the clock: two different system dates give identical bytes", async () => {

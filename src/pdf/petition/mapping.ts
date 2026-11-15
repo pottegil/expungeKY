@@ -183,8 +183,10 @@ const misdemeanor: FieldRule[] = [
 
 const misdemeanorAddendum: FieldRule[] = [
   personal.fullName,
-  // The addendum has two Street_Address widgets (one where the city line would be) and no City field: both get the street.
+  // The captured addendum named the widget on its City/State/Zip line Street_Address too (and printed the street twice);
+  // the template builder renames it (scripts/petition-template-overrides.ts), so it gets the city like every other form.
   personal.street,
+  personal.city,
   personal.phone,
   personal.dob,
   personal.ssn,
