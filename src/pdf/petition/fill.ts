@@ -3,7 +3,7 @@
 //
 //   resolveDocumentValues(app, state, attachment) -> field name -> text | tick   (applies mapping.ts)
 //   fillPetitionDocument(template, entry, values)  -> fillable PDF (the "*writable" finals)
-//   flattenPreview(template, entry, values)        -> flattened PDF (previews and Sample_Petition)
+//   flattenPreview(template, entry, values)        -> flattened PDF (previews)
 //
 // FINAL documents keep the AcroForm exactly as captured: /NeedAppearances true, every widget of a field name gets the value
 // (/V on each widget; many names have one widget per page), checkboxes get /V and /AS = /Yes or /Off, unnamed widgets are
@@ -40,13 +40,15 @@ import type { Answers, App, State } from "../../engine/index.ts";
 import { evalCondition, evalExpr, isInLoop } from "../../engine/index.ts";
 import constants from "./constants.json" with { type: "json" };
 import { MAPPINGS } from "./mapping.ts";
+import { parseCityStateZip } from "./mappings/parse.ts";
+import { SEL_ATTORNEY_LABEL, SEL_REDOCKET_SEE_BELOW } from "./mappings/vars.ts";
 import type { FieldRule } from "./mapping.ts";
 import type { PetitionTemplateEntry, TemplateField } from "./templates.ts";
 import { templateKeyFor } from "./templates.ts";
 import { displayable, pdfLiteral, winAnsiByte } from "./winansi.ts";
 
 export type FieldValue = string | boolean;
-/** Field (or Sample_Petition slot) name -> text for a text field, true/false for a checkbox. Missing = empty / unticked. */
+/** Field name -> text for a text field, true/false for a checkbox. Missing = empty / unticked. */
 export type FieldValues = Record<string, FieldValue>;
 
 export interface AppearanceFallback {
@@ -88,7 +90,7 @@ export function documentScope(app: App, state: State): { globals: Answers; item:
   return { globals: state.globals, item };
 }
 
-function ruleValue(app: App, rule: FieldRule, globals: Answers, item: Answers | null, writable: boolean): FieldValue | undefined {
+function ruleValue(app: App, rule: FieldRule, globals: Answers, item: Answers | null, writable: boolean, states?: [string, string][]): FieldValue | undefined {
   const shortcuts = app.content.shortcuts;
   const opts = { nullDisposition: app.content.app.nullDisposition ?? "strong" };
   const scope: Answers = { ...globals, ...(item ?? {}) };
@@ -102,6 +104,14 @@ function ruleValue(app: App, rule: FieldRule, globals: Answers, item: Answers | 
       if (typeof v !== "string") throw new Error(`${rule.field}: answer ${fill.var} is not text`);
       return fill.kind === "answer" ? v : v === "" ? "" : String([...v].length);
     }
+    case "cityZip": {
+      const a = globals[fill.var];
+      if (a === undefined || a === null || a === "") return "";
+      if (typeof a !== "string") throw new Error(`${rule.field}: answer ${fill.var} is not text`);
+      const p = parseCityStateZip(a, states);
+      if (fill.part === "zip") return p ? p.zip : "";
+      return p ? `${p.city}, ${p.state}` : a;
+    }
     case "selector": {
       const def = shortcuts[fill.selector];
       const branches = def?.conditions ?? [];
@@ -109,8 +119,11 @@ function ruleValue(app: App, rule: FieldRule, globals: Answers, item: Answers | 
         throw new Error(`${rule.field}: ${fill.selector} is not a single-branch conditional text selector`);
       }
       if (!evalCondition(branches[0]!.condition, scope, shortcuts, opts)) return "";
-      const text = (!writable ? (constants.preview as Record<string, string>)[rule.field] : undefined) ?? (constants.final as Record<string, string>)[rule.field];
+      let text = (!writable ? (constants.preview as Record<string, string>)[rule.field] : undefined) ?? (constants.final as Record<string, string>)[rule.field];
       if (text === undefined) throw new Error(`${rule.field}: no constant text extracted from the samples`);
+      // The finals' "?ATTORNEY?:" and "?SEE BELOW?" carry question marks left by the old platform: they are removed from the
+      // captured text (X-1, decided 2026-12-30; the captured previews already print "ATTORNEY:").
+      if (fill.selector === SEL_ATTORNEY_LABEL || fill.selector === SEL_REDOCKET_SEE_BELOW) text = text.replaceAll("?", "");
       return text;
     }
     case "constant": {
@@ -134,7 +147,7 @@ export function resolveDocumentValues(
   app: App,
   state: State,
   attachment: { globalTemplateId: string; writable?: boolean },
-  options: { item?: Answers | null } = {},
+  options: { item?: Answers | null; states?: [string, string][] } = {},
 ): ResolvedDocument {
   const templateKey = templateKeyFor(attachment.globalTemplateId);
   const writable = attachment.writable ?? attachment.globalTemplateId.endsWith("*writable");
@@ -144,7 +157,7 @@ export function resolveDocumentValues(
   const item = options.item !== undefined ? options.item : scope.item;
   const values: FieldValues = {};
   for (const rule of rules) {
-    const v = ruleValue(app, rule, scope.globals, item, writable);
+    const v = ruleValue(app, rule, scope.globals, item, writable, options.states);
     if (v !== undefined) values[rule.field] = v;
   }
   return { templateKey, writable, values };
@@ -227,6 +240,13 @@ export interface TextRenderer {
   lines: (value: string) => { lines: string[]; substituted: string[] };
 }
 const HELV: TextRenderer = { fontName: "Helv", measure: plainWidth, encode: pdfLiteral, lines: displayLines };
+
+/** The largest size (steps of 0.5 down from `size`) at which `text` fits a box of `boxWidth` on one line (2pt padding each side). */
+function fitSize(text: string, size: number, boxWidth: number, measure: (t: string, s: number) => number): number {
+  const width = boxWidth - 4;
+  while (size > 1 && measure(text, size) > width) size -= 0.5;
+  return size;
+}
 
 /** Content of a text widget's normal appearance, in the captured finals' format. */
 export function textAppearance(
@@ -328,8 +348,7 @@ const N = (s: string) => PDFName.of(s);
 
 function checkValues(entry: PetitionTemplateEntry, values: FieldValues): void {
   const types = new Map<string, "text" | "checkbox">();
-  if (entry.kind === "flat") for (const s of entry.slots ?? []) types.set(s.slot, "text");
-  else for (const f of entry.fields) if (f.name) types.set(f.name, f.type);
+  for (const f of entry.fields) if (f.name) types.set(f.name, f.type);
   for (const [name, v] of Object.entries(values)) {
     const t = types.get(name);
     if (!t) throw new Error(`${entry.key}: no field named ${JSON.stringify(name)}`);
@@ -361,7 +380,6 @@ export async function fillPetitionDocumentWithReport(
   values: FieldValues,
   options: FillOptions = {},
 ): Promise<FilledDocument> {
-  if (entry.kind !== "fillable") throw new Error(`${entry.key} is not a fillable template`);
   checkValues(entry, values);
   const doc = await PDFDocument.load(templateBytes, { updateMetadata: false });
   const acro = doc.catalog.lookup(N("AcroForm"), PDFDict);
@@ -390,7 +408,18 @@ export async function fillPetitionDocumentWithReport(
       const da = (dict.get(N("DA")) as PDFString | PDFHexString | undefined)?.decodeText() ?? "";
       dict.set(N("DA"), PDFString.of(da.replace(/\/Helv\b/, `/${UNICODE_FONT_NAME}`)));
     }
-    const ap = textAppearance(v, field, useUnicode ? unicodeR : HELV);
+    const renderer = useUnicode ? unicodeR : HELV;
+    let sized = field;
+    if (field.shrink) {
+      const size = fitSize(renderer.lines(v).lines.join(" "), field.fontSize ?? 12, field.rect[2] - field.rect[0], renderer.measure);
+      if (size !== field.fontSize) {
+        sized = { ...field, fontSize: size };
+        // Viewers honouring NeedAppearances redraw from /V and /DA, so the size goes there too.
+        const da = (dict.get(N("DA")) as PDFString | PDFHexString).decodeText();
+        dict.set(N("DA"), PDFString.of(da.replace(/[\d.]+ Tf/, `${size} Tf`)));
+      }
+    }
+    const ap = textAppearance(v, sized, renderer);
     if (ap.substituted.length && !fallbacks.some((f) => f.field === field.name)) fallbacks.push({ field: field.name, characters: ap.substituted });
     const stream = doc.context.flateStream(ap.content, {
       Type: "XObject",
@@ -430,7 +459,7 @@ function drawLines(page: PDFPage, font: PDFFont, lines: string[], x: number, top
 }
 
 /**
- * A PREVIEW (non-writable) document, or Sample_Petition: the values drawn onto the pages, no form fields left.
+ * A PREVIEW (non-writable) document: the values drawn onto the pages, no form fields left.
  * Geometry as in the captured previews: x = the field's left edge, first baseline = top - 1 - ascender, line height =
  * font bounding-box height, lines wrapped to the field width; a ticked box = the preview check glyph sized 10/9 of the box
  * height, baseline 2pt above (top - ascender).
@@ -454,18 +483,6 @@ export async function flattenPreviewWithReport(
   const note = (name: string, chars: string[]) => {
     if (chars.length && !fallbacks.some((f) => f.field === name)) fallbacks.push({ field: name, characters: chars });
   };
-  if (entry.kind === "flat") {
-    for (const slot of entry.slots ?? []) {
-      const v = values[slot.slot];
-      if (typeof v !== "string" || v === "") continue;
-      const r = render(v);
-      note(slot.slot, r.shown.substituted);
-      // The sample prints each slot on one line at a fixed baseline; the slot width is unknown (no form fields), so a long
-      // value is not wrapped (see UNSAMPLED.md).
-      drawLines(pages[slot.page]!, r.font, [r.shown.lines.join(" ")], slot.x, slot.y, slot.fontSize);
-    }
-    return { bytes: await doc.save({ useObjectStreams: false, addDefaultPage: false, updateFieldAppearances: false }), fallbacks };
-  }
   const widgets = fieldWidgets(doc, entry);
   for (const { field } of widgets) {
     if (!field.name) continue;
@@ -479,9 +496,10 @@ export async function flattenPreviewWithReport(
       continue;
     }
     if (typeof v !== "string" || v === "") continue;
-    const size = field.fontSize ?? 12;
     const r = render(v);
     note(field.name, r.shown.substituted);
+    const natural = field.fontSize ?? 12;
+    const size = field.shrink ? fitSize(r.shown.lines.join(" "), natural, x2 - x1, kernedWidth(r.font)) : natural;
     const lines = wrapLines(r.shown.lines.join("\n"), size, x2 - x1, kernedWidth(r.font));
     drawLines(page, r.font, lines, x1, y2 - 1 - (ASCENDER / 1000) * size, size, y1);
   }

@@ -1,7 +1,8 @@
 // Official-form mapping, felony flow: AOC-496.3 application (prefix P.) + AOC-496.4 order (prefix O.), template
 // templates/petition/official/felony.pdf. Implements docs/04-petition-app/official-mapping/felony.md.
-// Rules marked `ownerQuestion: "F-n"` implement the table's assumed default for open owner question n (section 4 of the doc):
-//   F-1 installment plan (P page 3) left blank for the user; F-2 order grounds B(1)-(4) pre-ticked like application item 2;
+// Rules marked `ownerQuestion: "F-n"` implement owner question n (section 4 of the doc), decided 2026-12-30:
+//   F-1 installment plan request (P page 3) filled from the S79 answers, the order's installment section left to the judge;
+//   F-2 order grounds B(1)-(4) pre-ticked like application item 2;
 //   F-3 long section 7 answers written in full, font shrinks to fit; F-4 agencies: "SEE ADDENDUM" in the first line and
 //   "INTENTIONALLY LEFT BLANK" in the others at 250+ characters, on both forms; F-5 birthdate and SSN printed on the order too;
 //   F-6 county matched to the list (no match: typed text kept as free text, see NC-5 in non-conviction.ts); F-7 several listed
@@ -9,7 +10,7 @@
 // Phone that cannot be split: whole answer in the number box (as the table says for P9).
 // The Print/Reset buttons are not in the built template (removed), so they have no rule.
 import { V } from "../../../engine/apps/petition.ts";
-import { all, any, F, no, OVERFLOW, P, shortcut, yes } from "./vars.ts";
+import { all, any, F, is, no, OVERFLOW, P, shortcut, yes } from "./vars.ts";
 import { answer, blank, blanks, capturedConstant, check, choice, global, item, lines, part, state } from "./builders.ts";
 import type { OfficialRule } from "./types.ts";
 import type { Expr } from "../../../engine/types.ts";
@@ -24,6 +25,7 @@ const SINGLE_1D = shortcut(F.SINGLE_1D);
 const MULTIPLE_1D = shortcut(F.MULTIPLE_1D);
 const ANY_1D = any(SINGLE_1D, MULTIPLE_1D);
 const LOWER_COURT = shortcut("___shortcut_45_choice");
+const PLAN = yes(F.INSTALLMENT_PLAN);
 
 /** Boxes of one group are exclusive; precedence PARDON, LIST1, SERIES, single (1)(d), multiple (1)(d). */
 const GROUND_CASES: { on: string; when: Expr }[] = [
@@ -84,8 +86,16 @@ export const felony: OfficialRule[] = [
   section7(F.ADD_INFO_FOR_JUDGE, ["P.49", "P.50"]),
   ...agencies(["P.51", "P.52", "P.53", "P.54"]),
   ...blanks(["P.55", "P.56"], "user"),
-  // Installment plan request (F-1): not asked, the user completes it by hand.
-  ...blanks(["P.57", "P.58", "P.59", "P.60"], "notAsked", { ownerQuestion: "F-1" }),
+  // Installment plan request (F-1), only when asked for. The P.59 on-states are the printed order of the words (the
+  // monthly state is "4 ", with a trailing space, in the court's own form).
+  check("P.57", PLAN, { ownerQuestion: "F-1" }),
+  answer("P.58", F.INSTALLMENT_AMOUNT, "item", PLAN, { ownerQuestion: "F-1", dropDollar: true }),
+  state(
+    "P.59",
+    ([["1", "weekly"], ["2", "every_other_week"], ["3", "twice_per_month"], ["4 ", "monthly"], ["5", "other"]] as const).map(([on, value]) => ({ on, when: all(PLAN, is(F.INSTALLMENT_FREQUENCY, value)) })),
+    { ownerQuestion: "F-1" },
+  ),
+  answer("P.60", F.INSTALLMENT_OTHER, "item", all(PLAN, is(F.INSTALLMENT_FREQUENCY, "other")), { ownerQuestion: "F-1" }),
 
   // ---- AOC-496.4 order ----
   answer("O.1 Case Number", F.CASE_NUMBER, "item"),

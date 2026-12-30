@@ -11,14 +11,36 @@ export interface CityStateZip {
 }
 
 /**
- * Strict split of "City, State Zip": a comma after the city, then a state of letters (a name or a code, comma optional before
- * the ZIP), then a 5-digit ZIP with an optional "-1234". Anything else (no comma, no ZIP, digits in the state) is null.
+ * Split "City, State Zip" (M-5, decided 2026-12-30). ZIP = five digits with an optional "-1234"; spaces are collapsed and a
+ * trailing period or comma ignored.
+ *   With a comma after the city: the state is any run of letters (matched to the form's list later, by the resolver).
+ *   Without it: only when `states` (a state combo's [export, display] options) is given and the text ends in
+ *   "<state> <zip>", <state> being a two-letter code or a full name of that list; the longest trailing name wins.
+ * Anything else is null: no ZIP, a state not in the list, digits or commas in a comma-less city. Nothing is guessed.
  */
-export function parseCityStateZip(text: string): CityStateZip | null {
-  const m = /^([^,\d]+?)\s*,\s*([A-Za-z][A-Za-z. ]*?)\s*,?\s+(\d{5})(?:-\d{4})?$/.exec(text.trim().replace(/\s+/g, " "));
-  if (!m) return null;
-  const [, city, state, zip] = m;
-  return { city: city!.trim(), state: state!.trim(), zip: zip! };
+export function parseCityStateZip(text: string, states?: [string, string][]): CityStateZip | null {
+  const t = text.trim().replace(/\s+/g, " ").replace(/[\s.,]+$/, "");
+  const comma = /^([^,\d]+?)\s*,\s*([A-Za-z][A-Za-z. ]*?)\s*,?\s+(\d{5})(?:-\d{4})?$/.exec(t);
+  if (comma) return { city: comma[1]!.trim(), state: comma[2]!.trim(), zip: comma[3]! };
+  if (!states) return null;
+  const tail = /^(.+?)\s*,?\s+(\d{5})(?:-\d{4})?$/.exec(t);
+  if (!tail) return null;
+  const words = tail[1]!.split(" ");
+  let wholeTextIsAState = false;
+  for (let i = 0; i < words.length; i++) {
+    const state = words.slice(i).join(" ");
+    if (!matchOption("state", state, states)) continue;
+    // "West Virginia 25301" has no city: do not read it as the city "West" in Virginia. A two-letter code after a longer
+    // match is still unambiguous ("Washington DC 20001").
+    if (i === 0) {
+      wholeTextIsAState = true;
+      continue;
+    }
+    if (wholeTextIsAState && state.replace(/[^A-Za-z]/g, "").length !== 2) return null;
+    const city = words.slice(0, i).join(" ");
+    return /[,\d]/.test(city) ? null : { city, state, zip: tail[2]! };
+  }
+  return null;
 }
 
 export interface PhoneParts {
@@ -47,10 +69,10 @@ export const PART_GROUPS: Record<PartKind, { group: "cityStateZip" | "phone"; fa
 };
 
 /** The text of one part of `answer`; `parsed` is false when the answer could not be split (then only the fallback part has text). */
-export function partOf(part: PartKind, answer: string): { text: string; parsed: boolean } {
+export function partOf(part: PartKind, answer: string, states?: [string, string][]): { text: string; parsed: boolean } {
   const { group, fallback } = PART_GROUPS[part];
   if (group === "cityStateZip") {
-    const p = parseCityStateZip(answer);
+    const p = parseCityStateZip(answer, states);
     if (!p) return { text: part === fallback ? answer.trim() : "", parsed: false };
     return { text: part === "city" ? p.city : part === "stateCode" ? p.state : p.zip, parsed: true };
   }

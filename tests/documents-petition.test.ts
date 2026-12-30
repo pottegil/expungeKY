@@ -37,7 +37,7 @@ import type { PetitionTemplateEntry, PetitionTemplateIndex } from "../src/pdf/pe
 import { pageGeometry, pdftotext, requirePdftotext, widgets, wordDiff, objectTexts } from "./helpers/pdf.ts";
 import { applyStep, loadPetitionApp } from "./helpers/replay.ts";
 import { templateKeyFor } from "../src/pdf/petition/templates.ts";
-import { OVERRIDES } from "../scripts/petition-template-overrides.ts";
+import { ADDED, OVERRIDES } from "../scripts/petition-template-overrides.ts";
 
 const root = resolve(import.meta.dirname, "..");
 const samplesDir = join(root, "docs/04-petition-app/generated-samples");
@@ -140,7 +140,8 @@ const samples = [...sampleMap.values()].sort((a, b) => (a.file < b.file ? -1 : 1
 // no longer reproduces the old platform's widget-for-widget output for them: tests/official-*.test.ts, fill-official.test.ts and
 // app-documents-petition.test.ts cover those). The capture-reproduction describes below run only for the other templates; the
 // old fill.ts/mapping.ts code that remains is still exercised by "templates", "mapping" and "unsampled branches".
-const OFFICIAL_KEYS = new Set(["felony", "misdemeanor", "non-conviction", "in-forma-pauperis"]);
+// The sample petition is printed on the official misdemeanor form too (tests/official-decisions.test.ts).
+const OFFICIAL_KEYS = new Set(["felony", "misdemeanor", "non-conviction", "in-forma-pauperis", "sample-petition"]);
 const oldPath = (s: Sample) => !OFFICIAL_KEYS.has(templateKeyFor(s.gid));
 
 // ---- helpers ----------------------------------------------------------------------------------------------------------
@@ -211,6 +212,10 @@ describe("sample inventory", () => {
 
 // ---- finals -------------------------------------------------------------------------------------------------------------
 
+/** The re-docket finals' "?ATTORNEY?:" / "?SEE BELOW?" are printed without the question marks (X-1); `skip` for ATTORNEY is in the overrides. */
+const QUESTION_MARKED = /^\?(ATTORNEY\?:|SEE BELOW\?)$/;
+const unmarked = (v: string | null) => (v !== null && QUESTION_MARKED.test(v) ? v.replaceAll("?", "") : v);
+
 /**
  * An appearance stream with its position taken out: the clip rectangle's size and the baselines. What is drawn (every line's
  * font, colour and text) stays. Used for widgets whose rectangle the template build moved (scripts/petition-template-overrides.ts).
@@ -224,7 +229,9 @@ describe.each(samples.filter((s) => s.writable && oldPath(s)).map((s) => [s.file
     const overrides = new Map((OVERRIDES[entry.key] ?? []).map((o) => [o.index, o]));
     const want = await widgets(sampleBytes(s.file));
     const got = await widgets(bytes);
-    expect(got.map((w) => [w.name, w.type, w.page])).toEqual(want.map((w, i) => [overrides.get(i)?.rename ?? w.name, w.type, w.page]));
+    const added = ADDED[entry.key] ?? [];
+    expect(got.slice(0, want.length).map((w) => [w.name, w.type, w.page])).toEqual(want.map((w, i) => [overrides.get(i)?.rename ?? w.name, w.type, w.page]));
+    expect(got.slice(want.length).map((w) => w.name)).toEqual(added.map((a) => a.name));
     for (let i = 0; i < want.length; i++) {
       const label = `${s.file} widget ${i} ${want[i]!.name}`;
       const o = overrides.get(i);
@@ -234,10 +241,11 @@ describe.each(samples.filter((s) => s.writable && oldPath(s)).map((s) => [s.file
         expect(got[i]!.as, label).toBe(want[i]!.as);
         continue;
       }
-      expect(got[i]!.v, label).toBe(want[i]!.v);
+      expect(got[i]!.v, label).toBe(unmarked(want[i]!.v));
       expect(got[i]!.as, label).toBe(want[i]!.as);
       if (o?.appearance === "skip") continue;
-      expect(o?.rect ? withoutPosition(got[i]!.ap) : got[i]!.ap, label).toBe(o?.rect ? withoutPosition(want[i]!.ap) : want[i]!.ap);
+      const wantAp = want[i]!.v !== unmarked(want[i]!.v) ? want[i]!.ap!.replaceAll("?", "") : want[i]!.ap;
+      expect(o?.rect ? withoutPosition(got[i]!.ap) : wantAp === want[i]!.ap ? got[i]!.ap : withoutPosition(got[i]!.ap), label).toBe(o?.rect || wantAp !== want[i]!.ap ? withoutPosition(wantAp) : wantAp);
     }
     expect(await pageGeometry(bytes)).toEqual(await pageGeometry(sampleBytes(s.file)));
     if (overrides.size === 0) expect(pdftotext(bytes)).toBe(sampleText(s.file));
@@ -246,6 +254,13 @@ describe.each(samples.filter((s) => s.writable && oldPath(s)).map((s) => [s.file
       // addendum's City/State/Zip line (the capture printed the street there a second time).
       const renamed = [...overrides.values()].find((o) => o.rename);
       const expected = renamed ? wordDiff(String(values["Street_Address"]), String(values[renamed.rename!])) : { missing: [] as string[], extra: [] as string[] };
+      // Re-docket: the question marks are gone and "?ATTORNEY?:" is no longer broken over two lines (X-1).
+      if (entry.key === "redocket") {
+        expected.missing.push("?ATTORNE", "Y?:", "?SEE", "?SEE", "?SEE", "BELOW?", "BELOW?", "BELOW?");
+        expected.extra.push("ATTORNEY:", "SEE", "SEE", "SEE", "BELOW", "BELOW", "BELOW");
+        expected.missing.sort();
+        expected.extra.sort();
+      }
       // The capture's related-case label overprinted the title: poppler reads "PROCEEDINGSRelated" as one word.
       if (sampleText(s.file).includes("PROCEEDINGSRelated")) {
         expected.missing.push("PROCEEDINGSRelated");
@@ -308,7 +323,6 @@ describe("templates", () => {
         "non-conviction-addendum",
         "non-conviction-agencies-addendum",
         "redocket",
-        "sample-petition",
       ],
     );
     for (const e of Object.values(index)) expect(createHash("sha256").update(templateBytes(e)).digest("hex"), e.file).toBe(e.sha256);
@@ -343,13 +357,9 @@ describe("templates", () => {
       if (o.isForm) expect(o.text.replace(/>\s*-?[\d.]+\s*</g, "").toLowerCase(), o.ref).not.toMatch(/<5b56[0-9a-f]{2,12}5d>/);
       for (const c of fieldTexts) expect(o.text.includes(c), `${o.ref} contains ${c}`).toBe(false);
     }
-    // Nothing printed from a capture: an empty fill of a fillable template has no field text at all.
-    if (e.kind === "fillable") {
-      const text = pdftotext(await fillPetitionDocument(bytes, e, {}));
-      expect(text).not.toMatch(/\[V[0-9a-f]+\]|✓/);
-    } else {
-      expect(pdftotext(bytes)).not.toMatch(/\[V[0-9a-f]+\]|ATTORNEY:/);
-    }
+    // Nothing printed from a capture: an empty fill has no field text at all.
+    const text = pdftotext(await fillPetitionDocument(bytes, e, {}));
+    expect(text).not.toMatch(/\[V[0-9a-f]+\]|✓/);
   });
 
   it("every captured final of a form has the identical field set (verified by the build) and the index records it", () => {
@@ -367,7 +377,7 @@ describe("templates", () => {
 describe("mapping", () => {
   it("has exactly one rule for every named field of every template, and no rule for a field that does not exist", () => {
     for (const e of Object.values(index)) {
-      const names = e.kind === "flat" ? [...new Set(e.slots!.map((s) => s.slot))] : [...new Set(e.fields.map((f) => f.name).filter((n) => n !== ""))];
+      const names = [...new Set(e.fields.map((f) => f.name).filter((n) => n !== ""))];
       const rules = MAPPINGS[e.key]!.map((r) => r.field);
       expect(new Set(rules).size, `${e.key} duplicate rules`).toBe(rules.length);
       expect([...rules].sort(), e.key).toEqual([...names].sort());
@@ -376,7 +386,6 @@ describe("mapping", () => {
 
   it("checkbox fields get check/never rules, text fields the others", () => {
     for (const e of Object.values(index)) {
-      if (e.kind === "flat") continue;
       for (const r of MAPPINGS[e.key]!) {
         const type = e.fields.find((f) => f.name === r.field)!.type;
         if (type === "checkbox") expect(["check", "never"], `${e.key} ${r.field}`).toContain(r.fill.kind);
@@ -419,7 +428,7 @@ const S03 = "1571029";
 describe("unsampled branches", () => {
   it("attorney = No: no lawyer name and no ATTORNEY label on any form (definition: label only when Attorney is true)", async () => {
     const state = misdState((p) => setAnswer(p, S03, { ___ivn_82: false, ___ivn_196: "" }));
-    for (const gid of ["2*writable", "2", "10", "4*writable", "9*writable"]) {
+    for (const gid of ["2*writable", "2", "4*writable", "9*writable"]) {
       const { values } = resolveDocumentValues(app, state, { globalTemplateId: gid });
       if ("AttorneyB" in values) expect(values["AttorneyB"], gid).toBe("");
       if ("Attorney_Name_Address_Phone" in values) expect(values["Attorney_Name_Address_Phone"], gid).toBe("");
@@ -433,7 +442,9 @@ describe("unsampled branches", () => {
 
   it("attorney = Yes on the re-docket form also prints the three SEE BELOW labels", () => {
     const { values } = resolveDocumentValues(app, misdState(), { globalTemplateId: "4*writable" });
-    expect(values["Redocket_SeeBelowB*t*182734"]).toBe(constants.final["Redocket_SeeBelowB*t*182734"]);
+    // the captured constant without its question marks (X-1)
+    expect(values["Redocket_SeeBelowB*t*182734"]).toBe(constants.final["Redocket_SeeBelowB*t*182734"].replaceAll("?", ""));
+    expect(values["AttorneyB"]).toBe(constants.final["AttorneyB"].replaceAll("?", ""));
   });
 
   it("DOB and SSN left blank: the fields are simply empty (no value, no appearance)", async () => {
@@ -521,14 +532,11 @@ describe("unsampled branches", () => {
     const preview = await flattenPreviewWithReport(templateBytes(e), e, resolveDocumentValues(app, state, { globalTemplateId: "2" }).values);
     expect(preview.fallbacks).toEqual(fallbacks);
     expect(pdftotext(preview.bytes)).toContain("Lukasz Nguyen ??");
-    const sp = index["sample-petition"]!;
-    const sample = await flattenPreviewWithReport(templateBytes(sp), sp, resolveDocumentValues(app, state, { globalTemplateId: "10" }).values);
-    expect(sample.fallbacks.map((f) => f.field)).toEqual(["Full_Name"]);
     // What poppler shows when it regenerates the appearance from /V (NeedAppearances): recorded, not asserted as correct.
     console.log(`poppler (${poppler}) shows the name as: ${JSON.stringify(pdftotext(bytes).split("\n").find((l) => l.includes("ukasz"))?.trim())}`);
   });
 
-  it("names outside WinAnsi WITH the Unicode font: the name comes out intact (finals, previews, Sample_Petition); only CJK is folded", async () => {
+  it("names outside WinAnsi WITH the Unicode font: the name comes out intact (finals, previews); only CJK is folded", async () => {
     const name = "Łukasz Nguyễn 日本";
     const unicodeFont = new Uint8Array(readFileSync(join(root, "templates/fonts/NotoSans-Regular.ttf")));
     const state = misdState((p) => setAnswer(p, S02, { ___ivn_4: name }));
@@ -561,9 +569,6 @@ describe("unsampled branches", () => {
     }
     const preview = await flattenPreviewWithReport(templateBytes(e), e, resolveDocumentValues(app, state, { globalTemplateId: "2" }).values, { unicodeFont });
     expect(pdftotext(preview.bytes)).toContain("Łukasz Nguyễn ??");
-    const sp = index["sample-petition"]!;
-    const sample = await flattenPreviewWithReport(templateBytes(sp), sp, resolveDocumentValues(app, state, { globalTemplateId: "10" }).values, { unicodeFont });
-    expect(pdftotext(sample.bytes)).toContain("Łukasz Nguyễn ??");
     console.log(`Unicode font: ${unicodeFont.length} bytes; final grows by ${bytes.length - (await fillPetitionDocument(templateBytes(e), e, values)).length} bytes (subset)`);
   });
 

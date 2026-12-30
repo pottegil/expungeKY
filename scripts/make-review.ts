@@ -11,6 +11,7 @@ import { attachments, makeApp, petitionDef } from "../src/engine/index.ts";
 import { replayPath } from "./lib/petition-samples.ts";
 import type { Answers, App, AppContent, State } from "../src/engine/index.ts";
 import { fillPetitionDocument, flattenPreview, resolveDocumentValues } from "../src/pdf/petition/fill.ts";
+import { SAMPLE_FORM, templateKeyFor } from "../src/pdf/petition/templates.ts";
 import type { PetitionTemplateEntry, PetitionTemplateIndex } from "../src/pdf/petition/templates.ts";
 import { fillPrintout } from "../src/pdf/eligibility-printout.ts";
 import type { PrintoutSlots } from "../src/pdf/eligibility-printout.ts";
@@ -96,6 +97,7 @@ for (const s of [...psamples.values()].sort((a, b) => (a.file < b.file ? -1 : 1)
   const state = replayPath(app, s.path);
   const offered = attachments(app, state).find((a) => a.globalTemplateId === s.gid);
   if (!offered) throw new Error(`engine offers no ${s.gid} for ${s.file}`);
+  if (templateKeyFor(s.gid) in SAMPLE_FORM) continue; // printed on an official form now: no old-pipeline rebuild to compare
   const resolved = resolveDocumentValues(app, state, offered);
   const entry: PetitionTemplateEntry = petitionIndex[resolved.templateKey]!;
   items.push({

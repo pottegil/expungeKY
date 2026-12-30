@@ -68,20 +68,28 @@ export function resolveOfficialFromAnswers(
     return { kind: "freeChoice", text: typed.trim() };
   };
 
+  /** The options of the state box the same answer is split into: a comma-less address is split only for a listed state. */
+  const statesFor = (v: string) => {
+    const r = rules.find((x) => x.kind === "part" && x.part === "stateCode" && x.var === v);
+    return r ? (widgetsOf(r.field)[0]?.options ?? undefined) : undefined;
+  };
+
   for (const rule of rules) {
     if ("when" in rule && rule.when && !holds(rule.when)) continue;
     switch (rule.kind) {
       case "blank":
         break;
       case "answer": {
-        const t = text(rule.field, rule.var, rule.scope);
+        let t = text(rule.field, rule.var, rule.scope);
+        // The form prints its own "$" before the box, so a typed one is dropped (F-1).
+        if (t !== null && rule.dropDollar) t = t.trim().replace(/^\$\s*/, "") || null;
         if (t !== null) put(rule.field, { kind: "text", text: t });
         break;
       }
       case "part": {
         const a = text(rule.field, rule.var, rule.scope);
         if (a === null) break;
-        const p = partOf(rule.part, a);
+        const p = partOf(rule.part, a, statesFor(rule.var));
         if (!p.parsed) note(rule.field, "part-unparsed");
         if (p.text === "") break;
         const target = widgetsOf(rule.field)[0];
@@ -146,6 +154,9 @@ export function resolveOfficialValues(
   const rules = OFFICIAL_MAPPINGS[templateKey];
   if (!rules) throw new Error(`No official mapping for ${templateKey}`);
   const s = documentScope(app, state);
-  const item = options.item !== undefined ? options.item : s.item;
+  let item = options.item !== undefined ? options.item : s.item;
+  // The fee waiver is made once per session, after the petition loop. Its caption (case number, court, county, division) is
+  // filled only when there is exactly one petition to take it from (IFP-1, decided 2026-12-30); otherwise it stays blank.
+  if (templateKey === "in-forma-pauperis" && options.item === undefined) item = !state.draftItem && state.items.length === 1 ? state.items[0]! : null;
   return resolveOfficialFromAnswers(rules, entry, { globals: s.globals, item }, app.content.shortcuts);
 }

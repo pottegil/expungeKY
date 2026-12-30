@@ -1,17 +1,37 @@
 // Official-form mapping, fee waiver: AOC-026 Rev. 10-22 (prefix F.), template templates/petition/official/in-forma-pauperis.pdf.
 // Implements docs/04-petition-app/official-mapping/in-forma-pauperis.md; the row number of that table is given as `#`.
-// The document is session-level (generated once, after the petition loop): every rule is "global", none reads the petition item.
-//   IFP-1 header (Case No., Court, County, Division) left blank; IFP-2 plaintiff line / defendant line;
-//   IFP-3 phone split (whole answer in the number box when it cannot be split); IFP-4 the four totals;
+// The document is session-level (generated once, after the petition loop): every rule is "global" except the caption.
+// Decided 2026-12-30:
+//   IFP-1 caption (Case No., Court, County, Division): from the petition when the session has exactly one, else blank (the
+//   resolver passes that petition as the item); IFP-2 plaintiff line as captured, defendant = full name;
+//   IFP-3 phone split (whole answer in the number box when it cannot be split); IFP-4 the four totals left empty;
 //   IFP-5 Affiant's name filled with the full name; IFP-6 lawyer has no place on the form (no rule).
 // The Print/Reset buttons (#110, #111) are not in the built template, so they have no rule.
-import { P } from "./vars.ts";
-import { blank, blanks, extractedConstant, global, part } from "./builders.ts";
+import { V } from "../../../engine/apps/petition.ts";
+import { F, M, NC, P, is } from "./vars.ts";
+import { answer, blank, blanks, choice, extractedConstant, global, part } from "./builders.ts";
 import type { OfficialRule } from "./types.ts";
 
 const f = (...n: string[]) => n.map((x) => `F.${x}`);
 const tf = (...n: number[]) => n.map((x) => `F.Text Field ${x}`);
 const seq = (prefix: string, from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => `F.${prefix} ${from + i}`);
+
+/** The petition's case type (screen S07) and where that flow keeps its caption answers. */
+const CASE_TYPES = [
+  { type: "Felony", vars: F },
+  { type: "Misdemeanor", vars: M },
+  { type: "Non Conviction", vars: NC },
+] as const;
+const caption: OfficialRule[] = CASE_TYPES.flatMap(({ type, vars }) => {
+  const when = is(V.TYPE_OF_EXPUNGEMENT, type);
+  const extra = { ownerQuestion: "IFP-1" };
+  return [
+    answer("F.Case Number", "CASE_NO" in vars ? vars.CASE_NO : vars.CASE_NUMBER, "item", when, extra),
+    answer("F.Court", vars.COURT, "item", when, extra),
+    { ...choice("F.County Dropdown", vars.COUNTY, "item", "county", extra), when },
+    answer("F.Division", vars.DIVISION, "item", when, extra),
+  ];
+});
 
 export const inFormaPauperis: OfficialRule[] = [
   // ---- page 1: the movant (#1-#6) ----
@@ -40,7 +60,7 @@ export const inFormaPauperis: OfficialRule[] = [
   global("F.Text Field 1010", P.FULL_NAME, { ownerQuestion: "IFP-5" }), // #79 Affiant's Name (print or type)
 
   // ---- caption, pages 1 and 3 (#112-#123); each name is one rule covering both widgets ----
-  ...blanks(f("Case Number", "Court", "Division", "County Dropdown"), "notAsked", { ownerQuestion: "IFP-1" }),
+  ...caption,
   // #120 IFP-2: the plaintiff line, always; the wording is read from the captured old sample (extractedConstant).
   extractedConstant("in-forma-pauperis", "F.Plaintiff", { op: "all", of: [] }, { ownerQuestion: "IFP-2" }),
   global("F.Defendant", P.FULL_NAME, { ownerQuestion: "IFP-2" }),

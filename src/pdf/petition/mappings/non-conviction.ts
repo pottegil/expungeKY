@@ -3,10 +3,9 @@
 // number of that table is given as `#` in the comments. This file is the reference pattern for the other flows.
 //
 // Pattern: per-field builders from ./builders.ts, shared variable ids and conditions from ./vars.ts, one `OfficialRule[]`.
-// Rules marked `ownerQuestion: "NC-n"` implement the table's assumed default for open owner question n (section 4 of the doc):
+// Rules marked `ownerQuestion: "NC-n"` implement owner question n (section 4 of the doc), decided 2026-12-30:
 //   NC-1 order findings boxes left blank for the judge; NC-2 agencies: "SEE ADDENDUM" at 250+ characters on both forms;
-//   NC-3 phone that cannot be split: whole answer in the number box; NC-5 county not in the list: typed text kept as free text
-//   (the table assumed "left empty"; the coordinator's rule model writes the typed text instead).
+//   NC-3 phone that cannot be split: whole answer in the number box; NC-5 county not in the list: typed text kept as free text.
 //   NC-4 (answers with no place on the forms) has no rule: those answers are simply not printed.
 // The Print/Reset buttons (#27, #28, O #28, #29) are not in the built template (removed), so they have no rule.
 import { NC, NC_COND, OVERFLOW, P } from "./vars.ts";
@@ -15,7 +14,7 @@ import type { OfficialRule } from "./types.ts";
 
 const notOverflow = { op: "not", of: OVERFLOW.nonConviction } as const;
 
-/** Charges 1-3 fill the left column and 4-6 the right, as the old template did (doc: "Order of the six charges"). */
+/** Charges 1-3 fill the left column and 4-6 the right (M-7, decided 2026-12-30, the same on every form). */
 const CHARGE_VARS = [NC.CHARGES[0], NC.CHARGES[3], NC.CHARGES[1], NC.CHARGES[4], NC.CHARGES[2], NC.CHARGES[5]] as const;
 const CHARGE_FIELDS = ["CHARGE", "CHARGE_2", "CHARGE_3", "CHARGE_4", "CHARGE_5", "CHARGE_6"] as const;
 
