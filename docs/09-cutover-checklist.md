@@ -1,6 +1,6 @@
 # Cutover checklist: moving expungeky.com to the new site
 
-Written 2026-11-13. **Nothing in this list has been done.** No production deploy and no DNS change happens without the
+Written 2026-11-13, revised 2026-12-30. **Nothing in this list has been done.** No production deploy and no DNS change happens without the
 owner's explicit go-ahead (CLAUDE.md rule 6). Steps marked **Owner** change an account, DNS or email, so the owner (or
 the project owner acting for him) does them; steps marked **Builder** are repository work.
 
@@ -23,10 +23,11 @@ the domain's DNS from Bluehost to Cloudflare. The domain registration itself can
    is already there), or a new account in the owner's name. Everything below happens in that account.
 2. **Is any `@expungeky.com` email address in use?** If yes, its mail records must be copied to Cloudflare exactly, or mail
    to it will stop. If no, the Bluehost mail records can be dropped.
-3. **Email links (doc 07 §H).** Decide now or after cutover whether "Send link" and the petition app's feedback links get a
-   different solution. Not a blocker.
-4. **The open rows in doc 07 §F and `src/pdf/petition/UNSAMPLED.md`.** These can only be checked against the old apps
-   while they still exist (see step 22).
+3. **Read section 1 of [12-decisions-2026-12-30.md](12-decisions-2026-12-30.md).** Every open question was closed on
+   2026-12-30 by accepting the builder's recommendations. Section 1 lists the five the owner should look at; say if any
+   should change.
+4. **The open rows in `src/pdf/petition/UNSAMPLED.md`** (addenda and re-docket form only). These can only be checked
+   against the old apps while they still exist (see step 22).
 5. **A cutover date and time.** Pick a quiet time; allow one hour, plus up to 48 hours for the name-server change to reach
    everyone.
 
@@ -35,7 +36,7 @@ the domain's DNS from Bluehost to Cloudflare. The domain registration itself can
 | # | Who | Step |
 |---|---|---|
 | 1 | Owner | Read the final difference report ([10-difference-report.md](10-difference-report.md)) and approve it. |
-| 2 | Owner | Compare the documents side by side: run `node scripts/make-review.ts`, open `review/index.html`. |
+| 2 | Owner | Look through the documents: run `node scripts/render-all-documents.ts review-pack`, open `review-pack/index.html`. It shows every document for 58 sets of made-up answers, page by page. (`node scripts/make-review.ts` still compares the addenda and re-docket form with the old site's originals.) |
 | 3 | Owner | In the chosen Cloudflare account: **Add a domain** > `expungeky.com` > Free plan. Cloudflare scans the existing DNS records. Do **not** change name servers yet. |
 | 4 | Owner | Check the scanned records against Bluehost's DNS zone editor. Every record must be there, in particular the mail records (MX, SPF, any DKIM) if decision 2 is "yes". |
 | 5 | Owner | On the new `expungeky.com` zone: **Analytics & Logs > Web Analytics**, switch automatic setup **off** (doc 07 §G item 1). The site sends a header that blocks the injection anyway; this is the first line of defence. |
@@ -44,7 +45,7 @@ the domain's DNS from Bluehost to Cloudflare. The domain registration itself can
 | 8 | Builder | `npx wrangler kv namespace create RESUME --env production`; paste the id over `REPLACE_AT_CUTOVER` in `wrangler.jsonc`. |
 | 9 | Builder | In `wrangler.jsonc`, production: put the Turnstile site key over `REPLACE_AT_CUTOVER`; confirm `MAIL_FROM` (`ExpungeKY <noreply@expungeky.com>`); add `"routes": [{ "pattern": "expungeky.com", "custom_domain": true }]`. Commit. |
 | 10 | Owner | Set the production secrets: `npx wrangler secret put TURNSTILE_SECRET --env production` and `npx wrangler secret put CONTACT_TO --env production` (value: `ExpungeKY@gmail.com`). |
-| 11 | Builder | `npm test`, `npm run a11y` and `npm run csp` pass on the commit to be deployed. |
+| 11 | Builder | `npm test`, `npm run a11y`, `npm run csp` and `npm run e2e` pass on the commit to be deployed (each of the last three needs a fresh `npm run build:test`). |
 
 ## Cutover day
 
@@ -55,6 +56,7 @@ the domain's DNS from Bluehost to Cloudflare. The domain registration itself can
 | 14 | Builder | With the owner's go-ahead: `npm run build:production`, then `npx wrangler deploy --env production`. The custom domain in step 9 replaces the website address record for `expungeky.com`; Cloudflare issues the certificate. |
 | 15 | Owner | `www`: replace the `www` record with a proxied `AAAA` record `www` → `100::`, then **Rules > Redirect Rules**: hostname equals `www.expungeky.com` → dynamic redirect to `concat("https://expungeky.com", http.request.uri.path)`, 301, keep the query string. |
 | 16 | Owner | **SSL/TLS**: mode **Full (strict)**; **Edge Certificates > Always Use HTTPS** on. |
+| 17a | Builder | `node scripts/e2e-documents.ts https://expungeky.com --skip-turnstile`: fills in both apps in a real browser on the live address, downloads every document and checks each against the answers typed. It sends no contact message and no feedback. |
 | 17 | Builder | `node scripts/check-deploy.ts https://expungeky.com --production`. In production the check expects pages to be indexable (no `noindex`) and still checks redirects, the mirrored PDF, the security headers and that no analytics script is injected. |
 | 18 | Owner | Hands-on, as in the M5 review: send a contact message (it arrives at ExpungeKY@gmail.com with no `[TEST]` prefix); make a Continue later link, copy it, open it in a new tab; send app feedback; download one petition and one eligibility printout. |
 | 19 | Owner | Open each old address and confirm it lands on the right page: `/start_here_4-29-26/`, `/contact-from-memo/`, `/stage/contact`, `/ufaqs/how-much-does-an-expungement-cost/`, and one old document link such as `/wp-content/uploads/2023/08/FELONY-CHECKLIST.pdf`. |
@@ -67,6 +69,7 @@ the domain's DNS from Bluehost to Cloudflare. The domain registration itself can
 | 21 | Owner | Watch the inbox and the Cloudflare dashboard (Workers > `expungeky-production` > Metrics) for a week. The site stores no logs of answers; metrics show request counts and errors only. |
 | 22 | Owner | **Keep the Afterpattern subscription and the old apps for at least 30 days.** They are the only way to settle the open rows in `UNSAMPLED.md`, and the fallback if something is wrong. The links `john-potter.app.law/...` printed or bookmarked by users keep working only while that account exists. |
 | 23 | Owner | After that: cancel Afterpattern and Bluehost hosting (not the domain registration). Keep the backup from step 12. |
+| 24 | Owner, Builder | **Before April 30, 2027:** KRS 286.13-150 joins the list of expungeable Class D felonies in KRS 431.073(1)(a) on that date. The eligibility app's list of listed felonies needs the addition (owner's wording, then an approved row). Check kycourts.gov for new revisions of the court forms at the same time. |
 
 ## Going back
 
