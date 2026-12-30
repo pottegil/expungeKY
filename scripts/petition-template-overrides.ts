@@ -1,5 +1,5 @@
 // Position and name corrections applied by scripts/build-petition-templates.ts to the OLD-path templates that have no
-// official source (the addenda). They are layout defects of the old platform's captured forms: a widget on top of the
+// official source (the addenda and the re-docket form). They are layout defects of the old platform's captured forms: a widget on top of the
 // printed underline it should sit above, over a printed label, clipped at the page edge, or one name used twice. Nothing
 // here changes printed text or which answer a widget gets (except the misdemeanor addendum's widget 7, see there):
 // only rectangles, and one widget name. The captures stay the evidence; tests/documents-petition.test.ts compares every
@@ -21,6 +21,8 @@ export interface WidgetOverride {
   rect?: [number, number, number, number];
   /** New field name (/T). */
   rename?: string;
+  /** One line, in a smaller size when the answer is wider than the field (TemplateField.shrink). */
+  shrink?: true;
   /** "skip": the appearance is not compared with the capture at all (the width changed, so the wrapping changed). */
   appearance?: "skip";
   why: string;
@@ -40,7 +42,32 @@ const ncHeader = (idx: { name: number; street: number; city: number; phone: numb
   { index: idx.ssn, was: "SSN", rect: onRule(w.ssn[0], 496.0, w.ssn[1]), why: "SSN text cut by the underline" },
 ];
 
+/** A widget the captured template lacks: a copy of the widget at /Fields index `copyOf`, appended with a new name and /Rect. */
+export interface AddedWidget {
+  name: string;
+  copyOf: number;
+  rect: [number, number, number, number];
+  shrink?: true;
+  why: string;
+}
+
+export const ADDED: Record<string, AddedWidget[]> = {
+  redocket: [{ name: "Zip", copyOf: 4, rect: [468, 444.7, 576, 465.3], shrink: true, why: "the form's Zip line had no field; the ZIP is split off the City, State Zip answer (X-3)" }],
+};
+
 export const OVERRIDES: Record<string, WidgetOverride[]> = {
+  // Re-docket form (X-1, X-3). The lawyer line lies between the Attorney Address/Phone table (bottom y 342.7) and the Deputy
+  // Clerk box (top y 319): label and answer share it. Name, date of birth, SSN, phone and street keep their place and only shrink.
+  redocket: [
+    { index: 3, was: "AttorneyB", rect: [29, 320, 121, 340], shrink: true, appearance: "skip", why: "\"ATTORNEY:\" was wider than its box (cut to \"?ATTORNE\", the rest wrapped out of sight)" },
+    { index: 9, was: "Attorney_Name_Address_Phone", rect: [123, 320, 580, 340], shrink: true, why: "beside the widened label, on the same line, clear of the Deputy Clerk box" },
+    { index: 4, was: "City__State__Zip_Code", rect: [267.3, 444.7, 464, 465.3], shrink: true, why: "the City line ends at x 432 and the Zip line starts at x 468: the field ran under both" },
+    { index: 5, was: "Street_Address", shrink: true, why: "a long street wrapped out of sight" },
+    { index: 6, was: "Phone_Number", shrink: true, why: "a long value wrapped out of sight" },
+    { index: 7, was: "DOB", shrink: true, why: "a long value wrapped out of sight" },
+    { index: 8, was: "Full_Name*t*182680", shrink: true, why: "a long name wrapped out of sight" },
+    { index: 10, was: "SSN", shrink: true, why: "a long value wrapped out of sight" },
+  ],
   // Header rules (top edges): case no 697.0, court 679.0, county 661.0, division 643.0; phone line 493.75, birthdate line 472.75.
   "misdemeanor-addendum": [
     { index: 0, was: "M_Related_Case _Label*t*182736", rect: [340, 716, 471.3, 742.7], why: "label touched the subtitle \"(ATTACH TO PETITION AND ORDER)\" in viewers that use the stored appearance (its baseline 2 pt above the number's)" },

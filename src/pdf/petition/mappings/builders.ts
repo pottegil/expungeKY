@@ -6,9 +6,10 @@ import type { BlankWhy, OfficialRule, PartKind, Scope } from "./types.ts";
 
 type R<K extends OfficialRule["kind"]> = Extract<OfficialRule, { kind: K }>;
 type Extra = { ownerQuestion?: string; note?: string };
+type AnswerExtra = Extra & { dropDollar?: boolean };
 
 /** The answer to `v` as typed; `scope` is "global" (personal information) or "item" (the petition in progress). */
-export const answer = (field: string, v: string, scope: Scope, when?: Expr, extra: Extra = {}): OfficialRule => ({ field, kind: "answer", var: v, scope, ...(when ? { when } : {}), ...extra });
+export const answer = (field: string, v: string, scope: Scope, when?: Expr, extra: AnswerExtra = {}): OfficialRule => ({ field, kind: "answer", var: v, scope, ...(when ? { when } : {}), ...extra });
 export const global = (field: string, v: string, extra: Extra = {}): OfficialRule => answer(field, v, "global", undefined, extra);
 export const item = (field: string, v: string, extra: Extra = {}): OfficialRule => answer(field, v, "item", undefined, extra);
 export const part = (field: string, v: string, scope: Scope, p: PartKind, extra: Extra = {}): OfficialRule => ({ field, kind: "part", var: v, scope, part: p, ...extra });

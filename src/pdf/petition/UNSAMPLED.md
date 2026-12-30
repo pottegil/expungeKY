@@ -1,7 +1,7 @@
 # Petition documents: mapping decisions not proven by a capture
 
 Proven by `tests/documents-petition.test.ts`: the 31 samples in `docs/04-petition-app/generated-samples` and the 16 live
-captures in `docs/08-live-checks/pdf` (lawyer = No on the misdemeanor, felony and non-conviction finals and Sample_Petition;
+captures in `docs/08-live-checks/pdf` (lawyer = No on the misdemeanor, felony and non-conviction finals;
 a second petition in one session; re-docket and IFP after two petitions; blank DOB/SSN on the misdemeanor petition;
 260-character agencies lists with the agencies addenda for all three case types, final and, for felony, preview).
 Each final is reproduced widget by widget (/V, /AS, appearance stream) and in its full `pdftotext -layout` text; each
@@ -21,7 +21,6 @@ flattened capture word for word. The rows below are still open: give the answers
 | 10 | NC `NC_A_60D_T is true*t*182690/182748`; `NC_DWP_60D_T is true`, `…*t*182747` | acquittal / DWP with "after July 14, 2020?" = No | ticked (shortcuts `___ivn_0b134…`, `___ivn_e1c428…`) | — |
 | 11 | felony (b) `F_Multiple_List_Felonies is false*t*182739`, `F_On_List is true*t*182719`; (c) `F_Single_Incident is true*t*182740`, `F_On_List is true*t*182720` | proven for the captured combinations; the exact condition is a choice | (b) On_List AND more than one = No; (c) On_List AND more than one AND single incident | (b) "more than one = No" alone; (c) "single incident" alone |
 | 12 | all loop documents | Back, then another route inside one petition | answers of loop screens not visited in the current pass are ignored (as when the engine stores the petition) | the live app keeps them and may print / tick them |
-| 13 | Sample_Petition (flat) | a long name / address | one line at the captured position (slot width unknown) | wrapped |
 | 14 | all text fields, finals | text with line breaks; numbers below 0.1 in appearance streams | paragraphs on line breaks, word wrap at width − 4pt, over-long words broken between characters, lines below the box clipped; y below 0.1 printed with 2 significant digits (one capture: "-0.044") | other generator details |
 | 15 | previews | lines falling below a box | a line is not drawn when its middle (bbox) is below the box (fitted on 3 captured boxes); a ticked box is "X" at 10/9 of the box height | — |
 | 16 | NC preview S58 (`block1571124`, no recorded path) | — | replayed with every recorded acquittal edge into S58 in a District Court case; both give the sample's words | another path with the same visible answers |
@@ -45,7 +44,7 @@ shows "Łukasz Nguyễn" intact in finals (rebuilt from /V with that font) and p
   no city. CORRECTED: the second widget is renamed `City__State__Zip_Code` and gets the city.
 - Felony: "listed felonies, more than one, not a single incident" ticks the same (1)(d) "multiple" boxes as "Class D, more
   than one".
-- The lawyer label is `?ATTORNEY?:` in every fillable final, `ATTORNEY:` in every preview and Sample_Petition.
+- The captured fillable finals print `?ATTORNEY?:` and `?SEE BELOW?`; the question marks are removed in code (decided 2026-12-30, X-1).
 - Order-page boxes are never ticked. NC page-1 `Left_Blank*t*182704/182705` stay empty even on overflow.
 - File name of the felony agencies addendum: `[V4] -[V22] adendum-Agencies` (sic), reproduced.
 
@@ -60,5 +59,12 @@ the related-case number over the printed word PLAINTIFF (non-conviction agencies
 lower-court label over the title (it was too narrow, "NO." was clipped) and its case number over the page's top rule, the SSN
 under the word NUMBER (felony). The tests apply the table to the capture comparison (same names, same values) and check the drawn
 word boxes against the measured rules (`tests/petition-addenda-layout-*.test.ts`).
-Still as captured (owner decisions): the `?ATTORNEY?:` and `?SEE BELOW?` question marks, the re-docket attorney block and zip, the
-floating `Personal_Information` and `F_Addl_Info_case` texts, Sample_Petition.
+Still as captured (decided 2026-12-30, X-2, X-4, X-5): the re-docket attorney block, the floating `Personal_Information` and
+`F_Addl_Info_case` texts.
+
+## Decided 2026-12-30: re-docket form and sample petition
+
+- Re-docket: the lawyer label and answer are widened onto one line above "Deputy Clerk"; its personal-information fields set
+  a long value smaller instead of wrapping it out of sight (`shrink`); a `Zip` field is added on the form's Zip line, and City
+  gets "City, State" when the answer can be split (X-1, X-3; `tests/official-decisions.test.ts`).
+- Sample petition: no template of its own any more; it is the official misdemeanor petition and order, flattened (X-6).
