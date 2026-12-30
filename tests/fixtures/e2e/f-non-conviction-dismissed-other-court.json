@@ -1,0 +1,168 @@
+{
+ "description": "Non-conviction, dismissed with prejudice, with a case in another court (addendum). Synthetic test data; every value is fictitious.",
+ "steps": [
+  [
+   "1571027",
+   {}
+  ],
+  [
+   "1571028",
+   {
+    "___ivn_4": "Jordan A. Sample",
+    "___ivn_5": "123 Example Street Apt 4",
+    "___ivn_6": "Louisville, KY 40202",
+    "___ivn_7": "(502) 555-0142",
+    "___ivn_8": "01/15/1980",
+    "___ivn_9": "000-00-0000",
+    "___ivn_12": "Fictitious test data"
+   }
+  ],
+  [
+   "1571029",
+   {
+    "___ivn_82": true,
+    "___ivn_196": "Pat Q. Lawyer, 456 Sample Ave, Louisville KY 40202, (502) 555-0199",
+    "___ivn_599": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571043",
+   {
+    "___ivn_620": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571044",
+   {}
+  ],
+  [
+   "1571045",
+   {
+    "___ivn_588": true
+   }
+  ],
+  [
+   "1571046",
+   {
+    "___ivn_590": true
+   }
+  ],
+  [
+   "1571047",
+   {
+    "___ivn_594": true
+   }
+  ],
+  [
+   "1571048",
+   {
+    "___ivn_16": "Non Conviction"
+   }
+  ],
+  [
+   "1571098",
+   {
+    "___ivn_485": "DISTRICT",
+    "___ivn_121": "20-CR-001234",
+    "___ivn_123": "Jefferson",
+    "___ivn_124": "Division 4",
+    "___ivn_139": "03/14/2019",
+    "___ivn_138": "JID-004217",
+    "___ivn_131": "Fictitious test data only",
+    "___ivn_662": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571100",
+   {
+    "___ivn_521": "Theft by unlawful taking, $500+ (KRS 514.030)",
+    "___ivn_522": "Receiving stolen property (KRS 514.110)",
+    "___ivn_523": "Criminal mischief, second degree",
+    "___ivn_524": "Possession of a controlled substance",
+    "___ivn_525": "Fleeing or evading police, second degree",
+    "___ivn_526": "Terroristic threatening, third degree",
+    "___ivn_666": {
+     "Yes": false
+    }
+   }
+  ],
+  [
+   "1571102",
+   {
+    "___ivn_e99c07d2e8c44e16ba8128c1f0299462": {
+     "yes": true
+    }
+   }
+  ],
+  [
+   "1571103",
+   {
+    "___ivn_f4799555b27345bab116f370d633f583": "18-CR-007788",
+    "___ivn_1d5b6d05b44740bb837be4cef48f6491": "Wanton endangerment, second degree",
+    "___ivn_cec33f8f3cb149c4a9f2501bcd7a5c45": "Resisting arrest",
+    "___ivn_01f2aded016f46e18f229ce85b85b8b3": "Giving officer false identifying information",
+    "___ivn_a6a45f1cff7f46368ec98a4837378b7b": "Possession of drug paraphernalia",
+    "___ivn_25b47dcf5a454101adf6e2df0b223b87": "Alcohol intoxication in a public place",
+    "___ivn_7adeeddbc8534344adddf1da3b83bbb8": "Loitering",
+    "___ivn_44b6b605596c4bd085d0c43044d364ec": {
+     "yes": true
+    }
+   }
+  ],
+  [
+   "1571106",
+   {}
+  ],
+  [
+   "1571107",
+   {
+    "___ivn_261": "DWP"
+   }
+  ],
+  [
+   "1571112",
+   {
+    "___ivn_464": "No."
+   }
+  ],
+  [
+   "1571113",
+   {
+    "___ivn_532": "Yes"
+   }
+  ],
+  [
+   "1571114",
+   {
+    "___ivn_528": "No"
+   }
+  ],
+  [
+   "1571115",
+   {
+    "___ivn_298": "Yes"
+   }
+  ],
+  [
+   "1571121",
+   {
+    "___ivn_548": false
+   }
+  ],
+  [
+   "1571122",
+   {
+    "___ivn_170": "Louisville Metro Police Dept., 633 W Jefferson St, Louisville KY 40202; Jefferson County Sheriff, 531 Court Pl, Louisville",
+    "___ivn_670": {
+     "Yes": false
+    }
+   }
+  ]
+ ]
+}
