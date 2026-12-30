@@ -1,5 +1,5 @@
 // Rendered output of the petition app (build instructions §6.1, apps): the same assertions as the eligibility test for all 78
-// screens (tests/helpers/rendered-app.ts), plus petition-specific markup checks and the built page /petition/.
+// captured screens and the added S79 (tests/helpers/rendered-app.ts), plus petition-specific markup checks and the built page /petition/.
 import { describe, expect, it } from "vitest";
 import { petitionDef } from "../src/engine/index.ts";
 import { APP_NEEDS_JS } from "../src/ui-strings.ts";
@@ -9,7 +9,7 @@ import { expectSameTokens, loadRoute, norm, tokens } from "./helpers/text.ts";
 const r = loadRenderedApp("petition", "04-petition-app", petitionDef);
 const { content, expected, app } = r;
 
-await describeScreens(r, 78, "petition");
+await describeScreens(r, 79, "petition");
 
 describe("petition field markup", () => {
   const fields = app.content.screens.flatMap((s) => s.fields.map((f) => ({ sid: s.id, f })));
