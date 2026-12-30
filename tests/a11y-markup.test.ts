@@ -4,7 +4,7 @@ import { h } from "preact";
 import { renderToString } from "preact-render-to-string";
 import * as cheerio from "cheerio";
 import { describe, it, expect } from "vitest";
-import { autocompleteFor } from "../src/apps/autocomplete.ts";
+import { autocompleteFor, inputModeFor } from "../src/apps/autocomplete.ts";
 import { FieldView } from "../src/apps/FieldView.tsx";
 import { createHeadingNormalizer, isEmptyHeading, markEmptyHeadings } from "../src/lib/headings.ts";
 import type { Field } from "../src/engine/index.ts";
@@ -47,6 +47,12 @@ describe("autofill hints (WCAG 1.3.5)", () => {
     expect(autocompleteFor("USER_EMAIL")).toBe("email");
     expect(autocompleteFor("User_Email")).toBe("email");
     for (const n of ["DOB", "SSN", "City__State__Zip_Code", "F_Case_Number", null]) expect(autocompleteFor(n), String(n)).toBe("off");
+  });
+
+  it("asks for a phone or email keyboard only where the name says so; never for date of birth or SSN", () => {
+    expect(inputModeFor("Phone_Number")).toBe("tel");
+    expect(inputModeFor("User_Email")).toBe("email");
+    for (const n of ["Full_Name", "DOB", "SSN", "City__State__Zip_Code", null]) expect(inputModeFor(n), String(n)).toBeUndefined();
   });
 });
 

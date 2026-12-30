@@ -59,8 +59,8 @@
 .panel-body.prose { max-width: none; }
 
 /* FAQ */
-.faq { display: grid; gap: 0.9rem; margin-top: 1.25rem; }
-.faq-item { background: var(--blue-pale); border: var(--line); border-radius: var(--radius-sm); box-shadow: var(--sticker-sm); }
+.faq { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; margin-top: 1.25rem; }
+.faq-item { min-width: 0; background: var(--blue-pale); border: var(--line); border-radius: var(--radius-sm); box-shadow: var(--sticker-sm); }
 .faq-item[open] { background: var(--white); }
 .faq-item > summary {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem;
@@ -78,6 +78,7 @@
 .faq-item[open] > summary::after { background: linear-gradient(var(--ink), var(--ink)) center / 0.9rem 3px no-repeat, var(--yellow); }
 .faq-a { padding: 0.25rem 1.25rem 1.25rem; border-top: 2px dashed var(--sky); margin: 0 0.25rem; }
 .faq-a > :first-child { margin-top: 1rem; }
+.faq-a a, .prose a { overflow-wrap: anywhere; }
 .faq-a h1, .faq-a h2, .faq-a h3, .faq-a h4, .faq-a h5, .faq-a h6 { font-size: 1.2rem; }
 .faq-item:target { outline: 3px solid var(--blue); outline-offset: 2px; }
 
@@ -102,3 +103,22 @@
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .contact-done { max-width: 40rem; margin: 0 0 1rem; padding: 1.1rem 1.4rem; font-weight: 800; background: var(--mint); border: var(--line); border-radius: var(--radius-sm); box-shadow: var(--sticker); }
 .contact-done:focus { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* Start Here: the captured text uses headings for whole paragraphs. They stay bold headings, at a size that can be read as
+   text; the empty spacer headings between them take less room. */
+.page-start-here .prose :is(h1, h2, h3, h4, h5, h6):not([role="presentation"]) { font-size: 1.15rem; font-weight: 700; line-height: 1.5; }
+.page-start-here .prose [role="presentation"] { margin: 0; font-size: 0.6rem; }
+
+/* Phones: keep icon and words of the big buttons on one line, and give the banner text more room. */
+@media (max-width: 480px) {
+  .panel-button { gap: 0.6rem; padding: 0.7rem 0.75rem; font-size: 1.15rem; }
+  .panel-icon { width: 1.8rem; height: 1.8rem; }
+  .banner { gap: 0.6rem; padding: 0.85rem 0.8rem; font-size: 0.95rem; }
+  .banner-icon { width: 1.6rem; height: 1.6rem; }
+  .page-home .btn-cta { font-size: 1.35rem; padding: 0.8rem 1.6rem; min-height: 3.75rem; }
+}
+@media (max-width: 359.98px) {
+  .panel { padding-left: 0.75rem; padding-right: 0.75rem; }
+  .panel-button { gap: 0.45rem; padding-left: 0.5rem; padding-right: 0.5rem; font-size: 1.05rem; }
+  .panel-icon { width: 1.5rem; height: 1.5rem; }
+}

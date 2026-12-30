@@ -13,3 +13,11 @@ const BY_NAME: Record<string, string> = {
 export function autocompleteFor(name: string | null): string {
   return (name !== null && BY_NAME[name]) || "off";
 }
+
+// On-screen keyboard for the same unambiguous fields. Date of birth and ZIP have none on purpose: a numeric keypad has no "/"
+// for a date, and the ZIP code shares one box with the city and state.
+const MODE_BY_TOKEN: Record<string, "tel" | "email"> = { tel: "tel", email: "email" };
+
+export function inputModeFor(name: string | null): "tel" | "email" | undefined {
+  return MODE_BY_TOKEN[autocompleteFor(name)];
+}
