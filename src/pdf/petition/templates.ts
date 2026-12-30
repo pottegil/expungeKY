@@ -48,8 +48,17 @@ export interface TemplateField {
   multiline: boolean;
   /** Name of the checkbox's on appearance state ("Yes"), else null. */
   onState: string | null;
-  /** Text wider than the field is set in a smaller size, on one line, instead of being wrapped out of sight. */
-  shrink?: true;
+  /**
+   * Set on every named text field of the addenda and the re-docket form: the answer is never cut off (fill.ts `fitText`).
+   * "line": one line, smaller when wider than the field (never below 6 pt), centred in the field's height.
+   * "wrap": as "line" while that stays readable, else several lines in the field grown upwards to `top`.
+   * "area": a paragraph from the top of the field, smaller when it does not fit the height.
+   */
+  fit?: "line" | "wrap" | "area";
+  /** "wrap": the field's top edge when the answer takes more than one line. A caption (`alignWith`): how high its capitals may reach. */
+  top?: number;
+  /** A caption field: its text stands on the same baseline as the first line of the named field. */
+  alignWith?: string;
 }
 
 export interface PetitionTemplateEntry {

@@ -31,7 +31,7 @@ import {
 } from "pdf-lib";
 import type { PetitionTemplateEntry, PetitionTemplateIndex, TemplateField } from "../src/pdf/petition/templates.ts";
 import { SAMPLE_FORM, TEMPLATE_KEYS } from "../src/pdf/petition/templates.ts";
-import { ADDED, OVERRIDES } from "./petition-template-overrides.ts";
+import { ADDED, FIT, OVERRIDES } from "./petition-template-overrides.ts";
 import { decodeWinAnsi } from "../src/pdf/petition/winansi.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -307,6 +307,18 @@ function applyOverrides(doc: PDFDocument, key: string): void {
   for (const k of Object.keys(OVERRIDES)) if (!(k in Object.fromEntries(Object.values(TEMPLATE_KEYS).map((v) => [v, 1])))) throw new Error(`overrides for unknown template ${k}`);
 }
 
+/** How a named text field of a template with layout overrides takes a long answer (TemplateField.fit); else undefined. */
+function fitOf(key: string, dict: PDFDict): TemplateField["fit"] {
+  const name = text(dict.get(N("T")));
+  if (!OVERRIDES[key] || !name || dict.lookup(N("FT")) !== N("Tx")) return undefined;
+  return FIT[key]?.[name] ?? "line";
+}
+
+/** The field whose baseline a caption field shares (the override's `alignWith`). */
+function alignOf(key: string, index: number): string | undefined {
+  return (OVERRIDES[key] ?? []).find((o) => o.index === index)?.alignWith;
+}
+
 // ---- checks on the finished templates -----------------------------------------------------------------------------
 
 const CAPTURE_DATE = [/2026-11-(09|1\d)/, /D:202611/, /November (9|1\d), 2026/, /11\/(09|1\d)\/2026/];
@@ -479,6 +491,13 @@ for (const key of Object.values(TEMPLATE_KEYS)) {
     }
   }
   applyOverrides(doc, key);
+  // A one-line field is not multiline, so a viewer that redraws it (after an edit) keeps the text on its line.
+  for (const { dict } of widgetsOf(doc)) {
+    const fit = fitOf(key, dict);
+    if (fit === undefined || fit === "area") continue;
+    const ff = dict.lookup(N("Ff"));
+    if (ff instanceof PDFNumber) dict.set(N("Ff"), PDFNumber.of(ff.asNumber() & ~4096));
+  }
   const dropped = collectGarbage(doc);
   assertClean(doc, key, [...Object.values(constants.final), ...Object.values(constants.preview)].map((c) => c.trim()).filter((c) => c.length > 3));
   const bytes = await doc.save({ useObjectStreams: false, addDefaultPage: false, updateFieldAppearances: false });
@@ -496,7 +515,13 @@ for (const key of Object.values(TEMPLATE_KEYS)) {
     source,
     sameAs: finals.map((s) => s.file).filter((f) => f !== source),
     previews: previews.map((s) => s.file),
-    fields: inventory(doc).map((f) => ([...(OVERRIDES[key] ?? []).filter((o) => o.index === f.index), ...(ADDED[key] ?? []).filter((a) => a.name === f.name)].some((o) => o.shrink) ? { ...f, shrink: true as const } : f)),
+    fields: inventory(doc).map((f) => {
+      const dict = widgetsOf(doc)[f.index]!.dict;
+      const fit = fitOf(key, dict);
+      const align = alignOf(key, f.index);
+      const top = (OVERRIDES[key] ?? []).find((o) => o.index === f.index)?.top;
+      return fit ? { ...f, fit, ...(top ? { top } : {}), ...(align ? { alignWith: align } : {}) } : f;
+    }),
   };
   index[key] = entry;
   console.log(`${file}  ${bytes.length} bytes, ${entry.fields.length} widgets, ${new Set(entry.fields.map((f) => f.name)).size} names, ${dropped} unreachable objects dropped`);

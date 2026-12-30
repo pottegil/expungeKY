@@ -262,21 +262,21 @@ describe("re-docket form (X-1, X-3)", () => {
     expect(v["Zip"]).toBe("");
   });
 
-  it("no question marks; the label and the lawyer's answer are whole, each on one line", async () => {
+  it("no question marks; the label and the lawyer's answer are whole, a long answer on two readable lines", async () => {
     const v = values();
     expect(v["AttorneyB"]).toBe(constants.final["AttorneyB"].replaceAll("?", ""));
     const bytes = await fillPetitionDocument(new Uint8Array(readFileSync(join(root, "templates/petition", entry.file))), entry, v);
     const text = pdftotext(bytes);
     expect(text).not.toContain("?");
+    expect(text).toContain("ATTORNEY:");
     const lawyer = v["Attorney_Name_Address_Phone"] as string;
-    // as poppler redraws it: the label and the whole answer, unbroken
-    expect(text.split("\n").some((l) => l.trim() === "ATTORNEY:" || l.includes("ATTORNEY: "))).toBe(true);
-    expect(text.split("\n").map((l) => l.replace(/\s+/g, " ").trim()).some((l) => l.endsWith(lawyer))).toBe(true);
     for (const w of await widgets(bytes)) {
       if (!w.v) continue;
-      // the drawn appearance holds the whole value on one line
+      // the drawn appearance holds the whole value; only the lawyer's answer (over 100 characters here) takes a second line
       const shown = [...w.ap!.matchAll(/\(((?:[^()\\]|\\.)*)\)Tj/g)].map((m) => m[1]!.replace(/\\(.)/g, "$1"));
-      expect(shown, w.name).toEqual([w.v]);
+      expect(shown.join(" "), w.name).toBe(w.v);
+      expect(shown.length, w.name).toBe(w.v === lawyer ? 2 : 1);
+      if (w.v === lawyer) expect(Number(/\/Helv ([\d.]+) Tf/.exec(w.ap!)![1])).toBeGreaterThanOrEqual(9);
     }
   });
 

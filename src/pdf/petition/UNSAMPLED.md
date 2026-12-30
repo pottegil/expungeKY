@@ -62,9 +62,18 @@ word boxes against the measured rules (`tests/petition-addenda-layout-*.test.ts`
 Still as captured (decided 2026-12-30, X-2, X-4, X-5): the re-docket attorney block, the floating `Personal_Information` and
 `F_Addl_Info_case` texts.
 
+### Long answers on the addenda and the re-docket form (`fill.ts` `fitText`)
+
+No answer is cut: a field shrinks its type (whole points, never below 6 pt), charges, related case numbers and the lawyer
+answer take a second line when one line would be small, and the agencies list wraps inside its box. Many viewers, Apple's
+Preview and iOS among them, redraw a text field from its value instead of showing the stored appearance, so each field's
+rectangle, size and multiline flag are set per document to what that redraw needs, and these six documents are saved with
+`/NeedAppearances false`. The non-conviction addenda print "(   )": a ten-digit phone's area code goes inside it
+(`Phone_Area`, added by the template build); any other answer is printed whole after it.
+
 ## Decided 2026-12-30: re-docket form and sample petition
 
 - Re-docket: the lawyer label and answer are widened onto one line above "Deputy Clerk"; its personal-information fields set
-  a long value smaller instead of wrapping it out of sight (`shrink`); a `Zip` field is added on the form's Zip line, and City
+  a long value smaller instead of wrapping it out of sight (a long lawyer answer takes two lines); a `Zip` field is added on the form's Zip line, and City
   gets "City, State" when the answer can be split (X-1, X-3; `tests/official-decisions.test.ts`).
 - Sample petition: no template of its own any more; it is the official misdemeanor petition and order, flattened (X-6).
