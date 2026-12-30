@@ -11,6 +11,7 @@ import {
   ALL_ROUTES, CHARGE_ROUTE, PAGES, chargeBody, clip, dist, distHtmlFiles, distExists, linkRows, listFiles, loadHtml, loadRoute,
   norm, proposedRows, rawHeader, rawPage, routeOfHtml, stripMarkdown, type Link,
 } from "./helpers/text.ts";
+import { HOME_BUTTON_ELIGIBILITY, HOME_BUTTON_FORMS, HOME_BUTTON_PETITION, OPENS_NEW_WINDOW } from "../src/ui-strings.ts";
 
 // ---------- independent tables (rule 1.5 / 1.6) ----------
 
@@ -91,6 +92,10 @@ interface Pair {
 }
 const renderedLinks = (route: string): Link[] => {
   const $ = loadRoute(route);
+  // The home panel buttons have no captured text; their approved visible labels (N19-N21) are checked, then set aside.
+  const labels = $("main#main a.panel-button > span");
+  if (route === "/") expect(labels.toArray().map((e) => norm($(e).text()))).toEqual([HOME_BUTTON_ELIGIBILITY, HOME_BUTTON_PETITION, HOME_BUTTON_FORMS]);
+  labels.remove();
   return $("main#main a[href]").toArray().map((a) => ({ href: $(a).attr("href")!, text: norm($(a).text()) }));
 };
 const chargeLinks = (): Link[] => stripMarkdown(chargeBody()).links.map((l) => ({ href: l.url, text: l.text }));
@@ -321,8 +326,31 @@ describe("(e) redirects and old pages", () => {
 
 // ---------- (f) ----------
 
-describe("(f) no new tabs, no third-party loads", () => {
-  it("no anchor anywhere has target=", () => {
+describe("(f) new windows only where the owner asked; no third-party loads", () => {
+  // Change requests CR-003 to CR-008: every link inside a menu pull-down, and the FAQ link.
+  const h = rawHeader();
+  const expected = h.menu.filter((m) => m.href !== null).map((m) => ({ label: m.label, newWindow: m.depth > 0 || m.label === "FAQ" }));
+
+  for (const route of [...ALL_ROUTES, "/404.html"]) {
+    it(`${route}: menu links open a new window (with rel noopener and the N24 text) exactly where requested`, () => {
+      const $ = loadRoute(route);
+      const links = $("nav#site-nav a[href]").toArray();
+      expect(links.length).toBe(expected.length);
+      expect(expected.filter((e) => !e.newWindow).map((e) => e.label)).toEqual(["About"]);
+      links.forEach((a, i) => {
+        const el = $(a);
+        const want = expected[i]!;
+        const hidden = el.find("span.sr-only");
+        expect([el.attr("target"), el.attr("rel"), norm(hidden.text())], want.label).toEqual(
+          want.newWindow ? ["_blank", "noopener", OPENS_NEW_WINDOW] : [undefined, undefined, ""],
+        );
+        expect(norm(el.text())).toBe(want.newWindow ? `${want.label} ${OPENS_NEW_WINDOW}` : want.label);
+      });
+      expect($("header#site-header a.btn-contact").attr("target"), "CONTACT stays").toBeUndefined();
+    });
+  }
+
+  it("no other anchor anywhere has target=", () => {
     const bad: string[] = [];
     for (const f of distHtmlFiles()) {
       const $ = loadHtml(readFileSync(f, "utf8"));
@@ -330,6 +358,7 @@ describe("(f) no new tabs, no third-party loads", () => {
       // tests/rendered-app-petition.test.ts checks both rules on every screen.
       const isApp = ["/eligibility/", "/petition/"].includes(routeOfHtml(f));
       $("a[target], area[target], form[target]").each((_i, el) => {
+        if (el.tagName === "a" && $(el).closest("nav#site-nav").length === 1) return; // checked above
         if (isApp && el.tagName === "a" && $(el).attr("target") === "_blank" && ($(el).attr("rel") ?? "").includes("noopener") && !($(el).attr("href") ?? "").startsWith("mailto:")) return;
         bad.push(routeOfHtml(f));
       });

@@ -121,6 +121,7 @@ dialog.later h2 { margin: 0 0 0.75rem; font-size: 1.5rem; }
 dialog.later p { margin: 0 0 1rem; max-width: var(--measure); }
 dialog.later .later-warning { padding: 0.7rem 0.9rem; background: var(--yellow-pale); border: 2px solid var(--ink); border-radius: var(--radius-sm); font-weight: 700; }
 dialog.later .later-form { margin: 0 0 1rem; }
+dialog.later .later-hint { margin: 0.6rem 0 0; font-size: 0.85rem; line-height: 1.45; color: var(--muted); }
 dialog.later .q-field { margin: 0 0 0.9rem; }
 dialog.later input[type="email"], dialog.later .later-manual {
   display: block; width: 100%; min-height: 3rem; padding: 0.65rem 0.9rem; font: inherit; color: var(--ink); background: var(--white); border: 2px solid var(--ink); border-radius: var(--radius-sm);

@@ -11,7 +11,7 @@ import type { Answers, AnswerValue, App, Field, State } from "../engine/index.ts
 import { postFeedback } from "../lib/client/api.ts";
 import { handleMailtoClick, leaveAllowed } from "../lib/client/mail.ts";
 import { createResumeLink, type MakeLink } from "../lib/client/resume.ts";
-import { FEEDBACK_ERROR, FEEDBACK_RETRY } from "../ui-strings.ts";
+import { FEEDBACK_ERROR, FEEDBACK_RETRY, HOME_BUTTON_ELIGIBILITY, HOME_BUTTON_PETITION } from "../ui-strings.ts";
 import { ConfirmDialog } from "./ConfirmDialog.tsx";
 import { ContinueLater } from "./ContinueLater.tsx";
 import { newSlot, slotReset, slotToken, TurnstileBox } from "./TurnstileBox.tsx";
@@ -206,6 +206,10 @@ export function Interview({ app, prepared, buildDocument, initial }: InterviewVi
           {strings["save-and-continue.continue-later"]}
         </button>
       </div>
+      {/* A screen with no heading of its own still gets one for screen readers (owner approvals N19, N20). */}
+      {!prepared.screens[screen.id]!.bodyHtml.includes("<h1") && (
+        <h1 class="sr-only">{app.def.key === "petition" ? HOME_BUTTON_PETITION : HOME_BUTTON_ELIGIBILITY}</h1>
+      )}
       <ScreenView
         key={`${screen.id}-${state.draftItem?.index ?? "x"}-${moveSeq}`}
         app={app}

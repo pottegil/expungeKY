@@ -10,6 +10,8 @@ import HeroScene from "./HeroScene.astro";
 import PanelArt from "./PanelArt.astro";
 import PanelIcon from "./PanelIcon.astro";
 import { createHeadingNormalizer } from "../lib/headings.ts";
+import { ROUTES } from "../shared/links.ts";
+import { HOME_BUTTON_ELIGIBILITY, HOME_BUTTON_PETITION, HOME_BUTTON_FORMS } from "../ui-strings.ts";
 interface Props { sections: Section[]; hero?: boolean }
 const { sections, hero = false } = Astro.props;
 
@@ -30,6 +32,13 @@ const hn = createHeadingNormalizer();
 const head = (h: { level: number; html: string }, cls?: string) => { const r = hn.next(h.level, h.html); return { level: r.level, empty: r.empty, class: [cls, r.sizeClass].filter(Boolean).join(" ") || undefined }; };
 let panelNo = 0;
 const panelId = () => `panel-heading-${++panelNo}`;
+// Visible names of the three panel buttons, which the captured page shows as an icon only (owner approvals N19-N21).
+const buttonLabel = (href: string): string => {
+  if (href === ROUTES.eligibility) return HOME_BUTTON_ELIGIBILITY;
+  if (href === ROUTES.petition) return HOME_BUTTON_PETITION;
+  if (/\.zip$/i.test(href)) return HOME_BUTTON_FORMS;
+  throw new Error(`Home panel button without an approved label: ${href}`);
+};
 ---
 {groups.map((g) => {
   if (g.type === "panels") {
@@ -40,8 +49,9 @@ const panelId = () => `panel-heading-${++panelNo}`;
             <PanelArt icon={p.button.icon} />
             <Heading level={ph.level} html={p.heading.html} id={id} class={ph.class} empty={ph.empty} />
             <div class="panel-body prose" set:html={hn.rewrite(rewriteHrefs(p.body))} />
-            <a class="panel-button" href={link(p.button.href)} aria-labelledby={id}>
+            <a class="panel-button" href={link(p.button.href)}>
               <PanelIcon icon={p.button.icon} />
+              <span>{buttonLabel(link(p.button.href))}</span>
             </a>
           </section>
         ); })}

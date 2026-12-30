@@ -62,3 +62,23 @@ export const LINK_ERROR = "The link could not be made. Please try again.";
 
 /** Notice (role="alert") above the first screen when a saved-session link cannot be opened (src/apps/ResumableInterview.tsx). */
 export const RESUME_INVALID = "This link is no longer valid or has expired. You can start again below.";
+
+// ---------- Owner approvals N19-N24 (2026-12-30) ----------
+
+/** N19: visible label of the home page's first large button (src/components/Sections.astro) and the screen-reader heading of eligibility app screens that have none (src/apps/Interview.tsx). */
+export const HOME_BUTTON_ELIGIBILITY = "Do You Qualify?";
+
+/** N20: the same for the second large button and the petition app. */
+export const HOME_BUTTON_PETITION = "Create A Petition";
+
+/** N21: visible label of the large button that downloads the forms zip (src/components/Sections.astro). */
+export const HOME_BUTTON_FORMS = "Just Forms";
+
+/** N22: main heading of the contact page (src/pages/contact/index.astro). */
+export const CONTACT_HEADING = "Contact";
+
+/** N23: hint under the "Send link" button in the Continue later dialog (src/apps/ContinueLater.tsx). */
+export const RESUME_SEND_HINT = "Send link opens your own email program. If nothing opens, copy the link instead.";
+
+/** N24: read by screen readers after each menu link that opens in a new window; never visible (src/components/MenuList.astro). */
+export const OPENS_NEW_WINDOW = "(opens in a new window)";
