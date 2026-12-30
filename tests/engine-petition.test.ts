@@ -15,11 +15,14 @@ import {
   start,
   submit,
   validate,
+  visibleFields,
   visibleNotes,
 } from "../src/engine/index.ts";
 import type { Answers, Expr, State } from "../src/engine/index.ts";
 import { PETITION_VARS as V } from "../src/engine/index.ts";
-import { loadPetitionApp } from "./helpers/replay.ts";
+import { applyStep, loadPetitionApp } from "./helpers/replay.ts";
+import { replayPath } from "../scripts/lib/petition-samples.ts";
+import type { Path } from "../scripts/lib/petition-samples.ts";
 
 const app = loadPetitionApp();
 const strings = app.content.strings;
@@ -54,6 +57,7 @@ const felony = (caseNo: string): [string, Answers][] => [
   ["S26", { [V.F_PARDON]: true }],
   ["S32", { [V.F_PROGRESS_AGENCIES]: { "Yes.": false } }],
   ["S41", { [V.F_CONV_LAST_5]: false, [V.F_PEND_CHG]: false, [V.F_FINISH_5_AGO]: true, [V.F_PROGESS_QUESTIONS]: { Yes: false } }],
+  ["S79", {}],
   ["S53", { ___ivn_189: true }],
 ];
 const misdemeanor = (caseNo: string, otherCourt: boolean): [string, Answers][] => [
@@ -266,7 +270,7 @@ describe("routing details", () => {
     let s = go(toS41(), eligible);
     expect(s.screen).toBe("S52");
     expect(attachments(app, s)).toEqual([expect.objectContaining({ globalTemplateId: "18", writable: false })]);
-    expect(go(s, { ___ivn_644: true }).screen).toBe("S53");
+    expect(go(s, { ___ivn_644: true }).screen).toBe("S79");
     s = go(toS41(), { ...eligible, [V.F_PEND_CHG]: true });
     expect(s.screen).toBe("S52");
     expect(go(s, { ___ivn_644: true }).screen).toBe("S47");
@@ -470,5 +474,95 @@ describe("unanswered optional questions (live-checked)", () => {
   it("S07, S63 and S68 unanswered go where the table says", () => {
     const atS07 = steps(start(app), before);
     expect(go(atS07, {}).screen).toBe("S47");
+  });
+});
+
+describe("S79: installment payment plan (added by the rebuild)", () => {
+  const PLAN = "x_installment_plan";
+  const AMOUNT = "x_installment_amount";
+  const FREQ = "x_installment_frequency";
+  const OTHER = "x_installment_other";
+  const full: Answers = { [PLAN]: true, [AMOUNT]: "25", [FREQ]: "other", [OTHER]: "on the 1st and 15th" };
+  /** Loop and closing answers up to and including S32 (the felony path without S41, S79, S53). */
+  const toS41 = (): State => steps(start(app), [...before, ...felony("C").slice(0, 6)]);
+  const toS79 = (): State => steps(start(app), [...before, ...felony("C").slice(0, -2)]);
+  const shown = (s: State, draft: Answers): string[] => visibleFields(app, s, draft).map((f) => f.var);
+  const stored = (item: Answers): Answers => Object.fromEntries(Object.entries(item).filter(([k]) => k.startsWith("x_")));
+
+  it("follows S41 and always continues to S53, whatever is answered or left blank", () => {
+    const s = toS79();
+    expect(s.screen).toBe("S79");
+    for (const a of [{}, { [PLAN]: false }, { [PLAN]: true }, { [PLAN]: true, [FREQ]: "other" }, full]) {
+      expect(go(s, a).screen, JSON.stringify(Object.keys(a))).toBe("S53");
+    }
+  });
+
+  it("reveals amount and frequency on Yes, and the description only for 'other'", () => {
+    const s = toS79();
+    expect(shown(s, {})).toEqual([PLAN]);
+    expect(shown(s, { [PLAN]: false, [FREQ]: "other" })).toEqual([PLAN]);
+    expect(shown(s, { [PLAN]: true })).toEqual([PLAN, AMOUNT, FREQ]);
+    for (const v of ["weekly", "every_other_week", "twice_per_month", "monthly"]) {
+      expect(shown(s, { [PLAN]: true, [FREQ]: v })).toEqual([PLAN, AMOUNT, FREQ]);
+    }
+    expect(shown(s, { [PLAN]: true, [FREQ]: "other" })).toEqual([PLAN, AMOUNT, FREQ, OTHER]);
+  });
+
+  it("limits the amount to 12 and the description to 80 characters", () => {
+    const s = toS79();
+    expect(Object.keys(validate(app, s, { ...full, [AMOUNT]: "1".repeat(13) }).errors)).toEqual([AMOUNT]);
+    expect(Object.keys(validate(app, s, { ...full, [OTHER]: "x".repeat(81) }).errors)).toEqual([OTHER]);
+    expect(validate(app, s, { ...full, [AMOUNT]: "1".repeat(12), [OTHER]: "x".repeat(80) }).summary).toBeNull();
+  });
+
+  it("stores the answers in the loop item and drops those of hidden fields", () => {
+    const s = go(toS79(), full);
+    expect(stored(s.draftItem!.answers)).toEqual(full);
+    expect(stored(s.globals)).toEqual({});
+    expect(stored(go(s, { ___ivn_189: true }).items[0]!)).toEqual(full);
+    expect(stored(go(toS79(), { ...full, [PLAN]: false }).draftItem!.answers)).toEqual({ [PLAN]: false });
+    expect(stored(go(toS79(), { ...full, [FREQ]: "weekly" }).draftItem!.answers)).toEqual({ [PLAN]: true, [AMOUNT]: "25", [FREQ]: "weekly" });
+  });
+
+  it("Back from S53 returns to S79 with the answers, and Back from S79 to where the user came from", () => {
+    const s = back(app, go(toS79(), full));
+    expect(s.screen).toBe("S79");
+    expect(initialDraft(app, s)).toEqual(full);
+    expect(back(app, s).screen).toBe("S41");
+    const viaPreview = go(go(toS41(), { [V.F_CONV_LAST_5]: false, [V.F_PEND_CHG]: false, [V.F_FINISH_5_AGO]: true, [V.F_PROGESS_QUESTIONS]: { Yes: true } }), {
+      ___ivn_644: true,
+    });
+    expect(viaPreview.screen).toBe("S79");
+    expect(back(app, viaPreview).screen).toBe("S52");
+  });
+
+  it("Edit pre-fills S79", () => {
+    const review = steps(go(toS79(), full), [["S53", { ___ivn_189: true }]]);
+    let e = loopEdit(app, review, 0);
+    e = steps(e, [["S04", { [V.SKIP_TO_CHARGES]: { Yes: true } }], ...felony("C").slice(0, -2)]);
+    expect(e.screen).toBe("S79");
+    expect(initialDraft(app, e)).toEqual(full);
+  });
+
+  it("drops its answers when the path no longer includes it", () => {
+    const review = steps(go(toS79(), full), [["S53", { ___ivn_189: true }]]);
+    const list = felony("C").slice(0, -2);
+    list[list.length - 1] = ["S41", { ...list[list.length - 1]![1], [V.F_PEND_CHG]: true }];
+    const s = steps(loopEdit(app, review, 0), [["S04", { [V.SKIP_TO_CHARGES]: { Yes: true } }], ...list]);
+    expect(s.screen).toBe("S47");
+    expect(stored(s.items[0]!)).toEqual({});
+  });
+
+  it("the replay helpers pass it with nothing answered, or submit a path's own x-installment step", () => {
+    const toPath = (list: [string, Answers][]): Path => list.map(([sid, a]) => [app.screenById[sid]!.blockId, a]);
+    const prefix = toPath([...before, ...felony("C").slice(0, -2)]);
+    const s53 = app.screenById["S53"]!.blockId;
+    expect(replayPath(app, prefix).screen).toBe("S53");
+    expect(stored(replayPath(app, [...prefix, [s53, { ___ivn_189: true }]]).items[0]!)).toEqual({});
+    expect(stored(replayPath(app, [...prefix, ["x-installment", full]]).draftItem!.answers)).toEqual(full);
+    let s = start(app);
+    for (const [block, answer] of [...prefix, ["x-installment", full] as Path[number]]) s = applyStep(app, s, block, answer);
+    expect(s.screen).toBe("S53");
+    expect(stored(s.draftItem!.answers)).toEqual(full);
   });
 });

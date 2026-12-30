@@ -1,10 +1,12 @@
 // Generates content/apps/*.json from the captured raw JSON in docs/*/raw/.
 // Usage: node scripts/generate-content.ts [--out <dir>]
-// Applies approved rows of docs/owner-approvals.md (see scripts/lib/approvals.ts).
+// Applies approved rows of docs/owner-approvals.md (see scripts/lib/approvals.ts) and appends the screens the
+// rebuild adds (scripts/lib/added-screens.ts).
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { addScreens } from "./lib/added-screens.ts";
 import { applyApprovals, loadApprovals } from "./lib/approvals.ts";
 import { APP_CONFIGS, buildApp, readUiStringKeys } from "./lib/build-app.ts";
 
@@ -32,6 +34,7 @@ function main(): void {
   for (const cfg of APP_CONFIGS) {
     const { content, edgeOnlyAttachments, unresolvedTokens } = buildApp(cfg, repoRoot, uiKeys);
     const applied = applyApprovals(cfg.key, content, approvals);
+    addScreens(cfg.key, content, approvals);
     writeFileSync(join(out, cfg.file), JSON.stringify(content, null, 2) + "\n");
     const nFields = content.screens.reduce((n: number, s: any) => n + s.fields.length, 0);
     const nAtt = content.screens.reduce((n: number, s: any) => n + s.attachments.length, 0);

@@ -5164,6 +5164,110 @@
       "backButton": true,
       "fields": [],
       "attachments": []
+    },
+    {
+      "id": "S79",
+      "blockId": "x-installment",
+      "type": "question",
+      "body": "**REQUEST FOR INSTALLMENT PAYMENT PLAN**\n\n\nIf an expungement order is granted, you will be charged an additional fee of $250 (“expungement fee”), which you may pay in installments. If you would like to ask the Court to establish an installment payment plan, you will need to fill out the request below. Please note that the expungement cannot be completed until payment in full is received.",
+      "backButton": true,
+      "fields": [
+        {
+          "id": "x-installment-1",
+          "var": "x_installment_plan",
+          "name": null,
+          "datatype": "yesnoradio",
+          "label": "Do you want to ask the Court to establish an installment plan for the payment of the expungement fee of $250?",
+          "collapseBody": null,
+          "required": false,
+          "order": 1,
+          "showIf": null,
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "x-installment-2",
+          "var": "x_installment_amount",
+          "name": null,
+          "datatype": "text",
+          "label": "How much do you request to pay each time? Give the dollar amount only, for example 25.",
+          "collapseBody": null,
+          "required": false,
+          "order": 2,
+          "showIf": "x_installment_plan",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": 12,
+          "default": null,
+          "choices": []
+        },
+        {
+          "id": "x-installment-3",
+          "var": "x_installment_frequency",
+          "name": null,
+          "datatype": "radio",
+          "label": "How often do you request to pay?",
+          "collapseBody": null,
+          "required": false,
+          "order": 3,
+          "showIf": "x_installment_plan",
+          "showIfOperator": null,
+          "showIfRight": null,
+          "min": null,
+          "max": null,
+          "default": null,
+          "choices": [
+            {
+              "value": "weekly",
+              "label": "weekly",
+              "order": 1
+            },
+            {
+              "value": "every_other_week",
+              "label": "every other week",
+              "order": 2
+            },
+            {
+              "value": "twice_per_month",
+              "label": "twice per month",
+              "order": 3
+            },
+            {
+              "value": "monthly",
+              "label": "monthly",
+              "order": 4
+            },
+            {
+              "value": "other",
+              "label": "other",
+              "order": 5
+            }
+          ]
+        },
+        {
+          "id": "x-installment-4",
+          "var": "x_installment_other",
+          "name": null,
+          "datatype": "text",
+          "label": "Describe the other payment schedule you request.",
+          "collapseBody": null,
+          "required": false,
+          "order": 4,
+          "showIf": "x_installment_plan",
+          "showIfOperator": "boolean_and",
+          "showIfRight": "x_installment_frequency_other",
+          "min": null,
+          "max": 80,
+          "default": null,
+          "choices": []
+        }
+      ],
+      "attachments": []
     }
   ],
   "shortcuts": {
@@ -7198,6 +7302,19 @@
           "rightHandValue": "",
           "operatorIdentifier": "boolean_not",
           "linkingOperatorIdentifier": null
+        }
+      ]
+    },
+    "x_installment_frequency_other": {
+      "mode": "expressions",
+      "expressions": [
+        {
+          "order": 1,
+          "leftHandValue": "x_installment_frequency",
+          "rightHandValue": "\"other\"",
+          "operatorIdentifier": "string_equal",
+          "linkingOperatorIdentifier": null,
+          "leftHandSyntacticType": "variable"
         }
       ]
     }
