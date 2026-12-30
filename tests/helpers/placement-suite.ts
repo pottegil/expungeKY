@@ -2,8 +2,10 @@
 import { describe, expect, it } from "vitest";
 import { checkDocument, collisions, fieldProblems, hiddenPrint, movedWords, open, openStored, plainText, type Expectation, type Opened } from "./placement-oracle.ts";
 import { buildDocument, storedTexts, type Offered } from "./placement.ts";
+import { redrawProblems } from "./redraw-viewers.ts";
 import { answerTo, app, run, type Scenario, type Session } from "./placement-scenarios.ts";
 import { templateKeyFor } from "../../src/pdf/petition/templates.ts";
+import { OFFICIAL_TEMPLATE_KEYS } from "../../src/apps/petition-documents.ts";
 
 /** No problems: a failure lists them all, one per line. */
 export const expectNone = (problems: string[]): void => expect(problems, `\n${problems.join("\n")}\n`).toEqual([]);
@@ -54,6 +56,11 @@ export function describeScenario(s: Scenario, { oracle, covering }: SuiteOptions
             if (stored === doc) return; // no /NeedAppearances: there is only one way to draw it
             expectNone([...checkDocument(stored, session.state, oracle(key, session)), ...collisions(stored)]);
           });
+          if (OFFICIAL_TEMPLATE_KEYS.has(key)) {
+            it("shows every answer in viewers that redraw fields from their values (Apple, Firefox lists)", async () => {
+              expectNone(await redrawProblems((await opened(s, session, offered)).built.bytes));
+            });
+          }
           it("reads the same as its flattened preview, word for word and place for place", async () => {
             expectNone(movedWords(await openStored(await opened(s, session, offered)), await opened(s, session, offered, false)));
           });

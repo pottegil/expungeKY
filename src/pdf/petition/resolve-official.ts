@@ -115,12 +115,12 @@ export function resolveOfficialFromAnswers(
           return { name, width: w.rect[2] - w.rect[0], fontSize: w.fontSize };
         });
         // The whole answer is always printed: when it does not fit at the normal size, all lines are set smaller (down to the
-        // filler's minimum, 0.5 pt steps) until it fits (mapping table F-3).
+        // filler's minimum, in whole points) until it fits (mapping table F-3).
         const natural = Math.max(...boxes.map((b) => (b.fontSize > 0 ? b.fontSize : 10)));
         let size = natural;
         let laid = wrapAcrossFields(t, boxes, { maxSize: size });
         while (laid.overflowText !== "" && size > MIN_FONT_SIZE) {
-          size = Math.max(MIN_FONT_SIZE, size - 0.5);
+          size = Math.max(MIN_FONT_SIZE, size - 1);
           laid = wrapAcrossFields(t, boxes, { maxSize: size });
         }
         for (const [name, line] of Object.entries(laid.perField)) if (line !== "") put(name, size < natural ? { kind: "text", text: line, size } : { kind: "text", text: line });

@@ -28,7 +28,13 @@
 // number of characters not shown; NEVER the text). Characters outside WinAnsi: /V is exact; the appearance folds them (see winansi.ts) and `report.fallbacks` lists
 // them per field, unless `unicodeFont` (templates/fonts/NotoSans-Regular.ttf bytes) is given, in which case the affected widgets
 // use it (embedded as a subset, /DA and /DR pointed at it), as in fill.ts.
-// The finals stay fillable (/NeedAppearances false, our appearances are the shown ones). The preview draws each widget's
+// The finals stay fillable (/NeedAppearances false, our appearances are the shown ones). Apple's viewers (Preview, iOS) show
+// an appearance only on a read-only field; an editable one they lay out again from /V, /DA and the rectangle, in whole points,
+// with 8pt of the width unused (measured; see also fill.ts). So a filled one-line field is left editable only when that gives
+// the same: its /DA names the size used. Where it would not (multi-line fields, whose lines Apple spaces its own way and may
+// drop; text narrowed or too wide; a non-WinAnsi value; a typed county that is on no list) the filled field is made
+// read-only, so the stored appearance is what every viewer shows. Fields left blank stay editable. A typed county is also
+// added to that field's own option list in the filled copy: Firefox shows a list value only if it is in the list. The preview draws each widget's
 // normal appearance onto its page (the template's own for checkboxes and blank fields, ours for filled ones) and removes the
 // form completely (widgets, fields, AcroForm); the original page content streams are kept as they are in both.
 import { PDFArray, PDFDict, PDFDocument, PDFHexString, PDFName, PDFNumber, PDFRawStream, PDFRef, PDFString, StandardFontEmbedder, StandardFonts } from "pdf-lib";
@@ -66,6 +72,10 @@ export interface OfficialFillOptions {
 export const MIN_FONT_SIZE = 6;
 /** A one-line answer still too wide at the smallest size is narrowed, down to this, before any of it is left out. */
 export const MIN_SQUEEZE = 0.6;
+/** Width of a field that a viewer redrawing from the value does not use (Apple: text starts 3pt in). */
+export const REDRAW_PADDING = 8;
+/** A one-line field stays editable only when its whole-point size is at most this much below the size that fits the box. */
+const EDITABLE_LOSS = 1.5;
 const AUTO_FONT_SIZE = 10;
 
 // ---- Helvetica metrics -------------------------------------------------------------------------------------------------
@@ -106,8 +116,8 @@ function helvRenderer(bold: boolean): TextRenderer {
 
 /**
  * Lay one long answer across a sequence of single-line fields. Words are placed greedily by measured Helvetica width at each
- * field's font size (`fontSize` 0 = auto = 10pt); `width` is the field's box width, of which `padding` (default 4: 2pt each side)
- * is not usable. A word wider than a whole field is broken between characters. Runs of whitespace (including line breaks)
+ * field's font size (`fontSize` 0 = auto = 10pt); `width` is the field's box width, of which `padding` (default 8: what a
+ * viewer redrawing the field does not use) is not usable. A word wider than a whole field is broken between characters. Runs of whitespace (including line breaks)
  * count as one space. Whatever does not fit in the last field comes back as `overflowText`; unused fields get "".
  * Widths are Helvetica's: when the answer has characters outside WinAnsi and a Unicode font is used, allow some slack.
  */
@@ -116,7 +126,7 @@ export function wrapAcrossFields(
   widgets: { name: string; width: number; fontSize: number }[],
   options: { padding?: number; maxSize?: number } = {},
 ): { perField: Record<string, string>; overflowText: string } {
-  const padding = options.padding ?? 4;
+  const padding = options.padding ?? REDRAW_PADDING;
   const perField: Record<string, string> = {};
   const words = text.split(/\s+/).filter((w) => w !== "");
   const measure = (t: string, size: number) => REGULAR.width(helvLines(t).lines.join(" "), size);
@@ -164,6 +174,8 @@ interface Layout {
   startSize: number;
   lost: number;
   substituted: string[];
+  /** A viewer that redraws the field from its value shows the same: one line, a whole-point size, narrow enough. */
+  redraws: boolean;
   /** A one-line field's answer took several lines: the field is marked multiline, so a redrawing viewer wraps it too. */
   wrapped: boolean;
 }
@@ -192,6 +204,7 @@ function layoutText(text: string, info: OfficialWidget, dict: PDFDict, renderer:
   let lines: string[];
   let lost = 0;
   let squeeze = 1;
+  let redraws = false;
   // A one-line field whose answer is too wide even at the smallest size wraps, when its box holds a second line.
   const wrapped = !info.multiline && 2 * LINE_FACTOR * floor <= availH && renderer.measure(shown.lines.join(" "), floor) > availW;
   const multiline = info.multiline || wrapped;
@@ -209,6 +222,16 @@ function layoutText(text: string, info: OfficialWidget, dict: PDFDict, renderer:
     while (chars.length > 0 && renderer.measure(chars.join(""), size) * squeeze > availW) chars.pop();
     lost = cpCount(line) - chars.length;
     lines = [chars.join("")];
+    // The same line at a whole-point size that a redrawing viewer shows in full, when that costs little size.
+    let whole = Math.floor(size);
+    while (whole > MIN_FONT_SIZE && renderer.measure(line, whole) > w - REDRAW_PADDING) whole--;
+    if (whole >= MIN_FONT_SIZE && renderer.measure(line, whole) <= w - REDRAW_PADDING && whole >= size - EDITABLE_LOSS) {
+      size = whole;
+      squeeze = 1;
+      lost = 0;
+      lines = [line];
+      redraws = true;
+    }
   } else {
     const fit = (s: number) => wrapLines(shown.lines.join("\n"), s, availW, renderer.measure);
     lines = fit(size);
@@ -250,7 +273,7 @@ function layoutText(text: string, info: OfficialWidget, dict: PDFDict, renderer:
   });
   const narrow = squeeze < 1 ? `${fmt(squeeze * 100)} Tz ` : "";
   const content = `${decorationOps(w, h, dict)}/Tx BMC q ${fmt(padY)} ${fmt(padY)} ${fmt(w - 2 * padY)} ${fmt(h - 2 * padY)} re W n BT ${narrow}${body}ET Q EMC `;
-  return { content, size, startSize, lost, substituted: shown.substituted, wrapped };
+  return { content, size, startSize, lost, substituted: shown.substituted, redraws, wrapped };
 }
 
 // ---- filling -----------------------------------------------------------------------------------------------------------
@@ -315,6 +338,11 @@ async function applyValues(
     }
   };
 
+  /** The stored appearance becomes what every viewer shows (see the header). */
+  const readOnly = (g: Group): void => {
+    for (const f of g.fields) f.dict.set(N("Ff"), PDFNumber.of(fieldFlags(f.dict) | FF.readOnly));
+  };
+
   const drawText = async (name: string, g: Group, shownText: string, storedText: string, maxSize?: number): Promise<void> => {
     for (const f of g.fields) {
       f.dict.set(N("V"), pdfText(storedText));
@@ -337,6 +365,14 @@ async function applyValues(
         fontRef = (await face(bold)).ref;
       }
       const lay = layoutText(shownText, info, w.dict, renderer, maxSize);
+      if (lay.redraws && !useUnicode) {
+        // What a redrawing viewer reads: the font and the size used here.
+        w.dict.set(N("DA"), PDFString.of(`/${renderer.fontName} ${fmt(lay.size)} Tf 0 g`));
+        const dr = acro.lookup(N("DR"), PDFDict).lookup(N("Font"), PDFDict);
+        if (!dr.has(N(renderer.fontName))) dr.set(N(renderer.fontName), fontRef);
+      } else {
+        readOnly(g);
+      }
       fieldLost = Math.max(fieldLost, lay.lost);
       if (lay.wrapped) for (const f of g.fields) f.dict.set(N("Ff"), PDFNumber.of(fieldFlags(f.dict) | FF.multiline));
       if (lay.size < lay.startSize - 1e-9) shrunk.set(name, Math.min(shrunk.get(name) ?? Infinity, lay.size));
@@ -366,8 +402,15 @@ async function applyValues(
     if (v.kind === "text" || v.kind === "freeChoice") {
       const text = v.text;
       allow(g, cpCount(text));
-      if (v.kind === "freeChoice") {
+      if (v.kind === "freeChoice" && text !== "") {
         for (const f of g.fields) f.dict.set(N("Ff"), PDFNumber.of(fieldFlags(f.dict) | FF.edit));
+        // In this document's copy of the list (the template's array may be shared between fields, so it is not changed).
+        const listed = g.widgets[0]!.info.options ?? [];
+        if (!listed.some(([e]) => e === text)) {
+          for (const { w } of g.widgets) w.dict.delete(N("Opt"));
+          for (const f of g.fields) f.dict.set(N("Opt"), ctx.obj([...listed, [text, text] as [string, string]].map(([e, d]) => ctx.obj([pdfText(e), pdfText(d)]))));
+        }
+        readOnly(g);
       }
       if (text === "") {
         for (const f of g.fields) f.dict.delete(N("V"));
