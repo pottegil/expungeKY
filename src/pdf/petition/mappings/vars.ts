@@ -42,6 +42,11 @@ export const F = {
   SINGLE_1D: "___ivn_dfac70735eed47c0aebba440c59fb7e4",
   SEL_LOWER_CT_LABEL: "___ivn_48f27ac9576245d6abb08e7e955148c2",
   SEL_COND_DISCHARGE: "___ivn_361",
+  /** Installment plan request (screen S79, felony loop): yes/no, amount text, frequency radio, "other" description. */
+  INSTALLMENT_PLAN: "x_installment_plan",
+  INSTALLMENT_AMOUNT: "x_installment_amount",
+  INSTALLMENT_FREQUENCY: "x_installment_frequency",
+  INSTALLMENT_OTHER: "x_installment_other",
 } as const;
 
 export const M = {

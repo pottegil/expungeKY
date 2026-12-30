@@ -182,11 +182,12 @@ export const petitionDef: AppDefinition = {
     S72: always("S32"),
     S32: box(V.F_PROGRESS_AGENCIES, "Yes.", "S42", "S41"),
     S42: always("S41"),
-    // Affirmations: the preview box leads to S52 whatever the answers; otherwise eligible -> final petition S53, else no petition.
+    // Affirmations: the preview box leads to S52 whatever the answers; otherwise eligible -> installment plan question S79
+    // (added by the rebuild) and then the final petition S53; else no petition.
     S41: {
       rules: [
         { when: ticked(V.F_PROGESS_QUESTIONS, "Yes"), to: "S52" },
-        { when: felonyEligible, to: "S53" },
+        { when: felonyEligible, to: "S79" },
       ],
       otherwise: REVIEW,
       verified: {
@@ -194,7 +195,8 @@ export const petitionDef: AppDefinition = {
         evidence: "docs/08-live-checks/petition-checks.md section 1, raw/pet3_A_t1_S41_243_unanswered, _t2_S41_244_, _t3_S41_245_ (any one unanswered -> S47)",
       },
     },
-    S52: { rules: [{ when: felonyEligible, to: "S53" }], otherwise: REVIEW }, // preview: only an eligible set of answers continues to the petition
+    S52: { rules: [{ when: felonyEligible, to: "S79" }], otherwise: REVIEW }, // preview: only an eligible set of answers continues to the petition
+    S79: always("S53"), // installment payment plan (all optional): every answer, or none, continues to the petition
     S53: always(REVIEW),
 
     // ---- misdemeanor ----

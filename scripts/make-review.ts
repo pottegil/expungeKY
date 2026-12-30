@@ -7,9 +7,11 @@ import { tmpdir } from "node:os";
 import { basename, join, relative, resolve } from "node:path";
 import { deflateSync, inflateSync } from "node:zlib";
 import { PDFDict, PDFDocument, PDFName } from "pdf-lib";
-import { attachments, loopAdd, loopContinue, makeApp, petitionDef, start, submit } from "../src/engine/index.ts";
+import { attachments, makeApp, petitionDef } from "../src/engine/index.ts";
+import { replayPath } from "./lib/petition-samples.ts";
 import type { Answers, App, AppContent, State } from "../src/engine/index.ts";
 import { fillPetitionDocument, flattenPreview, resolveDocumentValues } from "../src/pdf/petition/fill.ts";
+import { SAMPLE_FORM, templateKeyFor } from "../src/pdf/petition/templates.ts";
 import type { PetitionTemplateEntry, PetitionTemplateIndex } from "../src/pdf/petition/templates.ts";
 import { fillPrintout } from "../src/pdf/eligibility-printout.ts";
 import type { PrintoutSlots } from "../src/pdf/eligibility-printout.ts";
@@ -39,22 +41,6 @@ interface Item {
 }
 
 // ---- inventory (mirrors tests/documents-petition.test.ts and tests/documents-eligibility.test.ts) -------------------------
-
-function replay(path: Path): State {
-  let state = start(app);
-  for (const [recorded, answer] of path) {
-    const block = recorded.split(" ")[0]!;
-    if (block.startsWith("REPEAT_LOOP")) state = loopAdd(app, state);
-    else if (block.startsWith("TERMINATE_LOOP")) state = loopContinue(app, state);
-    else if (answer === null) state = loopContinue(app, state);
-    else {
-      const r = submit(app, state, answer);
-      if (!r.ok) throw new Error(`submit rejected: ${JSON.stringify(r.errors)}`);
-      state = r.state;
-    }
-  }
-  return state;
-}
 
 interface PSample { file: string; dir: string; gid: string; writable: boolean; path: Path; live: boolean }
 const psamples = new Map<string, PSample>();
@@ -108,9 +94,10 @@ const items: Item[] = [];
 for (const s of [...psamples.values()].sort((a, b) => (a.file < b.file ? -1 : 1))) {
   const stem = s.file.replace(/\.pdf$/, "");
   // Group needs the template key, which comes from the engine; resolved lazily in build but grouping needs it now.
-  const state = replay(s.path);
+  const state = replayPath(app, s.path);
   const offered = attachments(app, state).find((a) => a.globalTemplateId === s.gid);
   if (!offered) throw new Error(`engine offers no ${s.gid} for ${s.file}`);
+  if (templateKeyFor(s.gid) in SAMPLE_FORM) continue; // printed on an official form now: no old-pipeline rebuild to compare
   const resolved = resolveDocumentValues(app, state, offered);
   const entry: PetitionTemplateEntry = petitionIndex[resolved.templateKey]!;
   items.push({
