@@ -71,6 +71,14 @@ rectangle, size and multiline flag are set per document to what that redraw need
 `/NeedAppearances false`. The non-conviction addenda print "(   )": a ten-digit phone's area code goes inside it
 (`Phone_Area`, added by the template build); any other answer is printed whole after it.
 
+### Official forms in viewers that redraw fields (`fill-official.ts`)
+
+Apple's Preview and iOS show a field's stored appearance only when the field is read-only; an editable one they lay out
+again from its value and can drop words. A filled one-line field stays editable where that redraw shows the same (a
+whole-point size in its `/DA`, 8 pt of spare width); a filled multi-line field, a narrowed or non-Latin answer and a typed
+county that is on no list are made read-only. Blank fields stay editable. To correct a read-only answer, make the document
+again on the site. Checked by `tests/placement` (every viewer rule) and `tests/apple-viewer.test.ts` (macOS only).
+
 ## Decided 2026-12-30: re-docket form and sample petition
 
 - Re-docket: the lawyer label and answer are widened onto one line above "Deputy Clerk"; its personal-information fields set
