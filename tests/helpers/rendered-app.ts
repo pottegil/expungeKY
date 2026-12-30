@@ -15,7 +15,7 @@ import { ScreenView } from "../../src/apps/ScreenView.tsx";
 import { makeApp } from "../../src/engine/index.ts";
 import type { AppContent, AppDefinition } from "../../src/engine/index.ts";
 import { resolveLink } from "../../src/shared/links.ts";
-import { approvedAppRows, loadApprovals, parseLocation, replaceExactlyOnce } from "../../scripts/lib/approvals.ts";
+import { approvedAppRows, isApproved, loadApprovals, parseLocation, replaceExactlyOnce } from "../../scripts/lib/approvals.ts";
 import { clip, expectSameTokens, loadUiStrings, norm, root, tokens } from "./text.ts";
 
 const json = (p: string): any => JSON.parse(readFileSync(p, "utf8"));
@@ -150,8 +150,35 @@ export function expectedScreens(folder: string, appKey: string): Map<string, Par
     const key = loc.kind === "body" ? `${loc.screen}:body` : loc.kind === "field-label" ? `${loc.screen}:field:${loc.variable}:label` : `${loc.screen}:choice:${loc.variable}:${loc.value}:label`;
     raw.set(key, replaceExactlyOnce(raw.get(key)!, row.current, row.proposed, `Approval row ${row.id}`));
   }
+  // Screens the rebuild adds have no raw block: their words are the approved `new:<app>:<screen>:...` rows, in row order
+  // (field labels give the field order, choice rows the choice order). The body is a bold title line and a paragraph.
+  const added = new Map<string, { title?: string; text?: string }>();
+  const prefix = `new:${appKey}:`;
+  for (const row of loadApprovals(join(root, "docs", "owner-approvals.md"))) {
+    if (!row.location.startsWith(prefix) || !isApproved(row)) continue;
+    const [sid, kind, a, b, c] = row.location.slice(prefix.length).split(":") as string[];
+    if (!added.has(sid!)) {
+      added.set(sid!, {});
+      order.set(sid!, []);
+    }
+    const fieldOf = (v: string) => {
+      let f = order.get(sid!)!.find((x) => x.v === v);
+      if (!f) order.get(sid!)!.push((f = { v, choices: [], datatype: "" }));
+      return f;
+    };
+    if (kind === "body") added.get(sid!)![a as "title" | "text"] = row.proposed;
+    else if (kind === "field" && b === "label") {
+      fieldOf(a!);
+      raw.set(`${sid}:field:${a}:label`, row.proposed);
+    } else if (kind === "choice" && c === "label") {
+      fieldOf(a!).choices.push(b!);
+      raw.set(`${sid}:choice:${a}:${b}:label`, row.proposed);
+    } else throw new Error(`Approval row ${row.id}: unknown location of an added screen`);
+  }
+  for (const [sid, body] of added) raw.set(`${sid}:body`, `**${body.title}**\n\n\n${body.text}`);
+
   const out = new Map<string, Part[]>();
-  for (const sid of Object.keys(index)) {
+  for (const sid of [...Object.keys(index), ...added.keys()]) {
     const parts: Part[] = [];
     const add = (key: string, md: string): void => {
       const p = plainOf(md);

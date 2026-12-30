@@ -1,5 +1,6 @@
 // Text fidelity: every user-facing string in the three captured apps must survive into
 // content/apps/*.json exactly (only \r\n -> \n, plus approved rows from docs/owner-approvals.md).
+// Screens the rebuild adds (petition S79) hold only the words of approved `new:<app>:<screen>:...` rows.
 // This test walks the raw JSON on its own; it does not share code with the generator.
 
 import { readFileSync } from "node:fs";
@@ -8,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { describe, it, expect } from "vitest";
 import {
   approvedAppRows,
+  isApproved,
   loadApprovals,
   parseLocation,
   replaceExactlyOnce,
@@ -16,9 +18,9 @@ import {
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 const APPS = [
-  { key: "eligibility", dir: "03-eligibility-app", file: "eligibility.json", screens: 39 },
-  { key: "petition", dir: "04-petition-app", file: "petition.json", screens: 78 },
-  { key: "charge-lookup", dir: "05-charge-lookup-app", file: "charge-lookup.json", screens: 2 },
+  { key: "eligibility", dir: "03-eligibility-app", file: "eligibility.json", screens: 39, added: [] as string[] },
+  { key: "petition", dir: "04-petition-app", file: "petition.json", screens: 78, added: ["S79"] },
+  { key: "charge-lookup", dir: "05-charge-lookup-app", file: "charge-lookup.json", screens: 2, added: [] as string[] },
 ];
 
 const json = (p: string): any => JSON.parse(readFileSync(p, "utf8"));
@@ -28,7 +30,8 @@ const clip = (s: unknown): string => {
   return JSON.stringify(t.length > 80 ? t.slice(0, 80) + "..." : t);
 };
 
-const approvals = approvedAppRows(loadApprovals(join(root, "docs", "owner-approvals.md")));
+const allRows = loadApprovals(join(root, "docs", "owner-approvals.md"));
+const approvals = approvedAppRows(allRows);
 
 /** Collect expected strings from raw blocks.json, keyed by location. */
 function rawStrings(dir: string, appKey: string): { map: Map<string, string>; fields: number; choices: number } {
@@ -100,7 +103,9 @@ function flatten(obj: any, prefix = ""): Map<string, string> {
 }
 
 describe.each(APPS)("text fidelity: $key", (app) => {
-  const content = json(join(root, "content", "apps", app.file));
+  const generated = json(join(root, "content", "apps", app.file));
+  // captured screens are compared with the raw capture; added screens with their approval rows (last test)
+  const content = { ...generated, screens: generated.screens.filter((s: any) => !app.added.includes(s.id)) };
   const expected = rawStrings(app.dir, app.key);
   const actual = contentStrings(content);
 
@@ -129,6 +134,28 @@ describe.each(APPS)("text fidelity: $key", (app) => {
       }
     }
     expect(bad).toEqual([]);
+  });
+
+  it("adds only the listed screens, each string of them exactly its approved row", () => {
+    const added = generated.screens.filter((s: any) => app.added.includes(s.id));
+    expect(added.map((s: any) => s.id)).toEqual(app.added);
+    const prefix = `new:${app.key}:`;
+    const rows = allRows.filter((r) => r.location.startsWith(prefix));
+    expect(rows.filter((r) => !isApproved(r))).toEqual([]);
+    const want = new Map(rows.map((r) => [r.location.slice(prefix.length), r.proposed]));
+    expect(want.size).toBe(rows.length);
+    const got = contentStrings({ screens: added }).map;
+    for (const s of added) {
+      // the body is a bold title line and a paragraph, made of two rows
+      const title = want.get(`${s.id}:body:title`);
+      const text = want.get(`${s.id}:body:text`);
+      expect(got.get(`${s.id}:body`)).toBe(`**${title}**\n\n\n${text}`);
+      got.delete(`${s.id}:body`);
+      want.delete(`${s.id}:body:title`);
+      want.delete(`${s.id}:body:text`);
+      expect(s.attachments).toEqual([]);
+    }
+    expect(Object.fromEntries(got)).toEqual(Object.fromEntries(want));
   });
 
   it("has platform UI strings equal to the app_meta English translations", () => {
