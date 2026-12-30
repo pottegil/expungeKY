@@ -69,14 +69,27 @@ main > .paper { max-width: 52rem; margin-left: auto; margin-right: auto; }
     position: absolute; top: calc(100% + 0.35rem); left: 0; z-index: 30;
     width: 24rem; max-width: 90vw; margin: 0; padding: 0.4rem;
     background: var(--white); border: var(--line); border-radius: var(--radius-sm); box-shadow: var(--sticker);
+    /* A long pull-down scrolls inside itself instead of running off the screen. */
+    max-height: max(16rem, calc(100vh - 11.5rem)); overflow-y: auto;
   }
+  .menu-sub .menu-link:focus-visible, .menu-sub summary:focus-visible { outline-offset: -3px; box-shadow: none; }
   .menu-root > li:nth-last-child(-n+3) > .menu-group > .menu-sub { left: auto; right: 0; }
   .menu-sub .menu-sub { margin-left: 0.5rem; }
   .menu-sub .menu-group > summary, .menu-sub .menu-link { border-radius: 8px; }
 }
+/* Narrow screens: a compact header. Logo and title on the left, CONTACT at the right of the same row, tagline below. */
 @media (max-width: 899.98px) {
-  .brand-title { font-size: 1.7rem; }
-  .btn-contact { width: 100%; }
+  .header-top {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name contact" "tagline tagline";
+    align-items: center; gap: 0.15rem 0.6rem; padding: 0.4rem 0.75rem 0.45rem;
+  }
+  .brand { display: contents; }
+  .brand-link { grid-area: name; justify-self: start; min-width: 0; min-height: 2.75rem; gap: 0.5rem; }
+  .brand-logo { width: 2.4rem; height: 2.4rem; }
+  .brand-title { font-size: clamp(1.25rem, 6.4vw, 1.7rem); white-space: nowrap; }
+  .tagline { grid-area: tagline; margin: 0; font-size: 0.8rem; }
+  /* two classes: .btn (components.css, loaded later) must not win */
+  .header-top .btn-contact { grid-area: contact; min-height: 2.75rem; margin-right: 3px; padding: 0.35rem 0.85rem; font-size: 0.85rem; box-shadow: var(--sticker-sm); }
 }
 
 /* ---- home ---- */

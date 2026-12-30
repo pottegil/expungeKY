@@ -2,8 +2,10 @@
 import Base from "../../layouts/Base.astro";
 import Sections from "../../components/Sections.astro";
 import { pages } from "../../lib/content.ts";
+import { CONTACT_HEADING } from "../../ui-strings.ts";
 const p = pages.contact;
 ---
 <Base title={p.documentTitle} wrapperClass="page-contact">
+  <h1>{CONTACT_HEADING}</h1>
   <Sections sections={p.sections} />
 </Base>

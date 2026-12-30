@@ -1,10 +1,14 @@
 ---
 // Recursive menu list. Parents with href null are <details>/<summary> disclosures (work without JS).
+// Change requests CR-003 to CR-008: every link inside a pull-down, at any depth, and the FAQ link open in a new window.
 import { link, } from "../lib/links.ts";
+import { ROUTES } from "../shared/links.ts";
+import { OPENS_NEW_WINDOW } from "../ui-strings.ts";
 import type { MenuItem } from "../lib/content.ts";
 import MenuList from "./MenuList.astro";
 interface Props { items: MenuItem[]; depth?: number }
 const { items, depth = 0 } = Astro.props;
+const opensNewWindow = (href: string): boolean => depth > 0 || href === ROUTES.faq;
 ---
 <ul class={depth === 0 ? "menu-root" : "menu-sub"}>
   {items.map((item) => (
@@ -15,7 +19,14 @@ const { items, depth = 0 } = Astro.props;
           <MenuList items={item.children} depth={depth + 1} />
         </details>
       ) : (
-        <a class="menu-link" href={link(item.href)}>{item.label}</a>
+        (() => {
+          const href = link(item.href);
+          return opensNewWindow(href) ? (
+            <a class="menu-link" href={href} target="_blank" rel="noopener">{item.label}<span class="sr-only"> {OPENS_NEW_WINDOW}</span></a>
+          ) : (
+            <a class="menu-link" href={href}>{item.label}</a>
+          );
+        })()
       )}
     </li>
   ))}

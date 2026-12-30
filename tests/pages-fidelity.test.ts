@@ -7,6 +7,10 @@
 // a text node is trimmed of ASCII whitespace at its edges; U+00A0 and every other character are untouched.
 // Block elements and <br> are word boundaries.
 //
+// Two owner-ordered changes are applied to the raw side first (rawDocument):
+//   - approved `remove:page:` rows drop one FAQ accordion item each (question and answer), and nothing else may go;
+//   - a heading whose whole content is a link to "#" loses the <a> tags, never its words (change requests CR-001, CR-002).
+//
 // What the raw side EXCLUDES, and why:
 //   - <script>, <style>: code, not content (the FAQ page's tab-from-URL script, the form's honeypot CSS script).
 //   - <noscript>: Elementor/WordPress boilerplate, EXCEPT the WPForms `.wpforms-error-noscript` message,
@@ -167,6 +171,36 @@ const approved = loadApprovals(join(root, "docs", "owner-approvals.md")).filter(
 const pageRows = (p: (typeof PAGES)[number]) =>
   approved.filter((r) => r.location.startsWith("page:") && [p.slug, ...p.aliases].includes(r.location.slice(5).trim()));
 const menuRows = approved.filter((r) => r.location.startsWith("menu:"));
+
+// ---------- owner-ordered changes to the raw side ----------
+
+const removeRows = approved.filter((r) => r.location.startsWith("remove:page:"));
+
+/** The captured document of a page with approved removals and dead heading links dealt with; counts of each are returned. */
+function rawDocument(p: (typeof PAGES)[number]): { $: cheerio.CheerioAPI; removed: string[]; unlinked: string[] } {
+  const $ = cheerio.load(readFileSync(join(RAW, p.file), "utf8"));
+  const removed: string[] = [];
+  for (const r of removeRows.filter((x) => x.location.startsWith(`remove:page:${p.slug}:`))) {
+    const hits = $("#content .elementor-accordion-item")
+      .toArray()
+      .filter((el) => trimWs(collapseWs($(el).find("a.elementor-accordion-title").text())) === r.current);
+    if (hits.length !== 1) throw new Error(`Approval ${r.id}: removal target found ${hits.length} times: ${clip(r.current)}`);
+    // the row also quotes the answer that goes with the question
+    const answer = /`([^`]*)`/.exec(r.proposed)?.[1];
+    expect(trimWs(collapseWs($(hits[0]).find(".elementor-tab-content").text())), `${r.id}: removed answer`).toBe(answer);
+    $(hits[0]).remove();
+    removed.push(r.id);
+  }
+  const unlinked: string[] = [];
+  $("#content").find("h1,h2,h3,h4,h5,h6").each((_i, h) => {
+    const kids = $(h).contents().toArray().filter((n) => !(n.type === "text" && !hasTxt(n.data)));
+    if (kids.length !== 1 || !$(kids[0] as never).is('a[href="#"]')) return;
+    unlinked.push(trimWs(collapseWs($(h).text())));
+    const a = $(kids[0] as never);
+    a.replaceWith(a.contents());
+  });
+  return { $, removed, unlinked };
+}
 
 // ---------- output side ----------
 
@@ -400,7 +434,7 @@ describe("page content", () => {
   for (const p of PAGES) {
     describe(p.slug, () => {
       const page = readJson(join(root, "content", "pages", `${p.slug}.json`));
-      const $ = cheerio.load(readFileSync(join(RAW, p.file), "utf8"));
+      const { $, removed, unlinked } = rawDocument(p);
       const content = $("#content")[0] as unknown as Nd;
       const skip = skipRaw(honeypotIdsOf($));
 
@@ -470,11 +504,15 @@ describe("page content", () => {
       });
 
       if (p.slug === "faq") {
-        it("has 25 FAQ items, indexed 0..24, matching the accordion", () => {
+        it("has the 24 questions Q1..Q24 with their captured positions and anchors; only Q0 is removed, by an approved row", () => {
           const faq = page.sections.find((s: any) => s.kind === "faq");
-          expect(faq.items.length).toBe(25);
-          expect(faq.items.map((i: any) => i.index)).toEqual([...Array(25).keys()]);
-          expect($(".elementor-accordion-item").length).toBe(25);
+          expect(removed).toEqual(["R01"]);
+          expect(faq.items.length).toBe(24);
+          expect(faq.items.map((i: any) => i.index)).toEqual([...Array(25).keys()].slice(1));
+          expect($(".elementor-accordion-item").length).toBe(24);
+          expect(faq.items.map((i: any) => i.anchor)).toEqual(
+            $(".elementor-accordion-item").toArray().map((el) => $(el).find("a.elementor-accordion-title span[id]").first().attr("id") ?? null),
+          );
         });
       }
 
@@ -493,6 +531,19 @@ describe("page content", () => {
           for (const fld of f.fields) expect(names).toContain(fld.name);
         });
       }
+
+      it("has no heading that is only a link to '#'", () => {
+        expect(JSON.stringify(page)).not.toContain('href=\\"#\\"');
+        expect(unlinked).toEqual(
+          p.slug === "home"
+            ? [
+                "Expunge a Criminal Conviction in Kentucky",
+                "Does Your Case Qualify for an Expungement?",
+                "Create a completed Expungement Petition ready to File",
+              ]
+            : [],
+        );
+      });
 
       if (p.slug === "home") {
         it("records three panels with their source layout positions", () => {

@@ -7,6 +7,8 @@ import { join } from "node:path";
 import * as cheerio from "cheerio";
 import { describe, it, expect } from "vitest";
 import { resolveLink } from "../src/shared/links.ts";
+import { CONTACT_HEADING, HOME_BUTTON_ELIGIBILITY, HOME_BUTTON_FORMS, HOME_BUTTON_PETITION, OPENS_NEW_WINDOW, RESUME_SEND_HINT } from "../src/ui-strings.ts";
+import { isApproved, loadApprovals } from "../scripts/lib/approvals.ts";
 import {
   ALL_ROUTES, CHARGE_ROUTE, PAGES, PLACEHOLDER_ROUTES, RAW, RENDER_BLOCKS, chargeBody, clip, collapseWs, countEmph,
   countInnerBrs, dist, expectSameTokens, hasTxt, listFiles, loadHtml, loadRoute, loadUiStrings, nodeOf, norm, rawHeader,
@@ -19,6 +21,36 @@ const mainOf = ($: cheerio.CheerioAPI): Nd => {
   expect(m.length, "number of <main id=main>").toBe(1);
   return nodeOf(m[0]);
 };
+// Text the owner added inside <main> of a content page (rows N19-N22). It is taken out before comparing with the captured
+// text, and each element must be there exactly once with exactly the approved words.
+const ADDED: Record<string, Array<{ row: string; selector: string; text: string }>> = {
+  "/": [
+    { row: "N19", selector: ".panel:nth-child(1) .panel-button span", text: HOME_BUTTON_ELIGIBILITY },
+    { row: "N20", selector: ".panel:nth-child(2) .panel-button span", text: HOME_BUTTON_PETITION },
+    { row: "N21", selector: ".panel:nth-child(3) .panel-button span", text: HOME_BUTTON_FORMS },
+  ],
+  "/contact/": [{ row: "N22", selector: ".paper > h1", text: CONTACT_HEADING }],
+};
+const withoutAdditions = (route: string, $: cheerio.CheerioAPI): cheerio.CheerioAPI => {
+  for (const a of ADDED[route] ?? []) {
+    const el = $(`main#main ${a.selector}`);
+    expect([el.length, norm(el.text())], `${route}: approved addition ${a.row}`).toEqual([1, a.text]);
+    el.remove();
+  }
+  return $;
+};
+
+describe("owner-approved additions", () => {
+  const rows = loadApprovals(join(RAW, "..", "..", "owner-approvals.md")).filter(isApproved);
+  const want: Array<[string, string]> = [
+    ["N19", HOME_BUTTON_ELIGIBILITY], ["N20", HOME_BUTTON_PETITION], ["N21", HOME_BUTTON_FORMS],
+    ["N22", CONTACT_HEADING], ["N23", RESUME_SEND_HINT], ["N24", OPENS_NEW_WINDOW],
+  ];
+  it.each(want)("%s in src/ui-strings.ts is the approved row, exactly", (id, text) => {
+    expect(rows.find((r) => r.id === id)?.proposed).toBe(text);
+  });
+});
+
 const renderedItems = (main: Nd): Item[] => {
   const out: Item[] = [];
   walk(main.children ?? [], out, none, RENDER_BLOCKS);
@@ -47,7 +79,7 @@ describe("main content equals the captured text, exactly and in order", () => {
       const raw = rawPage(p);
 
       it("token sequence, each text node in order, NBSP and joined text", () => {
-        const got = renderedItems(mainOf(loadRoute(p.route)));
+        const got = renderedItems(mainOf(withoutAdditions(p.route, loadRoute(p.route))));
         const rs = streamOf(raw.items);
         const gs = streamOf(got);
         expectSameTokens(p.slug, tokens(rs), tokens(gs));
@@ -66,7 +98,7 @@ describe("main content equals the captured text, exactly and in order", () => {
       });
 
       it("keeps bold, italic, underline and inner line breaks", () => {
-        const main = mainOf(loadRoute(p.route));
+        const main = mainOf(withoutAdditions(p.route, loadRoute(p.route)));
         const e: Emph = { bold: 0, italic: 0, underline: 0 };
         countEmph(main.children ?? [], none, e, true);
         expect(e, `${p.slug}: strong/b, em/i, u`).toEqual(raw.emph);
@@ -76,10 +108,11 @@ describe("main content equals the captured text, exactly and in order", () => {
   }
 
   if (PAGES.some((p) => p.slug === "faq")) {
-    it("faq: 25 items, each a <details> with a <summary>", () => {
+    it("faq: 24 items (Q0 removed), each a <details> with a <summary>, none open", () => {
       const $ = loadRoute("/faq/");
-      expect($("main#main details").length).toBe(25);
-      expect($("main#main details > summary").length).toBe(25);
+      expect($("main#main details").length).toBe(24);
+      expect($("main#main details > summary").length).toBe(24);
+      expect($("main#main details[open]").length).toBe(0);
     });
   }
   it("contact: submit button shows the captured submit label; <noscript> present", () => {

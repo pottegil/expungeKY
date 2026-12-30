@@ -13,12 +13,6 @@
       "kind": "faq",
       "items": [
         {
-          "index": 0,
-          "anchor": null,
-          "questionHtml": "Q0 - Click on a question below.",
-          "answerHtml": "<p>Click on a question below</p>"
-        },
-        {
           "index": 1,
           "anchor": "whatisexp",
           "questionHtml": "Q1- What is an expungement?",

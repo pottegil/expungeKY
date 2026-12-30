@@ -1,5 +1,5 @@
 ---
-// Big icon drawn inside a panel button (no text; the button is named by its panel heading).
+// Big icon drawn inside a panel button (no text; the button's label sits beside it).
 interface Props { icon?: string }
 const { icon = "" } = Astro.props;
 const kind = icon.includes("check") ? "check" : icon.includes("edit") ? "edit" : "download";
