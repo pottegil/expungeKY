@@ -35,7 +35,8 @@ interface Base {
 
 export type OfficialRule = Base &
   (
-    | { kind: "answer"; var: string; scope: Scope; when?: Expr }
+    /** `dropDollar`: a leading "$" (and the spaces around it) is not printed; the form has its own. */
+    | { kind: "answer"; var: string; scope: Scope; when?: Expr; dropDollar?: boolean }
     | { kind: "part"; var: string; scope: Scope; part: PartKind; when?: Expr }
     /** Combo from a free-text answer: matched to the template's options (list says how); no match = freeChoice with the typed text. */
     | { kind: "choice"; var: string; scope: Scope; list: "county" | "state"; when?: Expr }

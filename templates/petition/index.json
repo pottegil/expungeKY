@@ -1374,7 +1374,7 @@
     ],
     "kind": "fillable",
     "file": "redocket.pdf",
-    "sha256": "c0b146fe4ab4572e4802c510e4f376dd46ebc644d330c6f6484f8cfc55944637",
+    "sha256": "c298e731c6070ad08fa81950ed5b4bc44d4606d0c9b4f04d03c58871c4086d04",
     "pages": 1,
     "pageSizes": [
       {
@@ -1439,14 +1439,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          25.333334,
+          29,
           320,
-          108.66667,
+          121,
           340
         ],
         "fontSize": 14,
         "multiline": true,
-        "onState": null
+        "onState": null,
+        "shrink": true
       },
       {
         "index": 4,
@@ -1454,14 +1455,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          267.33334,
-          444.6667,
-          573.3334,
-          465.33334
+          267.3,
+          444.7,
+          464,
+          465.3
         ],
         "fontSize": 12,
         "multiline": true,
-        "onState": null
+        "onState": null,
+        "shrink": true
       },
       {
         "index": 5,
@@ -1476,7 +1478,8 @@
         ],
         "fontSize": 12,
         "multiline": true,
-        "onState": null
+        "onState": null,
+        "shrink": true
       },
       {
         "index": 6,
@@ -1491,7 +1494,8 @@
         ],
         "fontSize": 12,
         "multiline": true,
-        "onState": null
+        "onState": null,
+        "shrink": true
       },
       {
         "index": 7,
@@ -1506,7 +1510,8 @@
         ],
         "fontSize": 12,
         "multiline": true,
-        "onState": null
+        "onState": null,
+        "shrink": true
       },
       {
         "index": 8,
@@ -1521,7 +1526,8 @@
         ],
         "fontSize": 12,
         "multiline": true,
-        "onState": null
+        "onState": null,
+        "shrink": true
       },
       {
         "index": 9,
@@ -1529,14 +1535,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          106,
-          310.66666,
-          607.3334,
-          338
+          123,
+          320,
+          606,
+          340
         ],
         "fontSize": 14,
         "multiline": true,
-        "onState": null
+        "onState": null,
+        "shrink": true
       },
       {
         "index": 10,
@@ -1551,7 +1558,8 @@
         ],
         "fontSize": 12,
         "multiline": true,
-        "onState": null
+        "onState": null,
+        "shrink": true
       },
       {
         "index": 11,
@@ -1867,6 +1875,22 @@
         "fontSize": 12,
         "multiline": true,
         "onState": null
+      },
+      {
+        "index": 32,
+        "name": "Zip",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          468,
+          444.7,
+          576,
+          465.3
+        ],
+        "fontSize": 12,
+        "multiline": true,
+        "onState": null,
+        "shrink": true
       }
     ]
   },
@@ -5186,167 +5210,6 @@
         "fontSize": 12,
         "multiline": true,
         "onState": null
-      }
-    ]
-  },
-  "sample-petition": {
-    "key": "sample-petition",
-    "templateName": "Sample_Petition",
-    "globalTemplateIds": [
-      "10"
-    ],
-    "kind": "flat",
-    "file": "sample-petition.pdf",
-    "sha256": "cb0dc1dac78354efef98631814ba69cfda589d625edffebd103ba8e6606189ad",
-    "pages": 4,
-    "pageSizes": [
-      {
-        "width": 612,
-        "height": 792
-      },
-      {
-        "width": 612,
-        "height": 792
-      },
-      {
-        "width": 612,
-        "height": 792
-      },
-      {
-        "width": 612,
-        "height": 792
-      }
-    ],
-    "source": "block1571030__Sample_Petition.pdf",
-    "sameAs": [],
-    "previews": [],
-    "fields": [],
-    "slots": [
-      {
-        "page": 0,
-        "x": 300.6667,
-        "y": 474.384,
-        "fontSize": 12,
-        "slot": "SSN"
-      },
-      {
-        "page": 0,
-        "x": 138.6667,
-        "y": 474.384,
-        "fontSize": 12,
-        "slot": "DOB"
-      },
-      {
-        "page": 0,
-        "x": 40,
-        "y": 497.7173,
-        "fontSize": 12,
-        "slot": "Phone_Number"
-      },
-      {
-        "page": 0,
-        "x": 38.6667,
-        "y": 528.384,
-        "fontSize": 12,
-        "slot": "City__State__Zip_Code"
-      },
-      {
-        "page": 0,
-        "x": 40,
-        "y": 546.384,
-        "fontSize": 12,
-        "slot": "Street_Address"
-      },
-      {
-        "page": 0,
-        "x": 40,
-        "y": 575.7173,
-        "fontSize": 12,
-        "slot": "Full_Name"
-      },
-      {
-        "page": 0,
-        "x": 342.6667,
-        "y": 593.7173,
-        "fontSize": 12,
-        "slot": "Personal_Information"
-      },
-      {
-        "page": 1,
-        "x": 150.6667,
-        "y": 531.7173,
-        "fontSize": 12,
-        "slot": "Attorney_Name_Address_Phone"
-      },
-      {
-        "page": 1,
-        "x": 32.6667,
-        "y": 533.7173,
-        "fontSize": 12,
-        "slot": "AttorneyB"
-      },
-      {
-        "page": 2,
-        "x": 300.6667,
-        "y": 474.384,
-        "fontSize": 12,
-        "slot": "SSN"
-      },
-      {
-        "page": 2,
-        "x": 138.6667,
-        "y": 474.384,
-        "fontSize": 12,
-        "slot": "DOB"
-      },
-      {
-        "page": 2,
-        "x": 40,
-        "y": 497.7173,
-        "fontSize": 12,
-        "slot": "Phone_Number"
-      },
-      {
-        "page": 2,
-        "x": 40,
-        "y": 525.7173,
-        "fontSize": 12,
-        "slot": "City__State__Zip_Code"
-      },
-      {
-        "page": 2,
-        "x": 40,
-        "y": 546.384,
-        "fontSize": 12,
-        "slot": "Street_Address"
-      },
-      {
-        "page": 2,
-        "x": 40,
-        "y": 575.7173,
-        "fontSize": 12,
-        "slot": "Full_Name"
-      },
-      {
-        "page": 2,
-        "x": 332,
-        "y": 593.7173,
-        "fontSize": 12,
-        "slot": "Personal_Information"
-      },
-      {
-        "page": 3,
-        "x": 170,
-        "y": 66.384,
-        "fontSize": 12,
-        "slot": "Attorney_Name_Address_Phone"
-      },
-      {
-        "page": 3,
-        "x": 56.6667,
-        "y": 66.384,
-        "fontSize": 12,
-        "slot": "AttorneyB"
       }
     ]
   },
