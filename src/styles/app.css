@@ -150,3 +150,7 @@ dialog.later button[aria-disabled="true"], .screen-actions button[aria-disabled=
   .loop-item { gap: 0.4rem; padding: 0.5rem 0.55rem; }
   .loop-item .btn-secondary { gap: 0; padding: 0.4rem 0.65rem; font-size: 0.95rem; }
 }
+/* Before the app's script has loaded, the server-rendered buttons and fields cannot respond yet (Astro keeps the `ssr`
+   attribute on the island until it has). Show them as not ready and ignore clicks, so a click is never silently lost on a
+   slow connection. Without JavaScript the <noscript> message explains; the island then stays in this state. */
+astro-island[ssr] :is(button, input, textarea) { opacity: 0.55; pointer-events: none; cursor: progress; }

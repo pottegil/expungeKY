@@ -197,11 +197,21 @@ async function resume(app: App, browser: Browser, page: Page, sc: Scenario, scre
   await page.context().close();
   const next = await newPage(browser, sc);
   await next.goto(link, { waitUntil: "load" });
+  await hydrated(next);
   await expectScreen(next, screen);
   return next;
 }
 
 const pageErrors: string[] = [];
+
+/**
+ * The page is server-rendered, so its buttons are visible before the app's script has taken over; a click before that does
+ * nothing. Astro removes the `ssr` attribute from the island once it is hydrated. On a remote site this takes noticeably longer
+ * than on localhost.
+ */
+async function hydrated(page: Page): Promise<void> {
+  await page.locator("astro-island:not([ssr])").first().waitFor({ state: "attached", timeout: 30_000 });
+}
 
 async function newPage(browser: Browser, sc: Scenario): Promise<Page> {
   const context: BrowserContext = await browser.newContext({ viewport: sc.viewport, acceptDownloads: true });
@@ -218,6 +228,7 @@ async function run(browser: Browser, sc: Scenario): Promise<Result> {
   let at = "start";
   try {
     await page.goto(`${base}/${sc.app}/`, { waitUntil: "load" });
+    await hydrated(page);
     await screenSection(page).waitFor();
     for (let i = 0; i < sc.steps.length; i++) {
       const [block, answers] = sc.steps[i]!;
