@@ -14,7 +14,7 @@
 // /Annots and field tree); (3) JavaScript is removed (field and widget /AA, /A JavaScript actions; the catalog /Names,
 // /OpenAction, and the AcroForm /CO calculation order are not carried over); (4) default values are cleared (/V, /DV, /I) and
 // every checkbox is /Off; an appearance stream that shows a default text is replaced by one with only the widget's
-// background and border; (5) /NeedAppearances false; the AcroForm /DR font and encoding resources of both forms are merged
+// background and border (read-only text fields are the court's printed captions: they keep their value and appearance); (5) /NeedAppearances false; the AcroForm /DR font and encoding resources of both forms are merged
 // (a name used by both forms with different content is an error). Page /Thumb, /PieceInfo, /StructParents, /LastModified and the
 // tagged-PDF structure tree, outlines and XMP metadata are not carried over. The output has no dates or ids and is identical
 // on every run.
@@ -217,6 +217,9 @@ function copyForm(src: PDFDocument, dst: PDFDocument, prefix: string, merged: Me
   return rootRef;
 }
 
+/** Field flag ReadOnly (bit 1). */
+const readOnly = (d: PDFDict) => (fieldFlags(d) & 1) !== 0;
+
 /** Strip scripts and default values from every field and widget below `rootRef`; blank the appearance of defaults. */
 function clean(dst: PDFDocument, rootRefs: PDFRef[]): void {
   const ctx = dst.context;
@@ -225,8 +228,11 @@ function clean(dst: PDFDocument, rootRefs: PDFRef[]): void {
     const a = d.lookupMaybe(N("A"), PDFDict);
     if (a && a.get(N("S")) === N("JavaScript")) d.delete(N("A"));
     d.delete(N("JS"));
-    d.delete(N("V"));
-    d.delete(N("DV"));
+    if (!readOnly(d)) {
+      // A read-only field is the court's own printing ("County", "LIST AGENCIES AND ADDRESSES HERE:"): it keeps its value.
+      d.delete(N("V"));
+      d.delete(N("DV"));
+    }
     d.delete(N("I"));
     d.delete(N("StructParent"));
   };
@@ -247,6 +253,7 @@ function clean(dst: PDFDocument, rootRefs: PDFRef[]): void {
       w.dict.set(N("AS"), N("Off"));
       continue;
     }
+    if (readOnly(w.dict)) continue;
     // A text or combo widget whose stored appearance shows a default text: keep only its background and border.
     const ap = w.dict.lookupMaybe(N("AP"), PDFDict);
     const n = ap?.lookup(N("N"));

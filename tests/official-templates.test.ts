@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { PDFArray, PDFDict, PDFDocument, PDFName, PDFRawStream, PDFRef } from "pdf-lib";
 import { afterAll, describe, expect, it } from "vitest";
-import { collectFields, fieldType, inherited, isPushButton } from "../src/pdf/petition/official-fields.ts";
+import { collectFields, fieldFlags, fieldType, inherited, isPushButton } from "../src/pdf/petition/official-fields.ts";
 import type { OfficialTemplateIndex } from "../src/pdf/petition/official-templates.ts";
 
 const root = join(import.meta.dirname, "..");
@@ -107,6 +107,8 @@ describe("official templates", () => {
         }
         for (const f of fields) {
           const type = fieldType(f.dict);
+          // Read-only fields are the court's own printed captions: they keep the blank's value (checked below).
+          if (type === "text" && (fieldFlags(f.dict) & 1) !== 0) continue;
           expect(inherited(f.dict, "DV"), f.name).toBeUndefined();
           if (type === "checkbox") {
             expect(inherited(f.dict, "V")?.toString(), f.name).toBe("/Off");
@@ -147,6 +149,21 @@ describe("official templates", () => {
         expect(actual.map((r) => r.key)).toEqual(expected.map((r) => r.key));
         // The inventories round coordinates to two decimals.
         actual.forEach((r, i) => r.rect.forEach((v, j) => expect(Math.abs(v - expected[i]!.rect[j]!), r.key).toBeLessThan(0.0051)));
+      });
+
+      it("keeps the captions the court put in read-only fields, with their values and appearances", async () => {
+        const captions = async (b: Uint8Array) =>
+          collectFields(await PDFDocument.load(b, { updateMetadata: false }))
+            .fields.filter((f) => !f.widgets.some((w) => isPushButton(w.dict)) && fieldType(f.dict) === "text" && (fieldFlags(f.dict) & 1) !== 0)
+            .flatMap((f) =>
+              f.widgets.map((w) => {
+                const ap = w.dict.lookup(N("AP"), PDFDict).lookup(N("N")) as PDFRawStream;
+                return `${inherited(f.dict, "V")?.toString()} ${Buffer.from(ap.contents).toString("base64")}`;
+              }),
+            );
+        const own: string[] = [];
+        for (const s of entry.sources) own.push(...(await captions(readFileSync(join(blanks, s.file)))));
+        expect((await captions(bytes)).sort()).toEqual(own.sort());
       });
 
       it("describes checkbox on-states and combo options", () => {
