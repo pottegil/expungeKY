@@ -251,7 +251,7 @@ async function errorState(page: Page, label: string, audit: (l: string) => Promi
 async function appChecks(page: Page, origin: string, app: "eligibility" | "petition", width: number): Promise<void> {
   const tag = (s: string): string => `${app} @${width}: ${s}`;
   const done = new Set<string>();
-  const audit = async (label: string, wantH1 = false): Promise<void> => {
+  const audit = async (label: string, wantH1 = true): Promise<void> => {
     await runAxe(page, tag(label));
     await structure(page, tag(label), { wantH1 });
   };
@@ -263,7 +263,7 @@ async function appChecks(page: Page, origin: string, app: "eligibility" | "petit
   await page.waitForSelector(".screen");
 
   // ---- first screen: keyboard, plus the whole-page checks
-  await audit("first screen", true);
+  await audit("first screen");
   const stops = await keyboard(page, tag("first screen keyboard"));
   expect(stops >= 3, tag("first screen keyboard"), `only ${stops} tab stops`);
 
