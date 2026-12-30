@@ -88,6 +88,21 @@ npm run csp
 on any content security policy violation. The policy lives in `src/shared/headers.ts`; the build writes the hashes of
 Astro's inline scripts to `src/shared/csp-hashes.ts`, which must be committed whenever it changes.
 
+### End-to-end document check
+
+```bash
+npm run build:test && npm run e2e
+```
+
+`e2e` types and clicks complete sessions into both apps under `wrangler dev` (port 8799), downloads every PDF offered, and
+checks each one twice: it must match the same document built in Node from the same answers (pages, form fields, word
+positions, rendered image), and every typed answer that has a blank on that document must be readable in it. Needs
+`pdftotext`, `pdftoppm` and Chromium for Playwright. Options: a base URL to test a deployed site (its templates must also be
+byte-identical to `templates/`), `--out <dir>` to keep the PDFs and their `index.json`, `--only <scenario>` (for example
+`--only c`), and `--skip-turnstile` (required on a site with a real Turnstile key; it leaves out the Continue later run).
+Scenarios are in `tests/fixtures/e2e/`; the blanks and allowed transformations are in `scripts/lib/e2e/typed.ts`. Nothing
+is sent through the contact or feedback forms, and answer values are never printed.
+
 ### Production
 
 **Do not deploy to production or change DNS for `expungeky.com` without the owner's explicit go-ahead.** The production

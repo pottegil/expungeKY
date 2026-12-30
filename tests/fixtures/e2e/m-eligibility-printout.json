@@ -1,0 +1,53 @@
+{
+ "description": "Eligibility app: reach the misdemeanor list-of-answers printout with a typed label. Synthetic test data; every value is fictitious.",
+ "app": "eligibility",
+ "steps": [
+  [
+   "894079",
+   {
+    "___ivn_68": true
+   }
+  ],
+  [
+   "894083",
+   {
+    "___ivn_122": "M_Guilty"
+   }
+  ],
+  [
+   "894095",
+   {
+    "___ivn_147": true
+   }
+  ],
+  [
+   "894097",
+   {
+    "___ivn_136": false
+   }
+  ],
+  [
+   "894098",
+   {
+    "___ivn_158": "No"
+   }
+  ],
+  [
+   "894099",
+   {
+    "___ivn_101": false
+   }
+  ],
+  [
+   "894101",
+   {
+    "___ivn_84": false,
+    "___ivn_85": false,
+    "___ivn_225": {
+     "Yes": true
+    },
+    "___ivn_227": "Sample Case 7781"
+   }
+  ]
+ ]
+}
