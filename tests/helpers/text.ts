@@ -219,9 +219,25 @@ export interface RawPage {
   emph: Emph;
   brs: number;
 }
-/** Captured content region of a page, with approved `page:` rows applied to the text items. */
+/** Approved `remove:page:` rows drop a FAQ item; a heading that is only a link to "#" keeps its words and loses the link. */
+function applyOwnerChanges($: cheerio.CheerioAPI, p: PageDef): void {
+  for (const r of approvedRows.filter((x) => x.location.startsWith(`remove:page:${p.slug}:`))) {
+    const hits = $("#content .elementor-accordion-item").filter((_i, el) => norm($(el).find("a.elementor-accordion-title").text()) === r.current);
+    if (hits.length !== 1) throw new Error(`Approval ${r.id}: removal target found ${hits.length} times: ${clip(r.current)}`);
+    hits.remove();
+  }
+  $("#content").find("h1,h2,h3,h4,h5,h6").each((_i, h) => {
+    const kids = $(h).contents().toArray().filter((n) => !(n.type === "text" && !hasTxt(n.data)));
+    if (kids.length !== 1 || !$(kids[0] as never).is('a[href="#"]')) return;
+    const a = $(kids[0] as never);
+    a.replaceWith(a.contents());
+  });
+}
+
+/** Captured content region of a page, with approved `page:` and `remove:page:` rows applied. */
 export function rawPage(p: PageDef): RawPage {
   const $ = cheerio.load(readFileSync(join(RAW, p.file), "utf8"));
+  applyOwnerChanges($, p);
   const content = $("#content")[0] as unknown as Nd;
   const skip = skipRaw(honeypotIdsOf($));
   const items: Item[] = [];
