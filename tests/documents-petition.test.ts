@@ -157,6 +157,21 @@ function replay(path: Path): State {
   }
   return state;
 }
+/** The font of an appearance stream and everything it shows, without positions and line breaks. */
+function fontAndText(ap: string | null): [string, string] | null {
+  if (ap === null) return null;
+  const shown = [...ap.matchAll(/\(((?:[^()\\]|\\.)*)\)Tj/g)].map((m) => m[1]).join("");
+  return [/\/\w+ [\d.]+ Tf/.exec(ap)?.[0] ?? "", shown.replace(/ /g, "")];
+}
+
+/** A word difference as the letters only one side has, however they are grouped into words. */
+function letterDiff(d: { missing: string[]; extra: string[] }): { missing: string; extra: string } {
+  const count = new Map<string, number>();
+  for (const c of d.missing.join("")) count.set(c, (count.get(c) ?? 0) + 1);
+  for (const c of d.extra.join("")) count.set(c, (count.get(c) ?? 0) - 1);
+  const side = (sign: number) => [...count].flatMap(([c, n]) => (n * sign > 0 ? [c.repeat(n * sign)] : [])).sort().join("");
+  return { missing: side(1), extra: side(-1) };
+}
 const sampleBytes = (file: string) => new Uint8Array(readFileSync(join(sampleDir.get(file)!, file)));
 const sampleText = (file: string) => readFileSync(join(sampleDir.get(file)!, `${file}.txt`), "utf8");
 const templateBytes = (e: PetitionTemplateEntry) => new Uint8Array(readFileSync(join(templatesDir, e.file)));
@@ -220,7 +235,7 @@ const unmarked = (v: string | null) => (v !== null && QUESTION_MARKED.test(v) ? 
  * An appearance stream with its position taken out: the clip rectangle's size and the baselines. What is drawn (every line's
  * font, colour and text) stays. Used for widgets whose rectangle the template build moved (scripts/petition-template-overrides.ts).
  */
-const withoutPosition = (ap: string | null) => ap?.replace(/0 0 [-\d.e]+ [-\d.e]+ re /, "0 0 W H re ").replace(/1 0 0 1 2 [-\d.e]+ Tm/g, "1 0 0 1 2 Y Tm") ?? null;
+const withoutPosition = (ap: string | null) => ap?.replace(/0 0 [-\d.e]+ [-\d.e]+ re /, "0 0 W H re ").replace(/1 0 0 1 [23] [-\d.e]+ Tm/g, "1 0 0 1 X Y Tm") ?? null;
 
 describe.each(samples.filter((s) => s.writable && oldPath(s)).map((s) => [s.file, s] as const))("final %s", (_f, s) => {
   it("engine offers it; every widget's value and state, every appearance, pages and pdftotext equal the capture (except the listed layout overrides)", async () => {
@@ -245,7 +260,14 @@ describe.each(samples.filter((s) => s.writable && oldPath(s)).map((s) => [s.file
       expect(got[i]!.as, label).toBe(want[i]!.as);
       if (o?.appearance === "skip") continue;
       const wantAp = want[i]!.v !== unmarked(want[i]!.v) ? want[i]!.ap!.replaceAll("?", "") : want[i]!.ap;
-      expect(o?.rect ? withoutPosition(got[i]!.ap) : wantAp === want[i]!.ap ? got[i]!.ap : withoutPosition(got[i]!.ap), label).toBe(o?.rect || wantAp !== want[i]!.ap ? withoutPosition(wantAp) : wantAp);
+      // Fields with `fit` are laid out by the filler (fill.ts fitText): the same text in the same font, in its own places
+      // and with its own line breaks. A two-line field also grows upwards (`top`).
+      if (entry.fields[i]!.fit) {
+        expect(fontAndText(got[i]!.ap), label).toEqual(fontAndText(wantAp));
+        continue;
+      }
+      const moved = o?.rect || wantAp !== want[i]!.ap;
+      expect(moved ? withoutPosition(got[i]!.ap) : got[i]!.ap, label).toBe(moved ? withoutPosition(wantAp) : wantAp);
     }
     expect(await pageGeometry(bytes)).toEqual(await pageGeometry(sampleBytes(s.file)));
     if (overrides.size === 0) expect(pdftotext(bytes)).toBe(sampleText(s.file));
@@ -266,7 +288,11 @@ describe.each(samples.filter((s) => s.writable && oldPath(s)).map((s) => [s.file
         expected.missing.push("PROCEEDINGSRelated");
         expected.extra.push("PROCEEDINGS", "Related");
       }
-      expect(wordDiff(sampleText(s.file), pdftotext(bytes)), s.file).toEqual(expected);
+      // Fields with `fit` are drawn with our line breaks in every viewer (the capture left the viewer to redraw them), so
+      // poppler groups the letters into other words.
+      const fitted = entry.fields.some((f) => f.fit);
+      const actual = wordDiff(sampleText(s.file), pdftotext(bytes));
+      expect(fitted ? letterDiff(actual) : actual, s.file).toEqual(fitted ? letterDiff(expected) : expected);
     }
   });
 
@@ -291,7 +317,11 @@ describe.each(samples.filter((s) => !s.writable && oldPath(s)).map((s) => [s.fil
       expect(await widgets(bytes)).toEqual([]);
       const diff = wordDiff(sampleText(s.file), pdftotext(bytes));
       if (process.env["PRINT_PREVIEW_DIFFS"]) console.log(s.file, JSON.stringify(diff));
-      expect({ missing: diff.missing, extra: diff.extra }).toEqual({ missing: expected.missing, extra: expected.extra });
+      // As for the finals: fields with `fit` break their lines their own way, so only the letters are comparable there.
+      const fitted = index[templateKeyFor(s.gid)]!.fields.some((f) => f.fit);
+      const words = { missing: diff.missing, extra: diff.extra };
+      const listed = { missing: expected.missing, extra: expected.extra };
+      expect(fitted ? letterDiff(words) : words).toEqual(fitted ? letterDiff(listed) : listed);
     }
     if (s.note) expect(s.paths.length).toBeGreaterThanOrEqual(2);
   });

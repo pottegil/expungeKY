@@ -30,8 +30,12 @@ import {
   PDFDocument,
   PDFHexString,
   PDFName,
+  PDFNumber,
   PDFRef,
   PDFString,
+  popGraphicsState,
+  pushGraphicsState,
+  setCharacterSqueeze,
   StandardFontEmbedder,
   StandardFonts,
 } from "pdf-lib";
@@ -40,7 +44,7 @@ import type { Answers, App, State } from "../../engine/index.ts";
 import { evalCondition, evalExpr, isInLoop } from "../../engine/index.ts";
 import constants from "./constants.json" with { type: "json" };
 import { MAPPINGS } from "./mapping.ts";
-import { parseCityStateZip } from "./mappings/parse.ts";
+import { parseCityStateZip, parsePhone } from "./mappings/parse.ts";
 import { SEL_ATTORNEY_LABEL, SEL_REDOCKET_SEE_BELOW } from "./mappings/vars.ts";
 import type { FieldRule } from "./mapping.ts";
 import type { PetitionTemplateEntry, TemplateField } from "./templates.ts";
@@ -103,6 +107,14 @@ function ruleValue(app: App, rule: FieldRule, globals: Answers, item: Answers | 
       if (v === undefined || v === null) return "";
       if (typeof v !== "string") throw new Error(`${rule.field}: answer ${fill.var} is not text`);
       return fill.kind === "answer" ? v : v === "" ? "" : String([...v].length);
+    }
+    case "phone": {
+      const a = globals[fill.var];
+      if (a === undefined || a === null || a === "") return "";
+      if (typeof a !== "string") throw new Error(`${rule.field}: answer ${fill.var} is not text`);
+      const p = parsePhone(a);
+      if (fill.part === "area") return p ? p.area : "";
+      return p ? p.rest : a;
     }
     case "cityZip": {
       const a = globals[fill.var];
@@ -241,32 +253,129 @@ export interface TextRenderer {
 }
 const HELV: TextRenderer = { fontName: "Helv", measure: plainWidth, encode: pdfLiteral, lines: displayLines };
 
-/** The largest size (steps of 0.5 down from `size`) at which `text` fits a box of `boxWidth` on one line (2pt padding each side). */
-function fitSize(text: string, size: number, boxWidth: number, measure: (t: string, s: number) => number): number {
-  const width = boxWidth - 4;
-  while (size > 1 && measure(text, size) > width) size -= 0.5;
-  return size;
+// Many viewers (Apple's Preview and iOS among them) do not show the stored appearance of a text field: they lay out /V
+// themselves from the field's rectangle, /DA size and multiline flag. Fields with `fit` are therefore laid out here the way
+// that engine does it (measured), so that both show all of the answer, on the same lines. That engine sets type in whole
+// points (so only whole sizes are used here) and leaves 8 pt of a field's width unused:
+//   one line (not multiline)  centred: baseline (height - size) / 2 + 2 above the bottom
+//   multiline                 from the top: first baseline pitch + 1 below it, then every `pitch(size)`; a line that does
+//                             not fit the height (n x pitch + 6) is not drawn at all
+
+/** Smallest type an answer is shrunk to. */
+const MIN_SIZE = 6;
+/** A "wrap" field takes a second line rather than go below this size on one line. */
+const READABLE_SIZE = 9;
+const PADDING = 8;
+/** Line pitch of a multiline field at a whole size up to 14 pt. */
+const pitch = (size: number) => size + (size < 8 ? 1 : size < 13 ? 2 : 3);
+
+/** Text laid out in a field: its rectangle in this document, the size, the lines, each line's baseline above the bottom edge. */
+export interface Placed {
+  rect: [number, number, number, number];
+  size: number;
+  lines: string[];
+  baselines: number[];
+  multiline: boolean;
+  /** Horizontal scale of a one-line answer that is too wide even at 6 pt (1 = none). */
+  squeeze?: number;
 }
+
+/**
+ * Lay an answer out in a field with `fit` (see TemplateField.fit) so that all of it is drawn: never cut off, never below
+ * 6 pt. `value` is the displayable text, paragraphs separated by line breaks.
+ */
+export function fitText(value: string, field: Pick<TemplateField, "rect" | "fontSize" | "fit" | "top">, measure: (t: string, s: number) => number = plainWidth): Placed {
+  const natural = field.fontSize ?? 12;
+  const [x1, y1, x2, y2] = field.rect;
+  const width = x2 - x1 - PADDING;
+  const smaller = (size: number) => Math.max(MIN_SIZE, size - 1);
+  const needed = (lines: number, size: number) => lines * pitch(size) + 6;
+  /** Wrapped at the largest size at which the lines fit a field `height` high. */
+  const paragraph = (top: number): Placed => {
+    const height = top - y1;
+    let size = natural;
+    let lines = wrapLines(value, size, width, measure);
+    while (size > MIN_SIZE && needed(lines.length, size) > height) {
+      size = smaller(size);
+      lines = wrapLines(value, size, width, measure);
+    }
+    const baselines = lines.map((_, i) => height - (pitch(size) + 1) - i * pitch(size));
+    return { rect: [x1, y1, x2, top], size, lines: lines.map((l) => l.replace(/ +$/, "")), baselines, multiline: true };
+  };
+  if (field.fit === "area") return paragraph(y2);
+  const line = value.split(/\r\n|\r|\n/).join(" ").replace(/ +$/, "");
+  let size = natural;
+  const wide = measure(line, size);
+  if (wide > width) {
+    size = Math.max(MIN_SIZE, Math.floor((size * width) / wide));
+    while (size > MIN_SIZE && measure(line, size) > width) size = smaller(size);
+  }
+  const one: Placed = { rect: field.rect, size, lines: [line], baselines: [(y2 - y1 - size) / 2 + 2], multiline: false };
+  const fits = measure(line, size) <= width;
+  if (fits && (field.fit !== "wrap" || size >= Math.min(natural, READABLE_SIZE))) return one;
+  // A second line, in the field grown to `top`.
+  const p = field.top === undefined ? null : paragraph(field.top);
+  const whole = p !== null && needed(p.lines.length, p.size) <= p.rect[3] - y1;
+  if (p && whole && p.lines.length > 1 && (!fits || p.size > size)) return p;
+  return fits ? one : { ...one, squeeze: Math.floor((width / measure(line, size)) * 1000) / 1000 };
+}
+
+/** A caption on the baseline of another field's first line: its field moves up or down to there, its capitals below `ceiling`. */
+function alignedText(own: Placed, other: Placed, ceiling: number | undefined): Placed {
+  const at = other.rect[1] + other.baselines[0]!;
+  const size = ceiling === undefined ? own.size : Math.max(MIN_SIZE, Math.min(own.size, Math.floor((ceiling - at) / 0.718)));
+  const [x1, y1, x2, y2] = own.rect;
+  const height = y2 - y1;
+  const bottom = at - ((height - size) / 2 + 2);
+  return { ...own, size, rect: [x1, bottom, x2, bottom + height], baselines: [at - bottom] };
+}
+
+/** The layout of every filled text widget of a template that has `fit` fields (by widget index). */
+function fitted(entry: PetitionTemplateEntry, values: FieldValues, rendererFor: (v: string) => Pick<TextRenderer, "lines" | "measure">): Map<number, Placed> {
+  const out = new Map<number, Placed>();
+  for (const f of entry.fields) {
+    const v = values[f.name];
+    if (!f.fit || typeof v !== "string" || v === "") continue;
+    const r = rendererFor(v);
+    out.set(f.index, fitText(r.lines(v).lines.join("\n"), f, r.measure));
+  }
+  for (const f of entry.fields) {
+    const own = out.get(f.index);
+    if (!own || !f.alignWith) continue;
+    // Of several fields of that name, the one beside the caption.
+    const other = entry.fields
+      .filter((o) => o.name === f.alignWith && o.page === f.page && out.has(o.index))
+      .sort((a, b) => Math.abs(a.rect[1] - f.rect[1]) - Math.abs(b.rect[1] - f.rect[1]))[0];
+    if (other) out.set(f.index, alignedText(own, out.get(other.index)!, f.top));
+  }
+  return out;
+}
+
+const LINE = (BBOX_TOP - BBOX_BOTTOM) / 1000;
 
 /** Content of a text widget's normal appearance, in the captured finals' format. */
 export function textAppearance(
   value: string,
   field: Pick<TemplateField, "rect" | "fontSize">,
   renderer: TextRenderer = HELV,
+  placed?: Placed,
 ): { content: string; width: number; height: number; substituted: string[] } {
-  const size = field.fontSize ?? 12;
   const exactWidth = field.rect[2] - field.rect[0];
   const exactHeight = field.rect[3] - field.rect[1];
   const width = Math.round(exactWidth * 100) / 100;
   const height = Math.round(exactHeight * 100) / 100;
   const shown = renderer.lines(value);
-  const lines = wrapLines(shown.lines.join("\n"), size, exactWidth - 4, renderer.measure);
-  const first = exactHeight + 1 - (BBOX_TOP / 1000) * size;
-  const step = ((BBOX_TOP - BBOX_BOTTOM) / 1000) * size;
-  let body = "";
+  let at = placed;
+  if (!at) {
+    const size = field.fontSize ?? 12;
+    const lines = wrapLines(shown.lines.join("\n"), size, exactWidth - 4, renderer.measure);
+    const first = exactHeight + 1 - (BBOX_TOP / 1000) * size;
+    at = { rect: field.rect, size, lines, multiline: true, baselines: lines.map((_, i) => first - i * LINE * size) };
+  }
+  let body = at.squeeze ? `${num(at.squeeze * 100)} Tz ` : "";
   // The captured streams drop trailing spaces ("Related Case No.  " is shown as "Related Case No.").
-  lines.map((l) => l.replace(/ +$/, "")).forEach((line, i) => {
-    body += `1 0 0 1 2 ${num(first - i * step)} Tm ${i === 0 ? `/${renderer.fontName} ${num(size)} Tf ` : ""}0 0 0 rg ${renderer.encode(line)}Tj 0 g `;
+  at.lines.map((l) => l.replace(/ +$/, "")).forEach((line, i) => {
+    body += `1 0 0 1 ${placed ? 3 : 2} ${num(at.baselines[i]!)} Tm ${i === 0 ? `/${renderer.fontName} ${num(at.size)} Tf ` : ""}0 0 0 rg ${renderer.encode(line)}Tj 0 g `;
   });
   return { content: `q Q /Tx BMC q 0 0 ${num(width)} ${num(height)} re W n BT ${body}ET Q EMC `, width, height, substituted: shown.substituted };
 }
@@ -385,11 +494,14 @@ export async function fillPetitionDocumentWithReport(
   const acro = doc.catalog.lookup(N("AcroForm"), PDFDict);
   const helv = acro.lookup(N("DR"), PDFDict).lookup(N("Font"), PDFDict).get(N("Helv"));
   if (!(helv instanceof PDFRef)) throw new Error(`${entry.key}: no /Helv font in the AcroForm resources`);
-  acro.set(N("NeedAppearances"), doc.context.obj(true));
+  // Fields with `fit` are laid out here (size, lines, baseline): every viewer must show those stored appearances, not redraw
+  // the text its own way. The other templates keep the captured flag.
+  acro.set(N("NeedAppearances"), doc.context.obj(!entry.fields.some((f) => f.fit)));
   const unicode = options.unicodeFont && needsUnicodeFont(values) ? await embedUnicodeFont(doc, options.unicodeFont) : null;
   if (unicode) acro.lookup(N("DR"), PDFDict).lookup(N("Font"), PDFDict).set(N(UNICODE_FONT_NAME), unicode.ref);
   const unicodeR = unicode ? unicodeRenderer(unicode) : null;
   const fallbacks: AppearanceFallback[] = [];
+  const layouts = fitted(entry, values, (v) => (unicodeR !== null && hasNonWinAnsi(v) ? unicodeR : HELV));
   for (const { field, dict } of fieldWidgets(doc, entry)) {
     if (!field.name) continue;
     const v = values[field.name];
@@ -409,17 +521,17 @@ export async function fillPetitionDocumentWithReport(
       dict.set(N("DA"), PDFString.of(da.replace(/\/Helv\b/, `/${UNICODE_FONT_NAME}`)));
     }
     const renderer = useUnicode ? unicodeR : HELV;
-    let sized = field;
-    if (field.shrink) {
-      const size = fitSize(renderer.lines(v).lines.join(" "), field.fontSize ?? 12, field.rect[2] - field.rect[0], renderer.measure);
-      if (size !== field.fontSize) {
-        sized = { ...field, fontSize: size };
-        // Viewers honouring NeedAppearances redraw from /V and /DA, so the size goes there too.
-        const da = (dict.get(N("DA")) as PDFString | PDFHexString).decodeText();
-        dict.set(N("DA"), PDFString.of(da.replace(/[\d.]+ Tf/, `${size} Tf`)));
-      }
+    const placed = layouts.get(field.index);
+    if (placed) {
+      // What a viewer that redraws the field reads: the rectangle, the size in /DA and the multiline flag.
+      const da = (dict.get(N("DA")) as PDFString | PDFHexString).decodeText();
+      dict.set(N("DA"), PDFString.of(da.replace(/[\d.]+ Tf/, `${num(placed.size)} Tf`)));
+      const ff = dict.lookup(N("Ff"));
+      const flags = ff instanceof PDFNumber ? ff.asNumber() : 0;
+      dict.set(N("Ff"), PDFNumber.of(placed.multiline ? flags | 4096 : flags & ~4096));
+      dict.set(N("Rect"), doc.context.obj(placed.rect));
     }
-    const ap = textAppearance(v, sized, renderer);
+    const ap = textAppearance(v, placed ? { rect: placed.rect, fontSize: field.fontSize } : field, renderer, placed);
     if (ap.substituted.length && !fallbacks.some((f) => f.field === field.name)) fallbacks.push({ field: field.name, characters: ap.substituted });
     const stream = doc.context.flateStream(ap.content, {
       Type: "XObject",
@@ -484,6 +596,10 @@ export async function flattenPreviewWithReport(
     if (chars.length && !fallbacks.some((f) => f.field === name)) fallbacks.push({ field: name, characters: chars });
   };
   const widgets = fieldWidgets(doc, entry);
+  const layouts = fitted(entry, values, (v) => {
+    const r = render(v);
+    return { lines: () => r.shown, measure: kernedWidth(r.font) };
+  });
   for (const { field } of widgets) {
     if (!field.name) continue;
     const v = values[field.name];
@@ -498,8 +614,18 @@ export async function flattenPreviewWithReport(
     if (typeof v !== "string" || v === "") continue;
     const r = render(v);
     note(field.name, r.shown.substituted);
-    const natural = field.fontSize ?? 12;
-    const size = field.shrink ? fitSize(r.shown.lines.join(" "), natural, x2 - x1, kernedWidth(r.font)) : natural;
+    const placed = layouts.get(field.index);
+    if (placed) {
+      // The same places as in the final's appearance.
+      const [left, bottom] = placed.rect;
+      if (placed.squeeze) page.pushOperators(pushGraphicsState(), setCharacterSqueeze(placed.squeeze * 100));
+      placed.lines.forEach((line, i) => {
+        if (line !== "") page.drawText(line, { x: left + 3, y: bottom + placed.baselines[i]!, size: placed.size, font: r.font });
+      });
+      if (placed.squeeze) page.pushOperators(popGraphicsState());
+      continue;
+    }
+    const size = field.fontSize ?? 12;
     const lines = wrapLines(r.shown.lines.join("\n"), size, x2 - x1, kernedWidth(r.font));
     drawLines(page, r.font, lines, x1, y2 - 1 - (ASCENDER / 1000) * size, size, y1);
   }

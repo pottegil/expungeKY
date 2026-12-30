@@ -17,6 +17,7 @@
 //   check      the checkbox is ticked when `when` holds (routing expression DSL of the engine; `shortcut` evaluates a named
 //              condition from the content with the engine's strong-null rule: an unanswered question is not "Yes", not "No").
 //   cityZip    the personal-information "City, State Zip" answer: "City, State" or the ZIP (re-docket form, X-3).
+//   phone      the area code, or the rest, of the phone answer (non-conviction addenda, which print "(   )").
 //   never      always left empty / unticked.
 // Unnamed widgets ("") are never filled and are not listed.
 import type { Expr } from "../../engine/types.ts";
@@ -32,6 +33,8 @@ export type Fill =
   | { kind: "selector"; selector: string }
   /** The "City, State Zip" answer split over two lines (mappings/parse.ts); unsplittable: whole on the city line, zip empty. */
   | { kind: "cityZip"; var: string; part: "cityState" | "zip" }
+  /** A ten-digit phone split around a printed "(   )"; any other answer whole after it (mappings/parse.ts parsePhone). */
+  | { kind: "phone"; var: string; part: "area" | "rest" }
   | { kind: "check"; when: Expr }
   | { kind: "never"; why: string };
 
@@ -251,11 +254,17 @@ const nonConviction: FieldRule[] = [
   never("Left_Blank*t*182705", "empty in every capture, also with a long agencies list (E1)"),
 ];
 
+/** The phone line of the non-conviction addenda prints "(   )": the area code goes inside it ("Phone_Area" is added by the build). */
+const splitPhone: FieldRule[] = [
+  { field: "Phone_Area", fill: { kind: "phone", var: P.PHONE, part: "area" } },
+  { field: "Phone_Number", fill: { kind: "phone", var: P.PHONE, part: "rest" } },
+];
+
 const nonConvictionAddendum: FieldRule[] = [
   personal.fullName,
   personal.street,
   personal.city,
-  personal.phone,
+  ...splitPhone,
   personal.dob,
   personal.ssn,
   personal.info,
@@ -330,7 +339,7 @@ const nonConvictionAgenciesAddendum: FieldRule[] = [
   personal.fullName,
   personal.street,
   personal.city,
-  personal.phone,
+  ...splitPhone,
   personal.dob,
   personal.ssn,
   personal.info,

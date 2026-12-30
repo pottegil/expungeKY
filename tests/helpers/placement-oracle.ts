@@ -382,7 +382,9 @@ export const SMALLEST = 6;
 /** In a fillable document: a word cut by its field, a field whose value is not what is drawn in it, type under 6 pt. */
 export async function fieldProblems(doc: Opened, ignore: (w: Word) => boolean = isTickGlyph): Promise<string[]> {
   const out: string[] = [];
-  const fields = await storedTexts(doc.built.bytes);
+  // Read-only captions of the court's blank keep their value: they are the form's printing, not an answer (not in `added`).
+  const own = await storedTexts(doc.built.blank);
+  const fields = (await storedTexts(doc.built.bytes)).filter((f) => !own.some((o) => o.value !== "" && o.value === f.value && o.page === f.page && o.x0 === f.x0 && o.y0 === f.y0));
   doc.added.forEach((ws, i) => {
     const here = fields.filter((f) => f.page === i && f.value.trim() !== "");
     const shown = new Map(here.map((f) => [f, [] as Word[]]));

@@ -55,9 +55,9 @@ const onRuleOverlap: Relation = (p, hit) => {
 // ---- addenda -----------------------------------------------------------------------------------------------------------
 
 /** Caption and defendant block of an addendum (older layout: answers stand higher over their rules). */
-const block = (c: CaseQuestions): Expectation[] => [
+const block = (c: CaseQuestions, phone: "typed" | "split" = "typed"): Expectation[] => [
   ...asTyped(caption(1, c, { tol: { up: 11 }, rule: 14, left: 16 })),
-  ...defendant(1, null, { phone: "typed", tol: { up: 11 }, rule: 14 }),
+  ...defendant(1, null, { phone, tol: { up: 11 }, rule: 14 }),
 ];
 const freeText = (c: string, text: string): Expectation => ({ what: "additional information", page: 1, q: q(c, text), at: near("NAME", [-10, 60], [-24, 4]) });
 
@@ -77,7 +77,7 @@ export const misdemeanorAddendum: Expectation[] = [
   ...proceedings(RELATED.misdemeanor, "CASE NUMBER:"),
 ];
 export const nonConvictionAddendum: Expectation[] = [
-  ...block(NON_CONVICTION),
+  ...block(NON_CONVICTION, "split"),
   freeText("S02", "Any additional Information"),
   { what: "related case number", page: 1, q: RELATED.nonConviction.caseNo, as: (t) => `Related Case No. ${t}`, at: all(near("PROCEEDINGS", [60, 200], [-8, 12]), above("Case No.")) },
   ...proceedings(RELATED.nonConviction, "CASE NUMBER"),
@@ -105,7 +105,7 @@ export const misdemeanorAgencies: Expectation[] = [
   agencies(MISDEMEANOR.agencies),
 ];
 export const nonConvictionAgencies: Expectation[] = [
-  ...block(NON_CONVICTION),
+  ...block(NON_CONVICTION, "split"),
   freeText("S02", "Any additional Information"),
   { what: "related case number", page: 1, q: RELATED.nonConviction.caseNo, as: (t) => `Related Case No. ${t}`, at: besideCaption },
   agencies(NON_CONVICTION.agencies),
