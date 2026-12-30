@@ -250,14 +250,16 @@ async function run(browser: Browser, sc: Scenario): Promise<Result> {
         await expectScreen(page, screen.id);
         result.passed++;
         await fillScreen(app, page, screen, answers);
-        model.record(answers);
+        // Only what was typed: choices are clicked, not typed.
+        model.record(Object.fromEntries(Object.entries(answers).filter(([v]) => screen.fields.some((f) => f.var === v && (f.datatype === "text" || f.datatype === "area")))));
         await clickAndMove(page, continueButton(app, page));
       }
       const state = nodeState(app, sc.steps, i + 1);
       // replayPath passes the added screen on its own; the page is still showing it until the next step.
       const shown = await currentScreenId(page);
       if (shown !== state.screen && shown !== added?.id) throw new Error(`the page shows ${shown}, the engine replay ${state.screen}`);
-      await downloadAll(app, page, sc, state, model, result);
+      // On the added screen itself there is nothing to download (the Node state is already past it).
+      if (shown !== added?.id) await downloadAll(app, page, sc, state, model, result);
       if (i + 1 === sc.resumeAfter) page = await resume(app, browser, page, sc, state.screen);
     }
   } catch (e) {
