@@ -262,12 +262,38 @@ describe("fillOfficialDocument", () => {
     expect(textOf(inherited(field(c, "P.1 Case Number")[0]!.dict, "V"))).toBe(odd);
   });
 
-  it("cuts /V at /MaxLen and reports the loss", async () => {
+  // The interview allows 35 characters for "City, State, Zip Code"; the city box of AOC-496.2 has /MaxLen 20 (M-5: never cut).
+  it.each([
+    ["longer than /MaxLen", "Springfield-on-the-Hudson", 1],
+    ["the longest the interview allows", "Zqsaintmarylebonetown Kentucky abcd", 1],
+    ["too wide for one line at 6 pt", "W".repeat(35), 2],
+  ])("never cuts an answer %s: /MaxLen is raised, /V is exact, all of it is drawn inside the box", async (_name, text, lines) => {
     const name = "P.Def.Address.City";
-    const { bytes, report } = await fillOfficialDocument(bytesOf("misdemeanor"), misdemeanor, { [name]: { kind: "text", text: "Springfield-on-the-Hudson" } });
-    const v = textOf(field(await load(bytes), name)[0]!.dict.lookup(N("V")))!;
-    expect(v).toBe("Springfield-on-the-H");
-    expect(report.overflow).toEqual([{ field: name, lostChars: 5 }]);
+    const { bytes, report } = await fillOfficialDocument(bytesOf("misdemeanor"), misdemeanor, { [name]: { kind: "text", text } });
+    expect(report.overflow).toEqual([]);
+    const f = field(await load(bytes), name)[0]!;
+    expect(textOf(f.dict.lookup(N("V")))).toBe(text);
+    expect((inherited(f.widgets[0]!.dict, "MaxLen") as unknown as { asNumber(): number }).asNumber()).toBeGreaterThanOrEqual(text.length);
+    const info = widgetsNamed(misdemeanor, name)[0]!;
+    const drawn = words(bytes, info.page).filter((x) => inside(x, info.rect));
+    expect(drawn.map((x) => x.text).join("").replace(/\s/g, "")).toBe(text.replace(/\s/g, ""));
+    expect(new Set(drawn.map((x) => Math.round(x.y1))).size).toBe(lines);
+  });
+
+  // 50 wide capitals in a charge box 178 pt wide: too wide even at 6 pt on one line.
+  it("narrows a one-line answer that is too wide at 6 pt, rather than cut it", async () => {
+    const name = "P.14";
+    const text = `${"WM".repeat(24)} Z`;
+    const { bytes, report } = await fillOfficialDocument(bytesOf("felony"), felony, { [name]: { kind: "text", text } });
+    expect(report.overflow).toEqual([]);
+    const info = widgetsNamed(felony, name)[0]!;
+    expect(words(bytes, info.page).filter((x) => inside(x, info.rect)).map((x) => x.text).join(" ")).toBe(text);
+  });
+
+  it("leaves /MaxLen as the court set it for an answer within it", async () => {
+    const name = "P.Def.Address.City";
+    const { bytes } = await fillOfficialDocument(bytesOf("misdemeanor"), misdemeanor, { [name]: { kind: "text", text: "Louisville" } });
+    expect((inherited(field(await load(bytes), name)[0]!.widgets[0]!.dict, "MaxLen") as unknown as { asNumber(): number }).asNumber()).toBe(20);
   });
 
   it("folds characters outside WinAnsi in the drawing and reports them; /V stays exact; a Unicode font shows them", async () => {

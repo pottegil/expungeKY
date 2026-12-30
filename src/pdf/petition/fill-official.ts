@@ -20,11 +20,12 @@
 // Appearances: every text and combo widget we fill gets our own appearance stream: Helvetica (WinAnsi, standard-14, also for
 // fields whose /DA says ArialMT; Helvetica-Bold for HeBo), text aligned by /Q, the widget's background and border (/MK, /BS)
 // redrawn. Text wider than the box shrinks from the field's size (auto = 10pt) down to 6pt; multiline fields wrap first, then
-// shrink. A multi-line field over printed rules (widget `rules` in index.json) puts each line on its own rule when the wrapped
+// shrink. An answer is never cut to a field's /MaxLen (M-5: nothing is ever cut): the limit is raised in the output to the
+// answer's length, so /V is what is drawn; a one-line field whose answer is still too wide at 6pt takes further lines when its
+// box is high enough, and otherwise is narrowed (Tz, to 60% at most) so that all of it is still drawn. A multi-line field over printed rules (widget `rules` in index.json) puts each line on its own rule when the wrapped
 // text has no more lines than rules; otherwise it keeps the tight layout so that nothing is lost. A text value may carry `size`,
 // a cap on the drawn size (the resolver uses it to print one long answer over several fields at one size). Text that still does not fit at 6pt is drawn as far as it fits and reported in `report.overflow` (field name and
-// number of characters not shown; NEVER the text). /MaxLen: /V keeps at most maxLen characters and the cut is reported the
-// same way. Characters outside WinAnsi: /V is exact; the appearance folds them (see winansi.ts) and `report.fallbacks` lists
+// number of characters not shown; NEVER the text). Characters outside WinAnsi: /V is exact; the appearance folds them (see winansi.ts) and `report.fallbacks` lists
 // them per field, unless `unicodeFont` (templates/fonts/NotoSans-Regular.ttf bytes) is given, in which case the affected widgets
 // use it (embedded as a subset, /DA and /DR pointed at it), as in fill.ts.
 // The finals stay fillable (/NeedAppearances false, our appearances are the shown ones). The preview draws each widget's
@@ -52,7 +53,7 @@ export type OfficialValues = Record<string, OfficialValue>;
 export interface OfficialFillReport {
   /** Fields drawn smaller than their normal size, with the smallest size used. */
   shrunk: { field: string; fontSize: number }[];
-  /** Fields whose text did not fit at the minimum size (or exceeded /MaxLen): characters not shown. */
+  /** Fields whose text did not fit at the minimum size: characters not shown. */
   overflow: { field: string; lostChars: number }[];
   /** Fields whose drawn text had to replace characters the font cannot show (the stored /V is exact). */
   fallbacks: AppearanceFallback[];
@@ -63,6 +64,8 @@ export interface OfficialFillOptions {
 }
 
 export const MIN_FONT_SIZE = 6;
+/** A one-line answer still too wide at the smallest size is narrowed, down to this, before any of it is left out. */
+export const MIN_SQUEEZE = 0.6;
 const AUTO_FONT_SIZE = 10;
 
 // ---- Helvetica metrics -------------------------------------------------------------------------------------------------
@@ -161,6 +164,8 @@ interface Layout {
   startSize: number;
   lost: number;
   substituted: string[];
+  /** A one-line field's answer took several lines: the field is marked multiline, so a redrawing viewer wraps it too. */
+  wrapped: boolean;
 }
 
 /** Height of a ruled line's baseline above its printed rule (descenders just reach the rule). */
@@ -186,16 +191,22 @@ function layoutText(text: string, info: OfficialWidget, dict: PDFDict, renderer:
   let size = start;
   let lines: string[];
   let lost = 0;
+  let squeeze = 1;
+  // A one-line field whose answer is too wide even at the smallest size wraps, when its box holds a second line.
+  const wrapped = !info.multiline && 2 * LINE_FACTOR * floor <= availH && renderer.measure(shown.lines.join(" "), floor) > availW;
+  const multiline = info.multiline || wrapped;
 
-  if (!info.multiline) {
+  if (!multiline) {
     const line = shown.lines.join(" ");
     const wide = renderer.measure(line, size);
     if (wide > availW && wide > 0) {
       size = Math.max(floor, Math.floor(((size * availW) / wide) * 100) / 100);
       while (size > floor && renderer.measure(line, size) > availW) size = Math.max(floor, Math.round((size - 0.01) * 100) / 100);
     }
+    const atSize = renderer.measure(line, size);
+    if (atSize > availW) squeeze = Math.max(MIN_SQUEEZE, Math.floor((availW / atSize) * 1000) / 1000);
     const chars = [...line];
-    while (chars.length > 0 && renderer.measure(chars.join(""), size) > availW) chars.pop();
+    while (chars.length > 0 && renderer.measure(chars.join(""), size) * squeeze > availW) chars.pop();
     lost = cpCount(line) - chars.length;
     lines = [chars.join("")];
   } else {
@@ -227,18 +238,19 @@ function layoutText(text: string, info: OfficialWidget, dict: PDFDict, renderer:
   let body = "";
   lines.forEach((raw, i) => {
     const line = raw.replace(/ +$/, "");
-    const tw = renderer.measure(line, size);
+    const tw = renderer.measure(line, size) * squeeze;
     const x = info.align === 1 ? padX + (availW - tw) / 2 : info.align === 2 ? padX + availW - tw : padX;
     const y = onRules
       ? onRules[i]!
-      : info.multiline
+      : multiline
       ? h - padY - (BBOX_TOP / 1000) * size - i * LINE_FACTOR * size
       : (h - LINE_FACTOR * size) / 2 - (BBOX_BOTTOM / 1000) * size;
     if (line === "") return;
     body += `1 0 0 1 ${fmt(x)} ${fmt(y)} Tm ${i === 0 ? `/${renderer.fontName} ${fmt(size)} Tf ` : ""}0 g ${renderer.encode(line)} Tj `;
   });
-  const content = `${decorationOps(w, h, dict)}/Tx BMC q ${fmt(padY)} ${fmt(padY)} ${fmt(w - 2 * padY)} ${fmt(h - 2 * padY)} re W n BT ${body}ET Q EMC `;
-  return { content, size, startSize, lost, substituted: shown.substituted };
+  const narrow = squeeze < 1 ? `${fmt(squeeze * 100)} Tz ` : "";
+  const content = `${decorationOps(w, h, dict)}/Tx BMC q ${fmt(padY)} ${fmt(padY)} ${fmt(w - 2 * padY)} ${fmt(h - 2 * padY)} re W n BT ${narrow}${body}ET Q EMC `;
+  return { content, size, startSize, lost, substituted: shown.substituted, wrapped };
 }
 
 // ---- filling -----------------------------------------------------------------------------------------------------------
@@ -295,7 +307,15 @@ async function applyValues(
     if (n > 0) overflow.set(field, Math.max(overflow.get(field) ?? 0, n));
   };
 
-  const drawText = async (name: string, g: Group, shownText: string, storedText: string, extraLost = 0, maxSize?: number): Promise<void> => {
+  /** An answer longer than the field's /MaxLen raises the limit in this document: the value stored is the value drawn. */
+  const allow = (g: Group, length: number): void => {
+    for (const { w, info } of g.widgets) {
+      if (info.maxLen === null || length <= info.maxLen) continue;
+      for (let d: PDFDict | undefined = w.dict; d; d = d.lookupMaybe(N("Parent"), PDFDict)) if (d.has(N("MaxLen"))) d.set(N("MaxLen"), PDFNumber.of(length));
+    }
+  };
+
+  const drawText = async (name: string, g: Group, shownText: string, storedText: string, maxSize?: number): Promise<void> => {
     for (const f of g.fields) {
       f.dict.set(N("V"), pdfText(storedText));
     }
@@ -318,6 +338,7 @@ async function applyValues(
       }
       const lay = layoutText(shownText, info, w.dict, renderer, maxSize);
       fieldLost = Math.max(fieldLost, lay.lost);
+      if (lay.wrapped) for (const f of g.fields) f.dict.set(N("Ff"), PDFNumber.of(fieldFlags(f.dict) | FF.multiline));
       if (lay.size < lay.startSize - 1e-9) shrunk.set(name, Math.min(shrunk.get(name) ?? Infinity, lay.size));
       if (lay.substituted.length && !fallbacks.some((f) => f.field === name)) fallbacks.push({ field: name, characters: lay.substituted });
       const [x1, y1, x2, y2] = info.rect;
@@ -331,7 +352,7 @@ async function applyValues(
       });
       w.dict.set(N("AP"), ctx.obj({ N: ctx.register(stream) }));
     }
-    lose(name, fieldLost + extraLost);
+    lose(name, fieldLost);
   };
 
   for (const name of Object.keys(values).sort()) {
@@ -343,22 +364,16 @@ async function applyValues(
     if (type !== need) throw new Error(`${entry.key}: value kind ${v.kind} does not suit the ${type} field ${name}`);
 
     if (v.kind === "text" || v.kind === "freeChoice") {
-      let text = v.text;
-      const maxLen = g.widgets[0]!.info.maxLen;
-      let cutLost = 0;
-      if (maxLen !== null && cpCount(text) > maxLen) {
-        cutLost = cpCount(text) - maxLen;
-        text = [...text].slice(0, maxLen).join("");
-      }
+      const text = v.text;
+      allow(g, cpCount(text));
       if (v.kind === "freeChoice") {
         for (const f of g.fields) f.dict.set(N("Ff"), PDFNumber.of(fieldFlags(f.dict) | FF.edit));
       }
       if (text === "") {
         for (const f of g.fields) f.dict.delete(N("V"));
-        lose(name, cutLost);
         continue;
       }
-      await drawText(name, g, text, text, cutLost, v.kind === "text" ? v.size : undefined);
+      await drawText(name, g, text, text, v.kind === "text" ? v.size : undefined);
     } else if (v.kind === "choice") {
       const options0 = g.widgets[0]!.info.options!;
       if (!options0.some(([e, d]) => e === v.export && d === v.display)) throw new Error(`${entry.key}: the choice for ${name} is not one of its options`);
