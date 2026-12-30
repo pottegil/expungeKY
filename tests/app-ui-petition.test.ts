@@ -198,3 +198,29 @@ describe("privacy", () => {
     expect(location.search + location.hash).toBe("");
   });
 });
+
+describe("S79: installment payment plan (added by the rebuild)", () => {
+  it("conditional fields appear as soon as Yes and 'other' are chosen; a blank screen continues to S53", async () => {
+    const s53 = app.screenById["S53"]!.blockId;
+    const s41 = app.screenById["S41"]!.blockId;
+    const edge = edges.find((e) => e.from === s41 && e.to === s53)!;
+    let state = start(app);
+    for (const [blockId, answer] of edge.path) state = applyStep(app, state, blockId, answer, { stopAtAdded: true });
+    m = await mountInterview(app, state);
+    expect(m.screenId()).toBe("S79");
+    const has = (v: string): boolean => m.q(`[data-field="${v}"]`) !== null;
+    const radios = (v: string): HTMLElement[] => m.qa(`[data-field="${v}"] input[type=radio]`);
+    expect([has("x_installment_amount"), has("x_installment_frequency"), has("x_installment_other")]).toEqual([false, false, false]);
+    await m.click(radios("x_installment_plan")[0]!); // Yes
+    expect([has("x_installment_amount"), has("x_installment_frequency"), has("x_installment_other")]).toEqual([true, true, false]);
+    expect(radios("x_installment_frequency")).toHaveLength(5);
+    await m.click(radios("x_installment_frequency")[4]!); // other
+    expect(has("x_installment_other")).toBe(true);
+    await m.click(radios("x_installment_frequency")[0]!);
+    expect(has("x_installment_other")).toBe(false);
+    await m.click(radios("x_installment_plan")[1]!); // No
+    expect([has("x_installment_amount"), has("x_installment_frequency")]).toEqual([false, false]);
+    await m.cont();
+    expect(m.screenId()).toBe("S53");
+  });
+});
