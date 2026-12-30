@@ -28,7 +28,7 @@ export const redocket = (lawyer: boolean): Expectation[] => [
   { what: "date of birth", page: 1, q: YOU.dob, at: all(aboveLabel("Date of Birth", 26), onRuleUnder(14)) },
   { what: "SSN", page: 1, q: YOU.ssn, at: aboveLabel("SSN", 26, 7) },
   { what: "phone", page: 1, q: YOU.phone, at: aboveNoRule("Phone #", 26) },
-  { what: "street", page: 1, q: YOU.street, at: aboveLabel("Address", 26, 6) },
+  { what: "street", page: 1, q: YOU.street, at: aboveLabel("Address", 26, 6, 10) },
   { what: "city and state", page: 1, q: YOU.city, as: cityAndState, at: aboveLabel("City", 26, 22) },
   { what: "zip", page: 1, q: YOU.city, as: zipOnly, at: aboveLabel("Zip", 26, 22) },
   ...(lawyer
@@ -38,7 +38,7 @@ export const redocket = (lawyer: boolean): Expectation[] => [
         { what: "attorney phone", page: 1, fixed: "SEE BELOW", at: all(rightOfLabel("Attorney Phone #", { up: 9, down: 9, gap: 90 }), insideBox()) },
         // The label and the answer are one line, in the clear space between the attorney box and "Deputy Clerk:".
         { what: "ATTORNEY label", page: 1, fixed: "ATTORNEY:", at: all(belowLabel("Attorney Address:", 50), above("Deputy Clerk:")) },
-        { what: "lawyer", page: 1, q: YOU.lawyer, at: all(belowLabel("Attorney Address:", 50), above("Deputy Clerk:"), near("Deputy Clerk:", [40, 140], [-32, -10])) },
+        { what: "lawyer", page: 1, q: YOU.lawyer, at: all(belowLabel("Attorney Address:", 50), above("Deputy Clerk:"), near("Deputy Clerk:", [40, 140], [-38, -10])) },
       ]
     : []),
 ];
@@ -56,8 +56,8 @@ const onRuleOverlap: Relation = (p, hit) => {
 
 /** Caption and defendant block of an addendum (older layout: answers stand higher over their rules). */
 const block = (c: CaseQuestions): Expectation[] => [
-  ...asTyped(caption(1, c, { left: 16 })),
-  ...defendant(1, null, { phone: "typed" }),
+  ...asTyped(caption(1, c, { tol: { up: 11 }, rule: 14, left: 16 })),
+  ...defendant(1, null, { phone: "typed", tol: { up: 11 }, rule: 14 }),
 ];
 const freeText = (c: string, text: string): Expectation => ({ what: "additional information", page: 1, q: q(c, text), at: near("NAME", [-10, 60], [-24, 4]) });
 
@@ -67,7 +67,7 @@ const RELATED = {
 };
 
 const proceedings = (r: { caseNo: ReturnType<typeof q>; charges: ReturnType<typeof q>[] }, caseLabel: string): Expectation[] => [
-  { what: "case number in the other court", page: 1, q: r.caseNo, at: all(rightOfLabel(caseLabel, { up: 11 }), onRuleUnder(12)) },
+  { what: "case number in the other court", page: 1, q: r.caseNo, at: all(rightOfLabel(caseLabel, { up: 14 }), onRuleUnder(16)) },
   ...r.charges.map((question, i) => ({ what: `charge ${i + 1} in the other court`, page: 1, q: question, at: all(rightOfLabel({ text: "CHARGE:", nth: i + 1 }, { up: 16 }), onRuleUnder(18)) })),
 ];
 

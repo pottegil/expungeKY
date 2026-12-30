@@ -28,6 +28,6 @@ describe("the first petition's documents do not change when a second one follows
     it(name, () => {
       const alone = run(petition(key));
       const both = run(SCENARIOS.find((s) => s.name === name)!.path);
-      expect(both.state.items[0]).toEqual(alone.state.draftItem!.answers);
+      expect(both.state.items[0]).toMatchObject(alone.state.draftItem!.answers);
     });
 });

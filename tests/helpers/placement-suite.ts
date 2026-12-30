@@ -5,6 +5,9 @@ import { buildDocument, storedTexts, type Offered } from "./placement.ts";
 import { answerTo, app, run, type Scenario, type Session } from "./placement-scenarios.ts";
 import { templateKeyFor } from "../../src/pdf/petition/templates.ts";
 
+/** No problems: a failure lists them all, one per line. */
+export const expectNone = (problems: string[]): void => expect(problems, `\n${problems.join("\n")}\n`).toEqual([]);
+
 const cache = new Map<string, Promise<Opened>>();
 /** Documents are built and read once per test file. */
 export function opened(s: Scenario, session: Session, offered: Offered, writable?: boolean): Promise<Opened> {
@@ -31,10 +34,10 @@ export function describeScenario(s: Scenario, { oracle, covering }: SuiteOptions
       const fillable = offered.writable ?? offered.globalTemplateId.endsWith("*writable");
       describe(key, () => {
         it("prints every answer beside its label and nothing anywhere else", async () => {
-          expect(checkDocument(await opened(s, session, offered), session.state, oracle(key, session))).toEqual([]);
+          expectNone(checkDocument(await opened(s, session, offered), session.state, oracle(key, session)));
         });
         it("prints no answer over the form's words, over another answer or off the page", async () => {
-          expect(collisions(await opened(s, session, offered))).toEqual([]);
+          expectNone(collisions(await opened(s, session, offered)));
         });
         it("prints nothing like undefined, true, null or a placeholder", async () => {
           const doc = await opened(s, session, offered);
@@ -43,21 +46,21 @@ export function describeScenario(s: Scenario, { oracle, covering }: SuiteOptions
         });
         if (fillable) {
           it("stores in each field what it draws, uncut, in 6 pt type or larger", async () => {
-            expect(await fieldProblems(await opened(s, session, offered))).toEqual([]);
+            expectNone(await fieldProblems(await opened(s, session, offered)));
           });
           it("is just as right in a viewer that draws the appearances stored in the file", async () => {
             const doc = await opened(s, session, offered);
             const stored = await openStored(doc);
             if (stored === doc) return; // no /NeedAppearances: there is only one way to draw it
-            expect([...checkDocument(stored, session.state, oracle(key, session)), ...collisions(stored)]).toEqual([]);
+            expectNone([...checkDocument(stored, session.state, oracle(key, session)), ...collisions(stored)]);
           });
           it("reads the same as its flattened preview, word for word and place for place", async () => {
-            expect(movedWords(await openStored(await opened(s, session, offered)), await opened(s, session, offered, false))).toEqual([]);
+            expectNone(movedWords(await openStored(await opened(s, session, offered)), await opened(s, session, offered, false)));
           });
         }
         if (covering?.(s)) {
           it("covers none of the form's own printing", async () => {
-            expect(hiddenPrint(await opened(s, session, offered))).toEqual([]);
+            expectNone(hiddenPrint(await opened(s, session, offered)));
           });
         }
       });

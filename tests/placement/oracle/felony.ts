@@ -55,12 +55,11 @@ export const INSTALLMENT_FREQUENCY: Record<string, string> = {
   monthly: "monthly",
   other: "other",
 };
-const PLAN = "REQUEST FOR INSTALLMENT PAYMENT PLAN";
 /** Amount and description of the plan; nothing when the screen was not answered. */
 export function installment(answers: Record<string, unknown> | undefined): Expectation[] {
   const text = (v: string) => (typeof answers?.[v] === "string" ? (answers[v] as string) : undefined);
   return [
     { what: "installment amount", page: 3, value: text("x_installment_amount")?.replace(/^\s*\$\s*/, ""), at: all(rightOfLabel("Defendant requests to pay $"), onRuleUnder()) },
-    { what: "other frequency", page: 3, value: text("x_installment_other"), at: all(rightOfLabel({ text: "other", under: PLAN, column: "left", nth: 2 }), onRuleUnder()) },
+    { what: "other frequency", page: 3, value: text("x_installment_other"), at: all(rightOfLabel({ text: "other", under: "Defendant requests to pay $" }), onRuleUnder()) },
   ];
 }

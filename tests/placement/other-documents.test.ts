@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { ticks } from "../helpers/placement-oracle.ts";
 import { extractWords, measureInk, rasterize, trimUnderscores } from "../helpers/placement.ts";
 import { SCENARIOS, run, scenario } from "../helpers/placement-scenarios.ts";
-import { describeScenario, opened } from "../helpers/placement-suite.ts";
+import { describeScenario, expectNone, opened } from "../helpers/placement-suite.ts";
 import { oracleFor } from "./oracle/index.ts";
 
 const covering = new Set(["sample-lawyer", "redocket-lawyer", "fee-waiver-felony", "fee-waiver-longest"]);
@@ -53,13 +53,16 @@ describe("the forms still print everything the court's own blanks print", () => 
       let page = 0;
       for (const form of forms)
         for (const words of visible(new Uint8Array(readFileSync(join(court, `${form}.pdf`))))) {
+          // poppler lists the names of a county drop-down on top of one another in its box; they are not printed.
+          const stacked = words.filter((w) => words.filter((o) => o.x0 === w.x0 && o.y0 === w.y0).length > 4);
           for (const w of words) {
+            if (stacked.some((o) => Math.abs(o.y0 - w.y0) < 1 && w.x0 >= o.x0 && w.x0 < o.x0 + 80)) continue;
             if (/^(Print|Reset|Clear|Form|\$?0|\W*)$/.test(w.text)) continue; // screen buttons and computed totals
-            const there = ours[page]!.some((o) => o.text === w.text && Math.abs(o.x0 - w.x0) < 3 && Math.abs(o.base! - w.base!) < 3);
-            if (!there) missing.push(`AOC-${form} page ${page + 1} of the template: "${w.text}" at ${w.x0.toFixed(0)},${w.base!.toFixed(0)}`);
+            const there = ours[page]!.some((o) => o.text === w.text && Math.abs(o.x0 - w.x0) < 3 && Math.abs(o.y0 - w.y0) < 3);
+            if (!there) missing.push(`AOC-${form} page ${page + 1} of the template: "${w.text}" at ${w.x0.toFixed(0)},${w.y0.toFixed(0)}`);
           }
           page++;
         }
-      expect(missing).toEqual([]);
+      expectNone(missing);
     });
 });

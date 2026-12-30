@@ -104,7 +104,7 @@ export const zipOnly: Printed = (t) => {
 /** The county list spells names with a capital and without "County"; a name on no list stays as typed. */
 export const countyName: Printed = (t) => {
   const bare = t.replace(/\s+county$/i, "");
-  return [t, bare.charAt(0).toUpperCase() + bare.slice(1).toLowerCase()].filter((s, i, a) => a.indexOf(s) === i && (i > 0 || !/county$/i.test(t)));
+  return [t, bare.charAt(0).toUpperCase() + bare.slice(1).toLowerCase()].filter((s, i, a) => a.indexOf(s) === i && (i > 0 || !/\s+county$/i.test(t)));
 };
 
 // ---- long agencies answers ---------------------------------------------------------------------------------------------

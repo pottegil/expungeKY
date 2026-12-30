@@ -163,15 +163,15 @@ export const belowLabel = (label: Label, within: number): Relation => (p, hit) =
   return d <= 4 || d > within ? `starts ${pt(d)} pt below ${name(label)} (allowed: 4 to ${within})` : null;
 };
 
-/** On the rule whose small caption is printed underneath: `within` pt above the caption, over it horizontally. */
-export const aboveLabel = (label: Label, within: number, left = 3): Relation => (p, hit) => {
+/** On the rule whose small caption is printed underneath: `within` pt above the caption; it may overrun the rule by `left` / `right` pt. */
+export const aboveLabel = (label: Label, within: number, left = 3, right = 3): Relation => (p, hit) => {
   const l = locate(p, label);
   const d = baseline(l.words[0]!) - baseline(hit.words.at(-1)!);
   if (d <= 3 || d > within) return `is ${pt(d)} pt above ${name(label)} (allowed: 3 to ${within})`;
   const cap = union(l.words);
   const rule = p.rules.find((r) => r.y < cap.y1 && r.y > baseline(hit.words.at(-1)!) - 2 && r.x0 <= cap.x0 + 2 && r.x1 >= cap.x1 - 2);
   const box = union(hit.words);
-  return rule && (box.x0 < rule.x0 - left || box.x1 > rule.x1 + 3) ? `is not over the rule of ${name(label)}` : null;
+  return rule && (box.x0 < rule.x0 - left || box.x1 > rule.x1 + right) ? `is not over the rule of ${name(label)}` : null;
 };
 
 /** Higher on the page than the label. */
