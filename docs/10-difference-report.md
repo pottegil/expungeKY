@@ -18,7 +18,7 @@ raised was settled on 2026-12-30 ([12-decisions-2026-12-30.md](12-decisions-2026
 | Eligibility printouts | 6 captured samples reproduced; text compared word for word | pass |
 | Every recorded step through the petition app, with the one added screen | The same 666 steps; the 15 that ended at the finished felony petition now pass through the installment screen S79 first, and the test fixes that number | pass |
 | Court forms (petitions, orders, fee waiver): the blank forms | The templates are built by script from the official blanks downloaded from kycourts.gov; a test compares their printed text and fields with the downloads | pass |
-| Court forms: each answer in the right blank | Placement tests (section 9): each answer is located on the page next to the form's own printed label, for every form and every tick box | see section 9 |
+| Court forms: each answer in the right blank | Placement tests (section 8): each answer is located on the page next to the form's own printed label, for every form and every tick box | pass (section 8) |
 | Addenda and re-docket form | Captured samples reproduced, apart from the changes in section 3 | pass |
 | Every link | Each link on the built site is compared with the link inventories; old addresses redirect; the 30 mirrored documents are byte-identical and at their old addresses | pass |
 
@@ -79,6 +79,9 @@ Each is recorded in [doc 07](07-known-issues-and-owner-questions.md); the code a
 - The judges' findings boxes on the misdemeanor and non-conviction orders are left blank; the felony order's ground box is pre-ticked to match the application.
 - The sample petition early in the app is the official misdemeanor form with the personal information, without a watermark (owner's answer X-6).
 - The re-docket form prints `ATTORNEY:` and `SEE BELOW` without the question marks the old platform added (owner's answer X-1).
+- A few long answers are locked in the finished PDF (they cannot be edited there) so that iPhones, iPads and Macs show them in full; see doc 12 section 1 item 6.
+- Long answers on the addenda and the re-docket form now shrink to fit their lines instead of running over them, and a ten-digit phone number is printed inside the brackets the addenda already print.
+- Before a form is filled, the browser checks that the blank form it loaded is exactly the one this version of the site expects, and a failed load is tried once more before the visitor sees an error.
 
 **Form behaviour**
 
@@ -151,9 +154,16 @@ Known gaps:
   (plus Turnstile), with no inline or evaluated script allowed. `npm run csp` checks it in a real browser.
 - HTTPS only, and the site cannot be framed by another site.
 
-## 8. What is left before going live
+## 8. How the documents were checked
 
-1. The owner reads doc 12 section 1 (five items) and says if any decision should change.
+See [12-decisions-2026-12-30.md](12-decisions-2026-12-30.md) section 7: placement tests that find every answer beside
+the form's own printed label (562 tests, 77 documents), six deliberate mistakes all caught, a real browser filling in
+both apps and downloading every document (60 PDFs locally, 52 on the test site, no failures), and the same documents
+drawn by Apple's PDF engine and Firefox.
+
+## 9. What is left before going live
+
+1. The owner reads doc 12 section 1 (six items) and says if any decision should change.
 2. The owner's decisions and steps in [09-cutover-checklist.md](09-cutover-checklist.md).
 3. Before April 30, 2027: add KRS 286.13-150 to the eligibility app's list of listed felonies (doc 12 section 1 item 3).
 4. Optional: settle the rows in `UNSAMPLED.md` against the old apps before they are switched off.
