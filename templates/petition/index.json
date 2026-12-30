@@ -1374,7 +1374,7 @@
     ],
     "kind": "fillable",
     "file": "redocket.pdf",
-    "sha256": "c298e731c6070ad08fa81950ed5b4bc44d4606d0c9b4f04d03c58871c4086d04",
+    "sha256": "68c9f42beedbbd236ec78e61fa0f2dcd6f3707ab7874acc7ecf4781781894fba",
     "pages": 1,
     "pageSizes": [
       {
@@ -1537,7 +1537,7 @@
         "rect": [
           123,
           320,
-          606,
+          580,
           340
         ],
         "fontSize": 14,

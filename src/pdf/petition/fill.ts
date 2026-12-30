@@ -241,8 +241,9 @@ export interface TextRenderer {
 }
 const HELV: TextRenderer = { fontName: "Helv", measure: plainWidth, encode: pdfLiteral, lines: displayLines };
 
-/** The largest size (steps of 0.5 down from `size`) at which `text` fits `width` on one line. */
-function fitSize(text: string, size: number, width: number, measure: (t: string, s: number) => number): number {
+/** The largest size (steps of 0.5 down from `size`) at which `text` fits a box of `boxWidth` on one line (2pt padding each side). */
+function fitSize(text: string, size: number, boxWidth: number, measure: (t: string, s: number) => number): number {
+  const width = boxWidth - 4;
   while (size > 1 && measure(text, size) > width) size -= 0.5;
   return size;
 }
@@ -410,7 +411,7 @@ export async function fillPetitionDocumentWithReport(
     const renderer = useUnicode ? unicodeR : HELV;
     let sized = field;
     if (field.shrink) {
-      const size = fitSize(renderer.lines(v).lines.join(" "), field.fontSize ?? 12, field.rect[2] - field.rect[0] - 4, renderer.measure);
+      const size = fitSize(renderer.lines(v).lines.join(" "), field.fontSize ?? 12, field.rect[2] - field.rect[0], renderer.measure);
       if (size !== field.fontSize) {
         sized = { ...field, fontSize: size };
         // Viewers honouring NeedAppearances redraw from /V and /DA, so the size goes there too.

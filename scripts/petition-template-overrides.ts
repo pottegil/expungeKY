@@ -60,7 +60,7 @@ export const OVERRIDES: Record<string, WidgetOverride[]> = {
   // Clerk box (top y 319): label and answer share it. Name, date of birth, SSN, phone and street keep their place and only shrink.
   redocket: [
     { index: 3, was: "AttorneyB", rect: [29, 320, 121, 340], shrink: true, appearance: "skip", why: "\"ATTORNEY:\" was wider than its box (cut to \"?ATTORNE\", the rest wrapped out of sight)" },
-    { index: 9, was: "Attorney_Name_Address_Phone", rect: [123, 320, 606, 340], shrink: true, why: "beside the widened label, on the same line, clear of the Deputy Clerk box" },
+    { index: 9, was: "Attorney_Name_Address_Phone", rect: [123, 320, 580, 340], shrink: true, why: "beside the widened label, on the same line, clear of the Deputy Clerk box" },
     { index: 4, was: "City__State__Zip_Code", rect: [267.3, 444.7, 464, 465.3], shrink: true, why: "the City line ends at x 432 and the Zip line starts at x 468: the field ran under both" },
     { index: 5, was: "Street_Address", shrink: true, why: "a long street wrapped out of sight" },
     { index: 6, was: "Phone_Number", shrink: true, why: "a long value wrapped out of sight" },

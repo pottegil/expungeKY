@@ -27,7 +27,7 @@ export type BlankWhy = "user" | "court" | "notAsked" | "readOnly";
 interface Base {
   /** Full field name in the template. */
   field: string;
-  /** Owner question number ("NC-3") whose assumed default this rule implements (docs/07, owner-approvals). */
+  /** Owner question number ("NC-3") this rule implements (docs/11; decided 2026-12-30). */
   ownerQuestion?: string;
   /** Free note for reviewers. */
   note?: string;
