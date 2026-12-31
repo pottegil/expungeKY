@@ -219,7 +219,7 @@ Deduced from `FIELD-MAP.md`, the old `*.pdf.txt` samples and `mapping.ts`; the o
 
 ## 4. Questions for the owner
 
-All answered on 2026-12-30 (see "Decided 2026-12-30" above and `docs/12-decisions-2026-12-30.md`); kept as asked.
+All answered on 2026-12-30 (see "Decided 2026-12-30" above and `decisions/12-decisions-2026-12-30.md`); kept as asked.
 
 1. Installment plan (AOC-496.3 page 3, "REQUEST FOR INSTALLMENT PLAN": box "The Defendant requests that the Court establish an installment plan...", amount in dollars, weekly / every other week / twice per month / monthly / other). The interview never asks whether the user wants to pay the $250 expungement fee in installments, so I assumed all of these stay blank for the user to complete by hand. Options: (a) leave blank; (b) add a screen asking yes/no, the amount and the frequency, and fill the boxes. (b) adds new interview text that needs your approval.
 2. Order, AOC-496.4 page 1, "B. (Check only one)" boxes (1) to (4). These read "The Court FINDS", so the judge decides them, but the old output pre-ticked the matching box from the user's answers. I assumed pre-ticked, using the same rule as item 2 of the application. Options: (a) pre-tick as the old output did; (b) leave all four blank for the judge.

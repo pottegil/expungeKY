@@ -1,7 +1,7 @@
 # Owner approvals
 
 Everything that needs the owner's sign-off before it goes live: typo fixes, new wording and replacement links
-(build instructions rule 1.8 and §7; decisions in [07](07-known-issues-and-owner-questions.md)).
+(build instructions rule 1.8 and §7; decisions in [07](../decisions/07-known-issues-and-owner-questions.md)).
 
 **How to approve:** change a row's Status from `proposed` to `approved` (or `rejected`), or tell the builder the row IDs.
 Nothing changes on the site until a row says `approved`. Until then the site shows the current text or link exactly as
@@ -17,7 +17,7 @@ the DPA "Guide to Expungement in Kentucky" (May 2024) and L16 to the official bl
 **Approved on 2026-12-30:** N19–N35 and R01. The project owner's instruction for that session was to complete the build,
 to assume agreement with every builder recommendation, and to record each one as accepted. These rows are therefore marked
 `approved` and are live on the test site. Any of them can still be changed: edit the Proposed text, or set the Status to
-`rejected`, and rebuild. The reasoning for each is in [12-decisions-2026-12-30.md](12-decisions-2026-12-30.md).
+`rejected`, and rebuild. The reasoning for each is in [12-decisions-2026-12-30.md](../decisions/12-decisions-2026-12-30.md).
 
 Status values: `proposed` (waiting for the owner), `approved`, `rejected`.
 

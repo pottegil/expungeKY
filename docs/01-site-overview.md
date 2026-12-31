@@ -85,4 +85,4 @@ Screenshots of the current home page: [assets/screenshots/](assets/screenshots/)
 | What the generated PDFs look like | `03-…/generated-samples/`, `04-…/generated-samples/` |
 | Copies of every linked PDF/ZIP | [assets/linked-documents/](assets/linked-documents/) (+ extracted text in [assets/linked-documents-text/](assets/linked-documents-text/)) |
 | Behaviors common to the apps (Back, Continue later, loops, UI strings, colors) | [06-app-platform-behavior.md](06-app-platform-behavior.md) |
-| Problems found and questions for the owner | [07-known-issues-and-owner-questions.md](07-known-issues-and-owner-questions.md) |
+| Problems found and questions for the owner | [07-known-issues-and-owner-questions.md](../decisions/07-known-issues-and-owner-questions.md) |

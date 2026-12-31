@@ -1,4 +1,4 @@
-// The court-form decisions of 2026-12-30 (docs/12-decisions-2026-12-30.md): charge order, comma-less addresses, the sample
+// The court-form decisions of 2026-12-30 (decisions/12-decisions-2026-12-30.md): charge order, comma-less addresses, the sample
 // petition on the official form, the re-docket form, the fee-waiver caption and the installment plan request.
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";

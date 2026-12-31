@@ -130,7 +130,7 @@ owner question): #5, #6, #35, #36, #74, #109, #112-#123, #79.
 
 ## 4. Questions for the owner
 
-All answered on 2026-12-30 (see "Decided 2026-12-30" above and `docs/12-decisions-2026-12-30.md`); kept as asked.
+All answered on 2026-12-30 (see "Decided 2026-12-30" above and `decisions/12-decisions-2026-12-30.md`); kept as asked.
 
 1. **Case number, court, county and division on the fee waiver (AOC-026, boxes "Case No.", "Court", "County", "Division" at the
    top of page 1 and page 3).** The old PDF left them empty and so does this plan; the fee waiver is offered after all petitions,

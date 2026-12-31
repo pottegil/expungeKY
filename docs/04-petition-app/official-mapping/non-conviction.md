@@ -125,7 +125,7 @@ Counts: 63 widgets = 46 filled by a rule, 11 blank(court) (incl. 5 findings boxe
 
 ## 4. Questions for the owner
 
-All answered on 2026-12-30 (see "Decided 2026-12-30" above and `docs/12-decisions-2026-12-30.md`); kept as asked.
+All answered on 2026-12-30 (see "Decided 2026-12-30" above and `decisions/12-decisions-2026-12-30.md`); kept as asked.
 
 1. **Order (AOC-497), "FINDINGS OF FACT" item 1 (five check boxes: acquitted / dismissed with prejudice / dismissed without prejudice felony / misdemeanor / not indicted) and item 2 "Other".** The interview answers already tell us which one applies. Should the order come out with the matching finding box ticked as a proposed order for the judge, or stay completely blank for the judge? Assumed: left blank (the Court "FINDS", and the old output never ticked them). If ticked, the same conditions as the petition boxes (P.19-23) would be used.
 2. **Petition (AOC-497.2) "LIST AGENCIES AND ADDRESSES HERE" box and Order (AOC-497) item 2.c agencies box.** The interview (agencies question, up to 600 characters) says answers over 300 characters go to an attached addendum; the old rule switches at 250 characters and prints "SEE ADDENDUM" instead of the list. The official boxes are one large field each. Options: (a) keep the 250-character switch and "SEE ADDENDUM" on both forms; (b) always print the full list in the box and attach the addendum only when it would not fit. Assumed (a).

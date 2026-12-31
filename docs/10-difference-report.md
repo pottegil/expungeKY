@@ -6,7 +6,7 @@ three Afterpattern apps, and says what proves the rest is the same. Build instru
 
 The largest change since the first version: the petitions, orders and fee waiver are no longer copies of the old site's
 documents. They are filled on the official kycourts.gov forms (owner decision C6 of 2026-11-15), and every question that
-raised was settled on 2026-12-30 ([12-decisions-2026-12-30.md](12-decisions-2026-12-30.md)).
+raised was settled on 2026-12-30 ([12-decisions-2026-12-30.md](../decisions/12-decisions-2026-12-30.md)).
 
 ## 1. What is proven the same, and by what
 
@@ -41,7 +41,7 @@ All are rows in [owner-approvals.md](owner-approvals.md).
 
 ## 3. Differences that follow from owner decisions
 
-Each is recorded in [doc 07](07-known-issues-and-owner-questions.md); the code after each line is the decision.
+Each is recorded in [doc 07](../decisions/07-known-issues-and-owner-questions.md); the code after each line is the decision.
 
 **Look and addresses**
 
@@ -156,7 +156,7 @@ Known gaps:
 
 ## 8. How the documents were checked
 
-See [12-decisions-2026-12-30.md](12-decisions-2026-12-30.md) section 7: placement tests that find every answer beside
+See [12-decisions-2026-12-30.md](../decisions/12-decisions-2026-12-30.md) section 7: placement tests that find every answer beside
 the form's own printed label (562 tests, 77 documents), six deliberate mistakes all caught, a real browser filling in
 both apps and downloading every document (60 PDFs locally, 52 on the test site, no failures), and the same documents
 drawn by Apple's PDF engine and Firefox.

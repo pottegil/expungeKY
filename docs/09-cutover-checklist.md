@@ -23,7 +23,7 @@ the domain's DNS from Bluehost to Cloudflare. The domain registration itself can
    is already there), or a new account in the owner's name. Everything below happens in that account.
 2. **Is any `@expungeky.com` email address in use?** If yes, its mail records must be copied to Cloudflare exactly, or mail
    to it will stop. If no, the Bluehost mail records can be dropped.
-3. **Read section 1 of [12-decisions-2026-12-30.md](12-decisions-2026-12-30.md).** Every open question was closed on
+3. **Read section 1 of [12-decisions-2026-12-30.md](../decisions/12-decisions-2026-12-30.md).** Every open question was closed on
    2026-12-30 by accepting the builder's recommendations. Section 1 lists the six the owner should look at; say if any
    should change.
 4. **The open rows in `src/pdf/petition/UNSAMPLED.md`** (addenda and re-docket form only). These can only be checked

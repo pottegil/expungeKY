@@ -121,7 +121,7 @@ Not widgets, left as the form prints them: signature, date, notary, hearing, cle
 
 ## 4. Questions for the owner
 
-All answered on 2026-12-30 (see "Decided 2026-12-30" above and `docs/12-decisions-2026-12-30.md`); kept as asked.
+All answered on 2026-12-30 (see "Decided 2026-12-30" above and `decisions/12-decisions-2026-12-30.md`); kept as asked.
 
 1. AOC-496 Order, page 1, "FINDINGS OF FACT" items 2 to 6 (the check boxes for: not a sex offense; no conviction in 5 years; no proceeding pending; not subject to enhancement; the three petition-timing boxes under item 6). The old output left all of these empty. The interview's "Affirmations" screen (S70) asks the same facts (sex offense? convicted in past five years? enhancement? pending charges?) and the "void and seal" / "finished sentence 5 years ago" screens answer item 6. Should these boxes be (a) left empty for the judge, or (b) pre-ticked from the answers (item 2 when "sex offense" = No, item 3 when "convicted in past five years" = No, item 4 when "pending charges" = No, item 5 when "enhanced penalty" = No or "time for enhancement passed" = Yes, item 6 as on the petition)? I assumed (a).
 2. AOC-496.2 page 2 "LIST AGENCIES AND ADDRESSES HERE" and AOC-496 page 2 item 2.b (agencies list). The interview (S64 "Agencies") warns that over 300 characters goes to an attached addendum and the old form printed "SEE ADDENDUM" at 250+ characters. The official boxes are three/four lines. Keep that rule (print "SEE ADDENDUM" in both boxes and attach the agencies addendum at 250+ characters), or always print the full list (up to 600 characters) in smaller type? I assumed keep the rule.
