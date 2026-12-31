@@ -70,3 +70,6 @@ logs/
 
 # --- Generated side-by-side PDF review pack (node scripts/make-review.ts) ---
 review/
+
+# --- Decision record kept locally, not published ---
+docs/12-decisions-2026-12-30.md

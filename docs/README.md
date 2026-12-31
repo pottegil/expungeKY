@@ -35,7 +35,7 @@ verbatim sources are:
 | [09-cutover-checklist.md](09-cutover-checklist.md) | Every step for moving expungeky.com to the new site, and who does it. Nothing in it has been done. |
 | [10-difference-report.md](10-difference-report.md) | Every known difference between the new site and the live one. |
 | [11-official-forms-questions.md](11-official-forms-questions.md) | The questions raised by filling the official kycourts.gov forms, each with its answer. |
-| [12-decisions-2026-12-30.md](12-decisions-2026-12-30.md) | The decisions that closed every open question, with reasons and the Kentucky statutes checked. **Section 1 lists what the owner should still look at.** |
+| `12-decisions-2026-12-30.md` | The decisions that closed every open question, with reasons and the Kentucky statutes checked. **Section 1 lists what the owner should still look at.** Kept on the project owner's machine and not in this repository, so links to it from other docs do not open here. |
 | [owner-approvals.md](owner-approvals.md) | Every typo fix, new or changed wording, replacement link and removal, by row. Nothing on the site changes without an approved row. |
 | [00-change-requests/](00-change-requests/) | Change requests from the owner as received (`word_docs/`) and as text with what was built (`md_docs/`). |
 | [assets/](assets/) | Linked documents + extracted text, the official blank court forms behind each generated PDF ([official-forms/](assets/official-forms/README.md)), logo and hero image, screenshots, list of links embedded inside app screens. |
