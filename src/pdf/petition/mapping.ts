@@ -16,6 +16,8 @@
 //              no screen defines) is the constant extracted from the samples into constants.json under the field's name.
 //   check      the checkbox is ticked when `when` holds (routing expression DSL of the engine; `shortcut` evaluates a named
 //              condition from the content with the engine's strong-null rule: an unanswered question is not "Yes", not "No").
+//   cityZip    the personal-information "City, State Zip" answer: "City, State" or the ZIP (re-docket form, X-3).
+//   phone      the area code, or the rest, of the phone answer (non-conviction addenda, which print "(   )").
 //   never      always left empty / unticked.
 // Unnamed widgets ("") are never filled and are not listed.
 import type { Expr } from "../../engine/types.ts";
@@ -29,6 +31,10 @@ export type Fill =
   | { kind: "length"; var: string; scope: Scope; when?: Expr }
   | { kind: "constant"; when: Expr }
   | { kind: "selector"; selector: string }
+  /** The "City, State Zip" answer split over two lines (mappings/parse.ts); unsplittable: whole on the city line, zip empty. */
+  | { kind: "cityZip"; var: string; part: "cityState" | "zip" }
+  /** A ten-digit phone split around a printed "(   )"; any other answer whole after it (mappings/parse.ts parsePhone). */
+  | { kind: "phone"; var: string; part: "area" | "rest" }
   | { kind: "check"; when: Expr }
   | { kind: "never"; why: string };
 
@@ -48,7 +54,7 @@ const sel = (field: string, selector: string, unsampled?: string): FieldRule => 
 const check = (field: string, when: Expr, unsampled?: string): FieldRule => ({ field, fill: { kind: "check", when }, ...(unsampled ? { unsampled } : {}) });
 const never = (field: string, why: string, unsampled?: string): FieldRule => ({ field, fill: { kind: "never", why }, ...(unsampled ? { unsampled } : {}) });
 
-const UNSAMPLED_NO_ATTORNEY_HERE = "attorney = No captured on the misdemeanor, felony and non-conviction finals and Sample_Petition, not on this form";
+const UNSAMPLED_NO_ATTORNEY_HERE = "attorney = No captured on the misdemeanor, felony and non-conviction finals, not on this form";
 const UNSAMPLED_TRANSFORM =
   "the field name's *t* suffix suggests an Afterpattern inline transformation; with the digit-only sample tokens an upper-case/capitalise transformation would be invisible. Implemented: the answer exactly as typed";
 const UNSAMPLED_THRESHOLD = "overflow captured with 260 characters only; the 250 threshold is the served definition, 249/250 not probed";
@@ -248,11 +254,17 @@ const nonConviction: FieldRule[] = [
   never("Left_Blank*t*182705", "empty in every capture, also with a long agencies list (E1)"),
 ];
 
+/** The phone line of the non-conviction addenda prints "(   )": the area code goes inside it ("Phone_Area" is added by the build). */
+const splitPhone: FieldRule[] = [
+  { field: "Phone_Area", fill: { kind: "phone", var: P.PHONE, part: "area" } },
+  { field: "Phone_Number", fill: { kind: "phone", var: P.PHONE, part: "rest" } },
+];
+
 const nonConvictionAddendum: FieldRule[] = [
   personal.fullName,
   personal.street,
   personal.city,
-  personal.phone,
+  ...splitPhone,
   personal.dob,
   personal.ssn,
   personal.info,
@@ -278,7 +290,9 @@ const inFormaPauperis: FieldRule[] = [
 const redocket: FieldRule[] = [
   g("Full_Name*t*182680", P.FULL_NAME, UNSAMPLED_TRANSFORM),
   personal.street,
-  personal.city,
+  // The form has its own City and Zip lines (X-3, decided 2026-12-30). "Zip" is a field added by the template build.
+  { field: "City__State__Zip_Code", fill: { kind: "cityZip", var: P.CITY, part: "cityState" } },
+  { field: "Zip", fill: { kind: "cityZip", var: P.CITY, part: "zip" } },
   personal.phone,
   personal.dob,
   personal.ssn,
@@ -286,19 +300,6 @@ const redocket: FieldRule[] = [
   { ...personal.attorneyLabel, unsampled: UNSAMPLED_NO_ATTORNEY_HERE },
   // The "SEE BELOW" selector's condition in the app definition is "Attorney is true" (___ivn_82), not anything about the case.
   ...["Redocket_SeeBelowB*t*182733", "Redocket_SeeBelowB*t*182734", "Redocket_SeeBelowB*t*182735"].map((f) => sel(f, SEL_REDOCKET_SEE_BELOW, `${UNSAMPLED_NO_ATTORNEY_HERE} (D3, after two petitions, had a lawyer)`)),
-];
-
-/** Sample_Petition: values drawn at the sample's slots (flat template, no form fields). Only answers known before the loop. */
-const samplePetition: FieldRule[] = [
-  personal.fullName,
-  personal.street,
-  personal.city,
-  personal.phone,
-  personal.dob,
-  personal.ssn,
-  personal.info,
-  personal.attorneyName,
-  personal.attorneyLabel,
 ];
 
 // "Addendum listing agencies to be notified" (attached when the agencies answer has 250+ characters; live E1/E2/H1/H2).
@@ -338,7 +339,7 @@ const nonConvictionAgenciesAddendum: FieldRule[] = [
   personal.fullName,
   personal.street,
   personal.city,
-  personal.phone,
+  ...splitPhone,
   personal.dob,
   personal.ssn,
   personal.info,
@@ -359,7 +360,6 @@ export const MAPPINGS: Record<string, FieldRule[]> = {
   "non-conviction-addendum": nonConvictionAddendum,
   "in-forma-pauperis": inFormaPauperis,
   redocket,
-  "sample-petition": samplePetition,
   "felony-agencies-addendum": felonyAgenciesAddendum,
   "misdemeanor-agencies-addendum": misdemeanorAgenciesAddendum,
   "non-conviction-agencies-addendum": nonConvictionAgenciesAddendum,

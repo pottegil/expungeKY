@@ -70,3 +70,6 @@ logs/
 
 # --- Generated side-by-side PDF review pack (node scripts/make-review.ts) ---
 review/
+
+# --- Decisions, owner questions and change requests: kept locally, not published ---
+/decisions/

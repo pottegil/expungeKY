@@ -75,11 +75,13 @@ function fileFor(url: string): Buffer | null {
   }
 }
 
-async function mountDocs(state: State, opts: { missing?: (url: string) => boolean } = {}): Promise<Harness> {
+async function mountDocs(state: State, opts: { missing?: (url: string) => boolean; tamper?: (url: string) => boolean } = {}): Promise<Harness> {
   const requests: Harness["requests"] = [];
   vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
     requests.push({ url: String(url), init });
-    const buf = opts.missing?.(String(url)) ? null : fileFor(String(url));
+    let buf = opts.missing?.(String(url)) ? null : fileFor(String(url));
+    // A file that is not the one the index describes: same bytes with one more at the end.
+    if (buf && opts.tamper?.(String(url))) buf = Buffer.concat([buf, Buffer.from([0x0a])]);
     if (!buf) return { ok: false, status: 404, json: async () => ({}), arrayBuffer: async () => new ArrayBuffer(0) };
     return {
       ok: true,
@@ -235,6 +237,32 @@ describe("petition documents in the browser", () => {
     await m.click(0);
     expect(m.downloads).toHaveLength(1);
     expect(m.rows()[0]!.querySelector(".doc-status")!.textContent).toBe("");
+  });
+
+  it("a template that fails to load once is fetched again by itself, past the browser's cache, and the download succeeds", async () => {
+    let failures = 1;
+    const m = await mountDocs(replay(misdPath()), { missing: (u) => u.endsWith("misdemeanor.pdf") && failures-- > 0 });
+    await m.click(0);
+    expect(m.downloads).toHaveLength(1);
+    expect(m.rows()[0]!.querySelector(".doc-status")!.textContent).toBe("");
+    const template = m.requests.filter((r) => r.url.endsWith("official/misdemeanor.pdf"));
+    expect(template.map((r) => r.init?.cache)).toEqual([undefined, "reload"]);
+    // The index is fetched afresh for the second attempt too, so the pair always comes from one version of the site.
+    expect(m.requests.filter((r) => r.url.endsWith("official/index.json")).map((r) => r.init?.cache)).toEqual([undefined, "reload"]);
+    for (const r of m.requests) expect(r.init?.credentials).toBe("omit");
+  });
+
+  it("a template that is not the file its index describes is never filled: DOC_ERROR, no download (official and old templates)", async () => {
+    for (const [row, file] of [[0, "official/misdemeanor.pdf"], [1, "petition/misdemeanor-addendum.pdf"]] as const) {
+      const m = await mountDocs(replay(misdPath()), { tamper: (u) => u.endsWith(file) });
+      await m.click(row);
+      expect(m.downloads, file).toHaveLength(0);
+      expect(m.rows()[row]!.querySelector(".doc-status")!.textContent, file).toBe(DOC_ERROR);
+      // Tried twice (the second time past the cache), then gave up.
+      expect(m.requests.filter((r) => r.url.endsWith(file)).map((r) => r.init?.cache), file).toEqual([undefined, "reload"]);
+      m.unmount();
+      current = null;
+    }
   });
 
   it("shows DOC_PREPARING while the document is being built", async () => {

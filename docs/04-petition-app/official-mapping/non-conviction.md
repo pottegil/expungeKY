@@ -19,6 +19,11 @@ NC_Arrest_Date `___ivn_139`, NC_Agencies `___ivn_170`, NC_Charge_1..6 `___ivn_52
 
 (All five ground conditions are exclusive in the interview: one resolution type per petition. The "NC_Deferred" answer ends the app at S37 and produces no petition.)
 
+## Decided 2026-12-30
+
+- M-7: charges fill the left column (1-3), then the right (4-6), as on every form.
+- Kept as built: NC-1 the judge's findings boxes blank; NC-2 SEE ADDENDUM at 250+ characters on both forms; NC-3 a phone that cannot be split goes whole into the number box; NC-4 answers with no field are not printed; NC-5 county matched ignoring case, spacing and a trailing "County"/"Co.", else the typed text.
+
 ## 1. Mapping table
 
 | # | Field (full name) | Page | What the form asks here | Rule | Old-mapping field | Conf. |
@@ -119,6 +124,8 @@ Counts: 63 widgets = 46 filled by a rule, 11 blank(court) (incl. 5 findings boxe
 - Full phone number when it cannot be split into area code and number (printed whole in the number box only; area code blank).
 
 ## 4. Questions for the owner
+
+All answered on 2026-12-30 (see "Decided 2026-12-30" above and `decisions/12-decisions-2026-12-30.md`); kept as asked.
 
 1. **Order (AOC-497), "FINDINGS OF FACT" item 1 (five check boxes: acquitted / dismissed with prejudice / dismissed without prejudice felony / misdemeanor / not indicted) and item 2 "Other".** The interview answers already tell us which one applies. Should the order come out with the matching finding box ticked as a proposed order for the judge, or stay completely blank for the judge? Assumed: left blank (the Court "FINDS", and the old output never ticked them). If ticked, the same conditions as the petition boxes (P.19-23) would be used.
 2. **Petition (AOC-497.2) "LIST AGENCIES AND ADDRESSES HERE" box and Order (AOC-497) item 2.c agencies box.** The interview (agencies question, up to 600 characters) says answers over 300 characters go to an attached addendum; the old rule switches at 250 characters and prints "SEE ADDENDUM" instead of the list. The official boxes are one large field each. Options: (a) keep the 250-character switch and "SEE ADDENDUM" on both forms; (b) always print the full list in the box and attach the addendum only when it would not fit. Assumed (a).

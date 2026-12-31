@@ -8,6 +8,13 @@ Shorthand used below:
 - Trap in the field names: on both forms the field called `Case.Division` is the COURT box (CIRCUIT/DISTRICT); the DIVISION box is `Court Division` (P.) / `Text1` (O.).
 - `Text11`, `Text12` and P.`Text1` are READ-ONLY printed labels (default value "County" / "LIST AGENCIES AND ADDRESSES HERE:"): never written.
 
+## Decided 2026-12-30
+
+- M-7 (changed): charges go down the left column, then down the right: Charge1, Charge3, Charge5 get charges 1-3; Charge2, Charge4, Charge6 get charges 4-6 (rows 17-22 of both tables).
+- M-5 (more forgiving): "City, State Zip" is also split without a comma when it ends in a listed state (two-letter code or full name) and a ZIP; otherwise the whole answer goes in the city box, shrunk to fit, never cut.
+- Kept as built: M-1 judge's findings boxes blank; M-2 SEE ADDENDUM at 250+ characters; M-3 the related case number only on the "related court proceedings" addendum; M-4 phone as typed; M-6 county matched ignoring case, spacing and a trailing "County"/"Co.", else the typed text; M-8 conditional discharge ticks the same first box of item 6, no added wording.
+- X-6: the sample petition (screen S05) is this form and order, flattened, with the personal information only.
+
 ## 1. Table
 
 | # | Field | Page | Form asks | Rule | Old-mapping field | Conf. |
@@ -29,11 +36,11 @@ Shorthand used below:
 | 15 | P.Def.VitalStats.SSN | 1 | Defendant's SSN | answer(P.SSN, global) (may be blank) | SSN | high |
 | 16 | P.Charge.violation.date | 1 | Violation/Arrest date | answer(M.ARREST_DATE, item) | M_Arrest_Date | high |
 | 17 | P.Charge1 | 1 | CHARGE, row 1 left | answer(M.CHARGES[0], item) | M_Charge_1 | high |
-| 18 | P.Charge2 | 1 | CHARGE, row 1 right | answer(M.CHARGES[1], item) | M_Charge_2 (old put it left, row 2) | medium |
-| 19 | P.Charge3 | 1 | CHARGE, row 2 left | answer(M.CHARGES[2], item) | M_Charge_3 (old: left, row 3) | medium |
-| 20 | P.Charge4 | 1 | CHARGE, row 2 right | answer(M.CHARGES[3], item) | M_Charge_4 (old: right, row 1) | medium |
-| 21 | P.Charge5 | 1 | CHARGE, row 3 left | answer(M.CHARGES[4], item) | M_Charge_5 (old: right, row 2) | medium |
-| 22 | P.Charge6 | 1 | CHARGE, row 3 right | answer(M.CHARGES[5], item) | M_Charge_6 (old: right, row 3) | medium |
+| 18 | P.Charge2 | 1 | CHARGE, row 1 right | answer(M.CHARGES[3], item) | M_Charge_4 | high |
+| 19 | P.Charge3 | 1 | CHARGE, row 2 left | answer(M.CHARGES[1], item) | M_Charge_2 | high |
+| 20 | P.Charge4 | 1 | CHARGE, row 2 right | answer(M.CHARGES[4], item) | M_Charge_5 | high |
+| 21 | P.Charge5 | 1 | CHARGE, row 3 left | answer(M.CHARGES[2], item) | M_Charge_3 | high |
+| 22 | P.Charge6 | 1 | CHARGE, row 3 right | answer(M.CHARGES[5], item) | M_Charge_6 | high |
 | 23 | P.Victims.List | 1 | Item 7: victims' names and addresses | answer(M.VICTIMS, item) | M_Victims | high |
 | 24 | P.Text11 (widget 1) | 1 | Read-only label beside "Victims" | blank(notAsked) | new | high |
 | 25 | P.Text11 (widget 2) | 1 | Read-only label beside "Persons with relevant information" | blank(notAsked) | new | high |
@@ -64,11 +71,11 @@ Shorthand used below:
 | 15 | O.Text1 | 1 | Division (header) | answer(M.DIVISION, item) | M_Division | high |
 | 16 | O.Charge.violation.date | 1 | Arrest date | answer(M.ARREST_DATE, item) | M_Arrest_Date | high |
 | 17 | O.Charge1 | 1 | Finding 1: CHARGE row 1 left | answer(M.CHARGES[0], item) | M_Charge_1 | high |
-| 18 | O.Charge2 | 1 | Finding 1: CHARGE row 1 right | answer(M.CHARGES[1], item) | M_Charge_2 | medium |
-| 19 | O.Charge3 | 1 | Finding 1: CHARGE row 2 left | answer(M.CHARGES[2], item) | M_Charge_3 | medium |
-| 20 | O.Charge4 | 1 | Finding 1: CHARGE row 2 right | answer(M.CHARGES[3], item) | M_Charge_4 | medium |
-| 21 | O.Charge5 | 1 | Finding 1: CHARGE row 3 left | answer(M.CHARGES[4], item) | M_Charge_5 | medium |
-| 22 | O.Charge6 | 1 | Finding 1: CHARGE row 3 right | answer(M.CHARGES[5], item) | M_Charge_6 | medium |
+| 18 | O.Charge2 | 1 | Finding 1: CHARGE row 1 right | answer(M.CHARGES[3], item) | M_Charge_4 | high |
+| 19 | O.Charge3 | 1 | Finding 1: CHARGE row 2 left | answer(M.CHARGES[1], item) | M_Charge_2 | high |
+| 20 | O.Charge4 | 1 | Finding 1: CHARGE row 2 right | answer(M.CHARGES[4], item) | M_Charge_5 | high |
+| 21 | O.Charge5 | 1 | Finding 1: CHARGE row 3 left | answer(M.CHARGES[2], item) | M_Charge_3 | high |
+| 22 | O.Charge6 | 1 | Finding 1: CHARGE row 3 right | answer(M.CHARGES[5], item) | M_Charge_6 | high |
 | 23 | O.Check Box2 | 1 | Finding 2: not a sex offense / against a child | blank(court) (alternative: check(NO_SEX)) | M_Sex_Off is false*t*182686 (never ticked) | low |
 | 24 | O.Check Box3 | 1 | Finding 3: no felony/misdemeanor conviction in 5 years | blank(court) (alternative: check(NO_5YR)) | M_5yr is false*t*182687 (never ticked) | low |
 | 25 | O.Check Box4 | 1 | Finding 4: no proceeding pending | blank(court) (alternative: check(NO_PEND)) | M_Pend_Chg is false*t*182688 (never ticked) | low |
@@ -92,7 +99,7 @@ Not widgets, left as the form prints them: signature, date, notary, hearing, cle
 
 - The old template had author-made boxes the official forms lack: Personal_Information (printed by "VS."), M_Addl_Case_Info (beside the city line), the "RELATED CASE NO-" label with the other-court case number, and the appended line "Or the successful discharge of a Conditionally Discharged Sentence" next to item 6. None of these exist on the official forms and the form text must not be altered, so they are dropped (see section 3).
 - Agencies: the old petition printed the CHARACTER COUNT ("6", "7") in `M_Agencies*t*182678` and the list only on the order page. Now the list itself is printed in P.Agencies (29) and O.Agencies (34), and no count is printed anywhere.
-- Charges: the old template filled column-wise (1-3 left column, 4-6 right). The official fields Charge1..Charge6 run row-wise (Charge2 is right of Charge1), so answer N goes to ChargeN, i.e. rows read left to right. Changes the position of charges 2-5 versus the old output.
+- Charges: column-wise as the old template did (1-3 left, 4-6 right), although the official fields are numbered across the rows (M-7).
 - City/State/Zip: old single free-text box; the official form has three boxes (city 20 chars, state dropdown, ZIP 5 digits) so the one answer must be split.
 - County is a dropdown of Kentucky counties, not free text.
 - Court and Division: the official field names are swapped (`Case.Division` = Court, `Court Division`/`Text1` = Division); the mapping follows the printed labels.
@@ -113,6 +120,8 @@ Not widgets, left as the form prints them: signature, date, notary, hearing, cle
 - Progress/preview checkboxes (___ivn_645, 649, 653) and acknowledgements: UI only.
 
 ## 4. Questions for the owner
+
+All answered on 2026-12-30 (see "Decided 2026-12-30" above and `decisions/12-decisions-2026-12-30.md`); kept as asked.
 
 1. AOC-496 Order, page 1, "FINDINGS OF FACT" items 2 to 6 (the check boxes for: not a sex offense; no conviction in 5 years; no proceeding pending; not subject to enhancement; the three petition-timing boxes under item 6). The old output left all of these empty. The interview's "Affirmations" screen (S70) asks the same facts (sex offense? convicted in past five years? enhancement? pending charges?) and the "void and seal" / "finished sentence 5 years ago" screens answer item 6. Should these boxes be (a) left empty for the judge, or (b) pre-ticked from the answers (item 2 when "sex offense" = No, item 3 when "convicted in past five years" = No, item 4 when "pending charges" = No, item 5 when "enhanced penalty" = No or "time for enhancement passed" = Yes, item 6 as on the petition)? I assumed (a).
 2. AOC-496.2 page 2 "LIST AGENCIES AND ADDRESSES HERE" and AOC-496 page 2 item 2.b (agencies list). The interview (S64 "Agencies") warns that over 300 characters goes to an attached addendum and the old form printed "SEE ADDENDUM" at 250+ characters. The official boxes are three/four lines. Keep that rule (print "SEE ADDENDUM" in both boxes and attach the agencies addendum at 250+ characters), or always print the full list (up to 600 characters) in smaller type? I assumed keep the rule.

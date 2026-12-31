@@ -13,7 +13,9 @@ import {
   parseApprovals,
   parseLocation,
   replaceExactlyOnce,
+  loadApprovals,
 } from "../scripts/lib/approvals.ts";
+import { addScreens } from "../scripts/lib/added-screens.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -127,5 +129,30 @@ describe("approvals applier", () => {
 
   it("replaceExactlyOnce rejects an empty Current", () => {
     expect(() => replaceExactlyOnce("abc", "", "x", "row")).toThrow(/empty/);
+  });
+});
+
+describe("added screens (petition S79)", () => {
+  const rows = loadApprovals(join(root, "docs", "owner-approvals.md"));
+  const mine = (r: { location: string }) => r.location.startsWith("new:petition:S79:");
+  const empty = () => ({ screens: [] as any[], shortcuts: {} as Record<string, unknown> });
+
+  it("builds the screen from the approved rows and only for the petition app", () => {
+    const content = empty();
+    addScreens("petition", content, rows);
+    expect(content.screens.map((s) => [s.id, s.blockId])).toEqual([["S79", "x-installment"]]);
+    expect(Object.keys(content.shortcuts)).toEqual(["x_installment_frequency_other"]);
+    const other = empty();
+    addScreens("eligibility", other, rows);
+    expect(other).toEqual(empty());
+  });
+
+  it("fails when a row is missing, not approved, duplicated or unused", () => {
+    const one = rows.find(mine)!;
+    const add = (list: typeof rows) => () => addScreens("petition", empty(), list);
+    expect(add(rows.filter((r) => r !== one))).toThrow(/found 0/);
+    expect(add(rows.map((r) => (r === one ? { ...r, status: "proposed" } : r)))).toThrow(/not approved/);
+    expect(add([...rows, one])).toThrow(/found 2/);
+    expect(add([...rows, { ...one, id: "Z", location: "new:petition:S79:field:x_none:label" }])).toThrow(/unused/);
   });
 });

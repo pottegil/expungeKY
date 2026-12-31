@@ -176,6 +176,14 @@
      "Yes": false
     }
    }
+  ],
+  [
+   "x-installment",
+   {
+    "x_installment_plan": true,
+    "x_installment_amount": "$25",
+    "x_installment_frequency": "monthly"
+   }
   ]
  ]
 }

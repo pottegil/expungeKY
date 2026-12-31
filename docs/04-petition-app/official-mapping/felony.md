@@ -8,6 +8,12 @@ Condition shorthand used below:
 - `F.SINGLE_1D` / `F.MULTIPLE_1D` are the app's computed "(1)(d)" variables. The boxes of one group are mutually exclusive: precedence PARDON, LIST1, SERIES, F.SINGLE_1D, F.MULTIPLE_1D; never more than one ticked.
 - Variable ids in the rules are the author's names from `docs/04-petition-app/variables.md`.
 
+## Decided 2026-12-30
+
+- F-1: the installment plan request (AOC-496.3 page 3) is filled from screen S79 (`x_installment_*`); the order's installment section stays blank for the judge. P.57 is ticked when the plan is Yes; P.58 gets the amount without a leading "$" (the form prints its own); P.59 gets the frequency (on-states `1` weekly, `2` every other week, `3` twice per month, `4 ` monthly with a trailing space, `5` other); P.60 the description when the frequency is other. Plan No or unanswered: all four blank.
+- Kept as built: F-2 the order's B(1)-(4) box pre-ticked like item 2; F-3 long section 7 answers printed in full, font shrinking; F-4 250+ characters of agencies prints SEE ADDENDUM (first line, the rest INTENTIONALLY LEFT BLANK) on both forms, addendum attached; F-5 date of birth and SSN also on the order; F-6 county matched to the list ignoring case, spacing and a trailing "County"/"Co.", else the typed text; F-7 several listed felonies not from one incident tick the KRS 431.073(1)(d) "multiple" box.
+- M-7: all charge grids fill the left column, then the right (already so here).
+
 ## 1. Table
 
 # | full name | page | what the form asks here | rule | old-mapping field | confidence
@@ -72,14 +78,14 @@ P57 | `P.53` | 2 | Agencies to expunge records (line 3 of 4) | as P55 | F_Agenci
 P58 | `P.54` | 2 | Agencies to expunge records (line 4 of 4) | as P55 | F_Agencies*t*182709/182710, See_Addendum*t*182713/4/7/8, Left_Blank*t*182711/2/5/6 | medium
 P59 | `P.55` | 3 | Signature date (page 3) | blank(user) | new | high
 P60 | `P.56` | 3 | Signature date, year | blank(user) | new | high
-P61 | `P.58` | 3 | Installment plan: amount to pay | blank(notAsked) | new | medium
-P62 | `P.60` | 3 | Installment plan: "other" frequency text | blank(notAsked) | new | medium
-P63 | `P.57` | 3 | Request installment plan (box) | blank(notAsked) | new | medium
-P64 | `P.59=1` | 3 | Installment frequency: weekly | blank(notAsked) | new | medium
-P65 | `P.59=2` | 3 | Installment frequency: every other week | blank(notAsked) | new | medium
-P66 | `P.59=3` | 3 | Installment frequency: twice per month | blank(notAsked) | new | medium
-P67 | `P.59=4` | 3 | Installment frequency: monthly | blank(notAsked) | new | medium
-P68 | `P.59=5` | 3 | Installment frequency: other | blank(notAsked) | new | medium
+P61 | `P.58` | 3 | Installment plan: amount to pay | answer(x_installment_amount, item) without a leading "$", when x_installment_plan | new | high
+P62 | `P.60` | 3 | Installment plan: "other" frequency text | answer(x_installment_other, item) when x_installment_plan and frequency = other | new | high
+P63 | `P.57` | 3 | Request installment plan (box) | check(when x_installment_plan) | new | high
+P64 | `P.59=1` | 3 | Installment frequency: weekly | state "1" when x_installment_plan and x_installment_frequency = weekly | new | high
+P65 | `P.59=2` | 3 | Installment frequency: every other week | state "2" when x_installment_plan and x_installment_frequency = every_other_week | new | high
+P66 | `P.59=3` | 3 | Installment frequency: twice per month | state "3" when x_installment_plan and x_installment_frequency = twice_per_month | new | high
+P67 | `P.59=4` | 3 | Installment frequency: monthly | state "4 " when x_installment_plan and x_installment_frequency = monthly | new | high
+P68 | `P.59=5` | 3 | Installment frequency: other | state "5" when x_installment_plan and x_installment_frequency = other | new | high
 P69 | `P.Reset Form` | 3 | Reset Form button | blank (button, not a data field) | new | high
 P70 | `P.Print Form` | 3 | Print Form button | blank (button, not a data field) | new | high
 O1 | `O.2` | 1 | Court (header) | answer(F_Court ___ivn_476, item) | F_Court | high
@@ -212,6 +218,8 @@ Deduced from `FIELD-MAP.md`, the old `*.pdf.txt` samples and `mapping.ts`; the o
 - Pardon copy ("a copy of which is attached", P item 2) and the eligibility certification the form says must be attached: the interview collects nothing for these; no widget.
 
 ## 4. Questions for the owner
+
+All answered on 2026-12-30 (see "Decided 2026-12-30" above and `decisions/12-decisions-2026-12-30.md`); kept as asked.
 
 1. Installment plan (AOC-496.3 page 3, "REQUEST FOR INSTALLMENT PLAN": box "The Defendant requests that the Court establish an installment plan...", amount in dollars, weekly / every other week / twice per month / monthly / other). The interview never asks whether the user wants to pay the $250 expungement fee in installments, so I assumed all of these stay blank for the user to complete by hand. Options: (a) leave blank; (b) add a screen asking yes/no, the amount and the frequency, and fill the boxes. (b) adds new interview text that needs your approval.
 2. Order, AOC-496.4 page 1, "B. (Check only one)" boxes (1) to (4). These read "The Court FINDS", so the judge decides them, but the old output pre-ticked the matching box from the user's answers. I assumed pre-ticked, using the same rule as item 2 of the application. Options: (a) pre-tick as the old output did; (b) leave all four blank for the judge.

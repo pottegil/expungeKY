@@ -14,7 +14,7 @@ project. The specification is in [docs/](docs/README.md); the rules for working 
 | `src/pages`, `src/layouts` | Astro pages, built to static files in `dist/`. |
 | `src/engine/` | The flow engine shared by both apps (conditions, routing, loops, documents). Each app's routing table is in `src/engine/apps/`. |
 | `src/apps/` | The interview UI (Preact), driven only by the engine and `content/`. |
-| `src/pdf/`, `templates/` | Document generation in the browser. `templates/` is built from the captured sample PDFs by `node scripts/build-templates.ts`. |
+| `src/pdf/`, `templates/` | Document generation in the browser. The petitions, orders and fee waiver are filled on the official kycourts.gov forms (`templates/petition/official/`, built by `node scripts/build-official-templates.ts` from `docs/assets/official-forms/`; what fills each blank is in `src/pdf/petition/mappings/`). The addenda, re-docket form and eligibility printouts use templates built from captured documents. |
 | `src/worker/` | The Worker: API routes and response headers. |
 | `src/shared/headers.ts` | Security and noindex headers, used by both the Worker and the generated `_headers` file. |
 | `tests/` | Acceptance tests (build instructions §6) and unit tests. |
@@ -38,8 +38,25 @@ npm install
 | `npm run dev` | Astro dev server for page work (no Worker). |
 | `npm run preview` | Build as the test site and run it in the real Workers runtime with `wrangler dev`. |
 | `npm run deploy:test` | Build and deploy to the test site. |
-| `node scripts/build-templates.ts` / `node scripts/build-petition-templates.ts` | Rebuild the PDF templates in `templates/` from the captured documents (values cleared). |
-| `node scripts/make-review.ts` | Build `review/index.html`: every generated PDF beside its original, page by page, with differences highlighted. Not committed. |
+| `node scripts/build-official-templates.ts` | Rebuild the four official-form templates from the kycourts.gov blanks. |
+| `node scripts/build-templates.ts` / `node scripts/build-petition-templates.ts` | Rebuild the other PDF templates in `templates/` from the captured documents (values cleared). |
+| `node scripts/render-all-documents.ts <folder>` | Write every document for 58 sets of made-up answers as PDF and page pictures, with an `index.html` to look through. |
+| `node scripts/make-review.ts` | Build `review/index.html`: the addenda, re-docket form and printouts beside the old site's originals, page by page. Not committed. |
+
+## How the documents are tested
+
+Three layers, because these are court filings:
+
+1. **Placement tests** (`tests/placement/`, part of `npm test`). For 58 sets of made-up answers and all 11 kinds of
+   document, each answer is found on the finished page and must sit beside the form's own printed label for the question
+   it answers (date of birth beside "Defendant's Birthdate", the first charge on the first CHARGE line of the left column,
+   the tick beside the printed statement it belongs to). The expectations in `tests/placement/oracle/` are written from the
+   questions and the printed forms, not from the field names the code uses, so a wrong pairing of field and label fails.
+   They also check that nothing is cut off, nothing overlaps printed words, type is never below 6 point, the fillable and
+   flattened versions agree, and blanks stay blank.
+2. **End-to-end check** (`npm run e2e`, below). A real browser types and clicks through both apps, downloads every
+   document and compares each with the same document built directly from the same answers.
+3. **By eye.** `node scripts/render-all-documents.ts <folder>` for a person to look through.
 
 ## Environments
 
@@ -87,6 +104,21 @@ npm run csp
 `a11y` runs axe-core over every page and 84 app states (WCAG 2.2 AA). `csp` drives the site under `wrangler dev` and fails
 on any content security policy violation. The policy lives in `src/shared/headers.ts`; the build writes the hashes of
 Astro's inline scripts to `src/shared/csp-hashes.ts`, which must be committed whenever it changes.
+
+### End-to-end document check
+
+```bash
+npm run build:test && npm run e2e
+```
+
+`e2e` types and clicks complete sessions into both apps under `wrangler dev` (port 8799), downloads every PDF offered, and
+checks each one twice: it must match the same document built in Node from the same answers (pages, form fields, word
+positions, rendered image), and every typed answer that has a blank on that document must be readable in it. Needs
+`pdftotext`, `pdftoppm` and Chromium for Playwright. Options: a base URL to test a deployed site (its templates must also be
+byte-identical to `templates/`), `--out <dir>` to keep the PDFs and their `index.json`, `--only <scenario>` (for example
+`--only c`), and `--skip-turnstile` (required on a site with a real Turnstile key; it leaves out the Continue later run).
+Scenarios are in `tests/fixtures/e2e/`; the blanks and allowed transformations are in `scripts/lib/e2e/typed.ts`. Nothing
+is sent through the contact or feedback forms, and answer values are never printed.
 
 ### Production
 

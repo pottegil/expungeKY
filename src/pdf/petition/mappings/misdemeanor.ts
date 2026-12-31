@@ -1,10 +1,10 @@
 // Official-form mapping, misdemeanor flow: AOC-496.2 petition (prefix P.) + AOC-496 order (prefix O.), template
 // templates/petition/official/misdemeanor.pdf. Implements docs/04-petition-app/official-mapping/misdemeanor.md (pattern:
 // non-conviction.ts). Table row numbers are restarted on the order (second run 1-36).
-// Rules marked `ownerQuestion: "M-n"` implement the table's assumed default for open owner question n (section 4 of the doc):
+// Rules marked `ownerQuestion: "M-n"` implement owner question n (section 4 of the doc), decided 2026-12-30:
 //   M-1 order findings boxes left blank for the judge; M-2 agencies: "SEE ADDENDUM" at 250+ characters on both forms;
 //   M-4 phone printed as typed; M-5 address that cannot be split: whole answer in the city box; M-6 county not in the list:
-//   typed text kept as free text (resolver rule); M-7 charges across the rows; M-8 conditional discharge: same item 6 box.
+//   typed text kept as free text (resolver rule); M-7 charges down the left column, then the right; M-8 conditional discharge: same item 6 box.
 // Field NAMES are misleading: `Case.Division` is the COURT box, the DIVISION box is `Court Division` (P.) / `Text1` (O.).
 // Print/Reset buttons are not in the built template, so they have no rule. The read-only labels are never written.
 import { M, OVERFLOW, P, all, is, yes } from "./vars.ts";
@@ -19,6 +19,8 @@ const VS276 = all(yes(V.M_VOID_SEAL), is(V.M_VS_STATUTE, "276"));
 const FIVE = yes(V.M_FINIS_SENT_5YRS);
 
 const CHARGE_FIELDS = ["Charge1", "Charge2", "Charge3", "Charge4", "Charge5", "Charge6"] as const;
+/** The form numbers its boxes across the rows (Charge1 left, Charge2 right); charges 1-3 go down the left column, 4-6 the right (M-7). */
+const CHARGE_VARS = [M.CHARGES[0], M.CHARGES[3], M.CHARGES[1], M.CHARGES[4], M.CHARGES[2], M.CHARGES[5]] as const;
 
 /** Header (except the division field, whose name differs), defendant block and charges; same names on both forms. */
 function block(p: "P" | "O"): OfficialRule[] {
@@ -37,7 +39,7 @@ function block(p: "P" | "O"): OfficialRule[] {
     global(f("Def.VitalStats.DOB"), P.DOB),
     global(f("Def.VitalStats.SSN"), P.SSN),
     item(f("Charge.violation.date"), M.ARREST_DATE),
-    ...CHARGE_FIELDS.map((c, i) => item(f(c), M.CHARGES[i]!, { ownerQuestion: "M-7" })),
+    ...CHARGE_FIELDS.map((c, i) => item(f(c), CHARGE_VARS[i]!, { ownerQuestion: "M-7" })),
   ];
 }
 

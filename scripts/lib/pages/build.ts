@@ -66,6 +66,20 @@ function onlyChild(el: Element, pred: (e: Element) => boolean, what: string): El
   return found[0];
 }
 
+// ---------- dead heading links ----------
+
+// Rule (change requests CR-001, CR-002): a heading whose WHOLE content is a link to "#" becomes plain text. The old theme
+// wrapped some headings in such a link; it leads nowhere. Only the <a> tags are removed: the words stay as captured. A link
+// that is only part of a heading, or that points anywhere else, is left alone.
+const DEAD_LINK = String.raw`<a href="#">((?:(?!<\/a>)[\s\S])*)<\/a>`;
+const WHOLE_DEAD_LINK = new RegExp(`^${DEAD_LINK}$`);
+const DEAD_LINK_HEADING = new RegExp(`(<(h[1-6])>)${DEAD_LINK}(<\\/\\2>)`, "g");
+
+/** For the inner HTML of a heading. */
+export const unlinkDeadHeading = (inner: string): string => inner.replace(WHOLE_DEAD_LINK, "$1");
+/** For block HTML that may contain heading elements. */
+export const unlinkDeadHeadings = (html: string): string => html.replace(DEAD_LINK_HEADING, "$1$3$4");
+
 // ---------- widgets ----------
 
 function layoutOf(widget: Element, root: Element): Layout {
@@ -207,11 +221,11 @@ function buildWidget(w: Element, root: Element, st: Stats): WidgetOut {
       if (h.length !== 1 || childElements(container).length !== 1) throw new Error("Heading widget shape unexpected");
       base.headingTag = h[0].name;
       base.headingSize = classList(h[0]).find((c) => c.startsWith("elementor-size-"));
-      base.section = { kind: "heading", level: Number(h[0].name[1]), html: inlineHtml(h[0], st) };
+      base.section = { kind: "heading", level: Number(h[0].name[1]), html: unlinkDeadHeading(inlineHtml(h[0], st)) };
       return base;
     }
     case "text-editor.default": {
-      const html = blocksHtml(container, st);
+      const html = unlinkDeadHeadings(blocksHtml(container, st));
       if (html === "") {
         bump(st, "skipped empty text-editor widgets");
         return base;
@@ -267,6 +281,42 @@ export function validateApprovalRows(rows: ApprovalRow[]): void {
     const spec = r.location.slice("page:".length).trim();
     if (!pageSlugFor(spec)) throw new Error(`Approval row ${r.id}: unknown page ${JSON.stringify(spec.slice(0, 40))}`);
   }
+  for (const r of rows.filter((r) => isApproved(r) && r.location.startsWith("remove:"))) removalFor(r);
+}
+
+// ---------- removals ----------
+
+// Approved `remove:page:<page>:<id>` rows: captured content that is no longer shown. The only target understood so far is a
+// FAQ accordion item, named by its question: <id> is the leading "Qn" and Current text is the whole captured question. Anything
+// that does not match exactly one item is a hard error.
+const REMOVE_PAGE = /^remove:page:([a-z0-9_-]+):(Q\d+)$/;
+
+function removalFor(r: ApprovalRow): { slug: string; id: string } {
+  const m = REMOVE_PAGE.exec(r.location);
+  const slug = m ? pageSlugFor(m[1]) : null;
+  if (!m || !slug) throw new Error(`Approval row ${r.id}: unknown removal location ${JSON.stringify(r.location.slice(0, 60))}`);
+  return { slug, id: m[2] };
+}
+
+function applyRemovals(slug: string, sections: Section[], rows: ApprovalRow[]): string[] {
+  const applied: string[] = [];
+  for (const r of rows.filter((r) => isApproved(r) && r.location.startsWith("remove:"))) {
+    const target = removalFor(r);
+    if (target.slug !== slug) continue;
+    const hits: Array<{ items: unknown[]; at: number }> = [];
+    for (const s of sections) {
+      if (s.kind !== "faq") continue;
+      const items = s["items"] as Array<{ questionHtml: string }>;
+      items.forEach((it, at) => {
+        const q = plainFromHtml(it.questionHtml);
+        if (q === r.current && new RegExp(`^${target.id}(?!\\d)`).test(q)) hits.push({ items, at });
+      });
+    }
+    if (hits.length !== 1) throw new Error(`Approval row ${r.id}: removal target found ${hits.length} times (need exactly 1): ${JSON.stringify(r.current.slice(0, 80))}`);
+    hits[0].items.splice(hits[0].at, 1);
+    applied.push(r.id);
+  }
+  return applied;
 }
 
 // ---------- pages ----------
@@ -369,6 +419,7 @@ export function buildPage(cfg: PageConfig, rawDir: string, rows: ApprovalRow[]):
 
   const outs = widgets.map((w) => buildWidget(w, root, stats));
   const sections: Section[] = cfg.slug === "home" ? composeHome(outs) : outs.flatMap((o) => (o.section ? [o.section] : []));
+  applied.push(...applyRemovals(cfg.slug, sections, rows));
 
   const headings = sections.filter((s) => s.kind === "heading");
   const h1 = headings.find((s) => s.level === 1);

@@ -1,0 +1,37 @@
+{
+ "description": "The sample petition offered after the lawyer screen. Synthetic test data; every value is fictitious.",
+ "steps": [
+  [
+   "1571027",
+   {}
+  ],
+  [
+   "1571028",
+   {
+    "___ivn_4": "Jordan A. Sample",
+    "___ivn_5": "123 Example Street Apt 4",
+    "___ivn_6": "Louisville, KY 40202",
+    "___ivn_7": "(502) 555-0142",
+    "___ivn_8": "01/15/1980",
+    "___ivn_9": "000-00-0000",
+    "___ivn_12": "Fictitious test data"
+   }
+  ],
+  [
+   "1571029",
+   {
+    "___ivn_82": true,
+    "___ivn_196": "Pat Q. Lawyer, 456 Sample Ave, Louisville KY 40202, (502) 555-0199",
+    "___ivn_599": {
+     "Yes": true
+    }
+   }
+  ],
+  [
+   "1571030",
+   {
+    "___ivn_604": true
+   }
+  ]
+ ]
+}

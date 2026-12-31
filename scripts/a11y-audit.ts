@@ -36,8 +36,6 @@ const findings: Finding[] = [];
 const checkFailures: string[] = [];
 const notes: string[] = [];
 const states: string[] = [];
-// Pages whose captured content has no heading at all: a heading cannot be added without new text, so this is reported, not failed.
-const NO_HEADING_IN_CONTENT = new Set(["/contact/"]);
 let checksRun = 0;
 
 function fail(where: string, what: string): void {
@@ -107,9 +105,7 @@ async function structure(page: Page, where: string, opts: { wantH1?: boolean } =
   });
   expect(s.lang === "en", where, `html lang is "${s.lang}"`);
   expect(s.title !== "", where, "empty <title>");
-  const pagePath = where.split(" ")[0]!;
-  if (NO_HEADING_IN_CONTENT.has(pagePath) && s.h1 === 0) notes.push(`${where}: no h1 (the captured page has no heading; adding one needs new text)`);
-  else if (opts.wantH1 !== false) expect(s.h1 === 1, where, `${s.h1} h1 elements (want 1)`);
+  if (opts.wantH1 !== false) expect(s.h1 === 1, where, `${s.h1} h1 elements (want 1)`);
   else expect(s.h1 <= 1, where, `${s.h1} h1 elements (want at most 1)`);
   expect(s.skips.length === 0, where, `heading levels skipped: ${s.skips.join("; ")}`);
   expect(s.main === 1, where, `${s.main} main landmarks`);
@@ -255,7 +251,7 @@ async function errorState(page: Page, label: string, audit: (l: string) => Promi
 async function appChecks(page: Page, origin: string, app: "eligibility" | "petition", width: number): Promise<void> {
   const tag = (s: string): string => `${app} @${width}: ${s}`;
   const done = new Set<string>();
-  const audit = async (label: string, wantH1 = false): Promise<void> => {
+  const audit = async (label: string, wantH1 = true): Promise<void> => {
     await runAxe(page, tag(label));
     await structure(page, tag(label), { wantH1 });
   };
@@ -267,7 +263,7 @@ async function appChecks(page: Page, origin: string, app: "eligibility" | "petit
   await page.waitForSelector(".screen");
 
   // ---- first screen: keyboard, plus the whole-page checks
-  await audit("first screen", true);
+  await audit("first screen");
   const stops = await keyboard(page, tag("first screen keyboard"));
   expect(stops >= 3, tag("first screen keyboard"), `only ${stops} tab stops`);
 

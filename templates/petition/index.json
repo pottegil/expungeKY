@@ -1374,7 +1374,7 @@
     ],
     "kind": "fillable",
     "file": "redocket.pdf",
-    "sha256": "c0b146fe4ab4572e4802c510e4f376dd46ebc644d330c6f6484f8cfc55944637",
+    "sha256": "194950eeb24bce9e7ff8123bc48bba441037e480bcc7d7000aa257c75b1f24b1",
     "pages": 1,
     "pageSizes": [
       {
@@ -1394,14 +1394,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          177.33333,
-          352,
-          303.3333,
-          377.33334
+          177.3,
+          355,
+          303.3,
+          381
         ],
         "fontSize": 14,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 1,
@@ -1409,14 +1410,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          450.66666,
-          354.66666,
-          567.3333,
-          380
+          450.7,
+          355,
+          567.3,
+          381
         ],
         "fontSize": 14,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 2,
@@ -1430,8 +1432,9 @@
           429.33334
         ],
         "fontSize": 14,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 3,
@@ -1439,14 +1442,17 @@
         "type": "text",
         "page": 0,
         "rect": [
-          25.333334,
-          320,
-          108.66667,
-          340
+          29,
+          319.5,
+          121,
+          341.2
         ],
         "fontSize": 14,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line",
+        "top": 342.3,
+        "alignWith": "Attorney_Name_Address_Phone"
       },
       {
         "index": 4,
@@ -1454,14 +1460,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          267.33334,
-          444.6667,
-          573.3334,
-          465.33334
+          288.5,
+          446,
+          434,
+          466
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 5,
@@ -1470,13 +1477,14 @@
         "page": 0,
         "rect": [
           34,
-          446.6667,
-          264.6667,
-          467.33334
+          446,
+          264.7,
+          466
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 6,
@@ -1485,13 +1493,14 @@
         "page": 0,
         "rect": [
           478,
-          478.6667,
+          479.5,
           586,
-          499.33334
+          500
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 7,
@@ -1499,14 +1508,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          286.66666,
-          479.33334,
+          286.7,
+          479.5,
           374,
           500
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 8,
@@ -1514,14 +1524,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          35.333332,
-          481.33334,
-          274.66666,
-          502
+          35.3,
+          479.5,
+          274.7,
+          500
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 9,
@@ -1529,14 +1540,16 @@
         "type": "text",
         "page": 0,
         "rect": [
-          106,
-          310.66666,
-          607.3334,
-          338
+          123,
+          319.5,
+          580,
+          341.2
         ],
         "fontSize": 14,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "wrap",
+        "top": 347.5
       },
       {
         "index": 10,
@@ -1544,14 +1557,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          388.66666,
-          480.6667,
-          469.3333,
-          501.33334
+          388.7,
+          479.5,
+          469.3,
+          500
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 11,
@@ -1867,6 +1881,22 @@
         "fontSize": 12,
         "multiline": true,
         "onState": null
+      },
+      {
+        "index": 32,
+        "name": "Zip",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          468,
+          446,
+          576,
+          466
+        ],
+        "fontSize": 12,
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       }
     ]
   },
@@ -5189,167 +5219,6 @@
       }
     ]
   },
-  "sample-petition": {
-    "key": "sample-petition",
-    "templateName": "Sample_Petition",
-    "globalTemplateIds": [
-      "10"
-    ],
-    "kind": "flat",
-    "file": "sample-petition.pdf",
-    "sha256": "cb0dc1dac78354efef98631814ba69cfda589d625edffebd103ba8e6606189ad",
-    "pages": 4,
-    "pageSizes": [
-      {
-        "width": 612,
-        "height": 792
-      },
-      {
-        "width": 612,
-        "height": 792
-      },
-      {
-        "width": 612,
-        "height": 792
-      },
-      {
-        "width": 612,
-        "height": 792
-      }
-    ],
-    "source": "block1571030__Sample_Petition.pdf",
-    "sameAs": [],
-    "previews": [],
-    "fields": [],
-    "slots": [
-      {
-        "page": 0,
-        "x": 300.6667,
-        "y": 474.384,
-        "fontSize": 12,
-        "slot": "SSN"
-      },
-      {
-        "page": 0,
-        "x": 138.6667,
-        "y": 474.384,
-        "fontSize": 12,
-        "slot": "DOB"
-      },
-      {
-        "page": 0,
-        "x": 40,
-        "y": 497.7173,
-        "fontSize": 12,
-        "slot": "Phone_Number"
-      },
-      {
-        "page": 0,
-        "x": 38.6667,
-        "y": 528.384,
-        "fontSize": 12,
-        "slot": "City__State__Zip_Code"
-      },
-      {
-        "page": 0,
-        "x": 40,
-        "y": 546.384,
-        "fontSize": 12,
-        "slot": "Street_Address"
-      },
-      {
-        "page": 0,
-        "x": 40,
-        "y": 575.7173,
-        "fontSize": 12,
-        "slot": "Full_Name"
-      },
-      {
-        "page": 0,
-        "x": 342.6667,
-        "y": 593.7173,
-        "fontSize": 12,
-        "slot": "Personal_Information"
-      },
-      {
-        "page": 1,
-        "x": 150.6667,
-        "y": 531.7173,
-        "fontSize": 12,
-        "slot": "Attorney_Name_Address_Phone"
-      },
-      {
-        "page": 1,
-        "x": 32.6667,
-        "y": 533.7173,
-        "fontSize": 12,
-        "slot": "AttorneyB"
-      },
-      {
-        "page": 2,
-        "x": 300.6667,
-        "y": 474.384,
-        "fontSize": 12,
-        "slot": "SSN"
-      },
-      {
-        "page": 2,
-        "x": 138.6667,
-        "y": 474.384,
-        "fontSize": 12,
-        "slot": "DOB"
-      },
-      {
-        "page": 2,
-        "x": 40,
-        "y": 497.7173,
-        "fontSize": 12,
-        "slot": "Phone_Number"
-      },
-      {
-        "page": 2,
-        "x": 40,
-        "y": 525.7173,
-        "fontSize": 12,
-        "slot": "City__State__Zip_Code"
-      },
-      {
-        "page": 2,
-        "x": 40,
-        "y": 546.384,
-        "fontSize": 12,
-        "slot": "Street_Address"
-      },
-      {
-        "page": 2,
-        "x": 40,
-        "y": 575.7173,
-        "fontSize": 12,
-        "slot": "Full_Name"
-      },
-      {
-        "page": 2,
-        "x": 332,
-        "y": 593.7173,
-        "fontSize": 12,
-        "slot": "Personal_Information"
-      },
-      {
-        "page": 3,
-        "x": 170,
-        "y": 66.384,
-        "fontSize": 12,
-        "slot": "Attorney_Name_Address_Phone"
-      },
-      {
-        "page": 3,
-        "x": 56.6667,
-        "y": 66.384,
-        "fontSize": 12,
-        "slot": "AttorneyB"
-      }
-    ]
-  },
   "misdemeanor-addendum": {
     "key": "misdemeanor-addendum",
     "templateName": "Addendum-Lower court-Misdemeaor-Conviction",
@@ -5359,7 +5228,7 @@
     ],
     "kind": "fillable",
     "file": "misdemeanor-addendum.pdf",
-    "sha256": "1a946dbe663f827be581ae5ad6c85224253548966fd14e22cefc59c6ebf7f895",
+    "sha256": "3db581b4f2947192cfc260593c3d9dec6530890e46254ed5cc783f385fa3e4ba",
     "pages": 1,
     "pageSizes": [
       {
@@ -5380,13 +5249,15 @@
         "page": 0,
         "rect": [
           340,
-          716,
+          720.5,
           471.3,
-          742.7
+          737.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line",
+        "alignWith": "M_Other_Ct_No"
       },
       {
         "index": 1,
@@ -5394,14 +5265,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          462,
-          694.6667,
-          573.3333,
-          716
+          464,
+          697.5,
+          575,
+          714.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 2,
@@ -5409,14 +5281,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          462,
+          464,
           679.5,
-          573.3,
+          575,
           696.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 3,
@@ -5424,14 +5297,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          451.3,
+          449,
           661.5,
-          601.3,
+          575,
           678.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 4,
@@ -5439,14 +5313,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          462,
+          464,
           643.5,
-          573.3,
+          575,
           660.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 5,
@@ -5455,13 +5330,14 @@
         "page": 0,
         "rect": [
           40,
-          565.3333,
-          306.66666,
-          586
+          565,
+          307,
+          582.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 6,
@@ -5470,13 +5346,14 @@
         "page": 0,
         "rect": [
           40,
-          542.6667,
-          306.66666,
-          562.6667
+          542,
+          307,
+          559.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 7,
@@ -5484,14 +5361,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          39.333332,
-          516.6666,
-          309.33334,
-          539.3333
+          40,
+          519,
+          307,
+          536.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 8,
@@ -5500,13 +5378,14 @@
         "page": 0,
         "rect": [
           40,
-          497.3333,
-          223.33333,
-          515.3333
+          493.5,
+          223.3,
+          510.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 9,
@@ -5514,14 +5393,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          138.66667,
-          470.66666,
+          140,
+          473,
           222,
-          492
+          490.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 10,
@@ -5529,14 +5409,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          306.66666,
-          471.33334,
-          456.66666,
-          492
+          304,
+          473,
+          393,
+          490.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 11,
@@ -5545,13 +5426,15 @@
         "page": 0,
         "rect": [
           160,
-          282.66666,
-          295.3333,
-          304
+          283,
+          307,
+          300.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "wrap",
+        "top": 309.5
       },
       {
         "index": 12,
@@ -5559,14 +5442,16 @@
         "type": "text",
         "page": 0,
         "rect": [
-          126.666664,
-          249.33334,
-          388.66666,
-          269.33334
+          112,
+          244,
+          299,
+          261.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "wrap",
+        "top": 272.5
       },
       {
         "index": 13,
@@ -5574,14 +5459,16 @@
         "type": "text",
         "page": 0,
         "rect": [
-          116,
-          98.66667,
-          375.33334,
-          125.333336
+          112,
+          99.5,
+          299,
+          116.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "wrap",
+        "top": 128
       },
       {
         "index": 14,
@@ -5589,14 +5476,16 @@
         "type": "text",
         "page": 0,
         "rect": [
-          117.333336,
-          217.33333,
-          386,
-          241.33333
+          112,
+          215,
+          299,
+          232.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "wrap",
+        "top": 243.5
       },
       {
         "index": 15,
@@ -5604,14 +5493,16 @@
         "type": "text",
         "page": 0,
         "rect": [
-          114.666664,
-          189.33333,
-          378,
-          213.33333
+          112,
+          186,
+          299,
+          203.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "wrap",
+        "top": 214.5
       },
       {
         "index": 16,
@@ -5619,14 +5510,16 @@
         "type": "text",
         "page": 0,
         "rect": [
-          108,
-          162.66667,
-          366,
-          182.66667
+          112,
+          157,
+          299,
+          174.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "wrap",
+        "top": 185.5
       },
       {
         "index": 17,
@@ -5634,14 +5527,16 @@
         "type": "text",
         "page": 0,
         "rect": [
-          110.666664,
-          132,
-          370,
-          153.33333
+          112,
+          128.5,
+          299,
+          145.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "wrap",
+        "top": 157
       },
       {
         "index": 18,
@@ -5650,13 +5545,15 @@
         "page": 0,
         "rect": [
           474.7,
-          716,
-          584.7,
-          742.7
+          720.5,
+          608,
+          737.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "wrap",
+        "top": 747
       }
     ]
   },
@@ -5669,7 +5566,7 @@
     ],
     "kind": "fillable",
     "file": "non-conviction-addendum.pdf",
-    "sha256": "d5fb8416410d7b0ca919b38d6f4f279066d87865b624748d34f0df59d54d611f",
+    "sha256": "da58c45ddb5d26d276cdf6966015b7c8ca0b2f1549d9cff87a4ee5faa6a0ec61",
     "pages": 1,
     "pageSizes": [
       {
@@ -5695,8 +5592,9 @@
           751
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "wrap"
       },
       {
         "index": 1,
@@ -5710,8 +5608,9 @@
           770
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 2,
@@ -5719,14 +5618,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          462,
-          708,
-          545.3333,
-          725.3333
+          466,
+          706,
+          575,
+          723.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 3,
@@ -5734,14 +5634,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          444.66666,
-          685.3333,
-          594.6666,
-          704
+          444.5,
+          686,
+          575,
+          703.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 4,
@@ -5749,14 +5650,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          444,
-          665.3333,
-          594,
-          684
+          453,
+          666,
+          575,
+          683.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 5,
@@ -5764,14 +5666,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          454.66666,
-          645.3333,
-          577.3333,
-          664
+          455,
+          646,
+          575,
+          663.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 6,
@@ -5785,8 +5688,9 @@
           603.3333
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 7,
@@ -5800,8 +5704,9 @@
           591.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 8,
@@ -5815,8 +5720,9 @@
           573.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 9,
@@ -5830,8 +5736,9 @@
           555.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 10,
@@ -5845,8 +5752,9 @@
           537.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 11,
@@ -5860,8 +5768,9 @@
           513.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 12,
@@ -5871,12 +5780,13 @@
         "rect": [
           318,
           496.5,
-          414.7,
+          420,
           513.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 13,
@@ -5899,14 +5809,16 @@
         "type": "text",
         "page": 0,
         "rect": [
-          150.66667,
-          356,
-          338,
-          380
+          149,
+          355,
+          288,
+          372.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "wrap",
+        "top": 381.5
       },
       {
         "index": 15,
@@ -5914,14 +5826,16 @@
         "type": "text",
         "page": 0,
         "rect": [
-          101.333336,
-          321.3333,
-          407.33334,
-          346.66666
+          99.5,
+          316.5,
+          286,
+          333.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "wrap",
+        "top": 345
       },
       {
         "index": 16,
@@ -5929,14 +5843,16 @@
         "type": "text",
         "page": 0,
         "rect": [
-          98.666664,
-          286.66666,
-          415.3333,
-          312
+          99.5,
+          283,
+          316,
+          300.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "wrap",
+        "top": 311.5
       },
       {
         "index": 17,
@@ -5944,14 +5860,16 @@
         "type": "text",
         "page": 0,
         "rect": [
-          97.333336,
-          250.66667,
-          422,
-          280
+          99.5,
+          249.5,
+          316,
+          266.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "wrap",
+        "top": 278
       },
       {
         "index": 18,
@@ -5959,14 +5877,16 @@
         "type": "text",
         "page": 0,
         "rect": [
-          97.333336,
-          217.33333,
-          396.6667,
-          245.33333
+          99.5,
+          215.5,
+          309,
+          232.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "wrap",
+        "top": 244
       },
       {
         "index": 19,
@@ -5974,14 +5894,16 @@
         "type": "text",
         "page": 0,
         "rect": [
-          96,
-          184,
-          379.33334,
-          212
+          99.5,
+          182,
+          316,
+          199.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "wrap",
+        "top": 210.5
       },
       {
         "index": 20,
@@ -5989,14 +5911,32 @@
         "type": "text",
         "page": 0,
         "rect": [
-          96,
-          150.66667,
-          379.33334,
-          178.66667
+          99.5,
+          148.5,
+          316,
+          165.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "wrap",
+        "top": 177
+      },
+      {
+        "index": 21,
+        "name": "Phone_Area",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          43,
+          520,
+          73,
+          537.2
+        ],
+        "fontSize": 12,
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       }
     ]
   },
@@ -6009,7 +5949,7 @@
     ],
     "kind": "fillable",
     "file": "felony-agencies-addendum.pdf",
-    "sha256": "974fe1d6f089bc550ea6bc0e64fc8eb7e88c2b54209bd92d7a8084ce29ffae88",
+    "sha256": "5c6145e2091e9510edfe70772df77adc73799f851bc18d0786d72f9fd622f3b8",
     "pages": 1,
     "pageSizes": [
       {
@@ -6035,8 +5975,9 @@
           660
         ],
         "fontSize": 10,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 1,
@@ -6045,13 +5986,14 @@
         "page": 0,
         "rect": [
           248,
-          631,
-          358,
-          646.5
+          633.5,
+          575,
+          647
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 2,
@@ -6065,8 +6007,9 @@
           752.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 3,
@@ -6080,8 +6023,9 @@
           732.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 4,
@@ -6095,8 +6039,9 @@
           712.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 5,
@@ -6110,8 +6055,9 @@
           692.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 6,
@@ -6119,14 +6065,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          344.66666,
-          621.3333,
+          344.7,
+          619,
           544,
-          642
+          639
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 7,
@@ -6140,8 +6087,9 @@
           629.95
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 8,
@@ -6155,8 +6103,9 @@
           611.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 9,
@@ -6170,8 +6119,9 @@
           593.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 10,
@@ -6185,8 +6135,9 @@
           576
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 11,
@@ -6200,8 +6151,9 @@
           558
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 12,
@@ -6215,8 +6167,9 @@
           560.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 13,
@@ -6231,7 +6184,8 @@
         ],
         "fontSize": 12,
         "multiline": true,
-        "onState": null
+        "onState": null,
+        "fit": "area"
       },
       {
         "index": 14,
@@ -6239,14 +6193,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          367.33334,
-          577.3334,
-          559.3334,
-          602.6667
+          362,
+          566,
+          576,
+          601
         ],
         "fontSize": 12,
         "multiline": true,
-        "onState": null
+        "onState": null,
+        "fit": "area"
       }
     ]
   },
@@ -6258,7 +6213,7 @@
     ],
     "kind": "fillable",
     "file": "non-conviction-agencies-addendum.pdf",
-    "sha256": "79467a3985d6d67088a5f83458da4d59cece4f380359f2c6af23ca9e56c055b1",
+    "sha256": "036a227ac589bdea6c6833dda98f416ae94194772013c6eab78dfdf7749a2ba6",
     "pages": 1,
     "pageSizes": [
       {
@@ -6278,12 +6233,13 @@
         "rect": [
           214,
           605,
-          316,
+          315,
           623
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 1,
@@ -6291,14 +6247,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          444.66666,
-          685.3333,
-          594.6666,
-          704
+          444.5,
+          686,
+          575,
+          703.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 2,
@@ -6306,14 +6263,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          444,
-          665.3333,
-          594,
-          684
+          453,
+          666,
+          575,
+          683.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 3,
@@ -6321,14 +6279,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          454.66666,
-          645.3333,
-          577.3333,
-          664
+          455,
+          646,
+          575,
+          663.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 4,
@@ -6336,14 +6295,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          316,
+          308,
           605,
-          420,
+          421,
           623
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 5,
@@ -6357,8 +6317,9 @@
           603.3333
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 6,
@@ -6372,8 +6333,9 @@
           591.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 7,
@@ -6387,8 +6349,9 @@
           573.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 8,
@@ -6402,8 +6365,9 @@
           555.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 9,
@@ -6417,8 +6381,9 @@
           537.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 10,
@@ -6428,12 +6393,13 @@
         "rect": [
           141,
           496.5,
-          229.3,
+          221.3,
           513.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 11,
@@ -6443,12 +6409,13 @@
         "rect": [
           318,
           496.5,
-          414.7,
+          420,
           513.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 12,
@@ -6463,7 +6430,8 @@
         ],
         "fontSize": 12,
         "multiline": true,
-        "onState": null
+        "onState": null,
+        "fit": "area"
       },
       {
         "index": 13,
@@ -6471,14 +6439,31 @@
         "type": "text",
         "page": 0,
         "rect": [
-          461.33334,
-          708,
-          590,
-          724
+          466,
+          706,
+          575,
+          723.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
+      },
+      {
+        "index": 14,
+        "name": "Phone_Area",
+        "type": "text",
+        "page": 0,
+        "rect": [
+          43,
+          520,
+          73,
+          537.2
+        ],
+        "fontSize": 12,
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       }
     ]
   },
@@ -6490,7 +6475,7 @@
     ],
     "kind": "fillable",
     "file": "misdemeanor-agencies-addendum.pdf",
-    "sha256": "783c3af7e0baa41d77b504e01a86f32ae22deb231ca4e33386aa8d60c1281a24",
+    "sha256": "712be2d004d936627f1f8238bc6cce67588d7c3c17d379989a58fbafafd65a7d",
     "pages": 1,
     "pageSizes": [
       {
@@ -6508,14 +6493,16 @@
         "type": "text",
         "page": 0,
         "rect": [
-          285.33334,
-          724.6666,
-          422,
-          741.3333
+          301,
+          720.5,
+          422.5,
+          737.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line",
+        "alignWith": "M_Other_Ct_No*t*182737"
       },
       {
         "index": 1,
@@ -6524,13 +6511,15 @@
         "page": 0,
         "rect": [
           424,
-          724,
-          562,
-          740
+          720.5,
+          608,
+          737.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "wrap",
+        "top": 747
       },
       {
         "index": 2,
@@ -6545,7 +6534,8 @@
         ],
         "fontSize": 12,
         "multiline": true,
-        "onState": null
+        "onState": null,
+        "fit": "area"
       },
       {
         "index": 3,
@@ -6553,14 +6543,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          306.66666,
-          472.6667,
-          456.66666,
-          491.33334
+          304,
+          473,
+          393,
+          490.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 4,
@@ -6569,13 +6560,14 @@
         "page": 0,
         "rect": [
           140,
-          473.25,
-          219.3,
-          490.45
+          473,
+          222,
+          490.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 5,
@@ -6584,13 +6576,14 @@
         "page": 0,
         "rect": [
           40,
-          494.25,
+          493.5,
           222.7,
-          511.45
+          510.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 6,
@@ -6598,14 +6591,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          38.666668,
-          517.3333,
-          308.66666,
-          538
+          40,
+          519,
+          307,
+          536.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 7,
@@ -6614,13 +6608,14 @@
         "page": 0,
         "rect": [
           40,
-          543.3333,
-          306.66666,
-          560
+          542,
+          307,
+          559.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 8,
@@ -6628,14 +6623,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          36.666668,
-          566.6666,
-          303.3333,
-          585.3333
+          40,
+          565,
+          307,
+          582.2
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 9,
@@ -6643,14 +6639,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          460.7,
+          464,
           643.5,
-          571.3,
+          575,
           660.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 10,
@@ -6658,14 +6655,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          446.7,
+          449,
           661.5,
-          596.7,
+          575,
           678.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 11,
@@ -6673,14 +6671,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          462,
+          464,
           679.5,
-          572.7,
+          575,
           696.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       },
       {
         "index": 12,
@@ -6688,14 +6687,15 @@
         "type": "text",
         "page": 0,
         "rect": [
-          462,
+          464,
           697.5,
-          572.7,
+          575,
           714.7
         ],
         "fontSize": 12,
-        "multiline": true,
-        "onState": null
+        "multiline": false,
+        "onState": null,
+        "fit": "line"
       }
     ]
   },

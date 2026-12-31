@@ -17,6 +17,13 @@ export const TEMPLATE_KEYS: Record<string, string> = {
   "17": "misdemeanor-agencies-addendum",
 };
 
+/**
+ * Documents with no template of their own, printed as a flattened (never fillable) preview of an official form, with that
+ * form's mapping and no petition answers. The sample petition is the misdemeanor petition and order without a watermark
+ * (X-6, decided 2026-12-30): at its screen only the personal information exists.
+ */
+export const SAMPLE_FORM: Record<string, string> = { "sample-petition": "misdemeanor" };
+
 /** "18*writable" -> "felony". Throws for an unknown id. */
 export function templateKeyFor(globalTemplateId: string): string {
   const key = TEMPLATE_KEYS[globalTemplateId.replace(/\*writable$/, "")];
@@ -41,16 +48,17 @@ export interface TemplateField {
   multiline: boolean;
   /** Name of the checkbox's on appearance state ("Yes"), else null. */
   onState: string | null;
-}
-
-/** Where the flattened Sample_Petition template prints one value (positions taken from the captured sample). */
-export interface SampleSlot {
-  page: number;
-  x: number;
-  y: number;
-  fontSize: number;
-  /** Slot name: the author's field name for the value printed there (e.g. "Full_Name", "AttorneyB"). */
-  slot: string;
+  /**
+   * Set on every named text field of the addenda and the re-docket form: the answer is never cut off (fill.ts `fitText`).
+   * "line": one line, smaller when wider than the field (never below 6 pt), centred in the field's height.
+   * "wrap": as "line" while that stays readable, else several lines in the field grown upwards to `top`.
+   * "area": a paragraph from the top of the field, smaller when it does not fit the height.
+   */
+  fit?: "line" | "wrap" | "area";
+  /** "wrap": the field's top edge when the answer takes more than one line. A caption (`alignWith`): how high its capitals may reach. */
+  top?: number;
+  /** A caption field: its text stands on the same baseline as the first line of the named field. */
+  alignWith?: string;
 }
 
 export interface PetitionTemplateEntry {
@@ -59,8 +67,8 @@ export interface PetitionTemplateEntry {
   templateName: string;
   /** Global template ids served from this file, e.g. ["18", "18*writable"]. */
   globalTemplateIds: string[];
-  /** "fillable": AcroForm template (finals filled, previews flattened). "flat": no form fields; values drawn at `slots`. */
-  kind: "fillable" | "flat";
+  /** An AcroForm template: finals filled, previews flattened. */
+  kind: "fillable";
   file: string;
   sha256: string;
   pages: number;
@@ -72,8 +80,6 @@ export interface PetitionTemplateEntry {
   /** Captured previews (flattened) of this template; page count and sizes verified equal. */
   previews: string[];
   fields: TemplateField[];
-  /** Only for kind "flat". */
-  slots?: SampleSlot[];
 }
 
 export type PetitionTemplateIndex = Record<string, PetitionTemplateEntry>;

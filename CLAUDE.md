@@ -4,8 +4,11 @@ Free Kentucky criminal-record expungement self-help site. It walks users through
 court filings (AOC forms) as PDFs. It is being rebuilt from WordPress + Afterpattern onto Cloudflare Workers.
 
 - **Spec:** `docs/`. Start with `docs/BUILD-INSTRUCTIONS-FABLE.md`, which lists what to read and in what order.
-- **Owner decisions:** `docs/07-known-issues-and-owner-questions.md` (summary table at the top). Treat them as part of the spec.
+- **Owner decisions:** `decisions/07-known-issues-and-owner-questions.md` (summary table at the top). Treat them as part of the spec.
 - **Sign-off list:** `docs/owner-approvals.md` holds typo fixes, new wording and replacement links awaiting or having approval.
+- **`decisions/` is private.** This repository is public. Owner decisions and questions (07, 11, 12) and change requests live
+  in `decisions/`, which git ignores: it exists only on the project owner's machine, so a fresh clone or a git worktree does
+  not have it. Put new notes of that kind there and never commit them.
 
 ## Non-negotiable
 

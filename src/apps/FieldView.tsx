@@ -1,7 +1,7 @@
 // One question field, by datatype. Text comes from the prepared (build-time) HTML; the only words added here are platform
 // strings from app.content.strings (Yes, No, Clear...). No datatype or screen id is hard-coded to an app.
 import type { AnswerValue, Field } from "../engine/index.ts";
-import { autocompleteFor } from "./autocomplete.ts";
+import { autocompleteFor, inputModeFor } from "./autocomplete.ts";
 import type { PreparedField } from "./types.ts";
 
 export interface FieldViewProps {
@@ -144,6 +144,7 @@ export function FieldView(p: FieldViewProps) {
         "aria-describedby": error ? `${id}-err` : undefined,
         // `name` is the author's variable name carried in the content (not part of the engine's Field type).
         autoComplete: autocompleteFor((field as { name?: string | null }).name ?? null),
+        inputMode: inputModeFor((field as { name?: string | null }).name ?? null),
       };
       return (
         <div class="q-field" data-field={field.var}>

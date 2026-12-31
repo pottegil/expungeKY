@@ -9,9 +9,6 @@
 // only define how the box looks when ticked, are kept), and objects no longer reachable (the old appearance streams, which
 // held the [Vxx] tokens) are dropped. Nothing else changes: same pages, same object numbers, no metadata update.
 //
-// Flat template (Sample_Petition, a different source file with a SAMPLE watermark and no form fields): the captured sample
-// with its per-page value overlay XObjects (/Xi<n>) emptied. The overlay's text positions become `slots`.
-//
 // constants.json: the constant texts printed in form fields, EXTRACTED here from the samples' field values and preview
 // overlays (never typed): a value is a constant when it is neither a [Vxx] token nor an answer on the sample's recorded path.
 import { createHash } from "node:crypto";
@@ -32,9 +29,9 @@ import {
   PDFString,
   decodePDFRawStream,
 } from "pdf-lib";
-import type { PetitionTemplateEntry, PetitionTemplateIndex, SampleSlot, TemplateField } from "../src/pdf/petition/templates.ts";
-import { TEMPLATE_KEYS } from "../src/pdf/petition/templates.ts";
-import { OVERRIDES } from "./petition-template-overrides.ts";
+import type { PetitionTemplateEntry, PetitionTemplateIndex, TemplateField } from "../src/pdf/petition/templates.ts";
+import { SAMPLE_FORM, TEMPLATE_KEYS } from "../src/pdf/petition/templates.ts";
+import { ADDED, FIT, OVERRIDES } from "./petition-template-overrides.ts";
 import { decodeWinAnsi } from "../src/pdf/petition/winansi.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -115,7 +112,6 @@ const SOURCES: Record<string, string> = {
   "non-conviction-addendum": manifestPdf("12*writable"),
   "in-forma-pauperis": manifestPdf("9*writable"),
   redocket: manifestPdf("4*writable"),
-  "sample-petition": manifestPdf("10"),
   // The agencies addenda were only captured live (one final each).
   "felony-agencies-addendum": "H2_felony_agencies260__13writable.pdf",
   "misdemeanor-agencies-addendum": "E2_misd_agencies260__17writable.pdf",
@@ -134,7 +130,6 @@ for (const s of content.screens) {
   for (const a of s.attachments) templateNames.set(a.globalTemplateId.replace(/\*writable$/, ""), a.templateName);
   for (const f of s.fields) allVars.add(f.var);
 }
-const displayMap = (JSON.parse(readFileSync(join(root, "docs/04-petition-app/raw/app_meta.json"), "utf8")) as { display_map: Record<string, string> }).display_map;
 
 const TOKEN = /^\[V([0-9a-f]+)\]$/;
 /** "[V22]" -> "___ivn_22"; "[Vf47995]" -> the one variable whose id starts with f47995. */
@@ -264,7 +259,7 @@ function collectGarbage(doc: PDFDocument): number {
   return dropped;
 }
 
-// ---- overlays of flattened documents (previews, Sample_Petition) -------------------------------------------------------
+// ---- overlays of flattened documents (previews) -------------------------------------------------------
 
 interface Run { page: number; x: number; y: number; size: number; text: string }
 
@@ -285,24 +280,6 @@ function overlayRuns(doc: PDFDocument): Run[] {
   return runs;
 }
 
-/** Empty every /Xi<n> overlay XObject (Sample_Petition): same object, content "q Q", no resources. */
-function emptyOverlays(doc: PDFDocument): void {
-  for (const p of doc.getPages()) {
-    const xo = p.node.Resources()?.lookupMaybe(N("XObject"), PDFDict);
-    for (const [k, r] of xo?.entries() ?? []) {
-      if (!/^\/Xi\d+$/.test(k.toString()) || !(r instanceof PDFRef)) continue;
-      const old = rawStream(doc, r);
-      const stream = doc.context.stream("q\nQ\n", {
-        Type: "XObject",
-        Subtype: "Form",
-        BBox: old.dict.get(N("BBox")) as PDFArray,
-        Resources: doc.context.obj({}),
-      });
-      doc.context.assign(r, stream);
-    }
-  }
-}
-
 /**
  * Layout corrections for the templates without an official source (scripts/petition-template-overrides.ts): a new /Rect and/or
  * /T for named widgets. Each entry must name the widget it expects at that /Fields index, so a changed source fails the build.
@@ -316,7 +293,30 @@ function applyOverrides(doc: PDFDocument, key: string): void {
     if (o.rect) w.dict.set(N("Rect"), doc.context.obj(o.rect));
     if (o.rename) w.dict.set(N("T"), w.dict.get(N("T")) instanceof PDFHexString ? PDFHexString.fromText(o.rename) : PDFString.of(o.rename));
   }
+  const fields = doc.catalog.lookup(N("AcroForm"), PDFDict).lookup(N("Fields"), PDFArray);
+  for (const a of ADDED[key] ?? []) {
+    const src = ws[a.copyOf]!.dict;
+    const dict = src.clone(doc.context);
+    dict.set(N("Rect"), doc.context.obj(a.rect));
+    dict.set(N("T"), PDFString.of(a.name));
+    const ref = doc.context.register(dict);
+    fields.push(ref);
+    const page = doc.getPages().find((p) => p.ref.toString() === src.get(N("P"))?.toString())!;
+    page.node.lookup(N("Annots"), PDFArray).push(ref);
+  }
   for (const k of Object.keys(OVERRIDES)) if (!(k in Object.fromEntries(Object.values(TEMPLATE_KEYS).map((v) => [v, 1])))) throw new Error(`overrides for unknown template ${k}`);
+}
+
+/** How a named text field of a template with layout overrides takes a long answer (TemplateField.fit); else undefined. */
+function fitOf(key: string, dict: PDFDict): TemplateField["fit"] {
+  const name = text(dict.get(N("T")));
+  if (!OVERRIDES[key] || !name || dict.lookup(N("FT")) !== N("Tx")) return undefined;
+  return FIT[key]?.[name] ?? "line";
+}
+
+/** The field whose baseline a caption field shares (the override's `alignWith`). */
+function alignOf(key: string, index: number): string | undefined {
+  return (OVERRIDES[key] ?? []).find((o) => o.index === index)?.alignWith;
 }
 
 // ---- checks on the finished templates -----------------------------------------------------------------------------
@@ -422,14 +422,14 @@ for (const s of [...samples.values()].sort((a, b) => a.file.localeCompare(b.file
 
 // 2. per template
 for (const key of Object.values(TEMPLATE_KEYS)) {
+  if (key in SAMPLE_FORM) continue; // printed on an official form, no template of its own
   const source = SOURCES[key]!;
   const group = (byTemplate.get(key) ?? []).sort((a, b) => a.file.localeCompare(b.file));
   const finals = group.filter((s) => widgetsOf(docs.get(s.file)!).length > 0);
   const previews = group.filter((s) => widgetsOf(docs.get(s.file)!).length === 0);
   const srcDoc = docs.get(source)!;
   const gids = [...new Set(group.map((s) => s.globalTemplateId))].sort();
-  const flat = key === "sample-petition";
-  if (!flat && !finals.some((s) => s.file === source)) throw new Error(`${key}: source ${source} is not a final`);
+  if (!finals.some((s) => s.file === source)) throw new Error(`${key}: source ${source} is not a final`);
 
   // Verify every other final of this form has the same fields and page content; every preview the same page geometry.
   const sizes = (d: PDFDocument) => JSON.stringify(d.getPages().map((p) => p.getSize()));
@@ -446,7 +446,7 @@ for (const key of Object.values(TEMPLATE_KEYS)) {
   }
 
   // 3. preview constants (and the check glyph) from the flattened previews' overlays
-  if (!flat) {
+  {
     const fields = inventory(srcDoc);
     for (const p of previews) {
       const answers = answerStrings(p.path);
@@ -481,30 +481,23 @@ for (const key of Object.values(TEMPLATE_KEYS)) {
 
   // 4. clear and save
   const doc = await load(source);
-  let slots: SampleSlot[] | undefined;
-  if (flat) {
-    const runs = overlayRuns(doc);
-    slots = runs.map((r) => {
-      const v = tokenVar(r.text);
-      let slot: string | undefined;
-      if (v) slot = displayMap[v];
-      else slot = Object.entries(constants.preview).find(([, t]) => t === r.text)?.[0];
-      if (!slot) throw new Error(`sample-petition: cannot name overlay run ${JSON.stringify(r.text)}`);
-      return { page: r.page, x: r.x, y: r.y, fontSize: r.size, slot };
-    });
-    emptyOverlays(doc);
-  } else {
-    for (const { dict } of widgetsOf(doc)) {
-      if (dict.lookup(N("FT")) === N("Tx")) {
-        dict.delete(N("V"));
-        dict.delete(N("AP"));
-      } else {
-        dict.set(N("V"), N("Off"));
-        dict.set(N("AS"), N("Off"));
-      }
+  for (const { dict } of widgetsOf(doc)) {
+    if (dict.lookup(N("FT")) === N("Tx")) {
+      dict.delete(N("V"));
+      dict.delete(N("AP"));
+    } else {
+      dict.set(N("V"), N("Off"));
+      dict.set(N("AS"), N("Off"));
     }
   }
-  if (!flat) applyOverrides(doc, key);
+  applyOverrides(doc, key);
+  // A one-line field is not multiline, so a viewer that redraws it (after an edit) keeps the text on its line.
+  for (const { dict } of widgetsOf(doc)) {
+    const fit = fitOf(key, dict);
+    if (fit === undefined || fit === "area") continue;
+    const ff = dict.lookup(N("Ff"));
+    if (ff instanceof PDFNumber) dict.set(N("Ff"), PDFNumber.of(ff.asNumber() & ~4096));
+  }
   const dropped = collectGarbage(doc);
   assertClean(doc, key, [...Object.values(constants.final), ...Object.values(constants.preview)].map((c) => c.trim()).filter((c) => c.length > 3));
   const bytes = await doc.save({ useObjectStreams: false, addDefaultPage: false, updateFieldAppearances: false });
@@ -514,17 +507,22 @@ for (const key of Object.values(TEMPLATE_KEYS)) {
     key,
     templateName: templateNames.get(gids[0]!.replace(/\*writable$/, "")) ?? "",
     globalTemplateIds: gids,
-    kind: flat ? "flat" : "fillable",
+    kind: "fillable",
     file,
     sha256: createHash("sha256").update(bytes).digest("hex"),
     pages: doc.getPageCount(),
     pageSizes: doc.getPages().map((p) => p.getSize()),
     source,
     sameAs: finals.map((s) => s.file).filter((f) => f !== source),
-    previews: flat ? [] : previews.map((s) => s.file),
-    fields: flat ? [] : inventory(doc),
+    previews: previews.map((s) => s.file),
+    fields: inventory(doc).map((f) => {
+      const dict = widgetsOf(doc)[f.index]!.dict;
+      const fit = fitOf(key, dict);
+      const align = alignOf(key, f.index);
+      const top = (OVERRIDES[key] ?? []).find((o) => o.index === f.index)?.top;
+      return fit ? { ...f, fit, ...(top ? { top } : {}), ...(align ? { alignWith: align } : {}) } : f;
+    }),
   };
-  if (slots) entry.slots = slots;
   index[key] = entry;
   console.log(`${file}  ${bytes.length} bytes, ${entry.fields.length} widgets, ${new Set(entry.fields.map((f) => f.name)).size} names, ${dropped} unreachable objects dropped`);
 }

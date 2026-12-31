@@ -10,7 +10,7 @@ Read these first, in order:
 
 1. [README.md](README.md): the verbatim rule and the map of the docs.
 2. [01-site-overview.md](01-site-overview.md): what the site does and the user journeys.
-3. [07-known-issues-and-owner-questions.md](07-known-issues-and-owner-questions.md): broken links and open decisions.
+3. [07-known-issues-and-owner-questions.md](../decisions/07-known-issues-and-owner-questions.md): broken links and open decisions.
 4. [06-app-platform-behavior.md](06-app-platform-behavior.md): app behaviors you must reproduce.
 5. The app folders `03-`, `04-`, `05-` (start with each `README.md`, then `screens.md`).
 
@@ -184,7 +184,7 @@ You may modernize the visual design, it needs to be bright and inviting, probabl
 - Work in small commits on a branch, with a README explaining how to run locally (`wrangler dev`), create the D1 databases, KV
   namespaces and R2 buckets, apply migrations, and deploy to each environment (§2.9).
 - Keep the content-generation script (raw capture → your content format) in the repo so content can be regenerated.
-- Keep the owner-question list current. Owner decisions live in `07-known-issues-and-owner-questions.md` (summary table at
+- Keep the owner-question list current. Owner decisions live in `../decisions/07-known-issues-and-owner-questions.md` (summary table at
   the top, plus a **Decision** line under each item). Treat them as part of the spec. When the owner answers something during the
   build, write it there immediately, so the decision survives across sessions. Items needing sign-off (typo fixes, new wording,
   replacement links) go in `docs/owner-approvals.md`; batch them so the owner reviews one list rather than many interruptions,

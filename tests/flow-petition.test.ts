@@ -5,6 +5,7 @@ import { attachments, formatRouting, start, submit, visibleNotes } from "../src/
 import { applyStep, loadEdges, loadPetitionApp, replayPrefix } from "./helpers/replay.ts";
 import type { Edge } from "./helpers/replay.ts";
 import type { Answers } from "../src/engine/index.ts";
+import { INSTALLMENT_BLOCK, INSTALLMENT_SCREEN } from "../scripts/lib/added-screens.ts";
 
 const app = loadPetitionApp();
 const edges = loadEdges("04-petition-app");
@@ -29,6 +30,11 @@ function label(edge: Edge, i: number): string {
   const to = edge.to === null ? "rejected" : (app.screenByBlock[edge.to]?.id ?? edge.to);
   return `#${i} ${from} ${edge.variant ? "[" + edge.variant.replace(/\.path\.json$/, "") + "] " : ""}-> ${to}`;
 }
+
+// The ONE owner-approved insertion (docs/owner-approvals.md N25-N35): the rebuild asks about an installment payment plan on
+// S79, between the felony affirmations (S41, or the preview S52) and the final petition S53. A recorded edge S41/S52 -> S53
+// therefore reaches S79 first; answering nothing there must arrive at S53. No other recorded edge may differ.
+let installmentInsertions = 0;
 
 describe("petition: every recorded edge replays", () => {
   it("has the 666 recorded edges", () => {
@@ -66,8 +72,15 @@ describe("petition: every recorded edge replays", () => {
         }
       }
 
-      const after = applyStep(app, before, last[0], last[1]);
+      let after = applyStep(app, before, last[0], last[1], { stopAtAdded: true });
       expect(edge.to, "no rejected submissions in this capture").not.toBeNull();
+      if (after.screen === INSTALLMENT_SCREEN) {
+        expect(["S41", "S52"], "only S41 and S52 lead to the added screen").toContain(before.screen);
+        expect(edge.to, "the added screen only precedes S53").toBe(app.screenById["S53"]!.blockId);
+        installmentInsertions++;
+        after = applyStep(app, after, INSTALLMENT_BLOCK, {});
+        expect(after.screen).toBe("S53");
+      }
       expect(app.screenById[after.screen]?.blockId).toBe(edge.to);
 
       if (edge.to_attachments === undefined && edge.docs === undefined) return; // manual-verification edges record only the route
@@ -80,6 +93,14 @@ describe("petition: every recorded edge replays", () => {
       if (edge.to_attachments !== undefined) expect(offered).toEqual(recorded);
       if (edge.docs !== undefined) expect(offered.map((a) => a.id).sort()).toEqual(Object.keys(edge.docs).sort());
     });
+  });
+
+  it("recorded edges that pass through the added installment screen number exactly 15", () => {
+    console.log(`Recorded edges S41/S52 -> S53 that pass through ${INSTALLMENT_SCREEN}: ${installmentInsertions}`);
+    expect(installmentInsertions).toBe(15);
+    const s53 = app.screenById["S53"]!.blockId;
+    const from = [app.screenById["S41"]!.blockId, app.screenById["S52"]!.blockId];
+    expect(edges.filter((e) => e.to === s53 && from.includes(e.from)).length).toBe(installmentInsertions);
   });
 
   it("overflow exceptions (owner decision E3) number exactly 48", () => {

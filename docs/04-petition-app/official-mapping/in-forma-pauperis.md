@@ -16,6 +16,11 @@ Conditions: the old mapping uses no `when` for these rules (always filled). Vari
 Case caption decision: the old document used **no** petition's case data (the document is session-level, generated after the
 loop; Case No., Court, County, Division were left blank on both header blocks). Kept as is, see owner question 1.
 
+## Decided 2026-12-30
+
+- IFP-1 (changed): when the session has exactly one petition, Case No., Court, County and Division (pages 1 and 3) are filled from it (felony, misdemeanor or non-conviction by `___ivn_16`); with none or several they stay blank. The County list of the built template does have the county names, so it is matched like the other forms (typed text as a free choice when unmatched).
+- Kept as built: IFP-2 plaintiff line as captured, defendant = full name; IFP-3 unsplittable phone whole in the number box; IFP-4 totals empty; IFP-5 Affiant's name = full name; IFP-6 lawyer not printed; IFP-7 AOC-026 Rev. 10-22.
+
 ## 1. Table
 
 Notes: "money cell" = a single-line text box next to a `$`. `blank(user)` = the movant completes by hand (the interview never
@@ -68,11 +73,11 @@ asks). `blank(court)` = for the judge/clerk.
 | 109 | F.Assests Total | 2 | 7. TOTAL ASSETS (form default "0") | `blank(user)`; leave the form's default | new | medium |
 | 110 | F.Clear Form 2 | 3 | Reset button | not a data field, never touched | n/a | high |
 | 111 | F.Print Form 2 | 3 | Print button | not a data field, never touched | n/a | high |
-| 112 | F.Case Number (p.1) | 1 | Header: Case No. | `blank(notAsked)` | new (old header blank) | medium |
-| 113 | F.Case Number (p.3) | 3 | Header: Case No. (same field as #112) | `blank(notAsked)` | new | medium |
-| 114, 115 | F.Court | 1, 3 | Header: Court | `blank(notAsked)` | new | medium |
-| 116, 117 | F.Division | 1, 3 | Header: Division | `blank(notAsked)` | new | medium |
-| 118, 119 | F.County Dropdown | 1, 3 | Header: County (dropdown has no options) | `blank(notAsked)` (a dropdown with no options cannot take `freeText`; stays empty) | new | medium |
+| 112 | F.Case Number (p.1) | 1 | Header: Case No. | `answer(case number of the only petition, item)`; blank unless exactly one | new (old header blank) | high |
+| 113 | F.Case Number (p.3) | 3 | Header: Case No. (same field as #112) | as #112 | new | high |
+| 114, 115 | F.Court | 1, 3 | Header: Court | `answer(from the only petition, item)`; blank unless exactly one | new | medium |
+| 116, 117 | F.Division | 1, 3 | Header: Division | `answer(from the only petition, item)`; blank unless exactly one | new | medium |
+| 118, 119 | F.County Dropdown | 1, 3 | Header: County | `choice(county of the only petition, item, county)`; blank unless exactly one | new | high |
 | 120, 121 | F.Plaintiff | 1, 3 | Plaintiff/Petitioner line | `constant("COMMONWEALTH OF KENTUCKY")` (always) | static page text in old template (not in constants.json) | medium |
 | 122, 123 | F.Defendant | 1, 3 | Defendant/Respondent line | `answer(___ivn_4, global)` | `Full_Name` (second widget, inferred) | medium |
 | 124 | F.Granted/Denied=Granted | 3 | Order: GRANTED | `blank(court)` | new | high |
@@ -124,6 +129,8 @@ owner question): #5, #6, #35, #36, #74, #109, #112-#123, #79.
 - `___ivn_406` (IFP is true): only decides whether the document is produced.
 
 ## 4. Questions for the owner
+
+All answered on 2026-12-30 (see "Decided 2026-12-30" above and `decisions/12-decisions-2026-12-30.md`); kept as asked.
 
 1. **Case number, court, county and division on the fee waiver (AOC-026, boxes "Case No.", "Court", "County", "Division" at the
    top of page 1 and page 3).** The old PDF left them empty and so does this plan; the fee waiver is offered after all petitions,

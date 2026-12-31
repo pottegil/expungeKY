@@ -1,7 +1,7 @@
 // Generates content/site.json and content/pages/*.json from the captured WordPress HTML in
 // docs/02-wordpress-site/raw-html/. Usage: node scripts/generate-pages.ts [--out <dir>]
 // (<dir> receives site.json and pages/; default is the repo's content/ directory).
-// Applies approved `page:` and `menu:` rows of docs/owner-approvals.md. See scripts/lib/pages/*.
+// Applies approved `page:`, `menu:` and `remove:page:` rows of docs/owner-approvals.md. See scripts/lib/pages/*.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";

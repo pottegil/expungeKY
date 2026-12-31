@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { mail, mailtoHref } from "../lib/client/mail.ts";
 import type { MakeLink } from "../lib/client/resume.ts";
-import { LINK_ERROR } from "../ui-strings.ts";
+import { LINK_ERROR, RESUME_SEND_HINT } from "../ui-strings.ts";
 import { newSlot, slotReset, slotToken, TurnstileBox } from "./TurnstileBox.tsx";
 
 export interface ContinueLaterProps {
@@ -152,6 +152,7 @@ export function ContinueLater({ strings, title, ensureLink, onClose }: ContinueL
         <button type="submit" class="btn btn-primary" aria-disabled={busy || undefined}>
           {S("send-link")}
         </button>
+        <p class="later-hint">{RESUME_SEND_HINT}</p>
       </form>
       <p class="later-copy">
         {S("copy-link-beginning")}{" "}

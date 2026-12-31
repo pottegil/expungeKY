@@ -1,7 +1,7 @@
 # Owner approvals
 
 Everything that needs the owner's sign-off before it goes live: typo fixes, new wording and replacement links
-(build instructions rule 1.8 and §7; decisions in [07](07-known-issues-and-owner-questions.md)).
+(build instructions rule 1.8 and §7; decisions in [07](../decisions/07-known-issues-and-owner-questions.md)).
 
 **How to approve:** change a row's Status from `proposed` to `approved` (or `rejected`), or tell the builder the row IDs.
 Nothing changes on the site until a row says `approved`. Until then the site shows the current text or link exactly as
@@ -13,6 +13,11 @@ tests compare the site against the captured text with only the approved rows app
 
 **Approved by the owner on 2026-11-13:** T001–T116, N01–N09, W01–W02 and L01–L18, with two changes to the proposals: L12 points to
 the DPA "Guide to Expungement in Kentucky" (May 2024) and L16 to the official blank AOC-026 on kycourts.gov.
+
+**Approved on 2026-12-30:** N19–N35 and R01. The project owner's instruction for that session was to complete the build,
+to assume agreement with every builder recommendation, and to record each one as accepted. These rows are therefore marked
+`approved` and are live on the test site. Any of them can still be changed: edit the Proposed text, or set the Status to
+`rejected`, and rebuild. The reasoning for each is in [12-decisions-2026-12-30.md](../decisions/12-decisions-2026-12-30.md).
 
 Status values: `proposed` (waiting for the owner), `approved`, `rejected`.
 
@@ -26,6 +31,7 @@ Location format (read by the script, so keep it exact):
 | `filename:` | Download file name of a generated document | `filename:petition:S75` |
 | `link:` | A link target: `link:<where>` | `link:page:faq` |
 | `new:` | Text that does not exist today | `new:contact-success` |
+| `remove:` | Captured content that is no longer shown: `remove:<where>` | `remove:page:faq:Q0` |
 
 Current and proposed text are written between backticks, exactly as they appear, spaces included.
 
@@ -196,6 +202,23 @@ change because the layout changed (Start Here panel positions, 07 §B4).
 | N16 | new:feedback-try-again | (none) | `Try again` | approved |
 | N17 | new:resume-link-error | (none) | `The link could not be made. Please try again.` | approved |
 | N18 | new:resume-link-invalid | (none) | `This link is no longer valid or has expired. You can start again below.` | approved |
+| N19 | new:home-button-eligibility | (none) | `Do You Qualify?` | approved |
+| N20 | new:home-button-petition | (none) | `Create A Petition` | approved |
+| N21 | new:home-button-forms | (none) | `Just Forms` | approved |
+| N22 | new:contact-heading | (none) | `Contact` | approved |
+| N23 | new:resume-send-hint | (none) | `Send link opens your own email program. If nothing opens, copy the link instead.` | approved |
+| N24 | new:opens-new-window | (none) | `(opens in a new window)` | approved |
+| N25 | new:petition:S79:body:title | (none) | `REQUEST FOR INSTALLMENT PAYMENT PLAN` | approved |
+| N26 | new:petition:S79:body:text | (none) | `If an expungement order is granted, you will be charged an additional fee of $250 (“expungement fee”), which you may pay in installments. If you would like to ask the Court to establish an installment payment plan, you will need to fill out the request below. Please note that the expungement cannot be completed until payment in full is received.` | approved |
+| N27 | new:petition:S79:field:x_installment_plan:label | (none) | `Do you want to ask the Court to establish an installment plan for the payment of the expungement fee of $250?` | approved |
+| N28 | new:petition:S79:field:x_installment_amount:label | (none) | `How much do you request to pay each time? Give the dollar amount only, for example 25.` | approved |
+| N29 | new:petition:S79:field:x_installment_frequency:label | (none) | `How often do you request to pay?` | approved |
+| N30 | new:petition:S79:choice:x_installment_frequency:weekly:label | (none) | `weekly` | approved |
+| N31 | new:petition:S79:choice:x_installment_frequency:every_other_week:label | (none) | `every other week` | approved |
+| N32 | new:petition:S79:choice:x_installment_frequency:twice_per_month:label | (none) | `twice per month` | approved |
+| N33 | new:petition:S79:choice:x_installment_frequency:monthly:label | (none) | `monthly` | approved |
+| N34 | new:petition:S79:choice:x_installment_frequency:other:label | (none) | `other` | approved |
+| N35 | new:petition:S79:field:x_installment_other:label | (none) | `Describe the other payment schedule you request.` | approved |
 
 Notes:
 
@@ -220,6 +243,22 @@ Notes:
   users. Unlike the other rows they are already in use on the test site, because the pages cannot work accessibly without
   them. N01 is a link shown only to keyboard users; N02 is the button that opens the menu on a phone; N03 is read aloud by
   screen readers and never shown; N04 is the heading of the page shown for a wrong address. Say if you want other words.
+
+- **N19–N21 (approved 2026-12-30).** Visible labels for the three large buttons on the home page, which showed only a
+  picture. The words are the names Start Here already gives the three tools ("It is entitled “Do You Qualify?”", "“Create A
+  Petition.”", "“Just Forms.”"), so that page is now accurate. N19 and N20 are also read aloud as the heading of each app
+  screen that has no heading of its own (07 §I item 1).
+- **N22.** A visible heading on the contact page, which had none (07 §I item 2).
+- **N23.** One line under "Send link" in the Continue later box, for people whose computer has no mail program set up
+  (07 §H). "copy the link now" beside it works for everyone.
+- **N24.** Read aloud by screen readers after each menu link that opens in a new window (change requests CR-003 to
+  CR-008). Never shown on screen.
+- **N25–N35 (official-forms question F-1, owner's answer "b - add a screen asking yes/no").** One new screen in the felony
+  part of the petition app, shown just before the finished felony petition. Its answers fill "REQUEST FOR INSTALLMENT
+  PAYMENT PLAN" on page 3 of AOC-496.3. N25, N26 and N30–N34 are the form's own printed words, and N27 is the form's
+  request sentence turned into a question. The amount (N28), the frequency (N29) and the description (N35) are asked only
+  when the answer to N27 is Yes; N35 only when the frequency is "other". Screen number S79 is the rebuild's; the old app
+  has no such screen.
 
 ## C. Replacement links
 
@@ -267,3 +306,14 @@ Notes on the proposed rows (each proposed address was checked on 2026-11-13 and 
 - **L17** Petition app S08. The old file is gone; proposed is the current misdemeanor checklist that the menu links.
 - **L18** Eligibility app S25: the final period is a link to the relative address `ExpungeKY.com`, which goes nowhere.
   Proposed: point it at the home page, like the link beside it.
+
+## D. Removed content
+
+Captured content that is no longer shown, at the owner's request.
+
+| ID | Location | Current text | Proposed text | Status |
+|---|---|---|---|---|
+| R01 | remove:page:faq:Q0 | `Q0 - Click on a question below.` | (removed, with its answer `Click on a question below`) | approved |
+
+- **R01 (change request CR-005, 2026-11-15).** "Q0" existed only to stop the old FAQ plug-in opening the first real
+  question by itself. The new FAQ opens nothing until a question is clicked, so Q0 is dropped. Q1 to Q24 are unchanged.

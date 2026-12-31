@@ -30,9 +30,19 @@ verbatim sources are:
 | [04-petition-app/](04-petition-app/README.md) | "Create a Petition" app: every screen verbatim, routing, variables, flow diagram, generated petition / order / IFP / re-docket PDFs. |
 | [05-charge-lookup-app/](05-charge-lookup-app/README.md) | "Find out what your charge is" one-page helper app. |
 | [06-app-platform-behavior.md](06-app-platform-behavior.md) | Behavior shared by the apps (Back, Continue later, loops, live conditional messages, document download, UI strings, colors). |
-| [07-known-issues-and-owner-questions.md](07-known-issues-and-owner-questions.md) | Broken links, oddities and decisions the owner must make. **Read before building.** |
+| [07-known-issues-and-owner-questions.md](../decisions/07-known-issues-and-owner-questions.md) | Broken links, oddities and decisions the owner must make. **Read before building.** |
+| [08-live-checks/](08-live-checks/README.md) | Checks made on the live apps during the build (loops, skipped questions, documents the samples never covered). |
+| [09-cutover-checklist.md](09-cutover-checklist.md) | Every step for moving expungeky.com to the new site, and who does it. Nothing in it has been done. |
+| [10-difference-report.md](10-difference-report.md) | Every known difference between the new site and the live one. |
+| [11-official-forms-questions.md](../decisions/11-official-forms-questions.md) | The questions raised by filling the official kycourts.gov forms, each with its answer. |
+| [12-decisions-2026-12-30.md](../decisions/12-decisions-2026-12-30.md) | The decisions that closed every open question, with reasons and the Kentucky statutes checked. **Section 1 lists what the owner should still look at.** |
+| [owner-approvals.md](owner-approvals.md) | Every typo fix, new or changed wording, replacement link and removal, by row. Nothing on the site changes without an approved row. |
+| [00-change-requests/](../decisions/00-change-requests/) | Change requests from the owner as received (`word_docs/`) and as text with what was built (`md_docs/`). |
 | [assets/](assets/) | Linked documents + extracted text, the official blank court forms behind each generated PDF ([official-forms/](assets/official-forms/README.md)), logo and hero image, screenshots, list of links embedded inside app screens. |
 | [BUILD-INSTRUCTIONS-FABLE.md](BUILD-INSTRUCTIONS-FABLE.md) | Instructions for the model that will build the new site. |
+
+Docs 07, 11, 12 and the change requests are in `decisions/`, beside this folder. That folder is kept on the project owner's
+machine and is not in this repository, so links into it do not open here.
 
 ## How this was captured
 
